@@ -69,13 +69,17 @@
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
     .btn-comprar:hover { background: #000; }
 
-    /* Ficha do produto dentro da aba de compra */
-    .detalhe-produto-box { display: flex; gap: 12px; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-    .detalhe-produto-foto { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: #e5e7eb; flex-shrink: 0; }
+    /* Ficha do produto e galeria de fotos extras dentro da aba de compra */
+    .detalhe-produto-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+    .detalhe-produto-topo { display: flex; gap: 12px; align-items: flex-start; }
+    .detalhe-produto-foto { width: 110px; height: 110px; border-radius: 8px; object-fit: cover; background: #e5e7eb; flex-shrink: 0; }
     .detalhe-produto-info { flex: 1; font-size: 13.5px; line-height: 1.45; }
     .detalhe-produto-info strong { display: block; font-size: 15px; color: #111; margin-bottom: 4px; }
-    .detalhe-produto-desc { color: #475569; margin: 0 0 6px; }
+    .detalhe-produto-desc { color: #475569; margin: 0 0 6px; white-space: pre-line; }
     .detalhe-produto-preco { font-weight: bold; color: #0a7; font-size: 15px; }
+    .galeria-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    .galeria-thumb { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; border: 2px solid transparent; cursor: pointer; background: #e5e7eb; }
+    .galeria-thumb.ativa { border-color: #0033c6; }
 
     /* Sanfona Mais / Menos Informações */
     .info-sanfona-box { margin-top: 32px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
@@ -285,12 +289,15 @@
 
         <div id="formulario-checkout">
           <div class="detalhe-produto-box" id="box-detalhe-produto" style="display:none;">
-            <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="" onerror="this.style.display='none'">
-            <div class="detalhe-produto-info">
-              <strong id="detalhe-produto-nome"></strong>
-              <p class="detalhe-produto-desc" id="detalhe-produto-desc"></p>
-              <div class="detalhe-produto-preco" id="detalhe-produto-preco"></div>
+            <div class="detalhe-produto-topo">
+              <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="" onerror="this.style.display='none'">
+              <div class="detalhe-produto-info">
+                <strong id="detalhe-produto-nome"></strong>
+                <p class="detalhe-produto-desc" id="detalhe-produto-desc"></p>
+                <div class="detalhe-produto-preco" id="detalhe-produto-preco"></div>
+              </div>
             </div>
+            <div class="galeria-thumbs" id="galeria-thumbs-produto" style="display:none;"></div>
           </div>
 
           <div id="lista-itens-carrinho"></div>
@@ -376,9 +383,8 @@
     // CATÁLOGO DE VENDAS - NOTCH5 STUDIO CRIATIVO (12 ITENS)
     // Dica: aperte Ctrl + F e digite "ITEM 01" até "ITEM 12"
     // IMPORTANTE: No campo preco, use ponto (ex: 39.90) sem R$
-    // ITENS 01 a 04: Sublimação e Brindes (exigeArte: true)
-    // ITENS 05 a 08: Serviços de Elétrica
-    // ITENS 09 a 12: Turismo e Excursões
+    // Para colocar fotos extras na descrição, adicione em "imagens":
+    //   ex: imagens: ["01.jpg", "01-a.jpg", "01-b.jpg", "01-c.jpg"]
     // ============================================================
 
     var secoesCatalogo = [
@@ -395,7 +401,8 @@
         nome: "Produto 01 Logo",
         descricao: "Descrição curta do produto 1.",
         preco: 15.99,
-        imagem: "01.jpg.jpg",
+        imagem: "01.jpg",
+        imagens: ["01.jpg", "01-a.jpg", "01-b.jpg", "01-c.jpg"],
         exigeArte: true,
         videoId: ""
       },
@@ -408,6 +415,7 @@
         descricao: "Descrição curta do produto 2.",
         preco: 25.00,
         imagem: "item-2.jpg",
+        imagens: ["item-2.jpg"],
         exigeArte: true,
         videoId: ""
       },
@@ -420,6 +428,7 @@
         descricao: "Descrição curta do produto 3.",
         preco: 2.00,
         imagem: "03.jpg",
+        imagens: ["03.jpg"],
         exigeArte: true,
         videoId: ""
       },
@@ -432,6 +441,7 @@
         descricao: "Descrição curta do produto 4.",
         preco: 0.00,
         imagem: "04.jpg",
+        imagens: ["04.jpg"],
         exigeArte: true,
         videoId: ""
       },
@@ -444,6 +454,7 @@
         descricao: "Descrição curta do produto 5.",
         preco: 0.00,
         imagem: "05.jpg",
+        imagens: ["05.jpg"],
         exigeArte: true,
         videoId: ""
       },
@@ -456,6 +467,7 @@
         descricao: "Descrição curta do produto 6.",
         preco: 0.00,
         imagem: "06.jpg",
+        imagens: ["06.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -468,6 +480,7 @@
         descricao: "Descrição curta do produto 7.",
         preco: 0.00,
         imagem: "07.jpg",
+        imagens: ["07.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -480,6 +493,7 @@
         descricao: "Descrição curta do produto 8.",
         preco: 0.00,
         imagem: "08.jpg",
+        imagens: ["08.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -492,6 +506,7 @@
         descricao: "Descrição curta do produto 9.",
         preco: 0.00,
         imagem: "09.jpg",
+        imagens: ["09.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -504,6 +519,7 @@
         descricao: "Descrição curta do produto 10.",
         preco: 0.00,
         imagem: "10.jpg",
+        imagens: ["10.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -516,6 +532,7 @@
         descricao: "Descrição curta do produto 11.",
         preco: 0.00,
         imagem: "11.jpg",
+        imagens: ["11.jpg"],
         exigeArte: false,
         videoId: ""
       },
@@ -528,6 +545,7 @@
         descricao: "Descrição curta do produto 12.",
         preco: 1.00,
         imagem: "12.jpg",
+        imagens: ["12.jpg"],
         exigeArte: false,
         videoId: ""
       }
@@ -607,7 +625,10 @@
           var itemIdStr = item.id || String(numeroOrdem).padStart(2, "0");
           var itemNomeStr = item.nome || "Produto";
           var itemDescStr = item.descricao || "";
-          var itemImgStr = item.imagem || "";
+          var listaImgs = Array.isArray(item.imagens) && item.imagens.length > 0
+            ? item.imagens.filter(Boolean)
+            : (item.imagem ? [item.imagem] : []);
+          var itemImgStr = listaImgs[0] || item.imagem || "";
           var pedeArte = item.exigeArte !== false && numeroOrdem <= 5;
           var vidId = (item.videoId || "").trim();
 
@@ -617,6 +638,7 @@
               nome: itemNomeStr,
               descricao: itemDescStr,
               imagem: itemImgStr,
+              imagens: listaImgs,
               videoId: vidId
             });
           };
@@ -684,23 +706,58 @@
       var nomeEl = document.getElementById("detalhe-produto-nome");
       var descEl = document.getElementById("detalhe-produto-desc");
       var precoEl = document.getElementById("detalhe-produto-preco");
+      var thumbsBox = document.getElementById("galeria-thumbs-produto");
 
       if (!boxDetalhe) return;
 
       if (!produtoSelecionadoDetalhe) {
         boxDetalhe.style.display = "none";
+        if (thumbsBox) thumbsBox.style.display = "none";
         return;
       }
 
-      boxDetalhe.style.display = "flex";
+      var fotos = Array.isArray(produtoSelecionadoDetalhe.imagens) && produtoSelecionadoDetalhe.imagens.length > 0
+        ? produtoSelecionadoDetalhe.imagens.filter(Boolean)
+        : (produtoSelecionadoDetalhe.imagem ? [produtoSelecionadoDetalhe.imagem] : []);
+
+      boxDetalhe.style.display = "block";
       if (fotoEl) {
-        fotoEl.style.display = "block";
-        fotoEl.src = produtoSelecionadoDetalhe.imagem || "";
+        fotoEl.style.display = fotos[0] ? "block" : "none";
+        fotoEl.src = fotos[0] || "";
         fotoEl.alt = produtoSelecionadoDetalhe.nome || "";
       }
       if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
       if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
       if (precoEl) precoEl.textContent = formatarReal(produtoSelecionadoDetalhe.preco);
+
+      if (thumbsBox) {
+        thumbsBox.innerHTML = "";
+        if (fotos.length > 1) {
+          thumbsBox.style.display = "flex";
+          fotos.forEach(function(srcFoto, idx) {
+            var thumb = document.createElement("img");
+            thumb.src = srcFoto;
+            thumb.alt = (produtoSelecionadoDetalhe.nome || "Foto") + " " + (idx + 1);
+            thumb.className = "galeria-thumb" + (idx === 0 ? " ativa" : "");
+            thumb.onclick = function() {
+              if (fotoEl) {
+                fotoEl.style.display = "block";
+                fotoEl.src = srcFoto;
+              }
+              thumbsBox.querySelectorAll(".galeria-thumb").forEach(function(t) {
+                t.classList.remove("ativa");
+              });
+              thumb.classList.add("ativa");
+            };
+            thumb.onerror = function() {
+              thumb.style.display = "none";
+            };
+            thumbsBox.appendChild(thumb);
+          });
+        } else {
+          thumbsBox.style.display = "none";
+        }
+      }
     }
 
     function limparAnexoArte() {
@@ -952,12 +1009,16 @@
 
     function adicionarAoCarrinho(nome, preco, exigeArte, infoVideo) {
       var pedeArte = exigeArte === true;
+      var listaImgs = infoVideo && typeof infoVideo === "object" && Array.isArray(infoVideo.imagens) && infoVideo.imagens.length > 0
+        ? infoVideo.imagens.filter(Boolean)
+        : (infoVideo && typeof infoVideo === "object" && infoVideo.imagem ? [infoVideo.imagem] : []);
       var metaVideo = infoVideo && typeof infoVideo === "object"
         ? {
             id: infoVideo.id || "",
             nome: infoVideo.nome || nome,
             descricao: infoVideo.descricao || "",
-            imagem: infoVideo.imagem || "",
+            imagem: infoVideo.imagem || listaImgs[0] || "",
+            imagens: listaImgs,
             videoId: (infoVideo.videoId || "").trim()
           }
         : {
@@ -965,6 +1026,7 @@
             nome: nome,
             descricao: "",
             imagem: "",
+            imagens: [],
             videoId: String(infoVideo || "").trim()
           };
 
@@ -972,7 +1034,8 @@
         nome: metaVideo.nome,
         descricao: metaVideo.descricao,
         preco: preco,
-        imagem: metaVideo.imagem
+        imagem: metaVideo.imagem,
+        imagens: metaVideo.imagens
       };
       atualizarFichaDetalheProduto();
 
@@ -1009,7 +1072,8 @@
           nome: ultimo.nome,
           descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
           preco: ultimo.preco,
-          imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || ""
+          imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
+          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
         };
       }
       atualizarFichaDetalheProduto();
