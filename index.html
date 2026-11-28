@@ -65,7 +65,9 @@
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .produto h3 { margin: 0 0 8px; font-size: 17px; }
     .produto p { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.4; }
-    .preco { font-size: 19px; font-weight: bold; color: #0a7; margin-bottom: 4px; }
+    .preco { font-size: 19px; font-weight: bold; color: #0a7; margin-bottom: 12px; }
+    .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+    .btn-comprar:hover { background: #000; }
 
     /* Ficha do produto dentro da aba de compra */
     .detalhe-produto-box { display: flex; gap: 12px; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
@@ -609,10 +611,7 @@
           var pedeArte = item.exigeArte !== false && numeroOrdem <= 5;
           var vidId = (item.videoId || "").trim();
 
-          var card = document.createElement("div");
-          card.className = "produto";
-          card.setAttribute("data-card-index", itemIdStr);
-          card.onclick = function() {
+          var abrirDetalheItem = function() {
             adicionarAoCarrinho(itemNomeStr, precoNum, pedeArte, {
               id: itemIdStr,
               nome: itemNomeStr,
@@ -621,6 +620,11 @@
               videoId: vidId
             });
           };
+
+          var card = document.createElement("div");
+          card.className = "produto";
+          card.setAttribute("data-card-index", itemIdStr);
+          card.onclick = abrirDetalheItem;
 
           var topoCard = document.createElement("div");
 
@@ -649,7 +653,17 @@
           precoEl.className = "preco";
           precoEl.textContent = formatarReal(precoNum);
 
+          var btnComprar = document.createElement("button");
+          btnComprar.className = "btn-comprar";
+          btnComprar.type = "button";
+          btnComprar.textContent = "Comprar";
+          btnComprar.onclick = function(ev) {
+            if (ev) ev.stopPropagation();
+            abrirDetalheItem();
+          };
+
           baseCard.appendChild(precoEl);
+          baseCard.appendChild(btnComprar);
 
           card.appendChild(topoCard);
           card.appendChild(baseCard);
