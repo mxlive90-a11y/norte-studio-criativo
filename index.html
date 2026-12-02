@@ -61,8 +61,7 @@
     .secao-categoria:first-child { margin-top: 0; }
     .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
     .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
-    .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
-    .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
+    .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #e9e9e9; overflow: hidden; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; }
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .produto h3 { margin: 0 0 8px; font-size: 17px; }
@@ -278,6 +277,15 @@
       <div class="info-toggle-area">
         <button class="btn-info-toggle" id="btn-mais-info" type="button" onclick="alternarMaisInformacoes()">MAIS INFORMAÇÕES &#709;</button>
       </div>
+    </div>
+  </main>
+
+  <footer style="background:#222; color:#ccc; text-align:center; padding:20px; margin-top:40px; font-size:14px;">
+    <p class="rodape-slide ativo" style="margin:0;">NOTCH5 STUDIO CRIATIVO — Todos os direitos reservados</p>
+    <p class="rodape-slide" style="display:none; margin:0;">SUBLIMAÇÃO • ELÉTRICA • PERSONALIZAÇÃO</p>
+    <p class="rodape-slide" style="display:none; margin:0;">Pagamento via Mercado Pago e Pix</p>
+  </footer>
+
   <!-- Aba / Janela de Compra em página grande (3 colunas estilo Mercado Livre / Mercado Pago) -->
   <div class="overlay" id="overlay-carrinho">
     <div class="painel-carrinho">
@@ -355,8 +363,9 @@
 
             <div class="bloco-checkout">
               <h3>2. Seus Dados</h3>
-              <input class="campo" type="text" id="nome-cliente" placeholder="Seu nome completo">
-              <input class="campo" type="tel" id="whats-cliente" placeholder="Seu WhatsApp com DDD">
+              <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo * (Obrigatório)">
+              <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD * (Obrigatório — ex: 11 99999-9999)">
+              <div id="erro-dados-cliente" style="display:none; color:#b91c1c; font-size:13px; font-weight:bold; margin-bottom:8px;"></div>
 
               <!-- Escondido por padrão; aparece apenas quando o item clicado permite anexo -->
               <div class="anexo-checkout-box" id="box-anexo-arte">
@@ -534,16 +543,16 @@
       itens: [
         {
           id: "01",                    // Código do item 01 da Sublimação (mantenha entre aspas "")
-          nome: "Caneca Branca de Porcelana Personalizada 325ml", // Nome exibido no card (entre aspas "")
-          descricao: "Caneca de porcelana branca alto brilho 325ml personalizada com sua foto, logo ou frase. Estampa em alta definição que não desbota e pode ir ao micro-ondas. Ideal para presente, lembranças e brindes corporativos.", // Texto completo (entre aspas "")
-          preco: 34.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 34.90)
+          nome: "Produto 01",          // Nome exibido no card (entre aspas "")
+          descricao: "Descrição curta do produto 1.", // Texto curto (entre aspas "")
+          preco: 15.00,                // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 16,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
           pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "01.jpg.jpg",         // Foto principal (mantenha entre aspas "")
-          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg", // Foto extra 1 (entre aspas "")
-          foto3: "jpg.jpg",            // Foto extra 2 opcional (mantenha entre aspas "")
+          foto1: "01.jpg.jpg",         // Foto principal original (mantenha entre aspas "")
+          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg", // Foto extra 1 original (entre aspas "")
+          foto3: "jpg.jpg",            // Foto extra 2 original (mantenha entre aspas "")
           foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
           exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
           videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
@@ -551,13 +560,13 @@
         {
           id: "02",                    // Código do item 02 da Sublimação (mantenha entre aspas "")
           nome: "Produto 02",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 02.", // Texto curto (mantenha entre aspas "")
-          preco: 25.00,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 25.00)
+          descricao: "Descrição curta do produto 2.", // Texto curto (mantenha entre aspas "")
+          preco: 25.00,                // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
           pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "01.jpg.jpg",         // Foto principal (mantenha entre aspas "")
+          foto1: "01.jpg.jpg",         // Foto principal original (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
           foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
@@ -566,14 +575,14 @@
         },
         {
           id: "03",                    // Código do item 03 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 03",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 03.", // Texto curto (mantenha entre aspas "")
+          nome: "Produto 3",           // Nome exibido no card (mantenha entre aspas "")
+          descricao: "Descrição curta do produto 3.", // Texto curto (mantenha entre aspas "")
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "03.jpg",             // Foto principal (mantenha entre aspas "")
+          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
+          foto1: "03.jpg",             // Foto principal original (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
           foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
@@ -582,14 +591,14 @@
         },
         {
           id: "04",                    // Código do item 04 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 04",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 04.", // Texto curto (mantenha entre aspas "")
+          nome: "Produto 4",           // Nome exibido no card (mantenha entre aspas "")
+          descricao: "Descrição curta do produto 4.", // Texto curto (mantenha entre aspas "")
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
           pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "04.jpg",             // Foto principal (mantenha entre aspas "")
+          foto1: "04.jpg",             // Foto principal original (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
           foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
@@ -621,7 +630,7 @@
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
           pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "06.jpg",             // Foto principal (mantenha entre aspas "")
+          foto1: "12.jpg",             // Foto principal original do item R$ 1,99 (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
           foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
@@ -959,6 +968,9 @@
       formData.append("meio_pagamento", meioPagamento);
       formData.append("cliente", dados.nome);
       formData.append("whatsapp", dados.whats);
+      if (dados.linkConfirmacaoCliente) {
+        formData.append("link_confirmar_pix_no_whatsapp_do_cliente", dados.linkConfirmacaoCliente);
+      }
       formData.append("itens", dados.itens);
       formData.append("entrega", dados.entrega);
       formData.append("cep", dados.cep);
@@ -1357,15 +1369,41 @@
     }
 
     function validarPedidoAntesDePagar() {
+      var erroBox = document.getElementById("erro-dados-cliente");
+      if (erroBox) {
+        erroBox.style.display = "none";
+        erroBox.textContent = "";
+      }
+
       if (carrinho.length === 0) {
-        alert("Adicione pelo menos um produto no carrinho.");
+        if (erroBox) {
+          erroBox.textContent = "Adicione pelo menos um produto no carrinho.";
+          erroBox.style.display = "block";
+        }
         return null;
       }
-      var nome = document.getElementById("nome-cliente").value.trim();
+      var nomeInput = document.getElementById("nome-cliente");
+      var nome = nomeInput.value.trim();
       if (!nome) {
-        alert("Digite seu nome para continuar.");
+        if (erroBox) {
+          erroBox.textContent = "Preencha seu nome completo (obrigatório) para continuar.";
+          erroBox.style.display = "block";
+        }
+        nomeInput.focus();
         return null;
       }
+      var whatsInput = document.getElementById("whats-cliente");
+      var whatsRaw = whatsInput.value.trim();
+      var whatsLimpo = whatsRaw.replace(/\D/g, "");
+      if (whatsLimpo.length < 10) {
+        if (erroBox) {
+          erroBox.textContent = "Preencha seu WhatsApp com DDD (obrigatório) para continuar.";
+          erroBox.style.display = "block";
+        }
+        whatsInput.focus();
+        return null;
+      }
+      var whatsComDdi = whatsLimpo.startsWith("55") && whatsLimpo.length >= 12 ? whatsLimpo : "55" + whatsLimpo;
       var subtotal = carrinho.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
       var entrega = document.getElementById("tipo-entrega").value;
       var freteAtual = entrega === "Retirada no local" ? 0 : freteCalculado;
@@ -1376,17 +1414,26 @@
         return null;
       }
 
+      var numeroPedido = "N5-" + String(Date.now()).slice(-5);
+      var itensResumo = carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", ");
+      var msgConfirmacaoParaCliente =
+        "Olá " + nome + ", aqui é da NOTCH5 STUDIO CRIATIVO! Confirmamos o recebimento do seu Pix referente ao pedido " +
+        numeroPedido + " (" + itensResumo + " — Total: " + formatarReal(total) + "). Seu pedido já está confirmado!";
+      var linkConfirmacaoCliente = "https://wa.me/" + whatsComDdi + "?text=" + encodeURIComponent(msgConfirmacaoParaCliente);
+
       pedidoAtual = {
         nome: nome,
-        whats: document.getElementById("whats-cliente").value.trim(),
+        whats: whatsRaw,
+        whatsComDdi: whatsComDdi,
+        linkConfirmacaoCliente: linkConfirmacaoCliente,
         cep: document.getElementById("cep-cliente").value.trim(),
         endereco: document.getElementById("endereco-cliente").value.trim(),
         entrega: entrega,
         frete: freteAtual,
         subtotal: subtotal,
         total: total,
-        itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", "),
-        numeroPedido: "N5-" + String(Date.now()).slice(-5)
+        itens: itensResumo,
+        numeroPedido: numeroPedido
       };
 
       return pedidoAtual;
@@ -1463,12 +1510,28 @@
         "\nTotal: " + formatarReal(dados.total);
 
       var box = document.getElementById("box-retorno-pagamento");
-      box.textContent = "Dados do pedido registrados na tela para conferência:\n" + resumo;
+      box.innerHTML = "";
+
+      var textoInfo = document.createElement("div");
+      textoInfo.textContent = "Pedido registrado! Assim que você conferir o Pix no seu banco, clique no botão abaixo para confirmar ao cliente:\n\n" + resumo;
+      box.appendChild(textoInfo);
+
+      if (dados.linkConfirmacaoCliente) {
+        var btnConfirmarCliente = document.createElement("a");
+        btnConfirmarCliente.href = dados.linkConfirmacaoCliente;
+        btnConfirmarCliente.target = "_blank";
+        btnConfirmarCliente.rel = "noopener noreferrer";
+        btnConfirmarCliente.style.cssText = "display:block; margin-top:12px; background:#111; color:#fff; text-align:center; padding:11px 14px; border-radius:8px; font-weight:bold; text-decoration:none;";
+        btnConfirmarCliente.textContent = "Confirmar Recebimento do Pix ao Cliente (WhatsApp)";
+        box.appendChild(btnConfirmarCliente);
+      }
+
       box.style.display = "block";
 
       if (WHATSAPP_LOJA) {
         var numeroLimpo = WHATSAPP_LOJA.replace(/\D/g, "");
-        window.open("https://wa.me/" + numeroLimpo + "?text=" + encodeURIComponent(resumo), "_blank", "noopener,noreferrer");
+        var msgLoja = resumo + "\n\nLink para confirmar ao cliente após conferir o Pix:\n" + dados.linkConfirmacaoCliente;
+        window.open("https://wa.me/" + numeroLimpo + "?text=" + encodeURIComponent(msgLoja), "_blank", "noopener,noreferrer");
       }
     }
 
