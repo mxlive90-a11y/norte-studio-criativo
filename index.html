@@ -3,88 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prévia Interativa — Efeito Azul na Foto</title>
+  <title>NOTCH5 STUDIO CRIATIVO</title>
   <style>
-    /* Estilos base no padrão preto e branco da vitrine */
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
       margin: 0;
       background: #f4f4f4;
       color: #111;
+    }
+
+    /* TOPO BRANCO COM LETRAS PRETAS */
+    header {
+      background: #ffffff;
+      color: #111111;
+      border-bottom: 2px solid #111111;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #111111;
+    }
+
+    /* BARRA DE CEP BRANCA COM LETRAS PRETAS */
+    .barra-cep {
+      background: #ffffff;
+      color: #111111;
+      border-bottom: 1px solid #d1d5db;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .barra-cep input {
+      padding: 7px 10px;
+      border: 1px solid #111111;
+      border-radius: 6px;
+      width: 130px;
+      font-size: 14px;
+      color: #111111;
+      background: #ffffff;
+    }
+    .barra-cep button {
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .barra-cep button:hover,
+    .barra-cep button:active {
+      background: #0066ff;
+    }
+    #resultado-cep {
+      font-weight: bold;
+      color: #111111;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
       padding: 20px 16px 40px;
     }
 
-    /* Nota discreta no topo indicando que é uma prévia isolada */
-    .nota-previa {
-      max-width: 680px;
-      margin: 0 auto 24px;
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-left: 4px solid #111;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: #333;
+    /* BANNER DESLIZANTE BRANCO COM LETRAS PRETAS */
+    .banner-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 2px solid #111111;
+      background: #ffffff;
+      margin-bottom: 20px;
     }
-    .nota-previa strong { color: #111; }
+    .banner-track {
+      display: flex;
+      transition: transform 0.45s ease;
+    }
+    .banner-slide {
+      min-width: 100%;
+      background: #ffffff;
+      color: #111111;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .banner-slide h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #111111;
+    }
+    .banner-slide p {
+      margin: 0;
+      font-size: 15px;
+      color: #111111;
+    }
+    .banner-controles {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 0 12px;
+      background: #ffffff;
+    }
+    .banner-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #111111;
+      background: #ffffff;
+      cursor: pointer;
+      padding: 0;
+    }
+    .banner-dot.ativo {
+      background: #111111;
+    }
 
-    /* Container principal da seção demonstrativa */
-    .container-vitrine {
-      max-width: 680px;
-      margin: 0 auto;
+    /* ABAS DE FILTRO RÁPIDO */
+    .filtros-rapidos {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn-filtro {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-filtro.ativo {
+      background: #111111;
+      color: #ffffff;
+    }
+    .btn-filtro:hover,
+    .btn-filtro:active {
+      background: #0066ff;
+      color: #ffffff;
+      border-color: #0066ff;
+    }
+
+    /* SEÇÕES E VITRINES */
+    .secao-vitrine {
+      margin-bottom: 34px;
     }
     .secao-titulo {
       margin: 0 0 16px;
       font-size: 20px;
-      color: #111;
-      border-left: 4px solid #111;
+      color: #111111;
+      border-left: 4px solid #111111;
       padding-left: 10px;
     }
-
-    /* Grade com os dois cards lado a lado */
-    .vitrine-demo {
+    .vitrine {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 18px;
     }
-    @media (max-width: 520px) {
-      .vitrine-demo {
-        grid-template-columns: 1fr;
-      }
-    }
 
-    /* Estrutura do card no padrão branco, preto e sombra suave */
+    /* CARD DO PRODUTO */
     .produto {
-      background: #fff;
+      background: #ffffff;
       border-radius: 10px;
       padding: 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
-      transition: transform 0.15s ease;
     }
 
-    /* Caixa da foto: normal sem filtro; azul translúcido no :hover e :active */
+    /* CAIXA DA FOTO LIMPA + QUADRADO AZUL TRANSLÚCIDO NO HOVER / CLIQUE */
     .produto-img-box {
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
-      background: #f8f9fa;
-      border: 2px solid #e5e7eb;
+      background: #e9e9e9;
+      border: 2px solid transparent;
       overflow: hidden;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      cursor: pointer;
       transition: border-color 0.2s ease;
     }
-
-    /* Película azul invisível no estado normal */
+    .produto-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .produto-img-box::after {
       content: "";
       position: absolute;
@@ -94,51 +214,36 @@
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
-
-    /* Ao passar o mouse ou tocar/clicar, acende o quadrado azul translúcido e a borda azul */
     .produto-img-box:hover,
-    .produto-img-box:active,
-    .produto:hover .produto-img-box,
-    .produto:active .produto-img-box {
+    .produto-img-box:active {
       border-color: #0066ff;
     }
     .produto-img-box:hover::after,
-    .produto-img-box:active::after,
-    .produto:hover .produto-img-box::after,
-    .produto:active .produto-img-box::after {
+    .produto-img-box:active::after {
       opacity: 1;
-    }
-
-    /* Selo demonstrativo SVG dentro da caixa de imagem */
-    .selo-demo {
-      width: 78%;
-      height: 78%;
-      display: block;
     }
 
     .produto h3 {
       margin: 0 0 6px;
       font-size: 17px;
-      color: #111;
+      color: #111111;
     }
     .produto p {
       margin: 0 0 12px;
-      color: #555;
+      color: #555555;
       font-size: 13.5px;
       line-height: 1.4;
     }
     .preco {
       font-size: 19px;
       font-weight: bold;
-      color: #111;
+      color: #111111;
       margin-bottom: 12px;
     }
-
-    /* Botão Comprar preto (azul ao passar mouse/clicar) */
     .btn-comprar {
       width: 100%;
-      background: #111;
-      color: #fff;
+      background: #111111;
+      color: #ffffff;
       border: none;
       padding: 11px 14px;
       border-radius: 6px;
@@ -152,149 +257,683 @@
       background: #0066ff;
     }
 
-    /* Modal/painel simulando a abertura da tela do produto */
-    .modal-fundo {
+    /* TELA DE COMPRA EM 3 COLUNAS */
+    #tela-compra {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
     }
-    .modal-fundo.ativo {
-      display: flex;
-    }
-    .modal-caixa {
-      background: #fff;
-      border: 1px solid #111;
-      border-radius: 12px;
-      max-width: 400px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      text-align: center;
-    }
-    .modal-tag {
-      display: inline-block;
-      background: #111;
-      color: #fff;
-      font-size: 11px;
+    .btn-voltar {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 9px 16px;
+      border-radius: 6px;
       font-weight: bold;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 10px;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .modal-caixa h4 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      color: #111;
+    .btn-voltar:hover,
+    .btn-voltar:active {
+      background: #0066ff;
+      color: #ffffff;
+      border-color: #0066ff;
     }
-    .modal-caixa p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: #444;
-      line-height: 1.5;
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .btn-fechar-modal {
-      background: #111;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
+    @media (max-width: 880px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .checkout-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .checkout-foto-grande {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e9e9e9;
       border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .checkout-foto-grande img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .checkout-box h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #111111;
+    }
+    .checkout-box h3 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      color: #111111;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    .campo-form {
+      margin-bottom: 12px;
+    }
+    .campo-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #111111;
+    }
+    .campo-form input,
+    .campo-form textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #111111;
+    }
+    .aviso-obrigatorio {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+    .resumo-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: bold;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+    .pix-box {
+      background: #f8f9fa;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .btn-acao {
+      width: 100%;
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.2s ease;
+    }
+    .btn-acao:hover,
+    .btn-acao:active {
+      background: #0066ff;
+    }
+    .btn-secundario {
+      width: 100%;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 10px 14px;
+      border-radius: 6px;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
-      transition: background 0.2s ease;
+      margin-bottom: 10px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .btn-fechar-modal:hover,
-    .btn-fechar-modal:active {
+    .btn-secundario:hover,
+    .btn-secundario:active {
       background: #0066ff;
+      color: #ffffff;
+      border-color: #0066ff;
+    }
+    #painel-confirmacao-pix {
+      display: none;
+      background: #f8f9fa;
+      border: 1px solid #111111;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    #painel-confirmacao-pix a {
+      display: inline-block;
+      margin-top: 8px;
+      background: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* RODAPÉ BRANCO COM LETRAS PRETAS — SOMENTE O NOME */
+    footer {
+      background: #ffffff;
+      color: #111111;
+      border-top: 2px solid #111111;
+      text-align: center;
+      padding: 18px 16px;
+      font-weight: bold;
+      font-size: 15px;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Nota discreta explicando a prévia interativa -->
-  <div class="nota-previa">
-    <strong>Prévia Interativa:</strong> Passe o mouse ou toque sobre a foto de qualquer produto abaixo para testar o quadrado azul translúcido sobre a imagem. Clique na foto ou em <strong>Comprar</strong> para simular a abertura da tela do produto.
+  <header>
+    <h1>NOTCH5 STUDIO CRIATIVO</h1>
+  </header>
+
+  <div class="barra-cep">
+    <span>Calcular entrega (CEP):</span>
+    <input type="text" id="input-cep" maxlength="9" placeholder="00000-000">
+    <button type="button" onclick="calcularCep()">Calcular</button>
+    <span id="resultado-cep"></span>
   </div>
 
-  <div class="container-vitrine">
-    <h2 class="secao-titulo">Sublimação e Brindes</h2>
+  <!-- VITRINE PRINCIPAL -->
+  <main class="container" id="tela-vitrine">
 
-    <div class="vitrine-demo">
-      <!-- Card 1 -->
-      <div class="produto" onclick="simularAbertura('Produto 01', 'R$ 15,00')">
-        <div>
-          <div class="produto-img-box">
-            <!-- Selo circular demonstrativo limpo -->
-            <svg class="selo-demo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Selo Demonstrativo">
-              <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="#111111" stroke-width="8"/>
-              <circle cx="100" cy="100" r="76" fill="none" stroke="#888888" stroke-width="2"/>
-              <path d="M96 36 L112 36 L98 62 L116 62 L86 98 L94 70 L78 70 Z" fill="#111111"/>
-              <text x="100" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#111111">NOTCH5</text>
-              <text x="100" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#444444" letter-spacing="1">STUDIO CRIATIVO</text>
-            </svg>
-          </div>
-          <h3>Produto 01</h3>
-          <p>Descrição curta do produto 1.</p>
+    <!-- BANNER DESLIZANTE BRANCO COM LETRAS PRETAS -->
+    <div class="banner-wrapper">
+      <div class="banner-track" id="banner-track">
+        <div class="banner-slide">
+          <h2>Sublimação e Brindes Personalizados</h2>
+          <p>Canecas, squeezes, adesivos e presentes personalizados sob encomenda.</p>
         </div>
-        <div>
-          <div class="preco">R$ 15,00</div>
-          <button class="btn-comprar" type="button" onclick="event.stopPropagation(); simularAbertura('Produto 01', 'R$ 15,00')">Comprar</button>
+        <div class="banner-slide">
+          <h2>Serviços de Elétrica e Manutenção</h2>
+          <p>Instalações, painéis, iluminação e suporte técnico especializado.</p>
+        </div>
+      </div>
+      <div class="banner-controles">
+        <button type="button" class="banner-dot ativo" onclick="irParaSlide(0)" aria-label="Slide 1"></button>
+        <button type="button" class="banner-dot" onclick="irParaSlide(1)" aria-label="Slide 2"></button>
+      </div>
+    </div>
+
+    <!-- FILTROS RÁPIDOS -->
+    <div class="filtros-rapidos">
+      <button type="button" class="btn-filtro ativo" onclick="filtrarCategoria('todos', this)">Todos</button>
+      <button type="button" class="btn-filtro" onclick="filtrarCategoria('sublimacao', this)">Sublimação e Brindes</button>
+      <button type="button" class="btn-filtro" onclick="filtrarCategoria('eletrica', this)">Serviços de Elétrica</button>
+    </div>
+
+    <!-- SEÇÃO 1: SUBLIMAÇÃO E BRINDES (01 A 06) -->
+    <section class="secao-vitrine" data-categoria="sublimacao">
+      <h2 class="secao-titulo">Sublimação e Brindes</h2>
+      <div class="vitrine">
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 01', 15.00, 'Descrição curta do produto 1.', '01.jpg')">
+              <img src="01.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 01</h3>
+            <p>Descrição curta do produto 1.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 15,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 01', 15.00, 'Descrição curta do produto 1.', '01.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 02', 25.00, 'Descrição curta do produto 2.', '02.jpg')">
+              <img src="02.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 02</h3>
+            <p>Descrição curta do produto 2.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 25,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 02', 25.00, 'Descrição curta do produto 2.', '02.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 03', 35.00, 'Descrição curta do produto 3.', '03.jpg')">
+              <img src="03.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 03</h3>
+            <p>Descrição curta do produto 3.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 35,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 03', 35.00, 'Descrição curta do produto 3.', '03.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 04', 45.00, 'Descrição curta do produto 4.', '04.jpg')">
+              <img src="04.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 04</h3>
+            <p>Descrição curta do produto 4.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 45,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 04', 45.00, 'Descrição curta do produto 4.', '04.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 05', 55.00, 'Descrição curta do produto 5.', '05.jpg')">
+              <img src="05.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 05</h3>
+            <p>Descrição curta do produto 5.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 55,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 05', 55.00, 'Descrição curta do produto 5.', '05.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Produto 06', 65.00, 'Descrição curta do produto 6.', '06.jpg')">
+              <img src="06.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Produto 06</h3>
+            <p>Descrição curta do produto 6.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 65,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Produto 06', 65.00, 'Descrição curta do produto 6.', '06.jpg')">Comprar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: SERVIÇOS DE ELÉTRICA (07 A 12) -->
+    <section class="secao-vitrine" data-categoria="eletrica">
+      <h2 class="secao-titulo">Serviços de Elétrica</h2>
+      <div class="vitrine">
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 07', 80.00, 'Descrição curta do serviço 7.', '07.jpg')">
+              <img src="07.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 07</h3>
+            <p>Descrição curta do serviço 7.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 80,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 07', 80.00, 'Descrição curta do serviço 7.', '07.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 08', 100.00, 'Descrição curta do serviço 8.', '08.jpg')">
+              <img src="08.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 08</h3>
+            <p>Descrição curta do serviço 8.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 100,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 08', 100.00, 'Descrição curta do serviço 8.', '08.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 09', 120.00, 'Descrição curta do serviço 9.', '09.jpg')">
+              <img src="09.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 09</h3>
+            <p>Descrição curta do serviço 9.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 120,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 09', 120.00, 'Descrição curta do serviço 9.', '09.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 10', 150.00, 'Descrição curta do serviço 10.', '10.jpg')">
+              <img src="10.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 10</h3>
+            <p>Descrição curta do serviço 10.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 150,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 10', 150.00, 'Descrição curta do serviço 10.', '10.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 11', 180.00, 'Descrição curta do serviço 11.', '11.jpg')">
+              <img src="11.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 11</h3>
+            <p>Descrição curta do serviço 11.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 180,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 11', 180.00, 'Descrição curta do serviço 11.', '11.jpg')">Comprar</button>
+          </div>
+        </div>
+
+        <div class="produto">
+          <div>
+            <div class="produto-img-box" onclick="abrirCompra('Serviço 12', 220.00, 'Descrição curta do serviço 12.', '12.jpg')">
+              <img src="12.jpg" alt="" onerror="this.style.display='none'">
+            </div>
+            <h3>Serviço 12</h3>
+            <p>Descrição curta do serviço 12.</p>
+          </div>
+          <div>
+            <div class="preco">R$ 220,00</div>
+            <button type="button" class="btn-comprar" onclick="abrirCompra('Serviço 12', 220.00, 'Descrição curta do serviço 12.', '12.jpg')">Comprar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TELA DE COMPRA EM 3 COLUNAS -->
+  <section id="tela-compra">
+    <button type="button" class="btn-voltar" onclick="voltarVitrine()">← Voltar para a vitrine</button>
+
+    <div class="checkout-grid">
+      <!-- COLUNA 1: PRODUTO -->
+      <div class="checkout-box">
+        <div class="checkout-foto-grande">
+          <img id="compra-img" src="" alt="" onerror="this.style.display='none'">
+        </div>
+        <h2 id="compra-nome">Produto</h2>
+        <p id="compra-desc" style="color:#555; font-size:14px; line-height:1.45;">Descrição</p>
+        <div class="preco" id="compra-preco-unit">R$ 0,00</div>
+      </div>
+
+      <!-- COLUNA 2: DADOS DO CLIENTE (NOME E WHATSAPP OBRIGATÓRIOS) -->
+      <div class="checkout-box">
+        <h3>Seus dados para o pedido</h3>
+
+        <div id="aviso-obrigatorio" class="aviso-obrigatorio">
+          Preencha seu Nome completo e seu WhatsApp com DDD para continuar.
+        </div>
+
+        <div class="campo-form">
+          <label for="cliente-nome">Nome completo *</label>
+          <input type="text" id="cliente-nome" required placeholder="Digite seu nome">
+        </div>
+
+        <div class="campo-form">
+          <label for="cliente-whats">WhatsApp com DDD *</label>
+          <input type="tel" id="cliente-whats" required placeholder="(11) 99999-9999">
+        </div>
+
+        <div class="campo-form">
+          <label for="cliente-qtd">Quantidade</label>
+          <input type="number" id="cliente-qtd" value="1" min="1" onchange="atualizarResumo()">
+        </div>
+
+        <div class="campo-form">
+          <label for="cliente-endereco">Endereço ou CEP de entrega</label>
+          <input type="text" id="cliente-endereco" placeholder="Rua, número, bairro ou CEP">
+        </div>
+
+        <div class="campo-form">
+          <label for="cliente-obs">Observações (arte, nome, detalhes)</label>
+          <textarea id="cliente-obs" rows="3" placeholder="Ex: Nome para personalizar ou detalhes do serviço"></textarea>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="produto" onclick="simularAbertura('Produto 02', 'R$ 25,00')">
-        <div>
-          <div class="produto-img-box">
-            <!-- Selo circular demonstrativo limpo -->
-            <svg class="selo-demo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Selo Demonstrativo">
-              <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="#111111" stroke-width="8"/>
-              <circle cx="100" cy="100" r="76" fill="none" stroke="#888888" stroke-width="2"/>
-              <path d="M96 36 L112 36 L98 62 L116 62 L86 98 L94 70 L78 70 Z" fill="#111111"/>
-              <text x="100" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#111111">NOTCH5</text>
-              <text x="100" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#444444" letter-spacing="1">STUDIO CRIATIVO</text>
-            </svg>
-          </div>
-          <h3>Produto 02</h3>
-          <p>Descrição curta do produto 2.</p>
+      <!-- COLUNA 3: RESUMO E PAGAMENTO -->
+      <div class="checkout-box">
+        <h3>Resumo e Pagamento</h3>
+
+        <div class="resumo-linha">
+          <span>Subtotal:</span>
+          <span id="resumo-subtotal">R$ 0,00</span>
         </div>
-        <div>
-          <div class="preco">R$ 25,00</div>
-          <button class="btn-comprar" type="button" onclick="event.stopPropagation(); simularAbertura('Produto 02', 'R$ 25,00')">Comprar</button>
+        <div class="resumo-linha">
+          <span>Frete estimado:</span>
+          <span id="resumo-frete">R$ 0,00</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total:</span>
+          <span id="resumo-total">R$ 0,00</span>
+        </div>
+
+        <div class="pix-box">
+          <strong>Chave Pix (Celular):</strong><br>
+          <span id="chave-pix-texto">11971416225</span>
+          <button type="button" class="btn-secundario" style="margin-top:8px; margin-bottom:0;" onclick="copiarChavePix()">Copiar chave Pix</button>
+        </div>
+
+        <button type="button" class="btn-acao" onclick="confirmarPedidoPix()">Já fiz o Pix — Enviar Pedido</button>
+        <button type="button" class="btn-secundario" onclick="pagarMercadoPago()">Pagar com Cartão / Mercado Pago</button>
+
+        <div id="painel-confirmacao-pix">
+          <strong>Pedido registrado!</strong><br>
+          O pedido foi enviado para o WhatsApp da loja e para o formulário. Assim que conferir o Pix no banco, clique abaixo para enviar o recibo direto ao cliente:<br>
+          <a id="link-recibo-cliente" href="#" target="_blank">Confirmar Pix no WhatsApp do Cliente</a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Painel modal de confirmação da simulação -->
-  <div class="modal-fundo" id="modal-demo" onclick="fecharModalDemo()">
-    <div class="modal-caixa" onclick="event.stopPropagation()">
-      <span class="modal-tag">Tela do Produto</span>
-      <h4 id="modal-titulo">Produto 01</h4>
-      <p id="modal-texto">Simulação: clicando na foto ou no botão Comprar, a tela grande de compra deste item abre imediatamente.</p>
-      <button class="btn-fechar-modal" type="button" onclick="fecharModalDemo()">Fechar Prévia</button>
-    </div>
-  </div>
+  <footer>
+    NOTCH5 STUDIO CRIATIVO
+  </footer>
 
   <script>
-    // Abre o modal de demonstração com os dados do card clicado
-    function simularAbertura(nomeProduto, precoProduto) {
-      document.getElementById("modal-titulo").textContent = nomeProduto + " — " + precoProduto;
-      document.getElementById("modal-texto").textContent =
-        "Efeito confirmado! Ao clicar na foto ou no botão Comprar do " + nomeProduto +
-        ", o cliente entra direto na página grande de compra.";
-      document.getElementById("modal-demo").classList.add("ativo");
+    const WHATSAPP_LOJA = "5511971416225";
+    const FORMSPREE_URL = "https://formspree.io/f/xlgwpbna";
+    const LINK_MERCADO_PAGO = "https://mpago.la/";
+
+    let produtoAtual = { nome: "", preco: 0, desc: "", img: "" };
+    let freteAtual = 0;
+    let slideAtual = 0;
+
+    // BANNER DESLIZANTE
+    function irParaSlide(indice) {
+      slideAtual = indice;
+      const track = document.getElementById("banner-track");
+      const dots = document.querySelectorAll(".banner-dot");
+      track.style.transform = "translateX(-" + (indice * 100) + "%)";
+      dots.forEach((d, i) => d.classList.toggle("ativo", i === indice));
+    }
+    setInterval(() => {
+      irParaSlide((slideAtual + 1) % 2);
+    }, 5000);
+
+    // FILTRO RÁPIDO
+    function filtrarCategoria(categoria, botao) {
+      document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("ativo"));
+      botao.classList.add("ativo");
+      document.querySelectorAll(".secao-vitrine").forEach(sec => {
+        if (categoria === "todos" || sec.dataset.categoria === categoria) {
+          sec.style.display = "block";
+        } else {
+          sec.style.display = "none";
+        }
+      });
     }
 
-    // Fecha o modal de demonstração
-    function fecharModalDemo() {
-      document.getElementById("modal-demo").classList.remove("ativo");
+    // CÁLCULO DE CEP
+    function calcularCep() {
+      const cep = document.getElementById("input-cep").value.replace(/\D/g, "");
+      const out = document.getElementById("resultado-cep");
+      if (cep.length !== 8) {
+        out.textContent = "Digite um CEP válido com 8 números.";
+        return;
+      }
+      freteAtual = cep.startsWith("0") ? 12.00 : 22.00;
+      out.textContent = "Frete estimado: R$ " + freteAtual.toFixed(2).replace(".", ",");
+      atualizarResumo();
+    }
+
+    // ABRIR TELA DE COMPRA
+    function abrirCompra(nome, preco, desc, img) {
+      produtoAtual = { nome, preco, desc, img };
+      document.getElementById("compra-nome").textContent = nome;
+      document.getElementById("compra-desc").textContent = desc;
+      document.getElementById("compra-preco-unit").textContent = "R$ " + preco.toFixed(2).replace(".", ",");
+
+      const imgEl = document.getElementById("compra-img");
+      imgEl.style.display = "block";
+      imgEl.src = img;
+
+      document.getElementById("cliente-qtd").value = 1;
+      document.getElementById("aviso-obrigatorio").style.display = "none";
+      document.getElementById("painel-confirmacao-pix").style.display = "none";
+
+      atualizarResumo();
+      document.getElementById("tela-vitrine").style.display = "none";
+      document.getElementById("tela-compra").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function voltarVitrine() {
+      document.getElementById("tela-compra").style.display = "none";
+      document.getElementById("tela-vitrine").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function atualizarResumo() {
+      const qtd = Math.max(1, parseInt(document.getElementById("cliente-qtd").value || "1", 10));
+      const subtotal = produtoAtual.preco * qtd;
+      const total = subtotal + freteAtual;
+
+      document.getElementById("resumo-subtotal").textContent = "R$ " + subtotal.toFixed(2).replace(".", ",");
+      document.getElementById("resumo-frete").textContent = "R$ " + freteAtual.toFixed(2).replace(".", ",");
+      document.getElementById("resumo-total").textContent = "R$ " + total.toFixed(2).replace(".", ",");
+      return { qtd, subtotal, total };
+    }
+
+    function copiarChavePix() {
+      const chave = document.getElementById("chave-pix-texto").textContent.trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(chave);
+      }
+    }
+
+    // VALIDAÇÃO DE NOME E WHATSAPP OBRIGATÓRIOS
+    function validarPedidoAntesDePagar() {
+      const nome = document.getElementById("cliente-nome").value.trim();
+      const whats = document.getElementById("cliente-whats").value.trim();
+      const whatsLimpo = whats.replace(/\D/g, "");
+      const aviso = document.getElementById("aviso-obrigatorio");
+
+      if (!nome) {
+        aviso.textContent = "Preencha seu Nome completo para continuar.";
+        aviso.style.display = "block";
+        document.getElementById("cliente-nome").focus();
+        return false;
+      }
+      if (whatsLimpo.length < 10) {
+        aviso.textContent = "Preencha seu WhatsApp com DDD (mínimo 10 números) para continuar.";
+        aviso.style.display = "block";
+        document.getElementById("cliente-whats").focus();
+        return false;
+      }
+      aviso.style.display = "none";
+      return true;
+    }
+
+    // CONFIRMAR PEDIDO PIX + FORMSPREE + LINK DE RECIBO PARA O CLIENTE
+    function confirmarPedidoPix() {
+      if (!validarPedidoAntesDePagar()) return;
+
+      const { qtd, total } = atualizarResumo();
+      const numeroPedido = "N5-" + Math.floor(10000 + Math.random() * 90000);
+      const nome = document.getElementById("cliente-nome").value.trim();
+      const whatsCliente = document.getElementById("cliente-whats").value.trim();
+      const whatsClienteNum = "55" + whatsCliente.replace(/\D/g, "");
+      const endereco = document.getElementById("cliente-endereco").value.trim() || "Não informado";
+      const obs = document.getElementById("cliente-obs").value.trim() || "Nenhuma";
+      const totalFormatado = "R$ " + total.toFixed(2).replace(".", ",");
+
+      const msgReciboCliente =
+        "Olá " + nome + ", aqui é da NOTCH5 STUDIO CRIATIVO! Confirmamos o recebimento do seu Pix referente ao pedido " +
+        numeroPedido + " (" + qtd + "x " + produtoAtual.nome + " — " + totalFormatado + "). Já estamos preparando tudo!";
+      const linkConfirmarCliente = "https://wa.me/" + whatsClienteNum + "?text=" + encodeURIComponent(msgReciboCliente);
+
+      // Envio silencioso para o Formspree com o link pronto de confirmação
+      fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          pedido: numeroPedido,
+          produto: produtoAtual.nome,
+          quantidade: qtd,
+          total: totalFormatado,
+          cliente_nome: nome,
+          cliente_whatsapp: whatsCliente,
+          endereco: endereco,
+          observacoes: obs,
+          link_confirmar_pix_no_whatsapp_do_cliente: linkConfirmarCliente
+        })
+      }).catch(() => {});
+
+      // Mostra botão direto de confirmação para o cliente na tela
+      const linkEl = document.getElementById("link-recibo-cliente");
+      linkEl.href = linkConfirmarCliente;
+      document.getElementById("painel-confirmacao-pix").style.display = "block";
+
+      // Abre o WhatsApp da loja com os dados do pedido
+      const msgLoja =
+        "*NOVO PEDIDO PIX — NOTCH5 STUDIO CRIATIVO*\n" +
+        "*Pedido:* " + numeroPedido + "\n" +
+        "*Item:* " + qtd + "x " + produtoAtual.nome + "\n" +
+        "*Total:* " + totalFormatado + "\n" +
+        "*Cliente:* " + nome + "\n" +
+        "*WhatsApp:* " + whatsCliente + "\n" +
+        "*Endereço:* " + endereco + "\n" +
+        "*Obs:* " + obs;
+
+      window.open("https://wa.me/" + WHATSAPP_LOJA + "?text=" + encodeURIComponent(msgLoja), "_blank");
+    }
+
+    function pagarMercadoPago() {
+      if (!validarPedidoAntesDePagar()) return;
+      window.open(LINK_MERCADO_PAGO, "_blank");
     }
   </script>
 </body>
