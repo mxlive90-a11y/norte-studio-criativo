@@ -2,1556 +2,300 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prévia Interativa — Efeito Azul na Foto</title>
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
-    header { background: #111; color: #fff; padding: 30px 20px; text-align: center; position: relative; }
-    .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
-    .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
-
-    /* Barra de CEP em destaque (Preto e Branco; azul ao passar mouse/clicar) */
-    .barra-cep-topo { background: #1a1a1a; color: #fff; padding: 10px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); border-top: 1px solid #333; }
-    .barra-cep-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .cep-chamada { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-    .cep-chamada strong { font-size: 14px; }
-    .cep-form-topo { display: flex; align-items: center; gap: 6px; }
-    .cep-form-topo input { padding: 7px 11px; border: none; border-radius: 6px; font-size: 14px; width: 155px; outline: none; }
-    .cep-form-topo button { background: #fff; color: #111; border: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
-    .cep-form-topo button:hover, .cep-form-topo button:active { background: #0033c6; color: #fff; }
-    .cep-resultado-topo { font-size: 13px; color: #e5e7eb; width: 100%; }
-
-    main { max-width: 960px; margin: 28px auto; padding: 0 16px; }
-    h2 { margin: 0 0 16px; }
-
-    /* Slider */
-    .slider-wrapper { margin-bottom: 28px; }
-    .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
-    .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
-    .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; color: #fff; }
-    .slide img.bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; z-index: 0; }
-    .slide-conteudo { position: relative; z-index: 2; max-width: 62%; text-align: left; }
-    .slide-tag { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
-    .slide-conteudo h3 { margin: 0 0 8px; font-size: 28px; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
-    .slide-conteudo p { margin: 0 0 14px; font-size: 14px; color: #f0f0f0; }
-    .slide-btn { display: inline-block; background: #fff; color: #111; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
-    .slide-btn:hover, .slide-btn:active { background: #0033c6; color: #fff; }
-    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 150px; height: 150px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: rgba(255,255,255,0.12); }
-
-    .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; transition: background 0.2s; }
-    .slider-seta:hover, .slider-seta:active { background: #0033c6; }
-    .slider-seta.ant { left: 10px; }
-    .slider-seta.prox { right: 10px; }
-
-    .slider-pontos { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
-    .ponto { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; border: none; cursor: pointer; padding: 0; transition: all 0.25s ease; }
-    .ponto:hover { background: #0033c6; }
-    .ponto.ativo { width: 13px; height: 13px; background: #111; }
-
-    @media (max-width: 600px) {
-      .slide { height: 200px; padding: 18px 20px; }
-      .slide-conteudo { max-width: 65%; }
-      .slide-conteudo h3 { font-size: 20px; }
-      .slide-destaque-img { width: 105px; height: 105px; }
+    /* Estilos base no padrão preto e branco da vitrine */
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      color: #111;
+      padding: 20px 16px 40px;
     }
 
-    /* Seções e vitrine */
-    .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
-    .secao-categoria:first-child { margin-top: 0; }
-    .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
-    .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
-    .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-    .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #e9e9e9; overflow: hidden; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; }
-    .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .produto h3 { margin: 0 0 8px; font-size: 17px; }
-    .produto p { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.4; }
-    .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
-    .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
-    .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
-
-    /* Ficha do produto, galeria (foto1 + foto2, foto3, foto4) e zoom na foto dentro da aba */
-    .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-    .detalhe-galeria-ml { display: flex; gap: 12px; align-items: flex-start; }
-    .galeria-thumbs-vertical { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-    .galeria-thumb { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; border: 2px solid #e2e8f0; cursor: pointer; background: #f3f4f6; transition: border-color 0.2s; }
-    .galeria-thumb:hover { border-color: #0033c6; }
-    .galeria-thumb.ativa { border-color: #111; }
-    .detalhe-foto-wrap { flex: 1; position: relative; min-width: 0; text-align: center; background: #f8fafc; border-radius: 8px; padding: 10px; border: 1px solid #e5e7eb; }
-    .detalhe-produto-foto { width: 100%; max-height: 290px; border-radius: 6px; object-fit: contain; background: #fff; display: block; margin: 0 auto; cursor: zoom-in; transition: all 0.25s ease; }
-    .detalhe-produto-foto.ampliada { max-height: 460px; cursor: zoom-out; }
-    .detalhe-zoom-dica { font-size: 11px; color: #64748b; margin-top: 6px; text-align: center; }
-
-    /* Coluna do meio (estilo Mercado Livre / Mercado Pago) */
-    .ml-info-centro { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
-    .ml-selo-loja { display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
-    .ml-titulo-produto { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #111; line-height: 1.25; }
-    .ml-preco-destaque { font-size: 30px; font-weight: 800; color: #111; margin: 6px 0 4px; }
-    .ml-condicao-pag { font-size: 13px; color: #475569; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
-    .ml-desc-titulo { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #111; margin: 0 0 6px; }
-    .detalhe-produto-desc { color: #334155; font-size: 14px; line-height: 1.55; margin: 0; white-space: pre-line; }
-
-    /* Sanfona Mais / Menos Informações */
-    .info-sanfona-box { margin-top: 32px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
-    .info-conteudo-expansivel { display: none; padding: 22px 20px 14px; border-bottom: 1px solid #e5e7eb; }
-    .info-conteudo-expansivel.aberto { display: block; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .info-coluna h3 { margin: 0 0 8px; font-size: 16px; color: #111; text-transform: uppercase; }
-    .info-coluna p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: #444; }
-    .info-coluna p:last-child { margin-bottom: 0; }
-    .quem-somos-resto, .entrega-resto { display: none; }
-    .quem-somos-resto.aberto, .entrega-resto.aberto { display: inline; }
-    .btn-ler-mais-texto { background: #111; color: #fff; border: none; border-radius: 6px; font-weight: bold; font-size: 13px; padding: 7px 14px; margin-top: 8px; cursor: pointer; display: inline-block; transition: background 0.2s; }
-    .btn-ler-mais-texto:hover, .btn-ler-mais-texto:active { background: #0033c6; }
-    .info-toggle-area { text-align: center; padding: 14px; background: #fff; }
-    .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    /* Janela / Aba de Compra em tela grande (estilo Mercado Livre / Mercado Pago em 3 colunas) */
-    .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
-    .overlay.ativo { display: flex; }
-    .painel-carrinho { background: #f4f4f4; width: 100%; max-width: 100%; min-height: 100vh; max-height: none; overflow-y: visible; padding: 20px 28px 40px; border-radius: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: none; }
-    .checkout-corpo-grande { width: 100%; max-width: 1260px; margin: 0 auto; }
-    .checkout-colunas-grande { display: grid; grid-template-columns: 1.05fr 1fr 1.05fr; gap: 20px; align-items: start; }
-    .ml-caixa-compra { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    @media (max-width: 980px) {
-      .checkout-colunas-grande { grid-template-columns: 1fr 1fr; }
-      .ml-caixa-compra { grid-column: 1 / -1; }
+    /* Nota discreta no topo indicando que é uma prévia isolada */
+    .nota-previa {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-left: 4px solid #111;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #333;
     }
-    @media (max-width: 680px) {
-      .painel-carrinho { padding: 14px 12px 32px; }
-      .checkout-colunas-grande { grid-template-columns: 1fr; gap: 14px; }
-      .detalhe-galeria-ml { flex-direction: column-reverse; }
-      .galeria-thumbs-vertical { flex-direction: row; flex-wrap: wrap; }
+    .nota-previa strong { color: #111; }
+
+    /* Container principal da seção demonstrativa */
+    .container-vitrine {
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .topo-carrinho { background: #fff; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; margin-bottom: 18px; }
-    .topo-carrinho h2 { margin: 0; font-size: 20px; }
-    .btn-fechar { background: #111; color: #fff; border: none; font-size: 15px; font-weight: bold; padding: 0 14px; height: 38px; border-radius: 8px; cursor: pointer; transition: background 0.2s, color 0.2s; }
-    .btn-fechar:hover, .btn-fechar:active { background: #0033c6; color: #fff; }
-    .item-carrinho { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0; gap: 10px; }
-    .item-info { flex: 1; font-size: 14px; }
-    .item-info strong { display: block; margin-bottom: 3px; }
-    .qtd-controles { display: flex; align-items: center; gap: 6px; }
-    .qtd-controles button { width: 26px; height: 26px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .qtd-controles button:hover, .qtd-controles button:active { background: #0033c6; color: #fff; border-color: #0033c6; }
-    .bloco-checkout { background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin-top: 14px; }
-    .bloco-checkout h3 { margin: 0 0 10px; font-size: 15px; }
-    .campo { width: 100%; padding: 9px 10px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box; font-family: Arial, sans-serif; }
-    .anexo-checkout-box { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
-    .anexo-checkout-box.visivel { display: block; }
-    .anexo-checkout-box label { display: block; font-weight: bold; font-size: 14px; color: #111; margin-bottom: 4px; }
-    .anexo-checkout-box p { font-size: 12.5px; color: #555; margin: 0 0 8px 0; line-height: 1.4; }
-    .anexo-checkout-box input[type="file"] { width: 100%; font-size: 13px; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 7px; box-sizing: border-box; }
-    .status-anexo-checkout { font-size: 12.5px; color: #111; font-weight: bold; margin-top: 6px; }
+    .secao-titulo {
+      margin: 0 0 16px;
+      font-size: 20px;
+      color: #111;
+      border-left: 4px solid #111;
+      padding-left: 10px;
+    }
 
-    /* Player de vídeo alinhado com ID, Nome e Descrição do item */
-    .video-checkout-box { display: none; width: 100%; box-sizing: border-box; background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin: 14px 0 0; }
-    .video-checkout-box.visivel { display: block; }
-    .video-ficha-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
-    .video-ficha-linha { font-size: 13px; line-height: 1.45; color: #333; margin: 0 0 4px; }
-    .video-ficha-linha:last-child { margin-bottom: 0; }
-    .video-ficha-linha strong { color: #111; }
-    .video-checkout-titulo { font-size: 14px; font-weight: bold; color: #111; margin: 0 0 10px; text-align: left; }
-    .video-checkout-frame-wrap { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #111; margin: 0 auto; }
-    .video-checkout-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    /* Grade com os dois cards lado a lado */
+    .vitrine-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 520px) {
+      .vitrine-demo {
+        grid-template-columns: 1fr;
+      }
+    }
 
-    .linha-cep { display: flex; gap: 8px; margin-bottom: 8px; }
-    .linha-cep input { flex: 1; margin-bottom: 0; }
-    .btn-cep { background: #111; color: #fff; border: none; padding: 0 14px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
-    .btn-cep:hover, .btn-cep:active { background: #0033c6; }
-    .resumo-valores { border-top: 1px solid #ddd; margin-top: 14px; padding-top: 12px; font-size: 15px; }
-    .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .resumo-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #111; margin-top: 8px; }
+    /* Estrutura do card no padrão branco, preto e sombra suave */
+    .produto {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
 
-    /* Botões de pagamento no final (Preto e Branco; azul ao passar mouse/clicar) */
-    .grupo-pagamentos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .btn-pag-mercadopago { width: 100%; background: #111; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
-    .btn-pag-mercadopago:hover, .btn-pag-mercadopago:active { background: #0033c6; }
-    .btn-pag-mercadopago:disabled { opacity: 0.65; cursor: wait; }
-    .btn-pag-pix { width: 100%; background: #fff; color: #111; border: 2px solid #111; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .btn-pag-pix:hover, .btn-pag-pix:active { background: #0033c6; color: #fff; border-color: #0033c6; }
+    /* Caixa da foto: normal sem filtro; azul translúcido no :hover e :active */
+    .produto-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: #f8f9fa;
+      border: 2px solid #e5e7eb;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
 
-    .box-pix { display: none; background: #f8fafc; border: 1px solid #111; border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 13.5px; color: #111; }
-    .box-pix.ativo { display: block; }
-    .codigo-pix-box { background: #fff; border: 1px dashed #111; border-radius: 6px; padding: 8px; margin: 8px 0; font-family: monospace; font-size: 12.5px; word-break: break-all; color: #111; }
-    .btn-copiar-pix { background: #111; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; margin-bottom: 8px; transition: background 0.2s; }
-    .btn-copiar-pix:hover, .btn-copiar-pix:active { background: #0033c6; }
-    .btn-avisar-pix { background: #fff; color: #111; border: 1px solid #111; border-radius: 6px; padding: 9px 12px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .btn-avisar-pix:hover, .btn-avisar-pix:active { background: #0033c6; color: #fff; border-color: #0033c6; }
-    .aviso-pix-nota { font-size: 12px; color: #444; margin-top: 8px; line-height: 1.4; }
-    .box-retorno { background: #f8fafc; border: 1px solid #111; color: #111; border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 13.5px; line-height: 1.5; white-space: pre-line; }
+    /* Película azul invisível no estado normal */
+    .produto-img-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 102, 255, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Ao passar o mouse ou tocar/clicar, acende o quadrado azul translúcido e a borda azul */
+    .produto-img-box:hover,
+    .produto-img-box:active,
+    .produto:hover .produto-img-box,
+    .produto:active .produto-img-box {
+      border-color: #0066ff;
+    }
+    .produto-img-box:hover::after,
+    .produto-img-box:active::after,
+    .produto:hover .produto-img-box::after,
+    .produto:active .produto-img-box::after {
+      opacity: 1;
+    }
+
+    /* Selo demonstrativo SVG dentro da caixa de imagem */
+    .selo-demo {
+      width: 78%;
+      height: 78%;
+      display: block;
+    }
+
+    .produto h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: #111;
+    }
+    .produto p {
+      margin: 0 0 12px;
+      color: #555;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    .preco {
+      font-size: 19px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    /* Botão Comprar preto (azul ao passar mouse/clicar) */
+    .btn-comprar {
+      width: 100%;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-comprar:hover,
+    .btn-comprar:active {
+      background: #0066ff;
+    }
+
+    /* Modal/painel simulando a abertura da tela do produto */
+    .modal-fundo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-fundo.ativo {
+      display: flex;
+    }
+    .modal-caixa {
+      background: #fff;
+      border: 1px solid #111;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .modal-tag {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .modal-caixa h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #111;
+    }
+    .modal-caixa p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+    .btn-fechar-modal {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-fechar-modal:hover,
+    .btn-fechar-modal:active {
+      background: #0066ff;
+    }
   </style>
 </head>
 <body>
-  <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
 
-  <header>
-    <h1>NOTCH5 STUDIO CRIATIVO</h1>
-  </header>
+  <!-- Nota discreta explicando a prévia interativa -->
+  <div class="nota-previa">
+    <strong>Prévia Interativa:</strong> Passe o mouse ou toque sobre a foto de qualquer produto abaixo para testar o quadrado azul translúcido sobre a imagem. Clique na foto ou em <strong>Comprar</strong> para simular a abertura da tela do produto.
+  </div>
 
-  <div class="barra-cep-topo">
-    <div class="barra-cep-interna">
-      <div class="cep-chamada">
-        <span>&#128205;</span>
-        <span id="texto-cep-topo"><strong>Informe seu CEP</strong> para consultar prazo e entrega</span>
+  <div class="container-vitrine">
+    <h2 class="secao-titulo">Sublimação e Brindes</h2>
+
+    <div class="vitrine-demo">
+      <!-- Card 1 -->
+      <div class="produto" onclick="simularAbertura('Produto 01', 'R$ 15,00')">
+        <div>
+          <div class="produto-img-box">
+            <!-- Selo circular demonstrativo limpo -->
+            <svg class="selo-demo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Selo Demonstrativo">
+              <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="#111111" stroke-width="8"/>
+              <circle cx="100" cy="100" r="76" fill="none" stroke="#888888" stroke-width="2"/>
+              <path d="M96 36 L112 36 L98 62 L116 62 L86 98 L94 70 L78 70 Z" fill="#111111"/>
+              <text x="100" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#111111">NOTCH5</text>
+              <text x="100" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#444444" letter-spacing="1">STUDIO CRIATIVO</text>
+            </svg>
+          </div>
+          <h3>Produto 01</h3>
+          <p>Descrição curta do produto 1.</p>
+        </div>
+        <div>
+          <div class="preco">R$ 15,00</div>
+          <button class="btn-comprar" type="button" onclick="event.stopPropagation(); simularAbertura('Produto 01', 'R$ 15,00')">Comprar</button>
+        </div>
       </div>
-      <div class="cep-form-topo">
-        <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" onkeydown="if(event.key==='Enter') consultarCepTopo()">
-        <button type="button" onclick="consultarCepTopo()">OK</button>
+
+      <!-- Card 2 -->
+      <div class="produto" onclick="simularAbertura('Produto 02', 'R$ 25,00')">
+        <div>
+          <div class="produto-img-box">
+            <!-- Selo circular demonstrativo limpo -->
+            <svg class="selo-demo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Selo Demonstrativo">
+              <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="#111111" stroke-width="8"/>
+              <circle cx="100" cy="100" r="76" fill="none" stroke="#888888" stroke-width="2"/>
+              <path d="M96 36 L112 36 L98 62 L116 62 L86 98 L94 70 L78 70 Z" fill="#111111"/>
+              <text x="100" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="25" fill="#111111">NOTCH5</text>
+              <text x="100" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#444444" letter-spacing="1">STUDIO CRIATIVO</text>
+            </svg>
+          </div>
+          <h3>Produto 02</h3>
+          <p>Descrição curta do produto 2.</p>
+        </div>
+        <div>
+          <div class="preco">R$ 25,00</div>
+          <button class="btn-comprar" type="button" onclick="event.stopPropagation(); simularAbertura('Produto 02', 'R$ 25,00')">Comprar</button>
+        </div>
       </div>
-      <div class="cep-resultado-topo" id="resultado-cep-topo" style="display:none;"></div>
     </div>
   </div>
 
-  <main>
-    <h2>Produtos em Destaque</h2>
-
-    <div class="slider-wrapper">
-      <div class="slider-viewport">
-        <div class="slider-trilho" id="slider-trilho">
-
-          <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
-            <img class="bg-slide" src="banner-2.jpg" alt="" onerror="this.style.display='none'">
-            <div class="slide-conteudo">
-              <span class="slide-tag">Atendimento Rápido</span>
-              <h3>Serviços de Elétrica</h3>
-              <p>Instalações e manutenções residenciais e comerciais com segurança.</p>
-              <a class="slide-btn" href="#secao-eletrica" onclick="rolarParaSecao(event, 'secao-eletrica')">Confira</a>
-            </div>
-            <img class="slide-destaque-img" src="item-2.jpg" alt="Elétrica" onerror="this.style.display='none'">
-          </div>
-
-          <div class="slide" style="background: linear-gradient(125deg, #0a0a0a 0%, #1f1f1f 65%, #3a3a3a 100%);">
-            <img class="bg-slide" src="banner-1.jpg" alt="" onerror="this.style.display='none'">
-            <div class="slide-conteudo">
-              <span class="slide-tag">Linha Personalizada</span>
-              <h3>Sublimação &amp; Brindes</h3>
-              <p>Arte exclusiva e acabamento profissional para você ou sua empresa.</p>
-              <a class="slide-btn" href="#secao-sublimacao" onclick="rolarParaSecao(event, 'secao-sublimacao')">Confira</a>
-            </div>
-            <img class="slide-destaque-img" src="item-1.jpg" alt="Sublimação" onerror="this.style.display='none'">
-          </div>
-
-        </div>
-
-        <button class="slider-seta ant" type="button" onclick="mudarSlide(-1)">&#10094;</button>
-        <button class="slider-seta prox" type="button" onclick="mudarSlide(1)">&#10095;</button>
-      </div>
-
-      <div class="slider-pontos" id="slider-pontos">
-        <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
-        <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
-      </div>
-    </div>
-
-    <!-- As seções e vitrines são preenchidas automaticamente pelas 2 vitrines logo abaixo -->
-    <div id="vitrine-produtos"></div>
-
-    <div class="info-sanfona-box">
-      <div class="info-conteudo-expansivel" id="conteudo-mais-info">
-        <div class="info-grid">
-          <div class="info-coluna">
-            <h3>Quem Somos</h3>
-            <p>
-              A <strong>NOTCH5 STUDIO CRIATIVO</strong> nasceu da vontade de transformar trabalho duro, dedicação e criatividade em algo que marque as pessoas de verdade. Mais do que prestar serviços, cada entrega carrega o compromisso de quem faz acontecer com as próprias mãos
-              <span class="quem-somos-resto" id="quem-somos-resto">
-                — seja levando energia firme e segura com <strong>elétrica</strong>, <strong>geradores</strong> e <strong>eventos</strong>, ou dando cor e identidade com <strong>sublimação</strong> e personalização. Por trás de cada detalhe existe um sonho maior: construir e consolidar um estúdio próprio para a <strong>NOTCH5</strong>, um espaço criativo e de estrutura onde todas essas frentes caminham juntas, crescendo passo a passo, com respeito a quem confia no nosso trabalho e orgulho de cada conquista alcançada ao longo do caminho.
-              </span>
-            </p>
-            <button class="btn-ler-mais-texto" id="btn-ler-mais-texto" type="button" onclick="alternarLeituraQuemSomos()">Ler mais</button>
-          </div>
-          <div class="info-coluna">
-            <h3>Entrega</h3>
-            <p>
-              O frete e o prazo são calculados pelo CEP no site com envio para todo o Brasil,
-              <span class="entrega-resto" id="entrega-resto">
-                somando o prazo de produção de 3 a 5 dias úteis para itens personalizados ao prazo da entrega/transporte. Você também pode escolher retirada no local (Grátis) e alinhar a confirmação depois pelo WhatsApp.
-              </span>
-            </p>
-            <button class="btn-ler-mais-texto" id="btn-ler-mais-entrega" type="button" onclick="alternarLeituraEntrega()">Leia mais</button>
-          </div>
-          <div class="info-coluna">
-            <h3>Política de Privacidade</h3>
-            <p>Os dados informados no pedido são utilizados exclusivamente para orçamento, produção, pagamento e entrega dos pedidos, sem compartilhamento com terceiros.</p>
-          </div>
-        </div>
-      </div>
-      <div class="info-toggle-area">
-        <button class="btn-info-toggle" id="btn-mais-info" type="button" onclick="alternarMaisInformacoes()">MAIS INFORMAÇÕES &#709;</button>
-      </div>
-    </div>
-  </main>
-
-  <footer style="background:#222; color:#ccc; text-align:center; padding:20px; margin-top:40px; font-size:14px;">
-    <p class="rodape-slide ativo" style="margin:0;">NOTCH5 STUDIO CRIATIVO — Todos os direitos reservados</p>
-    <p class="rodape-slide" style="display:none; margin:0;">SUBLIMAÇÃO • ELÉTRICA • PERSONALIZAÇÃO</p>
-    <p class="rodape-slide" style="display:none; margin:0;">Pagamento via Mercado Pago e Pix</p>
-  </footer>
-
-  <!-- Aba / Janela de Compra em página grande (3 colunas estilo Mercado Livre / Mercado Pago) -->
-  <div class="overlay" id="overlay-carrinho">
-    <div class="painel-carrinho">
-      <div class="checkout-corpo-grande">
-        <div class="topo-carrinho">
-          <h2 id="titulo-aba-compra">Comprar</h2>
-          <button class="btn-fechar" type="button" onclick="fecharCarrinho()">✕ Voltar à Vitrine</button>
-        </div>
-
-        <div id="formulario-checkout" class="checkout-colunas-grande">
-          <!-- COLUNA 1 (ESQUERDA): MINIATURAS VERTICAIS + FOTO GRANDE + VÍDEO -->
-          <div class="checkout-coluna-esq">
-            <div class="detalhe-produto-box" id="box-detalhe-produto" style="display:none;">
-              <div class="detalhe-galeria-ml">
-                <div class="galeria-thumbs-vertical" id="galeria-thumbs-produto" style="display:none;"></div>
-                <div class="detalhe-foto-wrap" id="detalhe-foto-wrap">
-                  <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="" onclick="alternarZoomFotoDetalhe()" onerror="this.style.display='none'">
-                  <div class="detalhe-zoom-dica" id="detalhe-zoom-dica">Toque na foto para ampliar</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Vídeo alinhado com ID, Nome e Descrição quando videoId estiver preenchido -->
-            <div class="video-checkout-box" id="box-video-produto">
-              <p class="video-checkout-titulo">Vídeo do produto:</p>
-              <div class="video-ficha-item">
-                <p class="video-ficha-linha"><strong>ID:</strong> <span id="video-item-id"></span></p>
-                <p class="video-ficha-linha"><strong>Nome:</strong> <span id="video-item-nome"></span></p>
-                <p class="video-ficha-linha"><strong>Descrição:</strong> <span id="video-item-descricao"></span></p>
-              </div>
-              <div class="video-checkout-frame-wrap">
-                <iframe
-                  id="player-video-produto"
-                  src=""
-                  title="Demonstração do produto"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-                </iframe>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLUNA 2 (MEIO): TÍTULO, PREÇO EM DESTAQUE, DESCRIÇÃO E ITENS DO PEDIDO -->
-          <div class="checkout-coluna-meio">
-            <div class="ml-info-centro" id="box-info-centro-produto">
-              <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
-              <h3 class="ml-titulo-produto" id="detalhe-produto-nome"></h3>
-              <div class="ml-preco-destaque" id="detalhe-produto-preco"></div>
-              <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago ou Pix</p>
-              <p class="ml-desc-titulo">Descrição do Produto</p>
-              <p class="detalhe-produto-desc" id="detalhe-produto-desc"></p>
-            </div>
-
-            <div class="bloco-checkout" style="margin-top:0; background:#fff;">
-              <h3>Itens no Pedido e Quantidade</h3>
-              <div id="lista-itens-carrinho"></div>
-            </div>
-          </div>
-
-          <!-- COLUNA 3 (DIREITA): CAIXA DE COMPRA (ENTREGA/CEP, DADOS, ANEXO, TOTAL E PAGAMENTO) -->
-          <div class="checkout-coluna-dir ml-caixa-compra">
-            <div class="bloco-checkout" style="margin-top:0;">
-              <h3>1. Entrega e Frete</h3>
-              <select class="campo" id="tipo-entrega" onchange="atualizarResumo()">
-                <option value="Retirada no local">Retirada no local (Grátis)</option>
-                <option value="Entrega / Envio">Entrega / Envio pelo CEP</option>
-              </select>
-              <div class="linha-cep">
-                <input class="campo" type="text" id="cep-cliente" maxlength="9" placeholder="Digite seu CEP (ex: 09900-000)">
-                <button class="btn-cep" type="button" onclick="consultarCep()">Calcular</button>
-              </div>
-              <div id="status-cep" style="font-size:13px; color:#555; margin-bottom:6px;"></div>
-              <input class="campo" type="text" id="endereco-cliente" placeholder="Rua, número, bairro e cidade">
-            </div>
-
-            <div class="bloco-checkout">
-              <h3>2. Seus Dados</h3>
-              <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo * (Obrigatório)">
-              <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD * (Obrigatório — ex: 11 99999-9999)">
-              <div id="erro-dados-cliente" style="display:none; color:#b91c1c; font-size:13px; font-weight:bold; margin-bottom:8px;"></div>
-
-              <!-- Escondido por padrão; aparece apenas quando o item clicado permite anexo -->
-              <div class="anexo-checkout-box" id="box-anexo-arte">
-                <label for="anexo-arte-checkout">Anexar foto ou arte:</label>
-                <p>Envie aqui a imagem ou logo do seu pedido. Ajustamos o tamanho e a montagem para produção.</p>
-                <input type="file" id="anexo-arte-checkout" accept="image/*,.pdf" onchange="selecionarArteCheckout(this)">
-                <div class="status-anexo-checkout" id="status-anexo-checkout"></div>
-              </div>
-            </div>
-
-            <div class="box-pix" id="box-pix-pagamento">
-              <strong>Pagamento via Pix</strong>
-              <div id="info-pix-valor"></div>
-              <div class="codigo-pix-box" id="codigo-pix-copia-cola"></div>
-              <button class="btn-copiar-pix" type="button" onclick="copiarPix()">Copiar Chave / Código Pix</button>
-              <button class="btn-avisar-pix" type="button" onclick="enviarPedidoPix()">Já fiz o Pix — Enviar Pedido</button>
-              <div class="aviso-pix-nota">Após o cliente pagar no banco dele, você confere o recebimento no seu app/extrato.</div>
-            </div>
-
-            <div class="box-retorno" id="box-retorno-pagamento" style="display:none;"></div>
-
-            <div id="rodape-checkout">
-              <div class="resumo-valores">
-                <div class="resumo-linha"><span>Subtotal:</span><span id="valor-subtotal">R$ 0,00</span></div>
-                <div class="resumo-linha"><span>Entrega:</span><span id="valor-frete">Grátis</span></div>
-                <div class="resumo-total"><span>Total:</span><span id="valor-total">R$ 0,00</span></div>
-              </div>
-
-              <!-- Opções de pagamento direto na vitrine -->
-              <div class="grupo-pagamentos">
-                <button class="btn-pag-mercadopago" id="btn-mp-checkout" type="button" onclick="pagarComMercadoPago()">Pagar com Mercado Pago</button>
-                <button class="btn-pag-pix" type="button" onclick="pagarComPix()">Pagar com Pix</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Painel modal de confirmação da simulação -->
+  <div class="modal-fundo" id="modal-demo" onclick="fecharModalDemo()">
+    <div class="modal-caixa" onclick="event.stopPropagation()">
+      <span class="modal-tag">Tela do Produto</span>
+      <h4 id="modal-titulo">Produto 01</h4>
+      <p id="modal-texto">Simulação: clicando na foto ou no botão Comprar, a tela grande de compra deste item abre imediatamente.</p>
+      <button class="btn-fechar-modal" type="button" onclick="fecharModalDemo()">Fechar Prévia</button>
     </div>
   </div>
 
   <script>
-    // ============================================================
-    // MANUAL RÁPIDO PARA QUEM FOR EDITAR OS PRODUTOS NO FUTURO:
-    // ============================================================
-    // 1. CAMPOS DE TEXTO (MANTENHA AS ASPAS ""):
-    //    - id:        Código do item entre aspas. Ex: "01"
-    //    - nome:      Nome do produto entre aspas. Ex: "Caneca Personalizada"
-    //    - descricao: Texto curto entre aspas. Ex: "Caneca de porcelana 325ml."
-    //    - foto1:     Nome do arquivo da foto principal entre aspas. Ex: "01.jpg"
-    //    - foto2, foto3, foto4: Fotos extras opcionais entre aspas (deixe "" se não tiver).
-    //    - videoId:   Código do vídeo do YouTube entre aspas (deixe "" se não tiver).
-    //
-    // 2. CAMPOS NUMÉRICOS (NÃO USE ASPAS, NÃO ESCREVA R$, cm OU kg):
-    //    - preco:         Use ponto no lugar da vírgula. Ex: 39.90
-    //    - alturaCm:      Altura (A) da caixa em centímetros. Ex: 20
-    //    - larguraCm:     Largura (L) da caixa em centímetros. Ex: 15
-    //    - comprimentoCm: Comprimento (C) da caixa em centímetros. Ex: 25
-    //    - pesoKg:        Peso em quilos (use ponto para quebrados). Ex: 1 ou 0.50
-    //    * Essas medidas da caixa ficam 100% OCULTAS do cliente na tela e servem
-    //      apenas para o site calcular a cubagem do frete automaticamente pelo CEP.
-    //
-    // 3. CAMPO DE ANEXO DE ARTE (true ou false, SEM ASPAS):
-    //    - exigeArte: true  -> Mostra botão para o cliente anexar foto/arte.
-    //    - exigeArte: false -> Não pede anexo de arte no carrinho.
-    // ============================================================
-
-    // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 07 A 12)
-    var VITRINE_1 = {
-      id: "secao-eletrica",
-      titulo: "Serviços de Elétrica",
-      itens: [
-        {
-          id: "07",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 07",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 07.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas (ex: 150.00)
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "07.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "08",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 08",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 08.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "08.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "09",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 09",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 09.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "09.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "10",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 10",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 10.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "10.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "11",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 11",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 11.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "11.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "12",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 12",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 12.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "12.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        }
-      ]
-    };
-
-    // VITRINE 2 (ABAIXO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
-    var VITRINE_2 = {
-      id: "secao-sublimacao",
-      titulo: "Sublimação e Brindes",
-      itens: [
-        {
-          id: "01",                    // Código do item 01 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 01",          // Nome exibido no card (entre aspas "")
-          descricao: "Descrição curta do produto 1.", // Texto curto (entre aspas "")
-          preco: 15.00,                // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 16,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "01.jpg.jpg",         // Foto principal original (mantenha entre aspas "")
-          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg", // Foto extra 1 original (entre aspas "")
-          foto3: "jpg.jpg",            // Foto extra 2 original (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "02",                    // Código do item 02 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 02",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 2.", // Texto curto (mantenha entre aspas "")
-          preco: 25.00,                // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "01.jpg.jpg",         // Foto principal original (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "03",                    // Código do item 03 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 3",           // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 3.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "03.jpg",             // Foto principal original (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "04",                    // Código do item 04 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 4",           // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 4.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "04.jpg",             // Foto principal original (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "05",                    // Código do item 05 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 05",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 05.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "05.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        },
-        {
-          id: "06",                    // Código do item 06 da Sublimação (mantenha entre aspas "")
-          nome: "Produto 06",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 06.", // Texto curto (mantenha entre aspas "")
-          preco: 1.99,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "12.jpg",             // Foto principal original do item R$ 1,99 (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
-        }
-      ]
-    };
-
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
-
-    // ============================================================
-    // LINKS DE PAGAMENTO E CONFIGURAÇÕES DA LOJA (MANTENHA AS ASPAS "")
-    // ============================================================
-    var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha"; // Link Mercado Pago (entre aspas "")
-    var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy"; // Link do Formspree que envia o pedido e arte (entre aspas "")
-    var CHAVE_PIX_LOJA = "11971416225";                         // Sua chave Pix (entre aspas "")
-    var NOME_RECEBEDOR_PIX = "Anderson Alves da Rocha";         // Nome que aparece no Pix (entre aspas "")
-    var WHATSAPP_LOJA = "5511971416225";                        // Número WhatsApp com DDI + DDD (entre aspas "")
-
-    // Duração em milissegundos da rolagem suave ao clicar em "Confira" (número puro, sem aspas)
-    var DURACAO_ROLAGEM_MS = 1100;
-
-    var arteCheckoutArquivo = null;
-    var ultimoItemPermiteArte = false;
-    var ultimoVideoAtivo = null;
-    var produtoSelecionadoDetalhe = null;
-    var ultimoCepConsultado = null;
-
-    function formatarReal(valor) {
-      return "R$ " + Number(valor || 0).toFixed(2).replace(".", ",");
+    // Abre o modal de demonstração com os dados do card clicado
+    function simularAbertura(nomeProduto, precoProduto) {
+      document.getElementById("modal-titulo").textContent = nomeProduto + " — " + precoProduto;
+      document.getElementById("modal-texto").textContent =
+        "Efeito confirmado! Ao clicar na foto ou no botão Comprar do " + nomeProduto +
+        ", o cliente entra direto na página grande de compra.";
+      document.getElementById("modal-demo").classList.add("ativo");
     }
 
-    function lerNumeroMedida(valor, padrao) {
-      if (typeof valor === "number" && !isNaN(valor) && valor > 0) return valor;
-      if (typeof valor === "string") {
-        var limpo = valor.replace(",", ".").replace(/[^0-9.]/g, "");
-        var num = parseFloat(limpo);
-        if (!isNaN(num) && num > 0) return num;
-      }
-      return padrao;
+    // Fecha o modal de demonstração
+    function fecharModalDemo() {
+      document.getElementById("modal-demo").classList.remove("ativo");
     }
-
-    function obterFotosDoItem(item) {
-      return [item.foto1, item.foto2, item.foto3, item.foto4]
-        .map(function(f) { return (f || "").trim(); })
-        .filter(Boolean);
-    }
-
-    function rolarParaSecao(event, idSecao) {
-      if (event) event.preventDefault();
-      var alvo = document.getElementById(idSecao);
-      if (!alvo) return;
-
-      var offsetTopo = 20;
-      var destinoY = alvo.getBoundingClientRect().top + window.scrollY - offsetTopo;
-      var inicioY = window.scrollY;
-      var distancia = destinoY - inicioY;
-      var inicioTempo = null;
-
-      function animarPasso(timestamp) {
-        if (!inicioTempo) inicioTempo = timestamp;
-        var decorrido = timestamp - inicioTempo;
-        var progresso = Math.min(decorrido / DURACAO_ROLAGEM_MS, 1);
-        var ease = 1 - Math.pow(1 - progresso, 3);
-        window.scrollTo(0, inicioY + distancia * ease);
-        if (decorrido < DURACAO_ROLAGEM_MS) {
-          requestAnimationFrame(animarPasso);
-        }
-      }
-
-      requestAnimationFrame(animarPasso);
-    }
-
-    // Monta Vitrine 1 (Elétrica) e Vitrine 2 (Sublimação) separadas
-    function renderizarVitrine() {
-      var container = document.getElementById("vitrine-produtos");
-      if (!container) return;
-      container.innerHTML = "";
-
-      vitrinesNotch5.forEach(function(secao) {
-        var blocoSecao = document.createElement("section");
-        blocoSecao.className = "secao-categoria";
-        blocoSecao.id = secao.id;
-
-        var tituloSecao = document.createElement("h3");
-        tituloSecao.className = "secao-titulo";
-        tituloSecao.textContent = secao.titulo;
-
-        var grade = document.createElement("div");
-        grade.className = "vitrine";
-
-        (secao.itens || []).forEach(function(item, indiceItem) {
-          var precoNum = Number(item.preco) || 0;
-          var itemIdStr = item.id || String(indiceItem + 1).padStart(2, "0");
-          var itemNomeStr = item.nome || "Produto";
-          var itemDescStr = item.descricao || "";
-          var listaFotos = obterFotosDoItem(item);
-          var fotoCapa = listaFotos[0] || "";
-          var pedeArte = item.exigeArte === true;
-          var vidId = (item.videoId || "").trim();
-
-          var caixaOculta = {
-            alturaCm: lerNumeroMedida(item.alturaCm, 10),
-            larguraCm: lerNumeroMedida(item.larguraCm, 15),
-            comprimentoCm: lerNumeroMedida(item.comprimentoCm, 20),
-            pesoKg: lerNumeroMedida(item.pesoKg, 0.5)
-          };
-
-          var abrirDetalhe = function() {
-            adicionarAoCarrinho(itemNomeStr, precoNum, pedeArte, {
-              id: itemIdStr,
-              nome: itemNomeStr,
-              descricao: itemDescStr,
-              imagem: fotoCapa,
-              imagens: listaFotos,
-              videoId: vidId,
-              caixa: caixaOculta
-            });
-          };
-
-          var card = document.createElement("div");
-          card.className = "produto";
-          card.setAttribute("data-card-index", itemIdStr);
-          card.onclick = abrirDetalhe;
-
-          var topoCard = document.createElement("div");
-
-          var imgBox = document.createElement("div");
-          imgBox.className = "produto-img-box";
-
-          var img = document.createElement("img");
-          img.src = fotoCapa;
-          img.alt = itemNomeStr;
-          img.onerror = function() { this.style.display = "none"; };
-          imgBox.appendChild(img);
-
-          var titulo = document.createElement("h3");
-          titulo.textContent = itemNomeStr;
-
-          var desc = document.createElement("p");
-          desc.textContent = itemDescStr;
-
-          topoCard.appendChild(imgBox);
-          topoCard.appendChild(titulo);
-          topoCard.appendChild(desc);
-
-          var baseCard = document.createElement("div");
-
-          var precoEl = document.createElement("div");
-          precoEl.className = "preco";
-          precoEl.textContent = formatarReal(precoNum);
-
-          var btnComprar = document.createElement("button");
-          btnComprar.className = "btn-comprar";
-          btnComprar.type = "button";
-          btnComprar.textContent = "Comprar";
-          btnComprar.onclick = function(ev) {
-            if (ev) ev.stopPropagation();
-            abrirDetalhe();
-          };
-
-          baseCard.appendChild(precoEl);
-          baseCard.appendChild(btnComprar);
-
-          card.appendChild(topoCard);
-          card.appendChild(baseCard);
-          grade.appendChild(card);
-        });
-
-        blocoSecao.appendChild(tituloSecao);
-        blocoSecao.appendChild(grade);
-        container.appendChild(blocoSecao);
-      });
-    }
-
-    renderizarVitrine();
-
-    function alternarZoomFotoDetalhe() {
-      var fotoEl = document.getElementById("detalhe-produto-foto");
-      var dicaEl = document.getElementById("detalhe-zoom-dica");
-      if (!fotoEl || !fotoEl.src) return;
-      var ampliada = fotoEl.classList.toggle("ampliada");
-      if (dicaEl) {
-        dicaEl.textContent = ampliada ? "Toque na foto para reduzir" : "Toque na foto para ampliar";
-      }
-    }
-
-    function resetarZoomFotoDetalhe() {
-      var fotoEl = document.getElementById("detalhe-produto-foto");
-      var dicaEl = document.getElementById("detalhe-zoom-dica");
-      if (fotoEl) fotoEl.classList.remove("ampliada");
-      if (dicaEl) dicaEl.textContent = "Toque na foto para ampliar";
-    }
-
-    function atualizarFichaDetalheProduto() {
-      var boxDetalhe = document.getElementById("box-detalhe-produto");
-      var fotoWrap = document.getElementById("detalhe-foto-wrap");
-      var fotoEl = document.getElementById("detalhe-produto-foto");
-      var nomeEl = document.getElementById("detalhe-produto-nome");
-      var descEl = document.getElementById("detalhe-produto-desc");
-      var precoEl = document.getElementById("detalhe-produto-preco");
-      var thumbsBox = document.getElementById("galeria-thumbs-produto");
-      var infoCentroBox = document.getElementById("box-info-centro-produto");
-
-      if (!boxDetalhe) return;
-
-      resetarZoomFotoDetalhe();
-
-      if (!produtoSelecionadoDetalhe) {
-        boxDetalhe.style.display = "none";
-        if (infoCentroBox) infoCentroBox.style.display = "none";
-        if (thumbsBox) thumbsBox.style.display = "none";
-        return;
-      }
-
-      var fotos = Array.isArray(produtoSelecionadoDetalhe.imagens) && produtoSelecionadoDetalhe.imagens.length > 0
-        ? produtoSelecionadoDetalhe.imagens.filter(Boolean)
-        : (produtoSelecionadoDetalhe.imagem ? [produtoSelecionadoDetalhe.imagem] : []);
-
-      boxDetalhe.style.display = "block";
-      if (infoCentroBox) infoCentroBox.style.display = "block";
-      if (fotoWrap) {
-        fotoWrap.style.display = fotos[0] ? "block" : "none";
-      }
-      if (fotoEl) {
-        fotoEl.style.display = fotos[0] ? "block" : "none";
-        fotoEl.src = fotos[0] || "";
-        fotoEl.alt = produtoSelecionadoDetalhe.nome || "";
-      }
-      if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
-      if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
-      if (precoEl) precoEl.textContent = formatarReal(produtoSelecionadoDetalhe.preco);
-
-      if (thumbsBox) {
-        thumbsBox.innerHTML = "";
-        if (fotos.length > 1) {
-          thumbsBox.style.display = "flex";
-          fotos.forEach(function(srcFoto, idx) {
-            var thumb = document.createElement("img");
-            thumb.src = srcFoto;
-            thumb.alt = (produtoSelecionadoDetalhe.nome || "Foto") + " " + (idx + 1);
-            thumb.className = "galeria-thumb" + (idx === 0 ? " ativa" : "");
-            thumb.onclick = function() {
-              if (fotoWrap) fotoWrap.style.display = "block";
-              if (fotoEl) {
-                fotoEl.style.display = "block";
-                fotoEl.src = srcFoto;
-              }
-              thumbsBox.querySelectorAll(".galeria-thumb").forEach(function(t) {
-                t.classList.remove("ativa");
-              });
-              thumb.classList.add("ativa");
-            };
-            thumb.onerror = function() {
-              thumb.style.display = "none";
-            };
-            thumbsBox.appendChild(thumb);
-          });
-        } else {
-          thumbsBox.style.display = "none";
-        }
-      }
-    }
-
-    function limparAnexoArte() {
-      arteCheckoutArquivo = null;
-      var inputArquivo = document.getElementById("anexo-arte-checkout");
-      var statusEl = document.getElementById("status-anexo-checkout");
-      if (inputArquivo) inputArquivo.value = "";
-      if (statusEl) statusEl.textContent = "";
-    }
-
-    function atualizarVisibilidadeAnexoEVideo() {
-      var boxAnexo = document.getElementById("box-anexo-arte");
-      var boxVideo = document.getElementById("box-video-produto");
-      var playerVideo = document.getElementById("player-video-produto");
-      var elId = document.getElementById("video-item-id");
-      var elNome = document.getElementById("video-item-nome");
-      var elDesc = document.getElementById("video-item-descricao");
-
-      var mostrarAnexo = ultimoItemPermiteArte && carrinho.some(function(item) { return item.exigeArte === true; });
-
-      if (boxAnexo) {
-        if (mostrarAnexo) {
-          boxAnexo.classList.add("visivel");
-          boxAnexo.style.display = "block";
-        } else {
-          boxAnexo.classList.remove("visivel");
-          boxAnexo.style.display = "none";
-          limparAnexoArte();
-        }
-      }
-
-      if (boxVideo && playerVideo) {
-        var vid = ultimoVideoAtivo && ultimoVideoAtivo.videoId ? ultimoVideoAtivo.videoId.trim() : "";
-        if (carrinho.length > 0 && vid) {
-          if (elId) elId.textContent = ultimoVideoAtivo.id || "";
-          if (elNome) elNome.textContent = ultimoVideoAtivo.nome || "";
-          if (elDesc) elDesc.textContent = ultimoVideoAtivo.descricao || "";
-
-          var embedUrl = "https://www.youtube.com/embed/" + encodeURIComponent(vid);
-          if (playerVideo.src !== embedUrl) {
-            playerVideo.src = embedUrl;
-          }
-          boxVideo.classList.add("visivel");
-          boxVideo.style.display = "block";
-        } else {
-          playerVideo.src = "";
-          boxVideo.classList.remove("visivel");
-          boxVideo.style.display = "none";
-        }
-      }
-    }
-
-    function selecionarArteCheckout(input) {
-      var statusEl = document.getElementById("status-anexo-checkout");
-      if (!input.files || !input.files[0]) {
-        arteCheckoutArquivo = null;
-        statusEl.textContent = "";
-        return;
-      }
-      arteCheckoutArquivo = input.files[0];
-      statusEl.textContent = "Arquivo anexado: " + arteCheckoutArquivo.name;
-    }
-
-    async function enviarDadosEArteFormspree(dados, meioPagamento) {
-      if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.indexOf("SEU_ID_AQUI") !== -1) {
-        return true;
-      }
-
-      var formData = new FormData();
-      formData.append("_subject", "Novo Pedido NOTCH5 (" + dados.numeroPedido + ") - " + meioPagamento);
-      formData.append("pedido", dados.numeroPedido);
-      formData.append("meio_pagamento", meioPagamento);
-      formData.append("cliente", dados.nome);
-      formData.append("whatsapp", dados.whats);
-      if (dados.linkConfirmacaoCliente) {
-        formData.append("link_confirmar_pix_no_whatsapp_do_cliente", dados.linkConfirmacaoCliente);
-      }
-      formData.append("itens", dados.itens);
-      formData.append("entrega", dados.entrega);
-      formData.append("cep", dados.cep);
-      formData.append("endereco", dados.endereco);
-      formData.append("total", formatarReal(dados.total));
-
-      if (arteCheckoutArquivo) {
-        formData.append("anexo_arte_pedido", arteCheckoutArquivo, arteCheckoutArquivo.name);
-      }
-
-      try {
-        var resposta = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          body: formData,
-          headers: { "Accept": "application/json" }
-        });
-        return resposta.ok;
-      } catch (erro) {
-        return false;
-      }
-    }
-
-    var slideAtual = 0;
-    var trilho = document.getElementById("slider-trilho");
-    var totalSlides = document.querySelectorAll(".slide").length;
-    var pontos = document.querySelectorAll(".ponto");
-
-    function mostrarSlide(indice) {
-      if (indice >= totalSlides) slideAtual = 0;
-      else if (indice < 0) slideAtual = totalSlides - 1;
-      else slideAtual = indice;
-
-      trilho.style.transform = "translateX(-" + (slideAtual * 100) + "%)";
-      pontos.forEach(function(p) { p.classList.remove("ativo"); });
-      pontos[slideAtual].classList.add("ativo");
-    }
-
-    function mudarSlide(direcao) {
-      mostrarSlide(slideAtual + direcao);
-    }
-
-    function irParaSlide(indice) {
-      mostrarSlide(indice);
-    }
-
-    setInterval(function() {
-      mudarSlide(1);
-    }, 4000);
-
-    var rodapeAtual = 0;
-    var rodapeSlides = document.querySelectorAll(".rodape-slide");
-    if (rodapeSlides.length > 0) {
-      setInterval(function() {
-        rodapeSlides[rodapeAtual].classList.remove("ativo");
-        rodapeAtual = (rodapeAtual + 1) % rodapeSlides.length;
-        rodapeSlides[rodapeAtual].classList.add("ativo");
-      }, 3500);
-    }
-
-    function alternarMaisInformacoes() {
-      var caixa = document.getElementById("conteudo-mais-info");
-      var botao = document.getElementById("btn-mais-info");
-      var aberto = caixa.classList.toggle("aberto");
-      botao.innerHTML = aberto ? "MENOS INFORMAÇÕES &#708;" : "MAIS INFORMAÇÕES &#709;";
-    }
-
-    function alternarLeituraQuemSomos() {
-      var resto = document.getElementById("quem-somos-resto");
-      var botao = document.getElementById("btn-ler-mais-texto");
-      var aberto = resto.classList.toggle("aberto");
-      botao.textContent = aberto ? "Mostrar menos" : "Ler mais";
-    }
-
-    function alternarLeituraEntrega() {
-      var resto = document.getElementById("entrega-resto");
-      var botao = document.getElementById("btn-ler-mais-entrega");
-      var aberto = resto.classList.toggle("aberto");
-      botao.textContent = aberto ? "Mostrar menos" : "Leia mais";
-    }
-
-    // ============================================================
-    // CÁLCULO OCULTO DE CUBAGEM DA CAIXA (A x L x C + PESO)
-    // ============================================================
-    var freteCalculado = 0;
-    var prazoEstimadoTexto = "3 a 5 dias úteis (produção para personalizados)";
-
-    function calcularCubagemCarrinho() {
-      if (!carrinho || carrinho.length === 0) {
-        return { pesoCobradoKg: 0.5 };
-      }
-
-      var pesoRealTotal = 0;
-      var volumeTotalCm3 = 0;
-      var maiorLadoC = 16;
-      var maiorLadoL = 11;
-      var alturaEmpilhadaA = 0;
-
-      carrinho.forEach(function(item) {
-        var cx = item.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
-        var qtd = item.qtd || 1;
-        pesoRealTotal += cx.pesoKg * qtd;
-        volumeTotalCm3 += (cx.alturaCm * cx.larguraCm * cx.comprimentoCm) * qtd;
-        if (cx.comprimentoCm > maiorLadoC) maiorLadoC = cx.comprimentoCm;
-        if (cx.larguraCm > maiorLadoL) maiorLadoL = cx.larguraCm;
-        alturaEmpilhadaA += cx.alturaCm * qtd;
-      });
-
-      var baseArea = maiorLadoC * maiorLadoL;
-      var alturaCaixaFinal = Math.max(2, Math.min(alturaEmpilhadaA, Math.ceil(volumeTotalCm3 / baseArea)));
-      var pesoCubicoKg = (alturaCaixaFinal * maiorLadoL * maiorLadoC) / 6000;
-      var pesoCobradoKg = Math.max(pesoRealTotal, pesoCubicoKg, 0.3);
-
-      return { pesoCobradoKg: pesoCobradoKg };
-    }
-
-    function calcularFreteEPrazoPorCep(cepLimpo, uf, localidade) {
-      var prefixo = parseInt(cepLimpo.slice(0, 5), 10);
-      var cidadeNorm = (localidade || "").toLowerCase();
-      var cubagem = calcularCubagemCarrinho();
-      var quilosExtras = Math.max(0, Math.ceil(cubagem.pesoCobradoKg - 1));
-
-      if (prefixo >= 9900 && prefixo <= 9999 && cidadeNorm.indexOf("diadema") !== -1) {
-        return {
-          valor: 12.00 + (quilosExtras * 2.50),
-          prazo: "3 a 5 dias úteis (produção) + até 1 dia útil de entrega"
-        };
-      }
-
-      if (prefixo >= 1000 && prefixo <= 9999) {
-        return {
-          valor: 18.00 + (quilosExtras * 3.50),
-          prazo: "3 a 5 dias úteis (produção) + 1 a 2 dias úteis de entrega"
-        };
-      }
-
-      if (uf === "SP" || (prefixo >= 11000 && prefixo <= 19999)) {
-        return {
-          valor: 24.00 + (quilosExtras * 4.50),
-          prazo: "3 a 5 dias úteis (produção) + 2 a 4 dias úteis de envio"
-        };
-      }
-
-      if (["RJ", "MG", "ES", "PR", "SC", "RS"].indexOf(uf) !== -1) {
-        return {
-          valor: 32.00 + (quilosExtras * 6.00),
-          prazo: "3 a 5 dias úteis (produção) + 3 a 6 dias úteis de envio"
-        };
-      }
-
-      return {
-        valor: 42.00 + (quilosExtras * 8.00),
-        prazo: "3 a 5 dias úteis (produção) + 4 a 8 dias úteis de envio"
-      };
-    }
-
-    function recalcularFreteComCepSalvo() {
-      if (!ultimoCepConsultado) return;
-      var calculo = calcularFreteEPrazoPorCep(
-        ultimoCepConsultado.cepLimpo,
-        ultimoCepConsultado.uf,
-        ultimoCepConsultado.localidade
-      );
-      freteCalculado = calculo.valor;
-      prazoEstimadoTexto = calculo.prazo;
-
-      document.getElementById("texto-cep-topo").innerHTML =
-        "Enviar para <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong> (" + ultimoCepConsultado.cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
-
-      var resultadoTopo = document.getElementById("resultado-cep-topo");
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Prazo estimado: " + prazoEstimadoTexto + ".";
-
-      document.getElementById("status-cep").textContent =
-        "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
-    }
-
-    function aplicarDadosCep(cepFormatado, dados) {
-      ultimoCepConsultado = {
-        cepLimpo: cepFormatado.replace(/\D/g, ""),
-        cepFormatado: cepFormatado,
-        uf: dados.uf,
-        localidade: dados.localidade
-      };
-
-      var calculo = calcularFreteEPrazoPorCep(ultimoCepConsultado.cepLimpo, dados.uf, dados.localidade);
-      freteCalculado = calculo.valor;
-      prazoEstimadoTexto = calculo.prazo;
-
-      var enderecoCompleto =
-        (dados.logradouro || "") + ", Nº  - " + (dados.bairro || "") + ", " + dados.localidade + "/" + dados.uf;
-
-      document.getElementById("cep-topo-input").value = cepFormatado;
-      document.getElementById("texto-cep-topo").innerHTML =
-        "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
-
-      var resultadoTopo = document.getElementById("resultado-cep-topo");
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Prazo estimado: " + prazoEstimadoTexto + ".";
-
-      document.getElementById("cep-cliente").value = cepFormatado;
-      document.getElementById("endereco-cliente").value = enderecoCompleto;
-      document.getElementById("tipo-entrega").value = "Entrega / Envio";
-      document.getElementById("status-cep").textContent =
-        "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
-      atualizarResumo();
-    }
-
-    function consultarCepTopo() {
-      var inputTopo = document.getElementById("cep-topo-input");
-      var cep = inputTopo.value.replace(/\D/g, "");
-      var resultadoTopo = document.getElementById("resultado-cep-topo");
-
-      if (cep.length !== 8) {
-        resultadoTopo.style.display = "block";
-        resultadoTopo.textContent = "Digite um CEP válido com 8 números (ex: 09900-000).";
-        return;
-      }
-
-      var cepFormatado = cep.slice(0, 5) + "-" + cep.slice(5);
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Calculando frete e prazo para " + cepFormatado + "...";
-
-      fetch("https://viacep.com.br/ws/" + cep + "/json/")
-        .then(function(r) { return r.json(); })
-        .then(function(dados) {
-          if (dados.erro) {
-            resultadoTopo.textContent = "CEP não encontrado. Confira os números digitados.";
-          } else {
-            aplicarDadosCep(cepFormatado, dados);
-          }
-        })
-        .catch(function() {
-          resultadoTopo.textContent = "Não foi possível consultar agora. Você pode informar no carrinho.";
-        });
-    }
-
-    var carrinho = [];
-    var pedidoAtual = null;
-
-    function adicionarAoCarrinho(nome, preco, exigeArte, infoVideo) {
-      var pedeArte = exigeArte === true;
-      var listaImgs = infoVideo && typeof infoVideo === "object" && Array.isArray(infoVideo.imagens) && infoVideo.imagens.length > 0
-        ? infoVideo.imagens.filter(Boolean)
-        : (infoVideo && typeof infoVideo === "object" && infoVideo.imagem ? [infoVideo.imagem] : []);
-      var caixaProduto = (infoVideo && typeof infoVideo === "object" && infoVideo.caixa)
-        ? infoVideo.caixa
-        : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
-      var metaVideo = infoVideo && typeof infoVideo === "object"
-        ? {
-            id: infoVideo.id || "",
-            nome: infoVideo.nome || nome,
-            descricao: infoVideo.descricao || "",
-            imagem: infoVideo.imagem || listaImgs[0] || "",
-            imagens: listaImgs,
-            videoId: (infoVideo.videoId || "").trim()
-          }
-        : {
-            id: "",
-            nome: nome,
-            descricao: "",
-            imagem: "",
-            imagens: [],
-            videoId: String(infoVideo || "").trim()
-          };
-
-      produtoSelecionadoDetalhe = {
-        nome: metaVideo.nome,
-        descricao: metaVideo.descricao,
-        preco: preco,
-        imagem: metaVideo.imagem,
-        imagens: metaVideo.imagens
-      };
-      atualizarFichaDetalheProduto();
-
-      ultimoItemPermiteArte = pedeArte;
-      ultimoVideoAtivo = metaVideo;
-      document.getElementById("titulo-aba-compra").textContent = "Comprar — " + nome;
-      var existente = carrinho.find(function(item) { return item.nome === nome; });
-      if (existente) {
-        existente.qtd += 1;
-        existente.exigeArte = pedeArte;
-        existente.metaVideo = metaVideo;
-        existente.caixa = caixaProduto;
-      } else {
-        carrinho.push({ nome: nome, preco: preco, qtd: 1, exigeArte: pedeArte, metaVideo: metaVideo, caixa: caixaProduto });
-      }
-      recalcularFreteComCepSalvo();
-      atualizarVisibilidadeAnexoEVideo();
-      atualizarResumo();
-      abrirCarrinho();
-    }
-
-    function alterarQtd(index, delta) {
-      carrinho[index].qtd += delta;
-      if (carrinho[index].qtd <= 0) {
-        carrinho.splice(index, 1);
-      }
-      if (carrinho.length === 0) {
-        ultimoItemPermiteArte = false;
-        ultimoVideoAtivo = null;
-        produtoSelecionadoDetalhe = null;
-      } else {
-        var ultimo = carrinho[carrinho.length - 1];
-        ultimoItemPermiteArte = ultimo.exigeArte === true;
-        ultimoVideoAtivo = ultimo.metaVideo || null;
-        produtoSelecionadoDetalhe = {
-          nome: ultimo.nome,
-          descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
-          preco: ultimo.preco,
-          imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
-          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
-        };
-      }
-      recalcularFreteComCepSalvo();
-      atualizarFichaDetalheProduto();
-      atualizarVisibilidadeAnexoEVideo();
-      atualizarResumo();
-    }
-
-    function consultarCep() {
-      var cep = document.getElementById("cep-cliente").value.replace(/\D/g, "");
-      var status = document.getElementById("status-cep");
-      if (cep.length !== 8) {
-        status.textContent = "Informe um CEP válido com 8 números.";
-        return;
-      }
-      var cepFormatado = cep.slice(0, 5) + "-" + cep.slice(5);
-      status.textContent = "Calculando frete e prazo...";
-      fetch("https://viacep.com.br/ws/" + cep + "/json/")
-        .then(function(r) { return r.json(); })
-        .then(function(dados) {
-          if (dados.erro) {
-            status.textContent = "CEP não encontrado.";
-          } else {
-            aplicarDadosCep(cepFormatado, dados);
-          }
-        })
-        .catch(function() {
-          status.textContent = "Preencha o endereço manualmente abaixo.";
-        });
-    }
-
-    function atualizarResumo() {
-      var lista = document.getElementById("lista-itens-carrinho");
-      var contador = document.getElementById("contador-carrinho");
-      lista.innerHTML = "";
-      var totalItens = 0;
-      var subtotal = 0;
-
-      if (carrinho.length === 0) {
-        lista.innerHTML = '<p style="color:#666; font-size:14px;">Seu carrinho está vazio.</p>';
-      } else {
-        carrinho.forEach(function(item, i) {
-          totalItens += item.qtd;
-          subtotal += item.preco * item.qtd;
-          var div = document.createElement("div");
-          div.className = "item-carrinho";
-          div.innerHTML =
-            '<div class="item-info"><strong>' + item.nome + '</strong><span>' + formatarReal(item.preco) + ' cada</span></div>' +
-            '<div class="qtd-controles">' +
-              '<button type="button" onclick="alterarQtd(' + i + ', -1)">-</button>' +
-              '<span>' + item.qtd + '</span>' +
-              '<button type="button" onclick="alterarQtd(' + i + ', 1)">+</button>' +
-            '</div>';
-          lista.appendChild(div);
-        });
-      }
-
-      var tipoEntrega = document.getElementById("tipo-entrega").value;
-      var freteAtual = 0;
-
-      if (tipoEntrega === "Retirada no local") {
-        freteAtual = 0;
-        document.getElementById("valor-frete").textContent = "Grátis";
-      } else {
-        freteAtual = carrinho.length > 0 ? freteCalculado : 0;
-        document.getElementById("valor-frete").textContent = formatarReal(freteAtual);
-      }
-
-      contador.textContent = totalItens;
-      document.getElementById("valor-subtotal").textContent = formatarReal(subtotal);
-      document.getElementById("valor-total").textContent = formatarReal(subtotal + freteAtual);
-    }
-
-    function abrirCarrinho() {
-      atualizarFichaDetalheProduto();
-      atualizarVisibilidadeAnexoEVideo();
-      document.getElementById("overlay-carrinho").classList.add("ativo");
-    }
-
-    function fecharCarrinho() {
-      var playerVideo = document.getElementById("player-video-produto");
-      if (playerVideo) playerVideo.src = "";
-      resetarZoomFotoDetalhe();
-      document.getElementById("overlay-carrinho").classList.remove("ativo");
-    }
-
-    function validarPedidoAntesDePagar() {
-      var erroBox = document.getElementById("erro-dados-cliente");
-      if (erroBox) {
-        erroBox.style.display = "none";
-        erroBox.textContent = "";
-      }
-
-      if (carrinho.length === 0) {
-        if (erroBox) {
-          erroBox.textContent = "Adicione pelo menos um produto no carrinho.";
-          erroBox.style.display = "block";
-        }
-        return null;
-      }
-      var nomeInput = document.getElementById("nome-cliente");
-      var nome = nomeInput.value.trim();
-      if (!nome) {
-        if (erroBox) {
-          erroBox.textContent = "Preencha seu nome completo (obrigatório) para continuar.";
-          erroBox.style.display = "block";
-        }
-        nomeInput.focus();
-        return null;
-      }
-      var whatsInput = document.getElementById("whats-cliente");
-      var whatsRaw = whatsInput.value.trim();
-      var whatsLimpo = whatsRaw.replace(/\D/g, "");
-      if (whatsLimpo.length < 10) {
-        if (erroBox) {
-          erroBox.textContent = "Preencha seu WhatsApp com DDD (obrigatório) para continuar.";
-          erroBox.style.display = "block";
-        }
-        whatsInput.focus();
-        return null;
-      }
-      var whatsComDdi = whatsLimpo.startsWith("55") && whatsLimpo.length >= 12 ? whatsLimpo : "55" + whatsLimpo;
-      var subtotal = carrinho.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
-      var entrega = document.getElementById("tipo-entrega").value;
-      var freteAtual = entrega === "Retirada no local" ? 0 : freteCalculado;
-      var total = subtotal + freteAtual;
-
-      if (total <= 0) {
-        alert("O valor total do pedido está R$ 0,00. Defina um valor no produto antes de pagar.");
-        return null;
-      }
-
-      var numeroPedido = "N5-" + String(Date.now()).slice(-5);
-      var itensResumo = carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", ");
-      var msgConfirmacaoParaCliente =
-        "Olá " + nome + ", aqui é da NOTCH5 STUDIO CRIATIVO! Confirmamos o recebimento do seu Pix referente ao pedido " +
-        numeroPedido + " (" + itensResumo + " — Total: " + formatarReal(total) + "). Seu pedido já está confirmado!";
-      var linkConfirmacaoCliente = "https://wa.me/" + whatsComDdi + "?text=" + encodeURIComponent(msgConfirmacaoParaCliente);
-
-      pedidoAtual = {
-        nome: nome,
-        whats: whatsRaw,
-        whatsComDdi: whatsComDdi,
-        linkConfirmacaoCliente: linkConfirmacaoCliente,
-        cep: document.getElementById("cep-cliente").value.trim(),
-        endereco: document.getElementById("endereco-cliente").value.trim(),
-        entrega: entrega,
-        frete: freteAtual,
-        subtotal: subtotal,
-        total: total,
-        itens: itensResumo,
-        numeroPedido: numeroPedido
-      };
-
-      return pedidoAtual;
-    }
-
-    async function pagarComMercadoPago() {
-      var dados = validarPedidoAntesDePagar();
-      if (!dados) return;
-
-      var btnMp = document.getElementById("btn-mp-checkout");
-      btnMp.disabled = true;
-      btnMp.textContent = arteCheckoutArquivo ? "Enviando dados e abrindo Mercado Pago..." : "Abrindo Mercado Pago...";
-
-      var enviado = await enviarDadosEArteFormspree(dados, "Mercado Pago");
-      btnMp.disabled = false;
-      btnMp.textContent = "Pagar com Mercado Pago";
-
-      if (!enviado) {
-        alert("Não foi possível enviar os dados pelo Formspree agora. Confira o link do Formspree ou tente novamente.");
-        return;
-      }
-
-      var urlBase = window.location.href.split("?")[0];
-      var sep = LINK_MERCADO_PAGO.indexOf("?") === -1 ? "?" : "&";
-      var urlMp = LINK_MERCADO_PAGO + sep +
-        "pedido=" + encodeURIComponent(dados.numeroPedido) +
-        "&back_url=" + encodeURIComponent(urlBase + "?pagamento=mercadopago&pedido=" + encodeURIComponent(dados.numeroPedido));
-
-      window.open(urlMp, "_blank", "noopener,noreferrer");
-    }
-
-    function pagarComPix() {
-      var dados = validarPedidoAntesDePagar();
-      if (!dados) return;
-
-      var boxPix = document.getElementById("box-pix-pagamento");
-      document.getElementById("info-pix-valor").textContent =
-        "Pedido " + dados.numeroPedido + " — Valor: " + formatarReal(dados.total) + " (" + NOME_RECEBEDOR_PIX + ")";
-      document.getElementById("codigo-pix-copia-cola").textContent =
-        CHAVE_PIX_LOJA || "Chave Pix ainda não configurada";
-      boxPix.classList.add("ativo");
-      boxPix.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function copiarPix() {
-      var codigo = document.getElementById("codigo-pix-copia-cola").textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(codigo).then(function() {
-          alert("Chave / Código Pix copiado!");
-        }).catch(function() {
-          alert("Chave Pix: " + codigo);
-        });
-      } else {
-        alert("Chave Pix: " + codigo);
-      }
-    }
-
-    async function enviarPedidoPix() {
-      var dados = pedidoAtual || validarPedidoAntesDePagar();
-      if (!dados) return;
-
-      await enviarDadosEArteFormspree(dados, "Pix");
-
-      var resumo =
-        "Pedido: " + dados.numeroPedido +
-        "\nPagamento: Pix (aguardando conferência no banco)" +
-        "\nCliente: " + dados.nome +
-        (dados.whats ? "\nWhatsApp: " + dados.whats : "") +
-        "\nItens: " + dados.itens +
-        (arteCheckoutArquivo ? "\nImagem anexada: " + arteCheckoutArquivo.name : "") +
-        "\nEntrega: " + dados.entrega + " (" + formatarReal(dados.frete) + ")" +
-        (dados.cep ? "\nCEP: " + dados.cep : "") +
-        (dados.endereco ? "\nEndereço: " + dados.endereco : "") +
-        "\nTotal: " + formatarReal(dados.total);
-
-      var box = document.getElementById("box-retorno-pagamento");
-      box.innerHTML = "";
-
-      var textoInfo = document.createElement("div");
-      textoInfo.textContent = "Pedido registrado! Assim que você conferir o Pix no seu banco, clique no botão abaixo para confirmar ao cliente:\n\n" + resumo;
-      box.appendChild(textoInfo);
-
-      if (dados.linkConfirmacaoCliente) {
-        var btnConfirmarCliente = document.createElement("a");
-        btnConfirmarCliente.href = dados.linkConfirmacaoCliente;
-        btnConfirmarCliente.target = "_blank";
-        btnConfirmarCliente.rel = "noopener noreferrer";
-        btnConfirmarCliente.style.cssText = "display:block; margin-top:12px; background:#111; color:#fff; text-align:center; padding:11px 14px; border-radius:8px; font-weight:bold; text-decoration:none;";
-        btnConfirmarCliente.textContent = "Confirmar Recebimento do Pix ao Cliente (WhatsApp)";
-        box.appendChild(btnConfirmarCliente);
-      }
-
-      box.style.display = "block";
-
-      if (WHATSAPP_LOJA) {
-        var numeroLimpo = WHATSAPP_LOJA.replace(/\D/g, "");
-        var msgLoja = resumo + "\n\nLink para confirmar ao cliente após conferir o Pix:\n" + dados.linkConfirmacaoCliente;
-        window.open("https://wa.me/" + numeroLimpo + "?text=" + encodeURIComponent(msgLoja), "_blank", "noopener,noreferrer");
-      }
-    }
-
-    function verificarRetornoPagamento() {
-      var params = new URLSearchParams(window.location.search);
-      var retorno = params.get("pagamento");
-      var pedido = params.get("pedido") || "";
-      var box = document.getElementById("box-retorno-pagamento");
-
-      if (retorno || pedido) {
-        var texto = "Retorno de pagamento recebido.";
-        if (retorno) texto += "\nMeio: " + retorno;
-        if (pedido) texto += "\nPedido: " + pedido;
-        box.textContent = texto;
-        box.style.display = "block";
-        abrirCarrinho();
-      }
-    }
-
-    verificarRetornoPagamento();
   </script>
 </body>
 </html>
