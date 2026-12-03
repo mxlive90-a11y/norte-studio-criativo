@@ -71,8 +71,8 @@
     .produto-miniatura-item { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 2px solid #e2e8f0; background: #f3f4f6; cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; }
     .produto-miniatura-item:hover, .produto-miniatura-item:active { border-color: #0033c6; box-shadow: 0 0 0 2px rgba(0,51,198,0.2); transform: scale(1.04); }
     .produto-miniatura-item.ativa { border-color: #0033c6; }
-    .produto h3 { margin: 0 0 8px; font-size: 17px; }
-    .produto p { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.4; }
+    .produto h3 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.3; }
+    .produto p { margin: 0 0 12px; color: #555; font-size: 13.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
@@ -436,10 +436,10 @@
     // ============================================================
     // MANUAL RÁPIDO PARA QUEM FOR EDITAR OS PRODUTOS NO FUTURO:
     // ============================================================
-    // 1. CAMPOS DE TEXTO (MANTENHA AS ASPAS ""):
+    // 1. CAMPOS DE TEXTO:
     //    - id:        Código do item entre aspas. Ex: "01"
     //    - nome:      Nome do produto entre aspas. Ex: "Caneca Personalizada"
-    //    - descricao: Texto curto entre aspas. Ex: "Caneca de porcelana 325ml."
+    //    - descricao: Texto grande ou curto entre CRASES `...` (aceita pular linhas com Enter!)
     //    - foto1:     Nome do arquivo da foto principal entre aspas. Ex: "01.jpg"
     //    - foto2, foto3, foto4: Fotos extras opcionais entre aspas (deixe "" se não tiver).
     //    - videoId:   Código do vídeo do YouTube entre aspas (deixe "" se não tiver).
@@ -458,29 +458,29 @@
     //    - exigeArte: false -> Não pede anexo de arte no carrinho.
     // ============================================================
 
-    // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 07 A 12)
+    // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 01 A 06)
     var VITRINE_1 = {
       id: "secao-eletrica",
       titulo: "Serviços de Elétrica",
       itens: [
         {
           id: "01",                    // Código do item (mantenha entre aspas "")
-          nome: " Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plug Margirius 10A ",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Extensão elétrica profissional de 3 metros (rabicho reforçado), montada manualmente com materiais originais de primeira linha para máxima segurança e durabilidade.
+          nome: "Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plug Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          descricao: `Extensão elétrica profissional de 3 metros (rabicho reforçado), montada manualmente com materiais originais de primeira linha para máxima segurança e durabilidade.
 
 Especificações Técnicas:
-• Comprimento: 3 metros
-• Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla isolação em PVC resistente a abrasão e dobras, norma NBR NM 247-5)
-• Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Marca MarGirius com prensa-cabo parafusado (evita que o fio solte ao puxar)
-• Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
+- Comprimento: 3 metros
+- Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla isolação em PVC resistente a abrasão e dobras, norma NBR NM 247-5)
+- Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Marca MarGirius com prensa-cabo parafusado (evita que o fio solte ao puxar)
+- Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
 
 Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
-Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas "")
-          preco: 49.95,                 // Preço: número puro com ponto, sem R$ e sem aspas (ex: 150.00)
+Produto montado e testado antes do envio.`, // Texto grande ou curto (mantenha entre crases ` `)
+          preco: 49.95,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 33.90)
           alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
+          pesoKg: 0.30,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
           foto1: "07.jpg",             // Foto principal (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
@@ -490,13 +490,22 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         },
         {
           id: "02",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 02",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 08.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
+          nome: "Extensão Elétrica Profissional 5 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          descricao: `Extensão elétrica reforçada de 5 metros, fabricada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo. Muito mais resistência, flexibilidade e segurança do que extensões comuns de fio paralelo.
+
+Especificações Técnicas:
+- Comprimento: 5 metros
+- Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla capa em PVC antichama, 500V)
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo integrado
+- Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
+
+Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
+Recomenda-se desenrolar totalmente o cabo durante o uso.`, // Texto grande ou curto (mantenha entre crases ` `)
+          preco: 47.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 47.90)
           alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
           comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
+          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
           foto1: "08.jpg",             // Foto principal (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
@@ -506,13 +515,22 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         },
         {
           id: "03",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 03",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 09.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
+          nome: "Extensão Elétrica Pesada 10 Metros Cabo PP 2x1,5mm SIL Cobre Puro Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          descricao: `Extensão elétrica reforçada de 10 metros para quem precisa de alcance sem abrir mão da segurança. Montada com Cabo PP 2x1,5mm² SIL original (100% cobre) e conectores MarGirius de alta resistência com trava prensa-cabo.
+
+Especificações Técnicas:
+- Comprimento: 10 metros
+- Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre eletrolítico, dupla isolação em PVC, resistente a arrasto)
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo
+- Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
+
+Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
+Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`, // Texto grande ou curto (mantenha entre crases ` `)
+          preco: 74.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 74.90)
+          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
+          larguraCm: 18,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
+          comprimentoCm: 22,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
+          pesoKg: 0.75,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
           foto1: "09.jpg",             // Foto principal (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
@@ -522,13 +540,22 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         },
         {
           id: "04",                    // Código do item (mantenha entre aspas "")
-          nome: "Produto 04",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 10.", // Texto curto (mantenha entre aspas "")
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.50,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
+          nome: "Extensão Elétrica Longa 15 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          descricao: `Extensão elétrica reforçada de 15 metros, ideal para longas distâncias com total segurança. Produzida com Cabo PP 2x1,5mm² SIL original (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo reforçado.
+
+Especificações Técnicas:
+- Comprimento: 15 metros
+- Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla cobertura em PVC altamente resistente)
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo
+- Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
+
+Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
+Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`, // Texto grande ou curto (mantenha entre crases ` `)
+          preco: 107.90,               // Preço: número puro com ponto, sem R$ e sem aspas (ex: 107.90)
+          alturaCm: 14,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
+          larguraCm: 20,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
+          comprimentoCm: 24,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
+          pesoKg: 1.10,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
           foto1: "10.jpg",             // Foto principal (mantenha entre aspas "")
           foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
           foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
@@ -539,7 +566,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "05",                    // Código do item (mantenha entre aspas "")
           nome: "Produto 05",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 11.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 11.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -555,7 +582,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "06",                    // Código do item (mantenha entre aspas "")
           nome: "Produto 06",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 12.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 12.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -579,7 +606,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "01",                    // Código do item 01 da Sublimação (mantenha entre aspas "")
           nome: "Caneca Branca de Porcelana Personalizada 325ml", // Nome exibido no card (entre aspas "")
-          descricao: "Caneca de porcelana branca alto brilho 325ml personalizada com sua foto, logo ou frase. Estampa em alta definição que não desbota e pode ir ao micro-ondas. Ideal para presente, lembranças e brindes corporativos.", // Texto completo (entre aspas "")
+          descricao: `Caneca de porcelana branca alto brilho 325ml personalizada com sua foto, logo ou frase. Estampa em alta definição que não desbota e pode ir ao micro-ondas. Ideal para presente, lembranças e brindes corporativos.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 34.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 34.90)
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -595,7 +622,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "02",                    // Código do item 02 da Sublimação (mantenha entre aspas "")
           nome: "Produto 02",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 02.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 02.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 25.00,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 25.00)
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -611,7 +638,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "03",                    // Código do item 03 da Sublimação (mantenha entre aspas "")
           nome: "Produto 03",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 03.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 03.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -627,7 +654,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "04",                    // Código do item 04 da Sublimação (mantenha entre aspas "")
           nome: "Produto 04",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 04.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 04.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -643,7 +670,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "05",                    // Código do item 05 da Sublimação (mantenha entre aspas "")
           nome: "Produto 05",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 05.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 05.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -659,7 +686,7 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         {
           id: "06",                    // Código do item 06 da Sublimação (mantenha entre aspas "")
           nome: "Produto 06",          // Nome exibido no card (mantenha entre aspas "")
-          descricao: "Descrição curta do produto 06.", // Texto curto (mantenha entre aspas "")
+          descricao: `Descrição curta do produto 06.`, // Texto grande ou curto (mantenha entre crases ` `)
           preco: 1.99,                 // Preço: número puro com ponto, sem R$ e sem aspas
           alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
           larguraCm: 14,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
@@ -761,8 +788,8 @@ Produto montado e testado antes do envio.", // Texto curto (mantenha entre aspas
         (secao.itens || []).forEach(function(item, indiceItem) {
           var precoNum = Number(item.preco) || 0;
           var itemIdStr = item.id || String(indiceItem + 1).padStart(2, "0");
-          var itemNomeStr = item.nome || "Produto";
-          var itemDescStr = item.descricao || "";
+          var itemNomeStr = (item.nome || "Produto").trim();
+          var itemDescStr = (item.descricao || "").trim();
           var listaFotos = obterFotosDoItem(item);
           var fotoCapa = listaFotos[0] || "";
           var pedeArte = item.exigeArte === true;
