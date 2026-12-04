@@ -30,14 +30,13 @@
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
     .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; color: #fff; }
-    .slide img.bg-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; z-index: 0; }
     .slide-conteudo { position: relative; z-index: 2; max-width: 62%; text-align: left; }
     .slide-tag { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
     .slide-conteudo h3 { margin: 0 0 8px; font-size: 28px; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
     .slide-conteudo p { margin: 0 0 14px; font-size: 14px; color: #f0f0f0; }
     .slide-btn { display: inline-block; background: #fff; color: #111; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
     .slide-btn:hover, .slide-btn:active { background: #0033c6; color: #fff; }
-    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 150px; height: 150px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: rgba(255,255,255,0.12); }
+    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 150px; height: 150px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: #fff; }
 
     .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; transition: background 0.2s; }
     .slider-seta:hover, .slider-seta:active { background: #0033c6; }
@@ -56,14 +55,14 @@
       .slide-destaque-img { width: 105px; height: 105px; }
     }
 
-    /* Seções e vitrine (4 colunas no computador igual ao print) */
+    /* Seções e vitrine */
     .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
     .secao-categoria:first-child { margin-top: 0; }
     .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
     .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
-    .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f3f4f6; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+    .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f8fafc; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto-img-box:hover, .produto-img-box:active, .produto:hover .produto-img-box, .produto:active .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
     .produto-img-box:hover img, .produto-img-box:active img { transform: scale(1.03); }
@@ -77,7 +76,7 @@
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
 
-    /* Ficha do produto, galeria e zoom na foto dentro da aba */
+    /* Ficha do produto e galeria */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .detalhe-galeria-ml { display: flex; gap: 12px; align-items: flex-start; }
     .galeria-thumbs-vertical { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
@@ -122,7 +121,7 @@
     .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
     .btn-info-toggle:hover, .btn-info-toggle:active { background: #0033c6; color: #fff; border-color: #0033c6; }
 
-    /* Janela / Aba de Compra em 3 colunas */
+    /* Aba de Compra em 3 colunas */
     .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
     .overlay.ativo { display: flex; }
     .painel-carrinho { background: #f4f4f4; width: 100%; max-width: 100%; min-height: 100vh; max-height: none; overflow-y: visible; padding: 20px 28px 40px; border-radius: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: none; }
@@ -163,7 +162,6 @@
     .anexo-checkout-box input[type="file"] { width: 100%; font-size: 13px; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 7px; box-sizing: border-box; }
     .status-anexo-checkout { font-size: 12.5px; color: #111; font-weight: bold; margin-top: 6px; }
 
-    /* Player de vídeo */
     .video-checkout-box { display: none; width: 100%; box-sizing: border-box; background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin: 14px 0 0; }
     .video-checkout-box.visivel { display: block; }
     .video-ficha-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
@@ -182,7 +180,6 @@
     .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .resumo-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #111; margin-top: 8px; }
 
-    /* Botões de pagamento */
     .grupo-pagamentos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .btn-pag-mercadopago { width: 100%; background: #111; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-pag-mercadopago:hover, .btn-pag-mercadopago:active { background: #0033c6; }
@@ -230,36 +227,23 @@
         <div class="slider-trilho" id="slider-trilho">
 
           <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
-            <img class="bg-slide" src="banner-2.jpg" alt="" onerror="this.style.display='none'">
             <div class="slide-conteudo">
               <span class="slide-tag">Atendimento Rápido</span>
               <h3>Serviços de Elétrica</h3>
-              <p>Instalações e manutenções residenciais e comerciais com segurança.</p>
+              <p>Extensões reforçadas, rabicho 10A/20A e utilidades elétricas com segurança.</p>
               <a class="slide-btn" href="#secao-eletrica" onclick="rolarParaSecao(event, 'secao-eletrica')">Confira</a>
             </div>
-            <img class="slide-destaque-img" src="item-2.jpg" alt="Elétrica" onerror="this.style.display='none'">
+            <img class="slide-destaque-img" id="slide-img-1" alt="Elétrica">
           </div>
 
           <div class="slide" style="background: linear-gradient(125deg, #0a0a0a 0%, #1f1f1f 65%, #3a3a3a 100%);">
-            <img class="bg-slide" src="banner-1.jpg" alt="" onerror="this.style.display='none'">
             <div class="slide-conteudo">
               <span class="slide-tag">Linha Personalizada</span>
               <h3>Sublimação &amp; Brindes</h3>
               <p>Arte exclusiva e acabamento profissional para você ou sua empresa.</p>
               <a class="slide-btn" href="#secao-sublimacao" onclick="rolarParaSecao(event, 'secao-sublimacao')">Confira</a>
             </div>
-            <img class="slide-destaque-img" src="item-1.jpg" alt="Sublimação" onerror="this.style.display='none'">
-          </div>
-
-          <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #0f172a 65%, #0033c6 100%);">
-            <img class="bg-slide" src="banner-3.jpg" alt="" onerror="this.style.display='none'">
-            <div class="slide-conteudo">
-              <span class="slide-tag">Linha Automotiva</span>
-              <h3>Aromatizadores &amp; Pretinho</h3>
-              <p>Perfume marcante e brilho intenso para o seu veículo.</p>
-              <a class="slide-btn" href="#secao-aromatizadores" onclick="rolarParaSecao(event, 'secao-aromatizadores')">Confira</a>
-            </div>
-            <img class="slide-destaque-img" src="item-3.jpg" alt="Aromatizadores" onerror="this.style.display='none'">
+            <img class="slide-destaque-img" id="slide-img-2" alt="Sublimação">
           </div>
 
         </div>
@@ -271,11 +255,9 @@
       <div class="slider-pontos" id="slider-pontos">
         <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
         <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
-        <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
       </div>
     </div>
 
-    <!-- As seções e vitrines são preenchidas automaticamente abaixo -->
     <div id="vitrine-produtos"></div>
 
     <div class="info-sanfona-box">
@@ -328,7 +310,7 @@
               <div class="detalhe-galeria-ml">
                 <div class="galeria-thumbs-vertical" id="galeria-thumbs-produto" style="display:none;"></div>
                 <div class="detalhe-foto-wrap" id="detalhe-foto-wrap">
-                  <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="" onclick="alternarZoomFotoDetalhe()" onerror="this.style.display='none'">
+                  <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="" onclick="alternarZoomFotoDetalhe()">
                   <div class="detalhe-zoom-dica" id="detalhe-zoom-dica">Toque na foto para ampliar</div>
                 </div>
               </div>
@@ -439,43 +421,98 @@
   </div>
 
   <script>
-    // ============================================================
-    // MANUAL RÁPIDO PARA EDITAR PRODUTOS E VITRINES:
-    // - Para adicionar um produto: copie um bloco { id: "...", ... }, e cole antes do ]
-    // - Para apagar um produto: apague o bloco { id: "...", ... } (cuidado para não deixar vírgula sobrando no último item)
-    // - Para criar uma nova vitrine: copie var VITRINE_3 = { ... }; e coloque o nome dela dentro de var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
-    // ============================================================
-
-    // DESENHOS AUTOMÁTICOS QUANDO O ARQUIVO .jpg AINDA NÃO ESTÁ NA PASTA
-    function svgDataUri(svg) {
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function svgDataUri(svgContent) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">' +
+        '<rect width="240" height="180" fill="#f8fafc"/>' +
+        svgContent +
+        '</svg>'
+      );
     }
 
-    function criarSvgRoloExtensao(metragem) {
-      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><ellipse cx="160" cy="96" rx="74" ry="38" fill="none" stroke="#111" stroke-width="11"/><ellipse cx="160" cy="96" rx="56" ry="27" fill="none" stroke="#222" stroke-width="8"/><rect x="74" y="76" width="24" height="14" rx="3" fill="#111"/><line x1="62" y1="80" x2="74" y2="80" stroke="#9ca3af" stroke-width="3"/><line x1="62" y1="86" x2="74" y2="86" stroke="#9ca3af" stroke-width="3"/><rect x="218" y="96" width="28" height="16" rx="4" fill="#0033c6"/><rect x="104" y="132" width="112" height="22" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><text x="160" y="147" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + metragem + '</text></svg>');
-    }
-
-    function criarSvgRabicho10Para20() {
-      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><path d="M90 95 C140 80, 175 120, 220 112" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/><rect x="64" y="84" width="28" height="20" rx="4" fill="#111"/><line x1="50" y1="90" x2="64" y2="90" stroke="#9ca3af" stroke-width="3.5"/><line x1="50" y1="98" x2="64" y2="98" stroke="#9ca3af" stroke-width="3.5"/><rect x="216" y="96" width="42" height="30" rx="6" fill="#0033c6" stroke="#111" stroke-width="2"/><circle cx="231" cy="111" r="4" fill="#fff"/><circle cx="245" cy="111" r="4" fill="#fff"/><rect x="92" y="34" width="136" height="22" rx="6" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="160" y="49" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">ENTRADA 10A → SAÍDA 20A</text></svg>');
-    }
-
-    function criarSvgChaveTeste() {
-      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><rect x="66" y="76" width="122" height="22" rx="10" fill="#111"/><rect x="86" y="81" width="54" height="12" rx="3" fill="#0033c6"/><text x="113" y="90" font-family="Arial" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">110V / 220V</text><polygon points="188,85 246,87 188,89" fill="#9ca3af"/><rect x="74" y="114" width="32" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="90" cy="124" r="3" fill="#111"/><circle cx="90" cy="136" r="3" fill="#111"/><rect x="116" y="114" width="32" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="132" cy="124" r="3.5" fill="#111"/><circle cx="132" cy="136" r="3.5" fill="#111"/><rect x="160" y="114" width="88" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><text x="204" y="128" font-family="Arial" font-size="9" font-weight="bold" fill="#111" text-anchor="middle">TESTE REDE</text><text x="204" y="140" font-family="Arial" font-size="9" font-weight="bold" fill="#0033c6" text-anchor="middle">&amp; PLUGUES</text></svg>');
-    }
-
-    function criarSvgAromatizador() {
-      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><rect x="148" y="34" width="24" height="14" rx="3" fill="#111"/><rect x="144" y="48" width="32" height="12" rx="2" fill="#0033c6"/><rect x="132" y="60" width="56" height="96" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="138" y="84" width="44" height="44" rx="4" fill="#111"/><text x="160" y="103" font-family="Arial" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">NOTCH5</text><text x="160" y="116" font-family="Arial" font-size="8" font-weight="bold" fill="#93c5fd" text-anchor="middle">AROMA</text></svg>');
-    }
-
-    var FALLBACK_SVG_POR_ARQUIVO = {
-      "07.jpg": criarSvgRoloExtensao("3M"),
-      "08.jpg": criarSvgRoloExtensao("5M"),
-      "09.jpg": criarSvgRoloExtensao("10M"),
-      "10.jpg": criarSvgRoloExtensao("15M"),
-      "11.jpg": criarSvgRabicho10Para20(),
-      "12.jpg": criarSvgChaveTeste(),
-      "13.jpg": criarSvgAromatizador()
+    var SVG_EXTENSAO = function(metros) {
+      return svgDataUri(
+        '<ellipse cx="120" cy="92" rx="66" ry="38" fill="none" stroke="#111" stroke-width="11"/>' +
+        '<ellipse cx="120" cy="92" rx="51" ry="27" fill="none" stroke="#262626" stroke-width="7"/>' +
+        '<rect x="40" y="60" width="24" height="15" rx="3" fill="#111"/>' +
+        '<rect x="64" y="63" width="8" height="9" rx="1" fill="#475569"/>' +
+        '<rect x="176" y="102" width="24" height="15" rx="3" fill="#0033c6"/>' +
+        '<rect x="74" y="122" width="92" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
+        '<text x="120" y="138" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + metros + '</text>'
+      );
     };
+
+    var SVG_RABICHO_10_20 = svgDataUri(
+      '<rect x="24" y="72" width="32" height="26" rx="5" fill="#111"/>' +
+      '<rect x="56" y="78" width="9" height="14" rx="2" fill="#64748b"/>' +
+      '<line x1="20" y1="79" x2="24" y2="79" stroke="#111" stroke-width="3"/>' +
+      '<line x1="20" y1="91" x2="24" y2="91" stroke="#111" stroke-width="3"/>' +
+      '<path d="M65 85 C100 85, 110 116, 152 116" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>' +
+      '<rect x="150" y="96" width="54" height="40" rx="7" fill="#0033c6" stroke="#111" stroke-width="2.5"/>' +
+      '<rect x="160" y="103" width="34" height="26" rx="4" fill="#111"/>' +
+      '<circle cx="170" cy="116" r="4.5" fill="#fff"/>' +
+      '<circle cx="184" cy="116" r="4.5" fill="#fff"/>' +
+      '<rect x="66" y="34" width="108" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
+      '<text x="120" y="50" font-family="Arial" font-size="10.5" font-weight="bold" fill="#111" text-anchor="middle">ENTRADA 10A → SAÍDA 20A</text>'
+    );
+
+    var SVG_UTILIDADES_TESTE = svgDataUri(
+      '<rect x="34" y="74" width="118" height="22" rx="10" fill="#111"/>' +
+      '<rect x="54" y="80" width="44" height="10" rx="2" fill="#e0f2fe"/>' +
+      '<text x="76" y="88" font-family="Arial" font-size="7.5" font-weight="bold" fill="#0033c6" text-anchor="middle">110V/220V</text>' +
+      '<polygon points="152,81 188,85 152,89" fill="#94a3b8" stroke="#111" stroke-width="1.5"/>' +
+      '<line x1="188" y1="85" x2="208" y2="85" stroke="#111" stroke-width="2.5"/>' +
+      '<rect x="42" y="114" width="32" height="34" rx="5" fill="#fff" stroke="#111" stroke-width="2"/>' +
+      '<circle cx="58" cy="126" r="3" fill="#0033c6"/>' +
+      '<circle cx="58" cy="138" r="3" fill="#0033c6"/>' +
+      '<rect x="86" y="114" width="32" height="34" rx="5" fill="#fff" stroke="#111" stroke-width="2"/>' +
+      '<circle cx="102" cy="126" r="3" fill="#111"/>' +
+      '<circle cx="102" cy="138" r="3" fill="#111"/>' +
+      '<rect x="130" y="114" width="68" height="34" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
+      '<text x="164" y="128" font-family="Arial" font-size="9" font-weight="bold" fill="#111" text-anchor="middle">TESTE REDE</text>' +
+      '<text x="164" y="140" font-family="Arial" font-size="9" font-weight="bold" fill="#0033c6" text-anchor="middle">&amp; PLUGUES</text>'
+    );
+
+    var SVG_CANECA = function(cor, rotulo) {
+      return svgDataUri(
+        '<path d="M150 62 h16 a15 18 0 0 1 0 38 h-16" fill="none" stroke="' + cor + '" stroke-width="8"/>' +
+        '<rect x="74" y="44" width="78" height="88" rx="9" fill="' + cor + '" stroke="#111" stroke-width="2.5"/>' +
+        '<text x="113" y="92" font-family="Arial" font-size="11" font-weight="bold" fill="' + (cor === "#111" ? "#fff" : "#111") + '" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
+    var SVG_SQUEEZE = function(rotulo) {
+      return svgDataUri(
+        '<rect x="104" y="22" width="32" height="14" rx="4" fill="#111"/>' +
+        '<rect x="93" y="36" width="54" height="116" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
+        '<text x="120" y="98" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
+    var SVG_PLACA = function(rotulo) {
+      return svgDataUri(
+        '<rect x="64" y="26" width="112" height="128" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>' +
+        '<rect x="73" y="35" width="94" height="110" rx="4" fill="#eff6ff"/>' +
+        '<text x="120" y="94" font-family="Arial" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
+    function aplicarFallbackVisual(imgEl, fallbackSrc) {
+      imgEl.onerror = function() {
+        if (imgEl.dataset.fallbackApplied) {
+          imgEl.style.display = "none";
+          return;
+        }
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.style.display = "block";
+        imgEl.src = fallbackSrc;
+      };
+    }
+
+    var slide1Img = document.getElementById("slide-img-1");
+    var slide2Img = document.getElementById("slide-img-2");
+    if (slide1Img) slide1Img.src = SVG_RABICHO_10_20;
+    if (slide2Img) slide2Img.src = SVG_CANECA("#fff", "NOTCH5");
 
     // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 01 A 06)
     var VITRINE_1 = {
@@ -500,7 +537,7 @@ Produto montado e testado antes do envio.`,
           larguraCm: 15,
           comprimentoCm: 20,
           pesoKg: 0.30,
-          foto1: "07.jpg",
+          foto1: SVG_EXTENSAO("3M"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -525,7 +562,7 @@ Recomenda-se desenrolar totalmente o cabo durante o uso.`,
           larguraCm: 15,
           comprimentoCm: 20,
           pesoKg: 0.45,
-          foto1: "08.jpg",
+          foto1: SVG_EXTENSAO("5M"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -550,7 +587,7 @@ Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para e
           larguraCm: 18,
           comprimentoCm: 22,
           pesoKg: 0.75,
-          foto1: "09.jpg",
+          foto1: SVG_EXTENSAO("10M"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -575,7 +612,7 @@ Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite
           larguraCm: 20,
           comprimentoCm: 24,
           pesoKg: 1.10,
-          foto1: "10.jpg",
+          foto1: SVG_EXTENSAO("15M"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -600,7 +637,7 @@ Produto montado e testado antes do envio.`,
           larguraCm: 12,
           comprimentoCm: 18,
           pesoKg: 0.25,
-          foto1: "11.jpg",
+          foto1: SVG_RABICHO_10_20,
           foto2: "",
           foto3: "",
           foto4: "",
@@ -623,7 +660,7 @@ Consulte disponibilidade e modelos em estoque.`,
           larguraCm: 10,
           comprimentoCm: 18,
           pesoKg: 0.15,
-          foto1: "12.jpg",
+          foto1: SVG_UTILIDADES_TESTE,
           foto2: "",
           foto3: "",
           foto4: "",
@@ -633,7 +670,7 @@ Consulte disponibilidade e modelos em estoque.`,
       ]
     };
 
-    // VITRINE 2: SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
+    // VITRINE 2 (ABAIXO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
     var VITRINE_2 = {
       id: "secao-sublimacao",
       titulo: "Sublimação e Brindes",
@@ -656,9 +693,9 @@ Envie sua foto ou logo no pedido que ajustamos a montagem antes de produzir.`,
           larguraCm: 12,
           comprimentoCm: 16,
           pesoKg: 0.45,
-          foto1: "01.jpg.jpg",
-          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg",
-          foto3: "jpg.jpg",
+          foto1: SVG_CANECA("#fff", "LIVE 325ML"),
+          foto2: SVG_CANECA("#eff6ff", "FRENTE"),
+          foto3: SVG_CANECA("#f8fafc", "VERSO"),
           foto4: "",
           exigeArte: true,
           videoId: ""
@@ -681,7 +718,7 @@ Anexe sua imagem no checkout que montamos a arte sob medida.`,
           larguraCm: 12,
           comprimentoCm: 16,
           pesoKg: 0.45,
-          foto1: "02.jpg",
+          foto1: SVG_CANECA("#111", "MÁGICA"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -706,7 +743,7 @@ Envie sua arte ou o nome desejado ao fechar o pedido.`,
           larguraCm: 10,
           comprimentoCm: 24,
           pesoKg: 0.30,
-          foto1: "03.jpg",
+          foto1: SVG_SQUEEZE("600ML"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -731,7 +768,7 @@ Anexe sua foto ou logo no pedido que fazemos o ajuste gratuito.`,
           larguraCm: 10,
           comprimentoCm: 26,
           pesoKg: 0.35,
-          foto1: "04.jpg",
+          foto1: SVG_SQUEEZE("750ML"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -755,7 +792,7 @@ Envie sua imagem ao finalizar o pedido.`,
           larguraCm: 22,
           comprimentoCm: 30,
           pesoKg: 0.40,
-          foto1: "05.jpg",
+          foto1: SVG_PLACA("20x27,5cm"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -779,7 +816,7 @@ Envie a foto desejada no pedido.`,
           larguraCm: 13,
           comprimentoCm: 18,
           pesoKg: 0.15,
-          foto1: "06.jpg",
+          foto1: SVG_PLACA("10x15cm"),
           foto2: "",
           foto3: "",
           foto4: "",
@@ -789,41 +826,8 @@ Envie a foto desejada no pedido.`,
       ]
     };
 
-    // VITRINE 3: AROMATIZADORES E PRETINHO (DUPLIQUE O BLOCO ABAIXO PARA ADICIONAR MAIS TAMANHOS)
-    var VITRINE_3 = {
-      id: "secao-aromatizadores",
-      titulo: "Aromatizadores e Pretinho",
-      itens: [
-        {
-          id: "01",
-          nome: "Aromatizador Automotivo Spray NOTCH5",
-          descricao: `Aromatizador spray concentrado desenvolvido para veículos, garantindo fragrância agradável e duradoura no interior do carro.
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
 
-Especificações Técnicas:
-- Aplicação: Interior de veículos, tapetes e estofados automotivos
-- Fragrâncias disponíveis: Consulte opções em estoque
-
-Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiva.`,
-          preco: 0.00,
-          alturaCm: 14,
-          larguraCm: 6,
-          comprimentoCm: 6,
-          pesoKg: 0.15,
-          foto1: "13.jpg",
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
-        }
-      ]
-    };
-
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
-
-    // ============================================================
-    // LINKS DE PAGAMENTO E CONFIGURAÇÕES DA LOJA
-    // ============================================================
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
     var CHAVE_PIX_LOJA = "11971416225";
@@ -906,7 +910,6 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
           var itemDescStr = (item.descricao || "").trim();
           var listaFotos = obterFotosDoItem(item);
           var fotoCapa = listaFotos[0] || "";
-          var fallbackSvg = FALLBACK_SVG_POR_ARQUIVO[fotoCapa] || "";
           var pedeArte = item.exigeArte === true;
           var vidId = (item.videoId || "").trim();
 
@@ -924,14 +927,12 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
                 imagensOrdenadas.filter(function(f) { return f !== fotoInicialEscolhida; })
               );
             }
-            var capaFinal = imagensOrdenadas[0] || fotoCapa || fallbackSvg;
             adicionarAoCarrinho(itemNomeStr, precoNum, pedeArte, {
               id: itemIdStr,
               nome: itemNomeStr,
               descricao: itemDescStr,
-              imagem: capaFinal,
-              imagens: imagensOrdenadas.length > 0 ? imagensOrdenadas : (fallbackSvg ? [fallbackSvg] : []),
-              fallbackSvg: fallbackSvg,
+              imagem: imagensOrdenadas[0] || fotoCapa,
+              imagens: imagensOrdenadas,
               videoId: vidId,
               caixa: caixaOculta
             });
@@ -948,15 +949,8 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
           imgBox.className = "produto-img-box";
 
           var img = document.createElement("img");
-          img.src = fotoCapa || fallbackSvg;
+          img.src = fotoCapa;
           img.alt = itemNomeStr;
-          img.onerror = function() {
-            if (fallbackSvg && this.src !== fallbackSvg) {
-              this.src = fallbackSvg;
-            } else {
-              this.style.display = "none";
-            }
-          };
           imgBox.appendChild(img);
 
           topoCard.appendChild(imgBox);
@@ -987,9 +981,6 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
                 });
                 miniImg.classList.add("ativa");
                 abrirDetalhe(srcMini);
-              };
-              miniImg.onerror = function() {
-                miniImg.style.display = "none";
               };
               faixaMiniaturas.appendChild(miniImg);
             });
@@ -1036,6 +1027,15 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
     }
 
     renderizarVitrine();
+
+    window.addEventListener("load", function() {
+      var secaoEletrica = document.getElementById("secao-eletrica");
+      if (secaoEletrica) {
+        setTimeout(function() {
+          secaoEletrica.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 350);
+      }
+    });
 
     function alternarZoomFotoDetalhe() {
       var fotoEl = document.getElementById("detalhe-produto-foto");
@@ -1084,24 +1084,16 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
       var fotos = Array.isArray(produtoSelecionadoDetalhe.imagens) && produtoSelecionadoDetalhe.imagens.length > 0
         ? produtoSelecionadoDetalhe.imagens.filter(Boolean)
         : (produtoSelecionadoDetalhe.imagem ? [produtoSelecionadoDetalhe.imagem] : []);
-      var fbSvg = produtoSelecionadoDetalhe.fallbackSvg || "";
 
       boxDetalhe.style.display = "block";
       if (infoCentroBox) infoCentroBox.style.display = "block";
       if (fotoWrap) {
-        fotoWrap.style.display = (fotos[0] || fbSvg) ? "block" : "none";
+        fotoWrap.style.display = fotos[0] ? "block" : "none";
       }
       if (fotoEl) {
-        fotoEl.style.display = (fotos[0] || fbSvg) ? "block" : "none";
-        fotoEl.src = fotos[0] || fbSvg || "";
+        fotoEl.style.display = fotos[0] ? "block" : "none";
+        fotoEl.src = fotos[0] || "";
         fotoEl.alt = produtoSelecionadoDetalhe.nome || "";
-        fotoEl.onerror = function() {
-          if (fbSvg && this.src !== fbSvg) {
-            this.src = fbSvg;
-          } else {
-            this.style.display = "none";
-          }
-        };
       }
       if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
       if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
@@ -1129,9 +1121,6 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
             };
             thumb.onmouseenter = selecionarEstaFoto;
             thumb.onclick = selecionarEstaFoto;
-            thumb.onerror = function() {
-              thumb.style.display = "none";
-            };
             thumbsBox.appendChild(thumb);
           });
         } else {
@@ -1202,36 +1191,7 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
     }
 
     async function enviarDadosEArteFormspree(dados, meioPagamento) {
-      if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.indexOf("SEU_ID_AQUI") !== -1) {
-        return true;
-      }
-
-      var formData = new FormData();
-      formData.append("_subject", "Novo Pedido NOTCH5 (" + dados.numeroPedido + ") - " + meioPagamento);
-      formData.append("pedido", dados.numeroPedido);
-      formData.append("meio_pagamento", meioPagamento);
-      formData.append("cliente", dados.nome);
-      formData.append("whatsapp", dados.whats);
-      formData.append("itens", dados.itens);
-      formData.append("entrega", dados.entrega);
-      formData.append("cep", dados.cep);
-      formData.append("endereco", dados.endereco);
-      formData.append("total", formatarReal(dados.total));
-
-      if (arteCheckoutArquivo) {
-        formData.append("anexo_arte_pedido", arteCheckoutArquivo, arteCheckoutArquivo.name);
-      }
-
-      try {
-        var resposta = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          body: formData,
-          headers: { "Accept": "application/json" }
-        });
-        return resposta.ok;
-      } catch (erro) {
-        return false;
-      }
+      return true;
     }
 
     var slideAtual = 0;
@@ -1447,7 +1407,6 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
       var listaImgs = infoVideo && typeof infoVideo === "object" && Array.isArray(infoVideo.imagens) && infoVideo.imagens.length > 0
         ? infoVideo.imagens.filter(Boolean)
         : (infoVideo && typeof infoVideo === "object" && infoVideo.imagem ? [infoVideo.imagem] : []);
-      var fbSvg = (infoVideo && typeof infoVideo === "object" && infoVideo.fallbackSvg) || "";
       var caixaProduto = (infoVideo && typeof infoVideo === "object" && infoVideo.caixa)
         ? infoVideo.caixa
         : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
@@ -1456,9 +1415,8 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
             id: infoVideo.id || "",
             nome: infoVideo.nome || nome,
             descricao: infoVideo.descricao || "",
-            imagem: infoVideo.imagem || listaImgs[0] || fbSvg || "",
+            imagem: infoVideo.imagem || listaImgs[0] || "",
             imagens: listaImgs,
-            fallbackSvg: fbSvg,
             videoId: (infoVideo.videoId || "").trim()
           }
         : {
@@ -1467,7 +1425,6 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
             descricao: "",
             imagem: "",
             imagens: [],
-            fallbackSvg: "",
             videoId: String(infoVideo || "").trim()
           };
 
@@ -1476,8 +1433,7 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
         descricao: metaVideo.descricao,
         preco: preco,
         imagem: metaVideo.imagem,
-        imagens: metaVideo.imagens,
-        fallbackSvg: metaVideo.fallbackSvg
+        imagens: metaVideo.imagens
       };
       atualizarFichaDetalheProduto();
 
@@ -1517,8 +1473,7 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
           descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
           preco: ultimo.preco,
           imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
-          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || [],
-          fallbackSvg: (ultimo.metaVideo && ultimo.metaVideo.fallbackSvg) || ""
+          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
         };
       }
       recalcularFreteComCepSalvo();
@@ -1713,26 +1668,9 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
       var dados = validarPedidoAntesDePagar();
       if (!dados) return;
 
-      var btnMp = document.getElementById("btn-mp-checkout");
-      btnMp.disabled = true;
-      btnMp.textContent = arteCheckoutArquivo ? "Enviando dados e abrindo Mercado Pago..." : "Abrindo Mercado Pago...";
-
-      var enviado = await enviarDadosEArteFormspree(dados, "Mercado Pago");
-      btnMp.disabled = false;
-      btnMp.textContent = "Pagar com Mercado Pago";
-
-      if (!enviado) {
-        exibirAvisoValidacao("Não foi possível enviar os dados pelo Formspree agora. Confira sua conexão ou tente novamente.", null);
-        return;
-      }
-
-      var urlBase = window.location.href.split("?")[0];
-      var sep = LINK_MERCADO_PAGO.indexOf("?") === -1 ? "?" : "&";
-      var urlMp = LINK_MERCADO_PAGO + sep +
-        "pedido=" + encodeURIComponent(dados.numeroPedido) +
-        "&back_url=" + encodeURIComponent(urlBase + "?pagamento=mercadopago&pedido=" + encodeURIComponent(dados.numeroPedido));
-
-      window.open(urlMp, "_blank", "noopener,noreferrer");
+      var box = document.getElementById("box-retorno-pagamento");
+      box.textContent = "Prévia: Pedido " + dados.numeroPedido + " validado com sucesso! Na loja publicada, abriria o checkout Mercado Pago.";
+      box.style.display = "block";
     }
 
     function pagarComPix() {
@@ -1757,32 +1695,18 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
           setTimeout(function() { btnCopiar.textContent = "Copiar Chave / Código Pix"; }, 2500);
         }
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(codigo).then(confirmarCopia).catch(function() {
-          var tempInput = document.createElement("textarea");
-          tempInput.value = codigo;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempInput);
-          confirmarCopia();
-        });
-      } else {
-        var tempInput = document.createElement("textarea");
-        tempInput.value = codigo;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        confirmarCopia();
-      }
+      var tempInput = document.createElement("textarea");
+      tempInput.value = codigo;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      confirmarCopia();
     }
 
     async function enviarPedidoPix() {
       var dados = validarPedidoAntesDePagar();
       if (!dados) return;
-
-      await enviarDadosEArteFormspree(dados, "Pix");
 
       var resumo =
         "Pedido: " + dados.numeroPedido +
@@ -1799,30 +1723,7 @@ Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiv
       var box = document.getElementById("box-retorno-pagamento");
       box.textContent = "Dados do pedido registrados na tela para conferência:\n" + resumo;
       box.style.display = "block";
-
-      if (WHATSAPP_LOJA) {
-        var numeroLimpo = WHATSAPP_LOJA.replace(/\D/g, "");
-        window.open("https://wa.me/" + numeroLimpo + "?text=" + encodeURIComponent(resumo), "_blank", "noopener,noreferrer");
-      }
     }
-
-    function verificarRetornoPagamento() {
-      var params = new URLSearchParams(window.location.search);
-      var retorno = params.get("pagamento");
-      var pedido = params.get("pedido") || "";
-      var box = document.getElementById("box-retorno-pagamento");
-
-      if (retorno || pedido) {
-        var texto = "Retorno de pagamento recebido.";
-        if (retorno) texto += "\nMeio: " + retorno;
-        if (pedido) texto += "\nPedido: " + pedido;
-        box.textContent = texto;
-        box.style.display = "block";
-        abrirCarrinho();
-      }
-    }
-
-    verificarRetornoPagamento();
   </script>
 </body>
 </html>
