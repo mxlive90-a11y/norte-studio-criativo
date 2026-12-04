@@ -497,6 +497,17 @@
       );
     };
 
+    var SVG_AROMATIZANTE = function(rotulo) {
+      return svgDataUri(
+        '<rect x="108" y="20" width="24" height="12" rx="3" fill="#111"/>' +
+        '<path d="M104 32 h32 l4 12 h-40 z" fill="#0033c6"/>' +
+        '<rect x="95" y="44" width="50" height="108" rx="12" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
+        '<rect x="101" y="72" width="38" height="48" rx="4" fill="#eff6ff" stroke="#0033c6" stroke-width="1.5"/>' +
+        '<text x="120" y="94" font-family="Arial" font-size="9.5" font-weight="bold" fill="#111" text-anchor="middle">AROMA</text>' +
+        '<text x="120" y="108" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
     function aplicarFallbackVisual(imgEl, fallbackSrc) {
       imgEl.onerror = function() {
         if (imgEl.dataset.fallbackApplied) {
@@ -670,7 +681,7 @@ Consulte disponibilidade e modelos em estoque.`,
       ]
     };
 
-    // VITRINE 2 (ABAIXO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
+    // VITRINE 2 (MEIO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
     var VITRINE_2 = {
       id: "secao-sublimacao",
       titulo: "Sublimação e Brindes",
@@ -826,7 +837,108 @@ Envie a foto desejada no pedido.`,
       ]
     };
 
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
+    // VITRINE 3 (ABAIXO): AROMATIZANTES
+    var VITRINE_3 = {
+      id: "secao-aromatizantes",
+      titulo: "Aromatizantes",
+      itens: [
+        {
+          id: "01",
+          nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
+          descricao: `Aromatizante automotivo spray de alta fixação com fragrância clássica de Carro Novo. Desenvolvido para perfumar o interior do veículo de forma agradável e duradoura sem manchar tecidos ou painéis.
+
+Especificações Técnicas:
+- Volume: 100ml (frasco spray borrifador prático)
+- Fragrância: Carro Novo (notas limpas e sofisticadas)
+- Fixação: Alta concentração com fixador para maior duração no ambiente interno
+
+Indicação de uso: Carros, caminhões, vans, motorhomes e também ambientes compactos como guarda-roupas e escritórios.
+Modo de usar: Borrifar 2 a 3 jatos nos tapetes ou bancos de tecido.`,
+          preco: 19.90,
+          alturaCm: 15,
+          larguraCm: 5,
+          comprimentoCm: 5,
+          pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("CARRO NOVO"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "02",
+          nome: "Aromatizante Automotivo Spray Lavanda Suave 100ml",
+          descricao: `Aromatizante spray perfumado com essência de Lavanda Suave e fixador de longa duração. Proporciona sensação imediata de limpeza, frescor e bem-estar dentro do veículo ou em casa.
+
+Especificações Técnicas:
+- Volume: 100ml (frasco spray borrifador)
+- Fragrância: Lavanda Suave
+- Fixação: Fórmula balanceada de rápida dispersão e aroma prolongado
+
+Indicação de uso: Interior de automóveis, estofados, tapetes automotivos, quartos e escritórios.`,
+          preco: 19.90,
+          alturaCm: 15,
+          larguraCm: 5,
+          comprimentoCm: 5,
+          pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("LAVANDA"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "03",
+          nome: "Aromatizante Automotivo Spray Tutti-Frutti 100ml",
+          descricao: `Aromatizante automotivo spray com aroma doce e marcante de Tutti-Frutti. Ideal para quem gosta de perfume vibrante e duradouro no carro no dia a dia.
+
+Especificações Técnicas:
+- Volume: 100ml (frasco spray borrifador)
+- Fragrância: Tutti-Frutti
+- Fixação: Alta fixação com válvula spray de névoa fina
+
+Indicação de uso: Automóveis de passeio, carros de aplicativo, frotas e ambientes internos.`,
+          preco: 19.90,
+          alturaCm: 15,
+          larguraCm: 5,
+          comprimentoCm: 5,
+          pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "04",
+          nome: "Aromatizante Automotivo Spray Kaiak / Masculino 100ml",
+          descricao: `Aromatizante spray automotivo inspirado em perfumaria masculina refrescante (notas amadeiradas e aquáticas). Sofisticação e frescor prolongado para o seu veículo.
+
+Especificações Técnicas:
+- Volume: 100ml (frasco spray borrifador)
+- Fragrância: Masculino Refrescante
+- Fixação: Alta fixação para uso automotivo e residencial
+
+Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
+          preco: 19.90,
+          alturaCm: 15,
+          larguraCm: 5,
+          comprimentoCm: 5,
+          pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("MASCULINO"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        }
+      ]
+    };
+
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
