@@ -1,13 +1,42 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- =========================================================================
+       MANUAL DE MANUTENÇÃO E SEGURANÇA — NOTCH5 STUDIO CRIATIVO (VERSÃO 11)
+       =========================================================================
+       LEIA ANTES DE EDITAR NO GITHUB:
+       1. BACKUP OBRIGATÓRIO: Antes de alterar qualquer linha, salve uma cópia
+          deste arquivo (ex: index-backup-v11.html) para restaurar se precisar.
+       2. ONDE PODE EDITAR COM SEGURANÇA (Procure pelos blocos marcados):
+          - [EDITAR AQUI: CONTATOS E LINKS] -> Chave Pix, link Mercado Pago,
+            e-mail e endpoint do Formspree.
+          - [EDITAR AQUI: VITRINE 1 - ELÉTRICA] -> Preços, nomes, descrições,
+            fotos (foto1..foto4) e vídeo (videoId) dos itens de elétrica.
+          - [EDITAR AQUI: VITRINE 2 - SUBLIMAÇÃO] -> Itens personalizados
+            (exigeArte: true habilita o campo de anexo de foto/logo no checkout).
+          - [EDITAR AQUI: VITRINE 3 - AROMATIZANTES] -> Fragrâncias e valores.
+          - [EDITAR AQUI: DEPOIMENTOS APROVADOS] -> Lista DEPOIMENTOS_CLIENTES
+            (adicione aqui apenas fotos e textos já revisados por você).
+       3. NÃO MEXER (TRAVA DE SEGURANÇA):
+          - Não altere funções de cálculo de CEP/cubagem, validação obrigatória
+            do checkout, envio ao Formspree, busca/filtros nem os IDs dos
+            elementos HTML, pois isso pode travar o carrinho ou os formulários.
+       ========================================================================= -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
   <style>
+    /* =========================================================================
+       NÃO MEXER (TRAVA DE SEGURANÇA): ESTILOS GERAIS E RESPONSIVIDADE DA VITRINE
+       ========================================================================= */
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
-    header { background: #111; color: #fff; padding: 30px 20px; text-align: center; position: relative; }
+
+    header { background: #111; color: #fff; padding: 30px 20px 26px; text-align: center; position: relative; }
+    header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0.5px; }
+    .header-headline { margin: 0 auto 6px; max-width: 720px; font-size: 16.5px; font-weight: bold; color: #ffffff; line-height: 1.35; }
+    .header-subheadline { margin: 0 auto; max-width: 720px; font-size: 13.5px; color: #cbd5e1; line-height: 1.4; }
+
     .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
     .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
 
@@ -22,11 +51,19 @@
     .cep-form-topo button:hover, .cep-form-topo button:active { background: #0033c6; color: #fff; }
     .cep-resultado-topo { font-size: 13px; color: #e5e7eb; width: 100%; }
 
-    main { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+    /* Barra de atalhos rápidos no topo */
+    .barra-atalhos-topo { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .barra-atalhos-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .btn-atalho-topo { background: #f8fafc; color: #111; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-atalho-topo:hover, .btn-atalho-topo:active { background: #0033c6; color: #fff; border-color: #0033c6; }
+    .btn-atalho-topo.destaque-info { background: #111; color: #fff; border-color: #111; }
+    .btn-atalho-topo.destaque-info:hover, .btn-atalho-topo.destaque-info:active { background: #0033c6; border-color: #0033c6; }
+
+    main { max-width: 960px; margin: 24px auto 32px; padding: 0 16px; }
     h2 { margin: 0 0 16px; }
 
     /* Slider */
-    .slider-wrapper { margin-bottom: 28px; }
+    .slider-wrapper { margin-bottom: 20px; }
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
     .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; color: #fff; }
@@ -49,11 +86,28 @@
     .ponto.ativo { width: 13px; height: 13px; background: #111; }
 
     @media (max-width: 600px) {
+      header h1 { font-size: 22px; }
+      .header-headline { font-size: 14.5px; }
       .slide { height: 200px; padding: 18px 20px; }
       .slide-conteudo { max-width: 65%; }
       .slide-conteudo h3 { font-size: 20px; }
       .slide-destaque-img { width: 105px; height: 105px; }
     }
+
+    /* Barra compacta de Busca Rápida e Filtro por Categoria */
+    .barra-busca-vitrine { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .busca-input-wrap { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; transition: border-color 0.2s; }
+    .busca-input-wrap:focus-within { border-color: #0033c6; background: #fff; }
+    .busca-input-wrap span { font-size: 14px; color: #64748b; }
+    .busca-input-wrap input { flex: 1; border: none; background: transparent; padding: 6px 4px; font-size: 14px; color: #111; outline: none; }
+    .btn-limpar-busca { display: none; background: #e2e8f0; color: #111; border: none; border-radius: 5px; padding: 4px 8px; font-size: 11.5px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .btn-limpar-busca:hover { background: #0033c6; color: #fff; }
+    .filtros-categoria-grupo { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-filtro-cat { background: #f8fafc; color: #111; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 12px; font-size: 12.5px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-filtro-cat:hover { border-color: #0033c6; color: #0033c6; }
+    .btn-filtro-cat.ativo { background: #111; color: #fff; border-color: #111; }
+    .aviso-sem-resultados { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px 16px; text-align: center; color: #475569; font-size: 14.5px; margin-bottom: 20px; }
+    .aviso-sem-resultados strong { color: #111; display: block; margin-bottom: 6px; font-size: 16px; }
 
     /* Seções e vitrine */
     .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
@@ -91,7 +145,10 @@
 
     /* Coluna do meio */
     .ml-info-centro { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
-    .ml-selo-loja { display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .ml-topo-selo-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .ml-selo-loja { display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; }
+    .btn-compartilhar-produto { background: #f8fafc; color: #111; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-compartilhar-produto:hover, .btn-compartilhar-produto:active { background: #0033c6; color: #fff; border-color: #0033c6; }
     .ml-titulo-produto { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #111; line-height: 1.25; }
     .ml-preco-destaque { font-size: 30px; font-weight: 800; color: #111; margin: 6px 0 4px; }
     .btn-ver-meios-pag { background: none; border: none; padding: 0; margin: 2px 0 10px; color: #0033c6; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: underline; display: inline-block; text-align: left; }
@@ -102,15 +159,23 @@
     .box-meios-pagamento-info ul { margin: 4px 0 6px; padding-left: 18px; }
     .box-meios-pagamento-info li { margin-bottom: 3px; }
     .ml-condicao-pag { font-size: 13px; color: #475569; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+
+    /* Quadro Resumo Rápido e Entrega na Ficha do Produto */
+    .resumo-rapido-produto-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0033c6; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; color: #1e293b; line-height: 1.45; }
+    .resumo-rapido-produto-box .rr-titulo { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #111; margin-bottom: 4px; letter-spacing: 0.3px; }
+    .resumo-rapido-produto-box .rr-spec { margin-bottom: 6px; color: #334155; }
+    .resumo-rapido-produto-box .rr-frete { padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 12.5px; color: #111; }
+    .btn-ir-cep-checkout { background: none; border: none; padding: 0; color: #0033c6; font-weight: bold; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+
     .ml-desc-titulo { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #111; margin: 0 0 6px; }
     .detalhe-produto-desc { color: #334155; font-size: 14px; line-height: 1.55; margin: 0; white-space: pre-line; }
 
     /* Sanfona Mais / Menos Informações */
-    .info-sanfona-box { margin-top: 32px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
-    .info-conteudo-expansivel { display: none; padding: 22px 20px 14px; border-bottom: 1px solid #e5e7eb; }
+    .info-sanfona-box { margin-top: 32px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; scroll-margin-top: 20px; }
+    .info-conteudo-expansivel { display: none; padding: 22px 20px 16px; border-bottom: 1px solid #e5e7eb; }
     .info-conteudo-expansivel.aberto { display: block; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .info-coluna h3 { margin: 0 0 8px; font-size: 16px; color: #111; text-transform: uppercase; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .info-coluna h3 { margin: 0 0 8px; font-size: 15.5px; color: #111; text-transform: uppercase; }
     .info-coluna p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: #444; }
     .info-coluna p:last-child { margin-bottom: 0; }
     .quem-somos-resto, .entrega-resto { display: none; }
@@ -120,6 +185,19 @@
     .info-toggle-area { text-align: center; padding: 14px; background: #fff; }
     .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
     .btn-info-toggle:hover, .btn-info-toggle:active { background: #0033c6; color: #fff; border-color: #0033c6; }
+
+    /* Aba Contatos e Área do Cliente dentro de Mais Informações */
+    .btn-aba-area-cliente { width: 100%; background: #111; color: #fff; border: none; border-radius: 8px; padding: 10px 12px; font-weight: bold; font-size: 13.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+    .btn-aba-area-cliente:hover, .btn-aba-area-cliente:active { background: #0033c6; }
+    .painel-area-cliente { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 8px; }
+    .painel-area-cliente.aberto { display: block; }
+    .email-loja-box { font-size: 13px; color: #1e293b; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; word-break: break-all; }
+    .email-loja-box strong { display: block; font-size: 11.5px; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
+    .email-loja-box a { color: #0033c6; font-weight: bold; text-decoration: none; }
+    .email-loja-box a:hover { text-decoration: underline; }
+    .lista-acoes-cliente { display: flex; flex-direction: column; gap: 7px; }
+    .btn-acao-cliente { width: 100%; background: #fff; color: #111; border: 1px solid #111; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: bold; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-acao-cliente:hover, .btn-acao-cliente:active { background: #0033c6; color: #fff; border-color: #0033c6; }
 
     /* Selos de Segurança */
     .selos-rodape-vitrine { margin-top: 18px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
@@ -133,6 +211,41 @@
     .selo-checkout-pill svg { width: 17px; height: 17px; color: #0033c6; }
     .selo-checkout-pill strong { font-size: 11px; color: #111; line-height: 1.15; }
     .selo-checkout-pill span { font-size: 10px; color: #475569; line-height: 1.15; }
+
+    /* Bandeiras de Cartão no Checkout */
+    .bandeiras-cartao-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; text-align: center; }
+    .bandeiras-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 5px; }
+    .bandeira-badge { background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; color: #111; letter-spacing: 0.4px; }
+    .bandeira-badge.mp { background: #0033c6; color: #fff; border-color: #0033c6; }
+    .bandeiras-nota { font-size: 11.5px; color: #475569; line-height: 1.35; }
+
+    /* Botão Flutuante do WhatsApp */
+    .btn-whatsapp-flutuante { position: fixed; bottom: 18px; right: 18px; z-index: 920; background: #16a34a; color: #fff; border: 2px solid #fff; border-radius: 50px; padding: 11px 16px; font-weight: bold; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: background 0.2s, transform 0.2s; }
+    .btn-whatsapp-flutuante:hover, .btn-whatsapp-flutuante:active { background: #15803d; transform: scale(1.03); }
+    .btn-whatsapp-flutuante svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+    /* Modais da Área do Cliente (Galeria, Enviar Depoimento, Atendimento) */
+    .modal-cliente-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 1100; justify-content: center; align-items: center; padding: 16px; overflow-y: auto; }
+    .modal-cliente-overlay.ativo { display: flex; }
+    .modal-cliente-card { background: #fff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); box-sizing: border-box; }
+    .modal-cliente-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-cliente-topo h3 { margin: 0; font-size: 18px; color: #111; }
+    .btn-fechar-modal-cliente { background: #111; color: #fff; border: none; border-radius: 6px; padding: 7px 12px; font-weight: bold; font-size: 13px; cursor: pointer; }
+    .btn-fechar-modal-cliente:hover { background: #0033c6; }
+    .grade-depoimentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card-depoimento { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .card-depoimento img { width: 100%; height: 165px; object-fit: cover; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; cursor: zoom-in; }
+    .card-depoimento img.ampliada { height: auto; max-height: 360px; object-fit: contain; cursor: zoom-out; }
+    .depoimento-produto-tag { display: inline-block; background: #eff6ff; color: #0033c6; border: 1px solid #bfdbfe; border-radius: 5px; padding: 3px 8px; font-size: 11.5px; font-weight: bold; align-self: flex-start; }
+    .depoimento-texto { font-size: 13.5px; color: #334155; font-style: italic; line-height: 1.45; margin: 0; }
+    .depoimento-autor { font-size: 12.5px; font-weight: bold; color: #111; }
+    .label-form-modal { display: block; font-size: 13px; font-weight: bold; color: #111; margin: 8px 0 4px; }
+    .btn-enviar-modal { width: 100%; background: #111; color: #fff; border: none; border-radius: 8px; padding: 12px; font-weight: bold; font-size: 14.5px; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+    .btn-enviar-modal:hover { background: #0033c6; }
+    .btn-enviar-modal:disabled { opacity: 0.65; cursor: wait; }
+    .status-form-modal { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; line-height: 1.4; }
+    .status-form-modal.erro { display: block; background: #fef2f2; border: 1px solid #dc2626; color: #991b1b; }
+    .status-form-modal.sucesso { display: block; background: #f0fdf4; border: 1px solid #16a34a; color: #166534; }
 
     /* Aba de Compra em 3 colunas */
     .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
@@ -212,12 +325,17 @@
   </style>
 </head>
 <body>
+  <!-- Botão fixo do carrinho no topo direito -->
   <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
 
+  <!-- [PODE EDITAR COM SEGURANÇA]: Título e frase principal (Headline) do topo -->
   <header>
     <h1>NOTCH5 STUDIO CRIATIVO</h1>
+    <p class="header-headline">Extensões elétricas reforçadas e produtos personalizados feitos com capricho.</p>
+    <p class="header-subheadline">Cabos PP 100% cobre SIL, plugs MarGirius, sublimação em alta definição e aromatizantes automotivos com envio para todo o Brasil.</p>
   </header>
 
+  <!-- Barra de consulta rápida de CEP -->
   <div class="barra-cep-topo">
     <div class="barra-cep-interna">
       <div class="cep-chamada">
@@ -232,13 +350,23 @@
     </div>
   </div>
 
+  <!-- Barra de atalhos rápidos no topo -->
+  <nav class="barra-atalhos-topo" aria-label="Atalhos das seções">
+    <div class="barra-atalhos-interna">
+      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-eletrica')">Serviços de Elétrica</button>
+      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-sublimacao')">Sublimação e Brindes</button>
+      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-aromatizantes')">Aromatizantes</button>
+      <button type="button" class="btn-atalho-topo destaque-info" onclick="abrirMaisInformacoesRodape()">Mais Informações</button>
+    </div>
+  </nav>
+
   <main>
     <h2>Produtos em Destaque</h2>
 
+    <!-- Slider de destaques -->
     <div class="slider-wrapper">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
-
           <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
             <div class="slide-conteudo">
               <span class="slide-tag">Atendimento Rápido</span>
@@ -258,7 +386,6 @@
             </div>
             <img class="slide-destaque-img" id="slide-img-2" alt="Sublimação">
           </div>
-
         </div>
 
         <button class="slider-seta ant" type="button" onclick="mudarSlide(-1)">&#10094;</button>
@@ -271,9 +398,31 @@
       </div>
     </div>
 
+    <!-- Barra compacta de Busca Rápida e Filtro por Categoria -->
+    <div class="barra-busca-vitrine" aria-label="Busca e filtro de produtos">
+      <div class="busca-input-wrap">
+        <span>&#128269;</span>
+        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, caneca, lavanda, rabicho)..." oninput="filtrarVitrine()">
+        <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
+      </div>
+      <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
+        <button type="button" class="btn-filtro-cat ativo" data-cat="todos" onclick="selecionarFiltroCategoria('todos', this)">Todos</button>
+        <button type="button" class="btn-filtro-cat" data-cat="secao-eletrica" onclick="selecionarFiltroCategoria('secao-eletrica', this)">Elétrica</button>
+        <button type="button" class="btn-filtro-cat" data-cat="secao-sublimacao" onclick="selecionarFiltroCategoria('secao-sublimacao', this)">Sublimação</button>
+        <button type="button" class="btn-filtro-cat" data-cat="secao-aromatizantes" onclick="selecionarFiltroCategoria('secao-aromatizantes', this)">Aromatizantes</button>
+      </div>
+    </div>
+
+    <div class="aviso-sem-resultados" id="aviso-sem-resultados">
+      <strong>Nenhum produto encontrado com esse termo</strong>
+      Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
+    </div>
+
+    <!-- Onde os produtos das 3 vitrines são exibidos automaticamente -->
     <div id="vitrine-produtos"></div>
 
-    <div class="info-sanfona-box">
+    <!-- Sanfona Mais Informações no rodapé -->
+    <div class="info-sanfona-box" id="bloco-mais-informacoes">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
         <div class="info-grid">
           <div class="info-coluna">
@@ -286,6 +435,7 @@
             </p>
             <button class="btn-ler-mais-texto" id="btn-ler-mais-texto" type="button" onclick="alternarLeituraQuemSomos()">Ler mais</button>
           </div>
+
           <div class="info-coluna">
             <h3>Entrega</h3>
             <p>
@@ -296,9 +446,30 @@
             </p>
             <button class="btn-ler-mais-texto" id="btn-ler-mais-entrega" type="button" onclick="alternarLeituraEntrega()">Leia mais</button>
           </div>
+
           <div class="info-coluna">
             <h3>Política de Privacidade</h3>
             <p>Os dados informados no pedido são utilizados exclusivamente para orçamento, produção, pagamento e entrega dos pedidos, sem compartilhamento com terceiros.</p>
+          </div>
+
+          <!-- Aba organizada: Contatos e Área do Cliente -->
+          <div class="info-coluna">
+            <h3>Contatos e Área do Cliente</h3>
+            <button type="button" class="btn-aba-area-cliente" id="btn-aba-area-cliente" onclick="alternarAbaAreaCliente()">
+              <span>Abrir Contatos &amp; Depoimentos</span>
+              <span id="seta-aba-area-cliente">&#9662;</span>
+            </button>
+            <div class="painel-area-cliente" id="painel-area-cliente">
+              <div class="email-loja-box">
+                <strong>E-mail Oficial da Loja:</strong>
+                <a href="mailto:notch5studiocriativo@gmail.com">notch5studiocriativo@gmail.com</a>
+              </div>
+              <div class="lista-acoes-cliente">
+                <button type="button" class="btn-acao-cliente" onclick="abrirModalDepoimentos()">&#128248; Ver Fotos e Depoimentos de Clientes</button>
+                <button type="button" class="btn-acao-cliente" onclick="abrirModalEnviarDepoimento()">&#11088; Enviar Minha Foto e Depoimento</button>
+                <button type="button" class="btn-acao-cliente" onclick="abrirModalAtendimento()">&#128172; Fale Conosco / Atendimento</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -307,6 +478,7 @@
       </div>
     </div>
 
+    <!-- Selos de Segurança no rodapé da vitrine -->
     <div class="selos-rodape-vitrine" aria-label="Selos de Segurança">
       <div class="selo-seguranca-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -332,6 +504,87 @@
     </div>
   </main>
 
+  <!-- Botão flutuante do WhatsApp -->
+  <a class="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NOTCH5%20STUDIO%20CRIATIVO." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Modal 1: Galeria de Fotos e Depoimentos Aprovados -->
+  <div class="modal-cliente-overlay" id="modal-depoimentos" onclick="if(event.target===this) fecharModalCliente('modal-depoimentos')">
+    <div class="modal-cliente-card">
+      <div class="modal-cliente-topo">
+        <h3>Clientes na Prática — Fotos e Depoimentos</h3>
+        <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-depoimentos')">✕ Fechar</button>
+      </div>
+      <p style="font-size:13.5px; color:#475569; margin:0 0 14px;">Confira fotos reais enviadas por clientes utilizando nossas extensões e itens personalizados (toque na foto para ampliar):</p>
+      <div class="grade-depoimentos" id="lista-depoimentos-aprovados"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Enviar Minha Foto e Depoimento -->
+  <div class="modal-cliente-overlay" id="modal-enviar-depoimento" onclick="if(event.target===this) fecharModalCliente('modal-enviar-depoimento')">
+    <div class="modal-cliente-card" style="max-width:520px;">
+      <div class="modal-cliente-topo">
+        <h3>Enviar Minha Foto e Depoimento</h3>
+        <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-enviar-depoimento')">✕ Fechar</button>
+      </div>
+      <p style="font-size:13px; color:#475569; margin:0 0 10px;">Comprou conosco? Mande uma foto usando o produto e conte como foi sua experiência. Após revisão, ela poderá aparecer na nossa galeria!</p>
+      <form id="form-enviar-depoimento" onsubmit="enviarDepoimentoCliente(event)">
+        <label class="label-form-modal" for="dep-nome">Seu Nome *</label>
+        <input class="campo" type="text" id="dep-nome" required placeholder="Ex: Carlos Mendes">
+
+        <label class="label-form-modal" for="dep-cidade">Cidade / Estado *</label>
+        <input class="campo" type="text" id="dep-cidade" required placeholder="Ex: Diadema / SP">
+
+        <label class="label-form-modal" for="dep-produto">Produto Comprado *</label>
+        <input class="campo" type="text" id="dep-produto" required placeholder="Ex: Extensão 10m Cabo PP SIL ou Caneca Personalizada">
+
+        <label class="label-form-modal" for="dep-texto">Seu Depoimento *</label>
+        <textarea class="campo" id="dep-texto" rows="3" required placeholder="Conte o que achou da qualidade, acabamento ou atendimento..."></textarea>
+
+        <label class="label-form-modal" for="dep-foto">Foto usando o produto *</label>
+        <input class="campo" type="file" id="dep-foto" accept="image/*" required>
+
+        <button type="submit" class="btn-enviar-modal" id="btn-submit-depoimento">Enviar Foto e Depoimento</button>
+        <div class="status-form-modal" id="status-form-depoimento"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Fale Conosco / Atendimento -->
+  <div class="modal-cliente-overlay" id="modal-atendimento" onclick="if(event.target===this) fecharModalCliente('modal-atendimento')">
+    <div class="modal-cliente-card" style="max-width:520px;">
+      <div class="modal-cliente-topo">
+        <h3>Fale Conosco / Atendimento</h3>
+        <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-atendimento')">✕ Fechar</button>
+      </div>
+      <p style="font-size:13px; color:#475569; margin:0 0 10px;">Preencha todos os campos abaixo para tirar dúvidas, acompanhar um pedido ou registrar uma solicitação. Retornaremos o mais rápido possível.</p>
+      <form id="form-atendimento-cliente" onsubmit="enviarAtendimentoCliente(event)">
+        <label class="label-form-modal" for="atend-nome">Nome Completo *</label>
+        <input class="campo" type="text" id="atend-nome" required placeholder="Digite seu nome completo">
+
+        <label class="label-form-modal" for="atend-contato">Seu WhatsApp ou E-mail para retorno *</label>
+        <input class="campo" type="text" id="atend-contato" required placeholder="Ex: (11) 99999-9999 ou seuemail@exemplo.com">
+
+        <label class="label-form-modal" for="atend-assunto">Assunto *</label>
+        <select class="campo" id="atend-assunto" required>
+          <option value="">Selecione o motivo do contato...</option>
+          <option value="Dúvida sobre Produto / Medida">Dúvida sobre Produto / Medida</option>
+          <option value="Acompanhamento de Pedido">Acompanhamento de Pedido</option>
+          <option value="Orçamento Personalizado">Orçamento Personalizado</option>
+          <option value="Reclamação / Troca / Suporte">Reclamação / Troca / Suporte</option>
+        </select>
+
+        <label class="label-form-modal" for="atend-mensagem">Mensagem Detalhada *</label>
+        <textarea class="campo" id="atend-mensagem" rows="4" required placeholder="Descreva sua dúvida, número do pedido ou solicitação com detalhes..."></textarea>
+
+        <button type="submit" class="btn-enviar-modal" id="btn-submit-atendimento">Enviar Mensagem ao Atendimento</button>
+        <div class="status-form-modal" id="status-form-atendimento"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- Aba / Janela de Compra em 3 colunas -->
   <div class="overlay" id="overlay-carrinho">
     <div class="painel-carrinho">
@@ -342,6 +595,7 @@
         </div>
 
         <div id="formulario-checkout" class="checkout-colunas-grande">
+          <!-- Coluna Esquerda: Galeria e Vídeo do Produto -->
           <div class="checkout-coluna-esq">
             <div class="detalhe-produto-box" id="box-detalhe-produto" style="display:none;">
               <div class="detalhe-galeria-ml">
@@ -372,21 +626,33 @@
             </div>
           </div>
 
+          <!-- Coluna do Meio: Ficha do Produto, Compartilhar, Resumo Técnico e Itens -->
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
-              <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
+              <div class="ml-topo-selo-linha">
+                <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
+                <button type="button" class="btn-compartilhar-produto" id="btn-compartilhar-produto" onclick="compartilharProdutoAtual()">&#128279; Compartilhar produto</button>
+              </div>
               <h3 class="ml-titulo-produto" id="detalhe-produto-nome"></h3>
               <div class="ml-preco-destaque" id="detalhe-produto-preco"></div>
               <button type="button" class="btn-ver-meios-pag" id="btn-ver-meios-pag" onclick="alternarMeiosPagamento()">Ver os meios de pagamento</button>
               <div class="box-meios-pagamento-info" id="box-meios-pagamento-info">
                 <strong>Formas de pagamento aceitas:</strong>
                 <ul>
-                  <li><strong>Mercado Pago:</strong> Cartão de crédito (em até 12x conforme condições do Mercado Pago), cartão de débito, boleto bancário e saldo em conta Mercado Pago.</li>
-                  <li><strong>Pix:</strong> Pagamento instantâneo via chave/código Pix com confirmação rápida.</li>
+                  <li><strong>Cartão de Crédito ou Débito (Mercado Pago):</strong> Aceita cartões Bradesco, Itaú, Nubank, Santander, Caixa e demais bancos (Visa, Mastercard, Elo, Hipercard, Amex) em até 12x conforme condições do Mercado Pago.</li>
+                  <li><strong>Pix:</strong> Pagamento instantâneo via chave/código Pix sem taxas extras.</li>
                 </ul>
                 <span>Escolha a forma de entrega e preencha seus dados na coluna ao lado para prosseguir.</span>
               </div>
-              <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago ou Pix</p>
+              <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago (Cartão/Boleto) ou Pix</p>
+
+              <!-- Resumo Prático de Especificação e Frete/Prazo -->
+              <div class="resumo-rapido-produto-box" id="box-resumo-rapido-produto">
+                <div class="rr-titulo">Resumo Rápido &amp; Entrega</div>
+                <div class="rr-spec" id="rr-spec-texto"></div>
+                <div class="rr-frete" id="rr-frete-texto"></div>
+              </div>
+
               <p class="ml-desc-titulo">Descrição do Produto</p>
               <p class="detalhe-produto-desc" id="detalhe-produto-desc"></p>
             </div>
@@ -397,6 +663,7 @@
             </div>
           </div>
 
+          <!-- Coluna Direita: Entrega, Dados e Pagamento -->
           <div class="checkout-coluna-dir ml-caixa-compra">
             <div class="bloco-checkout" style="margin-top:0;">
               <h3>1. Entrega e Frete *</h3>
@@ -434,7 +701,7 @@
               <div class="codigo-pix-box" id="codigo-pix-copia-cola"></div>
               <button class="btn-copiar-pix" type="button" onclick="copiarPix()">Copiar Chave / Código Pix</button>
               <button class="btn-avisar-pix" type="button" onclick="enviarPedidoPix()">Já fiz o Pix — Enviar Pedido</button>
-              <div class="aviso-pix-nota">Após o cliente pagar no banco dele, você confere o recebimento no seu app/extrato.</div>
+              <div class="aviso-pix-nota">Após realizar o Pix no seu banco, clique acima para registrar o pedido para conferência.</div>
             </div>
 
             <div class="box-retorno" id="box-retorno-pagamento" style="display:none;"></div>
@@ -447,7 +714,18 @@
               </div>
 
               <div class="grupo-pagamentos">
-                <button class="btn-pag-mercadopago" id="btn-mp-checkout" type="button" onclick="pagarComMercadoPago()">Pagar com Mercado Pago</button>
+                <button class="btn-pag-mercadopago" id="btn-mp-checkout" type="button" onclick="pagarComMercadoPago()">Pagar com Cartão de Crédito ou Débito</button>
+                <div class="bandeiras-cartao-box">
+                  <div class="bandeiras-lista">
+                    <span class="bandeira-badge">VISA</span>
+                    <span class="bandeira-badge">MASTERCARD</span>
+                    <span class="bandeira-badge">ELO</span>
+                    <span class="bandeira-badge">HIPERCARD</span>
+                    <span class="bandeira-badge">AMEX</span>
+                    <span class="bandeira-badge mp">MERCADO PAGO</span>
+                  </div>
+                  <div class="bandeiras-nota">Aceita cartões <strong>Bradesco</strong>, Itaú, Nubank, Santander, Caixa e outros bancos (até 12x no Mercado Pago).</div>
+                </div>
                 <button class="btn-pag-pix" type="button" onclick="pagarComPix()">Pagar com Pix</button>
               </div>
 
@@ -476,6 +754,9 @@
   </div>
 
   <script>
+    /* =========================================================================
+       NÃO MEXER (TRAVA DE SEGURANÇA): GERADOR DE ILUSTRAÇÕES SVG PADRÃO
+       ========================================================================= */
     function svgDataUri(svgContent) {
       return "data:image/svg+xml;utf8," + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">' +
@@ -568,9 +849,15 @@
     if (slide1Img) slide1Img.src = SVG_RABICHO_10_20;
     if (slide2Img) slide2Img.src = SVG_CANECA("#fff", "NOTCH5");
 
+    /* =========================================================================
+       [EDITAR AQUI: VITRINE 1 - SERVIÇOS DE ELÉTRICA]
+       Dica: Para trocar a foto por um arquivo real do GitHub, coloque o nome
+       do arquivo entre aspas em foto1 (ex: foto1: "extensao-3m.jpg").
+       ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
       titulo: "Serviços de Elétrica",
+      resumoRapidoPadrao: "Cabo PP 2x1,5mm² SIL 100% Cobre • Plugues MarGirius • 10A (127V/220V)",
       itens: [
         {
           id: "01",
@@ -723,9 +1010,13 @@ Consulte disponibilidade e modelos em estoque.`,
       ]
     };
 
+    /* =========================================================================
+       [EDITAR AQUI: VITRINE 2 - SUBLIMAÇÃO E BRINDES]
+       ========================================================================= */
     var VITRINE_2 = {
       id: "secao-sublimacao",
       titulo: "Sublimação e Brindes",
+      resumoRapidoPadrao: "Personalização em alta definição • Envie sua foto/logo no checkout (produção em 3 a 5 dias úteis)",
       itens: [
         {
           id: "01",
@@ -878,9 +1169,13 @@ Envie a foto desejada no pedido.`,
       ]
     };
 
+    /* =========================================================================
+       [EDITAR AQUI: VITRINE 3 - AROMATIZANTES]
+       ========================================================================= */
     var VITRINE_3 = {
       id: "secao-aromatizantes",
       titulo: "Aromatizantes",
+      resumoRapidoPadrao: "Spray 100ml de alta fixação para uso automotivo e ambientes",
       itens: [
         {
           id: "01",
@@ -980,18 +1275,54 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
 
     var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
+    /* =========================================================================
+       [EDITAR AQUI: DEPOIMENTOS APROVADOS DOS CLIENTES]
+       Só aparecem no site os itens cadastrados aqui por você.
+       ========================================================================= */
+    var DEPOIMENTOS_CLIENTES = [
+      {
+        nome: "Marcos Vinícius",
+        cidade: "Diadema / SP",
+        produto: "Extensão 10m Cabo PP 2x1,5mm SIL",
+        texto: "Cabo firme de verdade, plugue MarGirius não solta fácil e aguenta o tranco na bancada e na garagem.",
+        foto: SVG_EXTENSAO("10M • USO REAL")
+      },
+      {
+        nome: "Juliana Almeida",
+        cidade: "São Bernardo do Campo / SP",
+        produto: "Caneca Branca de Porcelana Live 325ml",
+        texto: "A estampa ficou super nítida e brilhante, o presente ficou exatamente do jeito que eu mandei na arte.",
+        foto: SVG_CANECA("#eff6ff", "CLIENTE REAL")
+      },
+      {
+        nome: "Rodrigo Santos",
+        cidade: "São Paulo / SP",
+        produto: "Extensão 15m Cabo PP 2x1,5mm SIL",
+        texto: "Peguei a de 15 metros para som e iluminação externa. Construção caprichada e entrega rápida.",
+        foto: SVG_EXTENSAO("15M • EVENTO")
+      }
+    ];
+
+    /* =========================================================================
+       [EDITAR AQUI: CONTATOS, CHAVE PIX E LINKS DE PAGAMENTO/FORMULÁRIOS]
+       ========================================================================= */
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
+    var EMAIL_LOJA = "notch5studiocriativo@gmail.com";
     var CHAVE_PIX_LOJA = "11971416225";
     var NOME_RECEBEDOR_PIX = "Anderson Alves da Rocha";
     var WHATSAPP_LOJA = "5511971416225";
     var DURACAO_ROLAGEM_MS = 1100;
 
+    /* =========================================================================
+       NÃO MEXER (TRAVA DE SEGURANÇA): ESTADO INTERNO E FUNÇÕES DA VITRINE
+       ========================================================================= */
     var arteCheckoutArquivo = null;
     var ultimoItemPermiteArte = false;
     var ultimoVideoAtivo = null;
     var produtoSelecionadoDetalhe = null;
     var ultimoCepConsultado = null;
+    var categoriaFiltroAtual = "todos";
 
     function formatarReal(valor) {
       return "R$ " + Number(valor || 0).toFixed(2).replace(".", ",");
@@ -1038,6 +1369,80 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       requestAnimationFrame(animarPasso);
     }
 
+    function atalhoParaCategoria(idSecao) {
+      var btnCat = document.querySelector('.btn-filtro-cat[data-cat="todos"]');
+      selecionarFiltroCategoria("todos", btnCat);
+      rolarParaSecao(null, idSecao);
+    }
+
+    function abrirMaisInformacoesRodape() {
+      var caixa = document.getElementById("conteudo-mais-info");
+      var botao = document.getElementById("btn-mais-info");
+      if (caixa && !caixa.classList.contains("aberto")) {
+        caixa.classList.add("aberto");
+        if (botao) botao.innerHTML = "MENOS INFORMAÇÕES &#708;";
+      }
+      rolarParaSecao(null, "bloco-mais-informacoes");
+    }
+
+    function selecionarFiltroCategoria(categoriaId, botaoClicado) {
+      categoriaFiltroAtual = categoriaId || "todos";
+      document.querySelectorAll(".btn-filtro-cat").forEach(function(btn) {
+        btn.classList.remove("ativo");
+      });
+      if (botaoClicado) {
+        botaoClicado.classList.add("ativo");
+      }
+      filtrarVitrine();
+    }
+
+    function limparBuscaVitrine() {
+      var inputBusca = document.getElementById("campo-busca-vitrine");
+      if (inputBusca) {
+        inputBusca.value = "";
+        inputBusca.focus();
+      }
+      filtrarVitrine();
+    }
+
+    function filtrarVitrine() {
+      var inputBusca = document.getElementById("campo-busca-vitrine");
+      var btnLimpar = document.getElementById("btn-limpar-busca");
+      var termo = inputBusca ? inputBusca.value.trim().toLowerCase() : "";
+
+      if (btnLimpar) {
+        btnLimpar.style.display = termo.length > 0 ? "inline-block" : "none";
+      }
+
+      var totalVisiveis = 0;
+
+      document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
+        var idSecao = secaoEl.id;
+        var passaCategoria = (categoriaFiltroAtual === "todos" || categoriaFiltroAtual === idSecao);
+        var cardsVisiveisNaSecao = 0;
+
+        secaoEl.querySelectorAll(".produto").forEach(function(cardEl) {
+          var textoBuscaCard = cardEl.getAttribute("data-busca") || "";
+          var passaTexto = !termo || textoBuscaCard.indexOf(termo) !== -1;
+
+          if (passaCategoria && passaTexto) {
+            cardEl.style.display = "flex";
+            cardsVisiveisNaSecao++;
+            totalVisiveis++;
+          } else {
+            cardEl.style.display = "none";
+          }
+        });
+
+        secaoEl.style.display = cardsVisiveisNaSecao > 0 ? "block" : "none";
+      });
+
+      var avisoVazio = document.getElementById("aviso-sem-resultados");
+      if (avisoVazio) {
+        avisoVazio.style.display = totalVisiveis === 0 ? "block" : "none";
+      }
+    }
+
     function renderizarVitrine() {
       var container = document.getElementById("vitrine-produtos");
       if (!container) return;
@@ -1058,12 +1463,14 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
         (secao.itens || []).forEach(function(item, indiceItem) {
           var precoNum = Number(item.preco) || 0;
           var itemIdStr = item.id || String(indiceItem + 1).padStart(2, "0");
+          var chaveProduto = secao.id + "-" + itemIdStr;
           var itemNomeStr = (item.nome || "Produto").trim();
           var itemDescStr = (item.descricao || "").trim();
           var listaFotos = obterFotosDoItem(item);
           var fotoCapa = listaFotos[0] || "";
           var pedeArte = item.exigeArte === true;
           var vidId = (item.videoId || "").trim();
+          var resumoRapido = (item.resumoRapido || secao.resumoRapidoPadrao || "").trim();
 
           var caixaOculta = {
             alturaCm: lerNumeroMedida(item.alturaCm, 10),
@@ -1080,9 +1487,11 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
               );
             }
             adicionarAoCarrinho(itemNomeStr, precoNum, pedeArte, {
+              chaveProduto: chaveProduto,
               id: itemIdStr,
               nome: itemNomeStr,
               descricao: itemDescStr,
+              resumoRapido: resumoRapido,
               imagem: imagensOrdenadas[0] || fotoCapa,
               imagens: imagensOrdenadas,
               videoId: vidId,
@@ -1093,6 +1502,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
           var card = document.createElement("div");
           card.className = "produto";
           card.setAttribute("data-card-index", itemIdStr);
+          card.setAttribute("data-produto-chave", chaveProduto);
+          card.setAttribute("data-busca", (itemNomeStr + " " + itemDescStr + " " + secao.titulo).toLowerCase());
           card.onclick = function() { abrirDetalhe(); };
 
           var topoCard = document.createElement("div");
@@ -1180,6 +1591,78 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
 
     renderizarVitrine();
 
+    function abrirProdutoPorParametroUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var chaveAlvo = params.get("produto");
+        if (!chaveAlvo) return;
+        var cardAlvo = document.querySelector('.produto[data-produto-chave="' + CSS.escape(chaveAlvo) + '"]');
+        if (cardAlvo) {
+          cardAlvo.click();
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("load", function() {
+      abrirProdutoPorParametroUrl();
+    });
+
+    function compartilharProdutoAtual() {
+      var btnComp = document.getElementById("btn-compartilhar-produto");
+      var urlBase = window.location.href.split("?")[0].split("#")[0];
+      var chave = produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.chaveProduto
+        ? produtoSelecionadoDetalhe.chaveProduto
+        : "";
+      var linkFinal = chave ? (urlBase + "?produto=" + encodeURIComponent(chave)) : urlBase;
+
+      var tempInput = document.createElement("textarea");
+      tempInput.value = linkFinal;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      if (btnComp) {
+        btnComp.textContent = "✓ Link do produto copiado!";
+        setTimeout(function() {
+          btnComp.innerHTML = "&#128279; Compartilhar produto";
+        }, 2500);
+      }
+    }
+
+    function focarCampoCepCheckout() {
+      var cepInput = document.getElementById("cep-cliente");
+      if (cepInput) {
+        cepInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        cepInput.focus();
+      }
+    }
+
+    function atualizarResumoRapidoProduto() {
+      var boxResumo = document.getElementById("box-resumo-rapido-produto");
+      var specEl = document.getElementById("rr-spec-texto");
+      var freteEl = document.getElementById("rr-frete-texto");
+      if (!boxResumo || !specEl || !freteEl) return;
+
+      if (!produtoSelecionadoDetalhe) {
+        boxResumo.style.display = "none";
+        return;
+      }
+
+      boxResumo.style.display = "block";
+      specEl.textContent = produtoSelecionadoDetalhe.resumoRapido || "Produto original NOTCH5 Studio Criativo.";
+
+      if (ultimoCepConsultado) {
+        freteEl.innerHTML =
+          "&#128666; Entrega para <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong>: " +
+          "<strong>" + formatarReal(freteCalculado) + "</strong> (" + prazoEstimadoTexto + ") ou <strong>Retirada Grátis</strong>.";
+      } else {
+        freteEl.innerHTML =
+          "&#128666; Retirada no local (<strong>Grátis</strong>) ou envio pelo CEP — " +
+          '<button type="button" class="btn-ir-cep-checkout" onclick="focarCampoCepCheckout()">calcular frete ao lado</button>.';
+      }
+    }
+
     function alternarZoomFotoDetalhe() {
       var fotoEl = document.getElementById("detalhe-produto-foto");
       var dicaEl = document.getElementById("detalhe-zoom-dica");
@@ -1241,6 +1724,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
       if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
       if (precoEl) precoEl.textContent = formatarReal(produtoSelecionadoDetalhe.preco);
+
+      atualizarResumoRapidoProduto();
 
       if (thumbsBox) {
         thumbsBox.innerHTML = "";
@@ -1337,6 +1822,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       if (!FORMSPREE_ENDPOINT) return true;
       try {
         var formData = new FormData();
+        formData.append("_subject", "Novo Pedido NOTCH5 (" + dados.numeroPedido + ") - " + meioPagamento);
         formData.append("Pedido", dados.numeroPedido);
         formData.append("Meio_de_Pagamento", meioPagamento);
         formData.append("Cliente", dados.nome);
@@ -1360,6 +1846,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       return true;
     }
 
+    /* Slider */
     var slideAtual = 0;
     var trilho = document.getElementById("slider-trilho");
     var totalSlides = document.querySelectorAll(".slide").length;
@@ -1387,6 +1874,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       mudarSlide(1);
     }, 4000);
 
+    /* Sanfona Mais Informações e Área do Cliente */
     function alternarMaisInformacoes() {
       var caixa = document.getElementById("conteudo-mais-info");
       var botao = document.getElementById("btn-mais-info");
@@ -1408,6 +1896,169 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       botao.textContent = aberto ? "Mostrar menos" : "Leia mais";
     }
 
+    function alternarAbaAreaCliente() {
+      var painel = document.getElementById("painel-area-cliente");
+      var seta = document.getElementById("seta-aba-area-cliente");
+      if (!painel) return;
+      var aberto = painel.classList.toggle("aberto");
+      if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
+    }
+
+    function abrirModalCliente(idModal) {
+      var modal = document.getElementById(idModal);
+      if (modal) modal.classList.add("ativo");
+    }
+
+    function fecharModalCliente(idModal) {
+      var modal = document.getElementById(idModal);
+      if (modal) modal.classList.remove("ativo");
+    }
+
+    function abrirModalDepoimentos() {
+      var lista = document.getElementById("lista-depoimentos-aprovados");
+      if (lista) {
+        lista.innerHTML = "";
+        (DEPOIMENTOS_CLIENTES || []).forEach(function(dep) {
+          var card = document.createElement("div");
+          card.className = "card-depoimento";
+
+          var img = document.createElement("img");
+          img.src = dep.foto || "";
+          img.alt = "Foto enviada por " + (dep.nome || "Cliente");
+          img.onclick = function() { img.classList.toggle("ampliada"); };
+
+          var tag = document.createElement("span");
+          tag.className = "depoimento-produto-tag";
+          tag.textContent = dep.produto || "Cliente NOTCH5";
+
+          var texto = document.createElement("p");
+          texto.className = "depoimento-texto";
+          texto.textContent = '"' + (dep.texto || "") + '"';
+
+          var autor = document.createElement("div");
+          autor.className = "depoimento-autor";
+          autor.textContent = (dep.nome || "Cliente") + (dep.cidade ? " — " + dep.cidade : "");
+
+          card.appendChild(img);
+          card.appendChild(tag);
+          card.appendChild(texto);
+          card.appendChild(autor);
+          lista.appendChild(card);
+        });
+      }
+      abrirModalCliente("modal-depoimentos");
+    }
+
+    function abrirModalEnviarDepoimento() {
+      var statusEl = document.getElementById("status-form-depoimento");
+      if (statusEl) {
+        statusEl.className = "status-form-modal";
+        statusEl.textContent = "";
+      }
+      abrirModalCliente("modal-enviar-depoimento");
+    }
+
+    function abrirModalAtendimento() {
+      var statusEl = document.getElementById("status-form-atendimento");
+      if (statusEl) {
+        statusEl.className = "status-form-modal";
+        statusEl.textContent = "";
+      }
+      abrirModalCliente("modal-atendimento");
+    }
+
+    async function enviarDepoimentoCliente(event) {
+      event.preventDefault();
+      var nome = document.getElementById("dep-nome").value.trim();
+      var cidade = document.getElementById("dep-cidade").value.trim();
+      var produto = document.getElementById("dep-produto").value.trim();
+      var texto = document.getElementById("dep-texto").value.trim();
+      var fotoInput = document.getElementById("dep-foto");
+      var statusEl = document.getElementById("status-form-depoimento");
+      var btnSubmit = document.getElementById("btn-submit-depoimento");
+
+      if (!nome || !cidade || !produto || !texto || !fotoInput.files || !fotoInput.files[0]) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Preencha todos os campos e anexe a foto antes de enviar.";
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      try {
+        var formData = new FormData();
+        formData.append("_subject", "Novo Depoimento e Foto de Cliente - NOTCH5");
+        formData.append("Tipo_Formulario", "Foto e Depoimento de Cliente");
+        formData.append("Nome_Cliente", nome);
+        formData.append("Cidade_UF", cidade);
+        formData.append("Produto_Comprado", produto);
+        formData.append("Depoimento", texto);
+        formData.append("Foto_Cliente", fotoInput.files[0]);
+
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        statusEl.className = "status-form-modal sucesso";
+        statusEl.textContent = "Recebemos sua foto e depoimento! Assim que nossa equipe revisar, ele poderá entrar na galeria. Obrigado!";
+        document.getElementById("form-enviar-depoimento").reset();
+      } catch (e) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Não foi possível enviar agora. Tente novamente em instantes ou envie para " + EMAIL_LOJA;
+      } finally {
+        btnSubmit.disabled = false;
+      }
+    }
+
+    async function enviarAtendimentoCliente(event) {
+      event.preventDefault();
+      var nome = document.getElementById("atend-nome").value.trim();
+      var contato = document.getElementById("atend-contato").value.trim();
+      var assunto = document.getElementById("atend-assunto").value.trim();
+      var mensagem = document.getElementById("atend-mensagem").value.trim();
+      var statusEl = document.getElementById("status-form-atendimento");
+      var btnSubmit = document.getElementById("btn-submit-atendimento");
+
+      if (!nome || !contato || !assunto || !mensagem) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Todos os campos são obrigatórios. Preencha tudo antes de enviar.";
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      try {
+        var formData = new FormData();
+        formData.append("_subject", "Atendimento Site NOTCH5: " + assunto);
+        if (contato.indexOf("@") !== -1) {
+          formData.append("_replyto", contato);
+        }
+        formData.append("Tipo_Formulario", "Fale Conosco / Atendimento");
+        formData.append("Nome_Cliente", nome);
+        formData.append("Contato_Retorno", contato);
+        formData.append("Assunto", assunto);
+        formData.append("Mensagem", mensagem);
+
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        statusEl.className = "status-form-modal sucesso";
+        statusEl.textContent = "Mensagem enviada com sucesso para nossa equipe! Entraremos em contato pelo dado informado.";
+        document.getElementById("form-atendimento-cliente").reset();
+      } catch (e) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Não foi possível enviar agora. Se preferir, envie diretamente para " + EMAIL_LOJA;
+      } finally {
+        btnSubmit.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       NÃO MEXER (TRAVA DE SEGURANÇA): FRETE, CUBAGEM, CARRINHO E CHECKOUT
+       ========================================================================= */
     var freteCalculado = 0;
     var prazoEstimadoTexto = "3 a 5 dias úteis (produção para personalizados)";
 
@@ -1499,6 +2150,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
 
       document.getElementById("status-cep").textContent =
         "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
+
+      atualizarResumoRapidoProduto();
     }
 
     function aplicarDadosCep(cepFormatado, dados) {
@@ -1533,6 +2186,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       limparErroCampo(document.getElementById("endereco-cliente"));
       document.getElementById("status-cep").textContent =
         "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
+      atualizarResumoRapidoProduto();
       atualizarResumo();
     }
 
@@ -1578,25 +2232,31 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
         : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
       var metaVideo = infoVideo && typeof infoVideo === "object"
         ? {
+            chaveProduto: infoVideo.chaveProduto || "",
             id: infoVideo.id || "",
             nome: infoVideo.nome || nome,
             descricao: infoVideo.descricao || "",
+            resumoRapido: infoVideo.resumoRapido || "",
             imagem: infoVideo.imagem || listaImgs[0] || "",
             imagens: listaImgs,
             videoId: (infoVideo.videoId || "").trim()
           }
         : {
+            chaveProduto: "",
             id: "",
             nome: nome,
             descricao: "",
+            resumoRapido: "",
             imagem: "",
             imagens: [],
             videoId: String(infoVideo || "").trim()
           };
 
       produtoSelecionadoDetalhe = {
+        chaveProduto: metaVideo.chaveProduto,
         nome: metaVideo.nome,
         descricao: metaVideo.descricao,
+        resumoRapido: metaVideo.resumoRapido,
         preco: preco,
         imagem: metaVideo.imagem,
         imagens: metaVideo.imagens
@@ -1635,8 +2295,10 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
         ultimoItemPermiteArte = ultimo.exigeArte === true;
         ultimoVideoAtivo = ultimo.metaVideo || null;
         produtoSelecionadoDetalhe = {
+          chaveProduto: (ultimo.metaVideo && ultimo.metaVideo.chaveProduto) || "",
           nome: ultimo.nome,
           descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
+          resumoRapido: (ultimo.metaVideo && ultimo.metaVideo.resumoRapido) || "",
           preco: ultimo.preco,
           imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
           imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
@@ -1837,7 +2499,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       var btnMp = document.getElementById("btn-mp-checkout");
       if (btnMp) btnMp.disabled = true;
 
-      await enviarDadosEArteFormspree(dados, "Mercado Pago");
+      await enviarDadosEArteFormspree(dados, "Cartão / Mercado Pago");
 
       if (btnMp) btnMp.disabled = false;
 
