@@ -246,6 +246,16 @@
             <img class="slide-destaque-img" id="slide-img-2" alt="Sublimação">
           </div>
 
+          <div class="slide" style="background: linear-gradient(125deg, #050505 0%, #161b26 65%, #273248 100%);">
+            <div class="slide-conteudo">
+              <span class="slide-tag">Linha Automotiva &amp; Ambientes</span>
+              <h3>Aromatizadores &amp; Pretinho</h3>
+              <p>Perfume marcante de 10 ml a 1 Litro e brilho intenso duradouro para pneus.</p>
+              <a class="slide-btn" href="#secao-aromatizadores" onclick="rolarParaSecao(event, 'secao-aromatizadores')">Confira</a>
+            </div>
+            <img class="slide-destaque-img" id="slide-img-3" alt="Aromatizadores e Pretinho">
+          </div>
+
         </div>
 
         <button class="slider-seta ant" type="button" onclick="mudarSlide(-1)">&#10094;</button>
@@ -255,6 +265,7 @@
       <div class="slider-pontos" id="slider-pontos">
         <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
         <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
+        <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
       </div>
     </div>
 
@@ -497,6 +508,29 @@
       );
     };
 
+    var SVG_AROMATIZADOR = function(mlTexto, corLiquido) {
+      return svgDataUri(
+        '<rect x="108" y="22" width="24" height="16" rx="3" fill="#111"/>' +
+        '<rect x="112" y="38" width="16" height="10" rx="2" fill="#475569"/>' +
+        '<rect x="92" y="48" width="56" height="104" rx="12" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
+        '<rect x="96" y="72" width="48" height="76" rx="9" fill="' + corLiquido + '" opacity="0.22"/>' +
+        '<rect x="99" y="84" width="42" height="44" rx="5" fill="#fff" stroke="#111" stroke-width="1.5"/>' +
+        '<text x="120" y="102" font-family="Arial" font-size="8.5" font-weight="bold" fill="#111" text-anchor="middle">NOTCH5</text>' +
+        '<text x="120" y="117" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + mlTexto + '</text>'
+      );
+    };
+
+    var SVG_PRETINHO = function(mlTexto) {
+      return svgDataUri(
+        '<rect x="106" y="20" width="28" height="16" rx="4" fill="#0033c6"/>' +
+        '<rect x="88" y="36" width="64" height="116" rx="14" fill="#111" stroke="#0033c6" stroke-width="2.5"/>' +
+        '<rect x="96" y="74" width="48" height="54" rx="6" fill="#fff"/>' +
+        '<text x="120" y="93" font-family="Arial" font-size="8.5" font-weight="bold" fill="#111" text-anchor="middle">PRETINHO</text>' +
+        '<text x="120" y="108" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + mlTexto + '</text>' +
+        '<text x="120" y="121" font-family="Arial" font-size="7.5" font-weight="bold" fill="#475569" text-anchor="middle">BRILHO GEL</text>'
+      );
+    };
+
     function aplicarFallbackVisual(imgEl, fallbackSrc) {
       imgEl.onerror = function() {
         if (imgEl.dataset.fallbackApplied) {
@@ -511,8 +545,10 @@
 
     var slide1Img = document.getElementById("slide-img-1");
     var slide2Img = document.getElementById("slide-img-2");
+    var slide3Img = document.getElementById("slide-img-3");
     if (slide1Img) slide1Img.src = SVG_RABICHO_10_20;
     if (slide2Img) slide2Img.src = SVG_CANECA("#fff", "NOTCH5");
+    if (slide3Img) slide3Img.src = SVG_AROMATIZADOR("100 ML", "#0033c6");
 
     // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 01 A 06)
     var VITRINE_1 = {
@@ -826,7 +862,153 @@ Envie a foto desejada no pedido.`,
       ]
     };
 
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
+    // VITRINE 3 (ABAIXO): AROMATIZADORES E PRETINHO (ITENS 01 A 06)
+    var VITRINE_3 = {
+      id: "secao-aromatizadores",
+      titulo: "Aromatizadores e Pretinho",
+      itens: [
+        {
+          id: "01",
+          nome: "Aromatizador Automotivo e Ambientes 10 ml Concentrado",
+          descricao: `Aromatizador concentrado de 10 ml ideal para retrovisor do carro, guarda-roupas, gavetas e pequenos ambientes. Fragrância marcante de longa duração com difusão gradual.
+
+Especificações Técnicas:
+- Volume: 10 ml
+- Aplicação: Veículos, armários, banheiros e pequenos espaços
+- Fixação: Essência concentrada de liberação contínua
+
+Indicação de uso: Perfeito para manter o interior do veículo sempre perfumado.`,
+          preco: 14.90,
+          alturaCm: 8,
+          larguraCm: 6,
+          comprimentoCm: 6,
+          pesoKg: 0.08,
+          foto1: SVG_AROMATIZADOR("10 ML", "#0033c6"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "02",
+          nome: "Aromatizador Spray Automotivo e Ambientes 100 ml",
+          descricao: `Aromatizador spray de 100 ml prático para levar no porta-luvas, bolsa ou deixar no escritório. Neutraliza odores e perfuma instantaneamente bancos, tapetes e ambientes.
+
+Especificações Técnicas:
+- Volume: 100 ml com válvula spray borrifadora
+- Aplicação: Automotiva, residencial e comercial
+- Rendimento: Alta fixação com poucas borrifadas
+
+Indicação de uso: Carros, escritórios, quartos e uso diário.`,
+          preco: 24.90,
+          alturaCm: 14,
+          larguraCm: 6,
+          comprimentoCm: 6,
+          pesoKg: 0.16,
+          foto1: SVG_AROMATIZADOR("100 ML", "#0284c7"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "03",
+          nome: "Aromatizador Spray Profissional 200 ml Alta Fixação",
+          descricao: `Aromatizador spray de 200 ml com excelente rendimento e fragrância sofisticada. Desenvolvido para quem busca perfume intenso e duradouro no veículo ou em casa.
+
+Especificações Técnicas:
+- Volume: 200 ml com gatilho/válvula spray de névoa fina
+- Aplicação: Estofados, tapetes automotivos, cortinas e ambientes
+- Fixação: Fórmula concentrada de longa permanência
+
+Indicação de uso: Uso pessoal, estética automotiva e ambientes amplos.`,
+          preco: 36.90,
+          alturaCm: 18,
+          larguraCm: 7,
+          comprimentoCm: 7,
+          pesoKg: 0.28,
+          foto1: SVG_AROMATIZADOR("200 ML", "#1d4ed8"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "04",
+          nome: "Aromatizador Refil Econômico 1 Litro Concentrado",
+          descricao: `Galão refil de 1 Litro de aromatizador concentrado, ideal para reabastecer frascos spray de 100 ml e 200 ml ou uso profissional em lava-rápidos, estética automotiva e comércios.
+
+Especificações Técnicas:
+- Volume: 1 Litro (1.000 ml)
+- Aplicação: Refil para borrifadores e pulverizadores
+- Rendimento: Alto rendimento profissional com excelente custo-benefício
+
+Indicação de uso: Estética automotiva, frotas, escritórios e uso frequente.`,
+          preco: 79.90,
+          alturaCm: 24,
+          larguraCm: 10,
+          comprimentoCm: 10,
+          pesoKg: 1.10,
+          foto1: SVG_AROMATIZADOR("1 LITRO", "#0f172a"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "05",
+          nome: "Pretinho Revitalizador de Pneus Brilho Intenso 500 ml",
+          descricao: `Pretinho revitalizador de pneus 500 ml que devolve o preto profundo e o brilho molhado aos pneus e borrachas externas, protegendo contra ressecamento.
+
+Especificações Técnicas:
+- Volume: 500 ml
+- Acabamento: Brilho intenso duradouro sem escorrer
+- Aplicação: Pneus, tapetes de borracha e frisos externos
+
+Indicação de uso: Ideal para manter o visual de carro novo no dia a dia.`,
+          preco: 22.90,
+          alturaCm: 20,
+          larguraCm: 8,
+          comprimentoCm: 8,
+          pesoKg: 0.60,
+          foto1: SVG_PRETINHO("500 ML"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "06",
+          nome: "Pretinho Revitalizador de Pneus Profissional 1 Litro",
+          descricao: `Pretinho revitalizador de pneus versão econômica de 1 Litro com alta aderência e brilho intenso prolongado. Excelente rendimento para uso frequente ou estética automotiva.
+
+Especificações Técnicas:
+- Volume: 1 Litro (1.000 ml)
+- Acabamento: Preto profundo com proteção contra poeira e ressecamento
+- Aplicação: Pneus e borrachas automotivas em geral
+
+Indicação de uso: Uso residencial intenso, garagens, lava-rápidos e estética automotiva.`,
+          preco: 38.90,
+          alturaCm: 24,
+          larguraCm: 10,
+          comprimentoCm: 10,
+          pesoKg: 1.15,
+          foto1: SVG_PRETINHO("1 LITRO"),
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        }
+      ]
+    };
+
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
