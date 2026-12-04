@@ -11,7 +11,7 @@
     .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
     .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
 
-    /* Barra de CEP em destaque (Preto e Branco; azul ao passar mouse/clicar) */
+    /* Barra de CEP em destaque */
     .barra-cep-topo { background: #1a1a1a; color: #fff; padding: 10px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); border-top: 1px solid #333; }
     .barra-cep-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .cep-chamada { display: flex; align-items: center; gap: 8px; font-size: 14px; }
@@ -56,14 +56,14 @@
       .slide-destaque-img { width: 105px; height: 105px; }
     }
 
-    /* Seções e vitrine */
+    /* Seções e vitrine (4 colunas no computador igual ao print) */
     .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
     .secao-categoria:first-child { margin-top: 0; }
     .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
     .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
-    .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #e9e9e9; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+    .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f3f4f6; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto-img-box:hover, .produto-img-box:active, .produto:hover .produto-img-box, .produto:active .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
     .produto-img-box:hover img, .produto-img-box:active img { transform: scale(1.03); }
@@ -77,7 +77,7 @@
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
 
-    /* Ficha do produto, galeria (foto1 + foto2, foto3, foto4) e zoom na foto dentro da aba */
+    /* Ficha do produto, galeria e zoom na foto dentro da aba */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .detalhe-galeria-ml { display: flex; gap: 12px; align-items: flex-start; }
     .galeria-thumbs-vertical { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
@@ -90,7 +90,7 @@
     .detalhe-produto-foto.ampliada { max-height: 460px; cursor: zoom-out; }
     .detalhe-zoom-dica { font-size: 11px; color: #64748b; margin-top: 6px; text-align: center; }
 
-    /* Coluna do meio (estilo Mercado Livre / Mercado Pago) */
+    /* Coluna do meio */
     .ml-info-centro { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
     .ml-selo-loja { display: inline-block; font-size: 11px; font-weight: bold; text-transform: uppercase; background: #111; color: #fff; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
     .ml-titulo-produto { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #111; line-height: 1.25; }
@@ -122,7 +122,7 @@
     .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
     .btn-info-toggle:hover, .btn-info-toggle:active { background: #0033c6; color: #fff; border-color: #0033c6; }
 
-    /* Janela / Aba de Compra em tela grande (estilo Mercado Livre / Mercado Pago em 3 colunas) */
+    /* Janela / Aba de Compra em 3 colunas */
     .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
     .overlay.ativo { display: flex; }
     .painel-carrinho { background: #f4f4f4; width: 100%; max-width: 100%; min-height: 100vh; max-height: none; overflow-y: visible; padding: 20px 28px 40px; border-radius: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: none; }
@@ -163,7 +163,7 @@
     .anexo-checkout-box input[type="file"] { width: 100%; font-size: 13px; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 7px; box-sizing: border-box; }
     .status-anexo-checkout { font-size: 12.5px; color: #111; font-weight: bold; margin-top: 6px; }
 
-    /* Player de vídeo alinhado com ID, Nome e Descrição do item */
+    /* Player de vídeo */
     .video-checkout-box { display: none; width: 100%; box-sizing: border-box; background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin: 14px 0 0; }
     .video-checkout-box.visivel { display: block; }
     .video-ficha-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
@@ -182,7 +182,7 @@
     .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .resumo-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #111; margin-top: 8px; }
 
-    /* Botões de pagamento no final (Preto e Branco; azul ao passar mouse/clicar) */
+    /* Botões de pagamento */
     .grupo-pagamentos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .btn-pag-mercadopago { width: 100%; background: #111; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-pag-mercadopago:hover, .btn-pag-mercadopago:active { background: #0033c6; }
@@ -251,6 +251,17 @@
             <img class="slide-destaque-img" src="item-1.jpg" alt="Sublimação" onerror="this.style.display='none'">
           </div>
 
+          <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #0f172a 65%, #0033c6 100%);">
+            <img class="bg-slide" src="banner-3.jpg" alt="" onerror="this.style.display='none'">
+            <div class="slide-conteudo">
+              <span class="slide-tag">Linha Automotiva</span>
+              <h3>Aromatizadores &amp; Pretinho</h3>
+              <p>Perfume marcante e brilho intenso para o seu veículo.</p>
+              <a class="slide-btn" href="#secao-aromatizadores" onclick="rolarParaSecao(event, 'secao-aromatizadores')">Confira</a>
+            </div>
+            <img class="slide-destaque-img" src="item-3.jpg" alt="Aromatizadores" onerror="this.style.display='none'">
+          </div>
+
         </div>
 
         <button class="slider-seta ant" type="button" onclick="mudarSlide(-1)">&#10094;</button>
@@ -260,10 +271,11 @@
       <div class="slider-pontos" id="slider-pontos">
         <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
         <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
+        <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
       </div>
     </div>
 
-    <!-- As seções e vitrines são preenchidas automaticamente pelas 2 vitrines logo abaixo -->
+    <!-- As seções e vitrines são preenchidas automaticamente abaixo -->
     <div id="vitrine-produtos"></div>
 
     <div class="info-sanfona-box">
@@ -301,7 +313,7 @@
     </div>
   </main>
 
-  <!-- Aba / Janela de Compra em página grande (3 colunas estilo Mercado Livre / Mercado Pago) -->
+  <!-- Aba / Janela de Compra em 3 colunas -->
   <div class="overlay" id="overlay-carrinho">
     <div class="painel-carrinho">
       <div class="checkout-corpo-grande">
@@ -311,7 +323,6 @@
         </div>
 
         <div id="formulario-checkout" class="checkout-colunas-grande">
-          <!-- COLUNA 1 (ESQUERDA): MINIATURAS VERTICAIS + FOTO GRANDE + VÍDEO -->
           <div class="checkout-coluna-esq">
             <div class="detalhe-produto-box" id="box-detalhe-produto" style="display:none;">
               <div class="detalhe-galeria-ml">
@@ -323,7 +334,6 @@
               </div>
             </div>
 
-            <!-- Vídeo alinhado com ID, Nome e Descrição quando videoId estiver preenchido -->
             <div class="video-checkout-box" id="box-video-produto">
               <p class="video-checkout-titulo">Vídeo do produto:</p>
               <div class="video-ficha-item">
@@ -343,7 +353,6 @@
             </div>
           </div>
 
-          <!-- COLUNA 2 (MEIO): TÍTULO, PREÇO EM DESTAQUE, VER MEIOS DE PAGAMENTO, DESCRIÇÃO E ITENS DO PEDIDO -->
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
               <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
@@ -369,7 +378,6 @@
             </div>
           </div>
 
-          <!-- COLUNA 3 (DIREITA): CAIXA DE COMPRA (ENTREGA/CEP, DADOS, ANEXO, TOTAL E PAGAMENTO) -->
           <div class="checkout-coluna-dir ml-caixa-compra">
             <div class="bloco-checkout" style="margin-top:0;">
               <h3>1. Entrega e Frete *</h3>
@@ -391,7 +399,6 @@
               <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo *" oninput="limparErroCampo(this)">
               <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD *" oninput="limparErroCampo(this)">
 
-              <!-- Escondido por padrão; aparece apenas quando o item clicado permite anexo -->
               <div class="anexo-checkout-box" id="box-anexo-arte">
                 <label for="anexo-arte-checkout">Anexar foto ou arte:</label>
                 <p>Envie aqui a imagem ou logo do seu pedido. Ajustamos o tamanho e a montagem para produção.</p>
@@ -420,7 +427,6 @@
                 <div class="resumo-total"><span>Total:</span><span id="valor-total">R$ 0,00</span></div>
               </div>
 
-              <!-- Opções de pagamento direto na vitrine -->
               <div class="grupo-pagamentos">
                 <button class="btn-pag-mercadopago" id="btn-mp-checkout" type="button" onclick="pagarComMercadoPago()">Pagar com Mercado Pago</button>
                 <button class="btn-pag-pix" type="button" onclick="pagarComPix()">Pagar com Pix</button>
@@ -434,29 +440,42 @@
 
   <script>
     // ============================================================
-    // MANUAL RÁPIDO PARA QUEM FOR EDITAR OS PRODUTOS NO FUTURO:
+    // MANUAL RÁPIDO PARA EDITAR PRODUTOS E VITRINES:
+    // - Para adicionar um produto: copie um bloco { id: "...", ... }, e cole antes do ]
+    // - Para apagar um produto: apague o bloco { id: "...", ... } (cuidado para não deixar vírgula sobrando no último item)
+    // - Para criar uma nova vitrine: copie var VITRINE_3 = { ... }; e coloque o nome dela dentro de var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
     // ============================================================
-    // 1. CAMPOS DE TEXTO:
-    //    - id:        Código do item entre aspas. Ex: "01"
-    //    - nome:      Nome do produto entre aspas. Ex: "Caneca Personalizada"
-    //    - descricao: Texto grande ou curto entre CRASES `...` (aceita pular linhas com Enter!)
-    //    - foto1:     Nome do arquivo da foto principal entre aspas. Ex: "01.jpg"
-    //    - foto2, foto3, foto4: Fotos extras opcionais entre aspas (deixe "" se não tiver).
-    //    - videoId:   Código do vídeo do YouTube entre aspas (deixe "" se não tiver).
-    //
-    // 2. CAMPOS NUMÉRICOS (NÃO USE ASPAS, NÃO ESCREVA R$, cm OU kg):
-    //    - preco:         Use ponto no lugar da vírgula. Ex: 39.90
-    //    - alturaCm:      Altura (A) da caixa em centímetros. Ex: 20
-    //    - larguraCm:     Largura (L) da caixa em centímetros. Ex: 15
-    //    - comprimentoCm: Comprimento (C) da caixa em centímetros. Ex: 25
-    //    - pesoKg:        Peso em quilos (use ponto para quebrados). Ex: 1 ou 0.50
-    //    * Essas medidas da caixa ficam 100% OCULTAS do cliente na tela e servem
-    //      apenas para o site calcular a cubagem do frete automaticamente pelo CEP.
-    //
-    // 3. CAMPO DE ANEXO DE ARTE (true ou false, SEM ASPAS):
-    //    - exigeArte: true  -> Mostra botão para o cliente anexar foto/arte.
-    //    - exigeArte: false -> Não pede anexo de arte no carrinho.
-    // ============================================================
+
+    // DESENHOS AUTOMÁTICOS QUANDO O ARQUIVO .jpg AINDA NÃO ESTÁ NA PASTA
+    function svgDataUri(svg) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function criarSvgRoloExtensao(metragem) {
+      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><ellipse cx="160" cy="96" rx="74" ry="38" fill="none" stroke="#111" stroke-width="11"/><ellipse cx="160" cy="96" rx="56" ry="27" fill="none" stroke="#222" stroke-width="8"/><rect x="74" y="76" width="24" height="14" rx="3" fill="#111"/><line x1="62" y1="80" x2="74" y2="80" stroke="#9ca3af" stroke-width="3"/><line x1="62" y1="86" x2="74" y2="86" stroke="#9ca3af" stroke-width="3"/><rect x="218" y="96" width="28" height="16" rx="4" fill="#0033c6"/><rect x="104" y="132" width="112" height="22" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><text x="160" y="147" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + metragem + '</text></svg>');
+    }
+
+    function criarSvgRabicho10Para20() {
+      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><path d="M90 95 C140 80, 175 120, 220 112" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/><rect x="64" y="84" width="28" height="20" rx="4" fill="#111"/><line x1="50" y1="90" x2="64" y2="90" stroke="#9ca3af" stroke-width="3.5"/><line x1="50" y1="98" x2="64" y2="98" stroke="#9ca3af" stroke-width="3.5"/><rect x="216" y="96" width="42" height="30" rx="6" fill="#0033c6" stroke="#111" stroke-width="2"/><circle cx="231" cy="111" r="4" fill="#fff"/><circle cx="245" cy="111" r="4" fill="#fff"/><rect x="92" y="34" width="136" height="22" rx="6" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="160" y="49" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">ENTRADA 10A → SAÍDA 20A</text></svg>');
+    }
+
+    function criarSvgChaveTeste() {
+      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><rect x="66" y="76" width="122" height="22" rx="10" fill="#111"/><rect x="86" y="81" width="54" height="12" rx="3" fill="#0033c6"/><text x="113" y="90" font-family="Arial" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">110V / 220V</text><polygon points="188,85 246,87 188,89" fill="#9ca3af"/><rect x="74" y="114" width="32" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="90" cy="124" r="3" fill="#111"/><circle cx="90" cy="136" r="3" fill="#111"/><rect x="116" y="114" width="32" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="132" cy="124" r="3.5" fill="#111"/><circle cx="132" cy="136" r="3.5" fill="#111"/><rect x="160" y="114" width="88" height="32" rx="6" fill="#fff" stroke="#111" stroke-width="2"/><text x="204" y="128" font-family="Arial" font-size="9" font-weight="bold" fill="#111" text-anchor="middle">TESTE REDE</text><text x="204" y="140" font-family="Arial" font-size="9" font-weight="bold" fill="#0033c6" text-anchor="middle">&amp; PLUGUES</text></svg>');
+    }
+
+    function criarSvgAromatizador() {
+      return svgDataUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3f4f6"/><rect x="148" y="34" width="24" height="14" rx="3" fill="#111"/><rect x="144" y="48" width="32" height="12" rx="2" fill="#0033c6"/><rect x="132" y="60" width="56" height="96" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="138" y="84" width="44" height="44" rx="4" fill="#111"/><text x="160" y="103" font-family="Arial" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">NOTCH5</text><text x="160" y="116" font-family="Arial" font-size="8" font-weight="bold" fill="#93c5fd" text-anchor="middle">AROMA</text></svg>');
+    }
+
+    var FALLBACK_SVG_POR_ARQUIVO = {
+      "07.jpg": criarSvgRoloExtensao("3M"),
+      "08.jpg": criarSvgRoloExtensao("5M"),
+      "09.jpg": criarSvgRoloExtensao("10M"),
+      "10.jpg": criarSvgRoloExtensao("15M"),
+      "11.jpg": criarSvgRabicho10Para20(),
+      "12.jpg": criarSvgChaveTeste(),
+      "13.jpg": criarSvgAromatizador()
+    };
 
     // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 01 A 06)
     var VITRINE_1 = {
@@ -464,8 +483,8 @@
       titulo: "Serviços de Elétrica",
       itens: [
         {
-          id: "01",                    // Código do item (mantenha entre aspas "")
-          nome: "Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plug Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          id: "01",
+          nome: "Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plug Margirius 10A",
           descricao: `Extensão elétrica profissional de 3 metros (rabicho reforçado), montada manualmente com materiais originais de primeira linha para máxima segurança e durabilidade.
 
 Especificações Técnicas:
@@ -475,22 +494,22 @@ Especificações Técnicas:
 - Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
 
 Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
-Produto montado e testado antes do envio.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 39.95,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 33.90)
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.30,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "07.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Produto montado e testado antes do envio.`,
+          preco: 39.95,
+          alturaCm: 10,
+          larguraCm: 15,
+          comprimentoCm: 20,
+          pesoKg: 0.30,
+          foto1: "07.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         },
         {
-          id: "02",                    // Código do item (mantenha entre aspas "")
-          nome: "Extensão Elétrica Profissional 5 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          id: "02",
+          nome: "Extensão Elétrica Profissional 5 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A",
           descricao: `Extensão elétrica reforçada de 5 metros, fabricada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo. Muito mais resistência, flexibilidade e segurança do que extensões comuns de fio paralelo.
 
 Especificações Técnicas:
@@ -500,22 +519,22 @@ Especificações Técnicas:
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
-Recomenda-se desenrolar totalmente o cabo durante o uso.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 55.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 47.90)
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 15,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 20,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "08.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Recomenda-se desenrolar totalmente o cabo durante o uso.`,
+          preco: 55.90,
+          alturaCm: 10,
+          larguraCm: 15,
+          comprimentoCm: 20,
+          pesoKg: 0.45,
+          foto1: "08.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         },
         {
-          id: "03",                    // Código do item (mantenha entre aspas "")
-          nome: "Extensão Elétrica Pesada 10 Metros Cabo PP 2x1,5mm SIL Cobre Puro Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          id: "03",
+          nome: "Extensão Elétrica Pesada 10 Metros Cabo PP 2x1,5mm SIL Cobre Puro Plugs Margirius 10A",
           descricao: `Extensão elétrica reforçada de 10 metros para quem precisa de alcance sem abrir mão da segurança. Montada com Cabo PP 2x1,5mm² SIL original (100% cobre) e conectores MarGirius de alta resistência com trava prensa-cabo.
 
 Especificações Técnicas:
@@ -525,22 +544,22 @@ Especificações Técnicas:
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
-Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 88.70,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 74.90)
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 18,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 22,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.75,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "09.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`,
+          preco: 88.70,
+          alturaCm: 12,
+          larguraCm: 18,
+          comprimentoCm: 22,
+          pesoKg: 0.75,
+          foto1: "09.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         },
         {
-          id: "04",                    // Código do item (mantenha entre aspas "")
-          nome: "Extensão Elétrica Longa 15 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A", // Nome exibido no card (mantenha entre aspas "")
+          id: "04",
+          nome: "Extensão Elétrica Longa 15 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A",
           descricao: `Extensão elétrica reforçada de 15 metros, ideal para longas distâncias com total segurança. Produzida com Cabo PP 2x1,5mm² SIL original (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo reforçado.
 
 Especificações Técnicas:
@@ -550,22 +569,22 @@ Especificações Técnicas:
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
-Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 126.90,               // Preço: número puro com ponto, sem R$ e sem aspas (ex: 107.90)
-          alturaCm: 14,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 20,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 24,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 1.10,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "10.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`,
+          preco: 126.90,
+          alturaCm: 14,
+          larguraCm: 20,
+          comprimentoCm: 24,
+          pesoKg: 1.10,
+          foto1: "10.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         },
         {
-          id: "05",                    // Código do item (mantenha entre aspas "")
-          nome: "Rabicho Adaptador Reforçado Entrada 10A para Saída 20A Cabo PP 2x1,5mm SIL Margirius", // Nome exibido no card (mantenha entre aspas "")
+          id: "05",
+          nome: "Rabicho Adaptador Reforçado Entrada 10A para Saída 20A Cabo PP 2x1,5mm SIL Margirius",
           descricao: `Rabicho adaptador reforçado montado com Cabo PP Flexível 2x1,5mm² SIL (100% cobre), trazendo plug macho de 10A (pino fino padrão) na entrada e tomada fêmea de 20A (pino grosso) na saída, ambos MarGirius com prensa-cabo.
 
 Especificações Técnicas:
@@ -575,22 +594,22 @@ Especificações Técnicas:
 - Limite de corrente: Respeitar o limite máximo de 10A da tomada e do cabo (até 1.270W em 127V ou 2.200W em 220V)
 
 Indicação de uso: Permite conectar aparelhos com plugue de 20A em tomadas de 10A com firmeza e prensa-cabo, evitando adaptadores soltos direto na parede (respeitando sempre o limite de 10A).
-Produto montado e testado antes do envio.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 8,                 // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.25,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "11.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Produto montado e testado antes do envio.`,
+          preco: 0.00,
+          alturaCm: 8,
+          larguraCm: 12,
+          comprimentoCm: 18,
+          pesoKg: 0.25,
+          foto1: "11.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         },
         {
-          id: "06",                    // Código do item (mantenha entre aspas "")
-          nome: "Utilidades Elétricas — Chave Teste 110V / 220V e Acessórios", // Nome exibido no card (mantenha entre aspas "")
+          id: "06",
+          nome: "Utilidades Elétricas — Chave Teste 110V / 220V e Acessórios",
           descricao: `Utilidades elétricas práticas do dia a dia para casa, bancada, instalação e caixa de ferramentas — incluindo chave teste / lanterninha de contato para conferir tensão (110V ou 220V) em tomadas e circuitos, além de plugues e acessórios avulsos.
 
 Especificações Técnicas:
@@ -598,30 +617,30 @@ Especificações Técnicas:
 - Uso: Residencial, manutenção rápida, testes de tomada e bancada
 
 Indicação de uso: Ideal para conferir se a tomada está funcionando em 110V ou 220V antes de ligar equipamentos e ter utilidades sempre à mão.
-Consulte disponibilidade e modelos em estoque.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 0.00,                 // Preço: número puro com ponto, sem R$ e sem aspas
-          alturaCm: 6,                 // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 10,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.15,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "12.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: false,            // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Consulte disponibilidade e modelos em estoque.`,
+          preco: 0.00,
+          alturaCm: 6,
+          larguraCm: 10,
+          comprimentoCm: 18,
+          pesoKg: 0.15,
+          foto1: "12.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
         }
       ]
     };
 
-    // VITRINE 2 (ABAIXO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
+    // VITRINE 2: SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
     var VITRINE_2 = {
       id: "secao-sublimacao",
       titulo: "Sublimação e Brindes",
       itens: [
         {
-          id: "01",                    // Código do item 01 da Sublimação (mantenha entre aspas "")
-          nome: "Caneca Branca de Porcelana Live 325ml Personalizada", // Nome exibido no card (entre aspas "")
+          id: "01",
+          nome: "Caneca Branca de Porcelana Live 325ml Personalizada",
           descricao: `Caneca de porcelana branca alto brilho 325ml (linha Live) personalizada com sua foto, logo, frase ou arte exclusiva. Estampa em alta definição com cores vivas que não desbotam.
 
 Especificações Técnicas:
@@ -631,22 +650,22 @@ Especificações Técnicas:
 - Uso: Pode ir ao micro-ondas
 
 Indicação de uso: Presentes personalizados, aniversários, lembrancinhas, uso diário e brindes corporativos com a marca da sua empresa.
-Envie sua foto ou logo no pedido que ajustamos a montagem antes de produzir.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 34.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 34.90)
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 16,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "01.jpg.jpg",         // Foto principal (mantenha entre aspas "")
-          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg", // Foto extra 1 (entre aspas "")
-          foto3: "jpg.jpg",            // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Envie sua foto ou logo no pedido que ajustamos a montagem antes de produzir.`,
+          preco: 34.90,
+          alturaCm: 12,
+          larguraCm: 12,
+          comprimentoCm: 16,
+          pesoKg: 0.45,
+          foto1: "01.jpg.jpg",
+          foto2: "720539822_4378991945686004_9118391685472271031_n.jpg",
+          foto3: "jpg.jpg",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         },
         {
-          id: "02",                    // Código do item 02 da Sublimação (mantenha entre aspas "")
-          nome: "Caneca Mágica Preta Fosca 325ml Personalizada (Revela Foto no Calor)", // Nome exibido no card (mantenha entre aspas "")
+          id: "02",
+          nome: "Caneca Mágica Preta Fosca 325ml Personalizada (Revela Foto no Calor)",
           descricao: `Caneca mágica preta fosca de porcelana 325ml personalizada com sua foto, mensagem ou arte. Quando fria, fica toda preta fosca ocultando a estampa; ao colocar bebida quente (café, chá ou leite), a arte aparece como mágica!
 
 Especificações Técnicas:
@@ -656,22 +675,22 @@ Especificações Técnicas:
 - Cuidados: Lavar com esponja macia (não utilizar lado abrasivo nem lava-louças para preservar a camada mágica)
 
 Indicação de uso: Presente criativo e surpreendente para namorados, amigos secretos, datas especiais e revelações.
-Anexe sua imagem no checkout que montamos a arte sob medida.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 44.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 44.90)
-          alturaCm: 12,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 12,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 16,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.45,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "02.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Anexe sua imagem no checkout que montamos a arte sob medida.`,
+          preco: 44.90,
+          alturaCm: 12,
+          larguraCm: 12,
+          comprimentoCm: 16,
+          pesoKg: 0.45,
+          foto1: "02.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         },
         {
-          id: "03",                    // Código do item 03 da Sublimação (mantenha entre aspas "")
-          nome: "Squeeze Alumínio Sport Branco 600ml Personalizado com Nome ou Logo", // Nome exibido no card (mantenha entre aspas "")
+          id: "03",
+          nome: "Squeeze Alumínio Sport Branco 600ml Personalizado com Nome ou Logo",
           descricao: `Garrafa Squeeze Sport em alumínio branco 600ml leve e resistente, personalizada com nome, foto, time ou logotipo da sua empresa. Ideal para academia, trabalho, escola e passeios.
 
 Especificações Técnicas:
@@ -681,22 +700,22 @@ Especificações Técnicas:
 - Personalização: Impressão sublimática de alta durabilidade (não descasca)
 
 Indicação de uso: Academia, corrida, ciclismo, escritório, uso escolar e kits corporativos.
-Envie sua arte ou o nome desejado ao fechar o pedido.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 54.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 54.90)
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 10,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 24,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.30,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "03.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Envie sua arte ou o nome desejado ao fechar o pedido.`,
+          preco: 54.90,
+          alturaCm: 10,
+          larguraCm: 10,
+          comprimentoCm: 24,
+          pesoKg: 0.30,
+          foto1: "03.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         },
         {
-          id: "04",                    // Código do item 04 da Sublimação (mantenha entre aspas "")
-          nome: "Squeeze Alumínio Bolinha 750ml Branco Personalizado com Mosquetão", // Nome exibido no card (mantenha entre aspas "")
+          id: "04",
+          nome: "Squeeze Alumínio Bolinha 750ml Branco Personalizado com Mosquetão",
           descricao: `Garrafa Squeeze modelo Bolinha em alumínio branco 750ml de grande capacidade, personalizada com sua arte, foto ou logotipo. Acompanha tampa rosqueável com mosquetão para prender na mochila ou bolsa.
 
 Especificações Técnicas:
@@ -706,22 +725,22 @@ Especificações Técnicas:
 - Personalização: Sublimação em alta definição e brilho intenso
 
 Indicação de uso: Trilhas, academia, viagens, trabalho, presentes personalizados e eventos esportivos.
-Anexe sua foto ou logo no pedido que fazemos o ajuste gratuito.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 49.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 49.90)
-          alturaCm: 10,                // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 10,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 26,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.35,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "04.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Anexe sua foto ou logo no pedido que fazemos o ajuste gratuito.`,
+          preco: 49.90,
+          alturaCm: 10,
+          larguraCm: 10,
+          comprimentoCm: 26,
+          pesoKg: 0.35,
+          foto1: "04.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         },
         {
-          id: "05",                    // Código do item 05 da Sublimação (mantenha entre aspas "")
-          nome: "Quadro Placa Decorativa MDF 6mm 20x27,5cm Personalizada com Foto ou Arte", // Nome exibido no card (mantenha entre aspas "")
+          id: "05",
+          nome: "Quadro Placa Decorativa MDF 6mm 20x27,5cm Personalizada com Foto ou Arte",
           descricao: `Placa decorativa rígida em MDF 6mm de alta espessura (20x27,5cm) com acabamento resinado brilhante, personalizada com sua foto favorita, frase, placa de homenagem ou arte decorativa.
 
 Especificações Técnicas:
@@ -730,22 +749,22 @@ Especificações Técnicas:
 - Acabamento: Impressão direta em alta resolução com brilho intenso e fácil limpeza com pano seco
 
 Indicação de uso: Decoração de sala, quarto, escritório, estúdio, homenagens, placas de Wi-Fi/Pix e presentes afetivos.
-Envie sua imagem ao finalizar o pedido.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 34.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 34.90)
-          alturaCm: 4,                 // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 22,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 30,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.40,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "05.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Envie sua imagem ao finalizar o pedido.`,
+          preco: 34.90,
+          alturaCm: 4,
+          larguraCm: 22,
+          comprimentoCm: 30,
+          pesoKg: 0.40,
+          foto1: "05.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         },
         {
-          id: "06",                    // Código do item 06 da Sublimação (mantenha entre aspas "")
-          nome: "Mini Placa Decorativa MDF 3mm 10x15cm Personalizada com Foto ou Frase", // Nome exibido no card (mantenha entre aspas "")
+          id: "06",
+          nome: "Mini Placa Decorativa MDF 3mm 10x15cm Personalizada com Foto ou Frase",
           descricao: `Mini placa decorativa em MDF 3mm no formato tradicional de foto 10x15cm com acabamento resinado brilhante. Perfeita para eternizar momentos, montar painéis de fotos ou dar de lembrança.
 
 Especificações Técnicas:
@@ -754,34 +773,62 @@ Especificações Técnicas:
 - Acabamento: Cores vivas e brilho fotográfico
 
 Indicação de uso: Porta-retrato moderno, mural de fotos, lembrancinhas de aniversário, casamento e decoração de mesa ou estante.
-Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre crases ` `)
-          preco: 18.90,                // Preço: número puro com ponto, sem R$ e sem aspas (ex: 18.90)
-          alturaCm: 3,                 // [OCULTO] Altura A da caixa em cm (número puro, sem aspas)
-          larguraCm: 13,               // [OCULTO] Largura L da caixa em cm (número puro, sem aspas)
-          comprimentoCm: 18,           // [OCULTO] Comprimento C da caixa em cm (número puro, sem aspas)
-          pesoKg: 0.15,                // [OCULTO] Peso em kg (número puro com ponto, sem aspas)
-          foto1: "06.jpg",             // Foto principal (mantenha entre aspas "")
-          foto2: "",                   // Foto extra 1 opcional (mantenha entre aspas "")
-          foto3: "",                   // Foto extra 2 opcional (mantenha entre aspas "")
-          foto4: "",                   // Foto extra 3 opcional (mantenha entre aspas "")
-          exigeArte: true,             // true = pede foto/arte | false = não pede (sem aspas)
-          videoId: ""                  // ID do vídeo YouTube opcional (mantenha entre aspas "")
+Envie a foto desejada no pedido.`,
+          preco: 18.90,
+          alturaCm: 3,
+          larguraCm: 13,
+          comprimentoCm: 18,
+          pesoKg: 0.15,
+          foto1: "06.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: true,
+          videoId: ""
         }
       ]
     };
 
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
+    // VITRINE 3: AROMATIZADORES E PRETINHO (DUPLIQUE O BLOCO ABAIXO PARA ADICIONAR MAIS TAMANHOS)
+    var VITRINE_3 = {
+      id: "secao-aromatizadores",
+      titulo: "Aromatizadores e Pretinho",
+      itens: [
+        {
+          id: "01",
+          nome: "Aromatizador Automotivo Spray NOTCH5",
+          descricao: `Aromatizador spray concentrado desenvolvido para veículos, garantindo fragrância agradável e duradoura no interior do carro.
+
+Especificações Técnicas:
+- Aplicação: Interior de veículos, tapetes e estofados automotivos
+- Fragrâncias disponíveis: Consulte opções em estoque
+
+Indicação de uso: Carros de passeio, aplicativos, frotas e estética automotiva.`,
+          preco: 0.00,
+          alturaCm: 14,
+          larguraCm: 6,
+          comprimentoCm: 6,
+          pesoKg: 0.15,
+          foto1: "13.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        }
+      ]
+    };
+
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
     // ============================================================
-    // LINKS DE PAGAMENTO E CONFIGURAÇÕES DA LOJA (MANTENHA AS ASPAS "")
+    // LINKS DE PAGAMENTO E CONFIGURAÇÕES DA LOJA
     // ============================================================
-    var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha"; // Link Mercado Pago (entre aspas "")
-    var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy"; // Link do Formspree que envia o pedido e arte (entre aspas "")
-    var CHAVE_PIX_LOJA = "11971416225";                         // Sua chave Pix (entre aspas "")
-    var NOME_RECEBEDOR_PIX = "Anderson Alves da Rocha";         // Nome que aparece no Pix (entre aspas "")
-    var WHATSAPP_LOJA = "5511971416225";                        // Número WhatsApp com DDI + DDD (entre aspas "")
-
-    // Duração em milissegundos da rolagem suave ao clicar em "Confira" (número puro, sem aspas)
+    var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
+    var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
+    var CHAVE_PIX_LOJA = "11971416225";
+    var NOME_RECEBEDOR_PIX = "Anderson Alves da Rocha";
+    var WHATSAPP_LOJA = "5511971416225";
     var DURACAO_ROLAGEM_MS = 1100;
 
     var arteCheckoutArquivo = null;
@@ -835,7 +882,6 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
       requestAnimationFrame(animarPasso);
     }
 
-    // Monta Vitrine 1 (Elétrica) e Vitrine 2 (Sublimação) separadas
     function renderizarVitrine() {
       var container = document.getElementById("vitrine-produtos");
       if (!container) return;
@@ -860,6 +906,7 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
           var itemDescStr = (item.descricao || "").trim();
           var listaFotos = obterFotosDoItem(item);
           var fotoCapa = listaFotos[0] || "";
+          var fallbackSvg = FALLBACK_SVG_POR_ARQUIVO[fotoCapa] || "";
           var pedeArte = item.exigeArte === true;
           var vidId = (item.videoId || "").trim();
 
@@ -877,12 +924,14 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
                 imagensOrdenadas.filter(function(f) { return f !== fotoInicialEscolhida; })
               );
             }
+            var capaFinal = imagensOrdenadas[0] || fotoCapa || fallbackSvg;
             adicionarAoCarrinho(itemNomeStr, precoNum, pedeArte, {
               id: itemIdStr,
               nome: itemNomeStr,
               descricao: itemDescStr,
-              imagem: imagensOrdenadas[0] || fotoCapa,
-              imagens: imagensOrdenadas,
+              imagem: capaFinal,
+              imagens: imagensOrdenadas.length > 0 ? imagensOrdenadas : (fallbackSvg ? [fallbackSvg] : []),
+              fallbackSvg: fallbackSvg,
               videoId: vidId,
               caixa: caixaOculta
             });
@@ -899,9 +948,15 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
           imgBox.className = "produto-img-box";
 
           var img = document.createElement("img");
-          img.src = fotoCapa;
+          img.src = fotoCapa || fallbackSvg;
           img.alt = itemNomeStr;
-          img.onerror = function() { this.style.display = "none"; };
+          img.onerror = function() {
+            if (fallbackSvg && this.src !== fallbackSvg) {
+              this.src = fallbackSvg;
+            } else {
+              this.style.display = "none";
+            }
+          };
           imgBox.appendChild(img);
 
           topoCard.appendChild(imgBox);
@@ -1029,16 +1084,24 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
       var fotos = Array.isArray(produtoSelecionadoDetalhe.imagens) && produtoSelecionadoDetalhe.imagens.length > 0
         ? produtoSelecionadoDetalhe.imagens.filter(Boolean)
         : (produtoSelecionadoDetalhe.imagem ? [produtoSelecionadoDetalhe.imagem] : []);
+      var fbSvg = produtoSelecionadoDetalhe.fallbackSvg || "";
 
       boxDetalhe.style.display = "block";
       if (infoCentroBox) infoCentroBox.style.display = "block";
       if (fotoWrap) {
-        fotoWrap.style.display = fotos[0] ? "block" : "none";
+        fotoWrap.style.display = (fotos[0] || fbSvg) ? "block" : "none";
       }
       if (fotoEl) {
-        fotoEl.style.display = fotos[0] ? "block" : "none";
-        fotoEl.src = fotos[0] || "";
+        fotoEl.style.display = (fotos[0] || fbSvg) ? "block" : "none";
+        fotoEl.src = fotos[0] || fbSvg || "";
         fotoEl.alt = produtoSelecionadoDetalhe.nome || "";
+        fotoEl.onerror = function() {
+          if (fbSvg && this.src !== fbSvg) {
+            this.src = fbSvg;
+          } else {
+            this.style.display = "none";
+          }
+        };
       }
       if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
       if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
@@ -1198,16 +1261,6 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
       mudarSlide(1);
     }, 4000);
 
-    var rodapeAtual = 0;
-    var rodapeSlides = document.querySelectorAll(".rodape-slide");
-    if (rodapeSlides.length > 0) {
-      setInterval(function() {
-        rodapeSlides[rodapeAtual].classList.remove("ativo");
-        rodapeAtual = (rodapeAtual + 1) % rodapeSlides.length;
-        rodapeSlides[rodapeAtual].classList.add("ativo");
-      }, 3500);
-    }
-
     function alternarMaisInformacoes() {
       var caixa = document.getElementById("conteudo-mais-info");
       var botao = document.getElementById("btn-mais-info");
@@ -1229,9 +1282,6 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
       botao.textContent = aberto ? "Mostrar menos" : "Leia mais";
     }
 
-    // ============================================================
-    // CÁLCULO OCULTO DE CUBAGEM DA CAIXA (A x L x C + PESO)
-    // ============================================================
     var freteCalculado = 0;
     var prazoEstimadoTexto = "3 a 5 dias úteis (produção para personalizados)";
 
@@ -1397,6 +1447,7 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
       var listaImgs = infoVideo && typeof infoVideo === "object" && Array.isArray(infoVideo.imagens) && infoVideo.imagens.length > 0
         ? infoVideo.imagens.filter(Boolean)
         : (infoVideo && typeof infoVideo === "object" && infoVideo.imagem ? [infoVideo.imagem] : []);
+      var fbSvg = (infoVideo && typeof infoVideo === "object" && infoVideo.fallbackSvg) || "";
       var caixaProduto = (infoVideo && typeof infoVideo === "object" && infoVideo.caixa)
         ? infoVideo.caixa
         : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
@@ -1405,8 +1456,9 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
             id: infoVideo.id || "",
             nome: infoVideo.nome || nome,
             descricao: infoVideo.descricao || "",
-            imagem: infoVideo.imagem || listaImgs[0] || "",
+            imagem: infoVideo.imagem || listaImgs[0] || fbSvg || "",
             imagens: listaImgs,
+            fallbackSvg: fbSvg,
             videoId: (infoVideo.videoId || "").trim()
           }
         : {
@@ -1415,6 +1467,7 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
             descricao: "",
             imagem: "",
             imagens: [],
+            fallbackSvg: "",
             videoId: String(infoVideo || "").trim()
           };
 
@@ -1423,7 +1476,8 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
         descricao: metaVideo.descricao,
         preco: preco,
         imagem: metaVideo.imagem,
-        imagens: metaVideo.imagens
+        imagens: metaVideo.imagens,
+        fallbackSvg: metaVideo.fallbackSvg
       };
       atualizarFichaDetalheProduto();
 
@@ -1463,7 +1517,8 @@ Envie a foto desejada no pedido.`, // Texto grande ou curto (mantenha entre cras
           descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
           preco: ultimo.preco,
           imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
-          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
+          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || [],
+          fallbackSvg: (ultimo.metaVideo && ultimo.metaVideo.fallbackSvg) || ""
         };
       }
       recalcularFreteComCepSalvo();
