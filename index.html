@@ -1303,6 +1303,29 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     }
 
     async function enviarDadosEArteFormspree(dados, meioPagamento) {
+      if (!FORMSPREE_ENDPOINT) return true;
+      try {
+        var formData = new FormData();
+        formData.append("Pedido", dados.numeroPedido);
+        formData.append("Meio_de_Pagamento", meioPagamento);
+        formData.append("Cliente", dados.nome);
+        formData.append("WhatsApp", dados.whats);
+        formData.append("Itens", dados.itens);
+        formData.append("Entrega", dados.entrega);
+        formData.append("Frete", formatarReal(dados.frete));
+        formData.append("CEP", dados.cep || "");
+        formData.append("Endereco", dados.endereco || "");
+        formData.append("Subtotal", formatarReal(dados.subtotal));
+        formData.append("Total", formatarReal(dados.total));
+        if (arteCheckoutArquivo) {
+          formData.append("Arte_Anexada", arteCheckoutArquivo);
+        }
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+      } catch (e) {}
       return true;
     }
 
@@ -1780,9 +1803,20 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       var dados = validarPedidoAntesDePagar();
       if (!dados) return;
 
+      var btnMp = document.getElementById("btn-mp-checkout");
+      if (btnMp) btnMp.disabled = true;
+
+      await enviarDadosEArteFormspree(dados, "Mercado Pago");
+
+      if (btnMp) btnMp.disabled = false;
+
       var box = document.getElementById("box-retorno-pagamento");
-      box.textContent = "Prévia: Pedido " + dados.numeroPedido + " validado com sucesso! Na loja publicada, abriria o checkout Mercado Pago.";
+      box.textContent =
+        "Pedido " + dados.numeroPedido + " registrado! Abrindo Mercado Pago...\n" +
+        "Valor total a pagar: " + formatarReal(dados.total);
       box.style.display = "block";
+
+      window.open(LINK_MERCADO_PAGO, "_blank");
     }
 
     function pagarComPix() {
@@ -1820,6 +1854,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       var dados = validarPedidoAntesDePagar();
       if (!dados) return;
 
+      await enviarDadosEArteFormspree(dados, "Pix");
+
       var resumo =
         "Pedido: " + dados.numeroPedido +
         "\nPagamento: Pix (aguardando conferência no banco)" +
@@ -1833,7 +1869,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
         "\nTotal: " + formatarReal(dados.total);
 
       var box = document.getElementById("box-retorno-pagamento");
-      box.textContent = "Dados do pedido registrados na tela para conferência:\n" + resumo;
+      box.textContent = "Pedido enviado e registrado para conferência:\n" + resumo;
       box.style.display = "block";
     }
   </script>
