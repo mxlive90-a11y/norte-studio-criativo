@@ -5,21 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
   <style>
-    /* ============================================================
-       MANUAL RÁPIDO DE VISUAL E QUADRADOS (CSS):
-       1. CORES PRINCIPAIS:
-          - Preto da marca: #111
-          - Azul ao passar o mouse / clicar: #0033c6
-       2. QUANTOS QUADRADOS (PRODUTOS) APARECEM POR LINHA:
-          - Procure ".vitrine" abaixo:
-            repeat(3, minmax(0, 1fr)) -> Mostra 3 quadrados por linha no PC
-            (6 produtos = 2 linhas de 3, sem deixar buraco vazio do lado).
-          - Se quiser 4 quadrados por linha, mude o 3 para 4:
-            repeat(4, minmax(0, 1fr))
-       3. TAMANHO DA FOTO DENTRO DO QUADRADO:
-          - Procure ".produto-img-box" e mude "height: 155px;"
-       ============================================================ */
-
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
     header { background: #111; color: #fff; padding: 30px 20px; text-align: center; position: relative; }
@@ -40,7 +25,7 @@
     main { max-width: 960px; margin: 28px auto; padding: 0 16px; }
     h2 { margin: 0 0 16px; }
 
-    /* Slider (Banners rotativos do topo) */
+    /* Slider */
     .slider-wrapper { margin-bottom: 28px; }
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
@@ -71,19 +56,11 @@
       .slide-destaque-img { width: 105px; height: 105px; }
     }
 
-    /* Seções e grade de quadrados (.vitrine) */
+    /* Seções e vitrine */
     .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
     .secao-categoria:first-child { margin-top: 0; }
     .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
-
-    /* AQUI DEFINE QUANTOS QUADRADOS FICAM POR LINHA:
-       - repeat(3, minmax(0, 1fr)) = 3 quadrados por linha no computador (fecha 6 itens em 2 linhas completas)
-       - Abaixo de 780px (tablet) = 2 quadrados por linha
-       - Abaixo de 500px (celular) = 1 quadrado por linha */
-    .vitrine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 780px) { .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 500px) { .vitrine { grid-template-columns: 1fr; } }
-
+    .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
     .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #e9e9e9; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
@@ -145,7 +122,7 @@
     .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
     .btn-info-toggle:hover, .btn-info-toggle:active { background: #0033c6; color: #fff; border-color: #0033c6; }
 
-    /* Janela / Aba de Compra em tela grande (3 colunas) */
+    /* Janela / Aba de Compra em tela grande (estilo Mercado Livre / Mercado Pago em 3 colunas) */
     .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
     .overlay.ativo { display: flex; }
     .painel-carrinho { background: #f4f4f4; width: 100%; max-width: 100%; min-height: 100vh; max-height: none; overflow-y: visible; padding: 20px 28px 40px; border-radius: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: none; }
@@ -186,7 +163,7 @@
     .anexo-checkout-box input[type="file"] { width: 100%; font-size: 13px; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 7px; box-sizing: border-box; }
     .status-anexo-checkout { font-size: 12.5px; color: #111; font-weight: bold; margin-top: 6px; }
 
-    /* Player de vídeo */
+    /* Player de vídeo alinhado com ID, Nome e Descrição do item */
     .video-checkout-box { display: none; width: 100%; box-sizing: border-box; background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin: 14px 0 0; }
     .video-checkout-box.visivel { display: block; }
     .video-ficha-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
@@ -205,7 +182,7 @@
     .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .resumo-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #111; margin-top: 8px; }
 
-    /* Botões de pagamento */
+    /* Botões de pagamento no final (Preto e Branco; azul ao passar mouse/clicar) */
     .grupo-pagamentos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .btn-pag-mercadopago { width: 100%; background: #111; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-pag-mercadopago:hover, .btn-pag-mercadopago:active { background: #0033c6; }
@@ -248,14 +225,6 @@
   <main>
     <h2>Produtos em Destaque</h2>
 
-    <!-- ============================================================
-         COMO EDITAR OS BANNERS DO SLIDER (TOPO):
-         - Cada bloco <div class="slide"> ... </div> é 1 banner.
-         - Se adicionar um 3º <div class="slide">, adicione também um
-           <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
-           dentro de <div class="slider-pontos">.
-         - O link href="#secao-eletrica" rola até a vitrine com id: "secao-eletrica".
-         ============================================================ -->
     <div class="slider-wrapper">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
@@ -294,7 +263,7 @@
       </div>
     </div>
 
-    <!-- As vitrines definidas no JavaScript abaixo aparecem automaticamente aqui dentro -->
+    <!-- As seções e vitrines são preenchidas automaticamente pelas vitrines no script logo abaixo -->
     <div id="vitrine-produtos"></div>
 
     <div class="info-sanfona-box">
@@ -332,7 +301,7 @@
     </div>
   </main>
 
-  <!-- Aba / Janela de Compra em página grande (3 colunas) -->
+  <!-- Aba / Janela de Compra em página grande (3 colunas estilo Mercado Livre / Mercado Pago) -->
   <div class="overlay" id="overlay-carrinho">
     <div class="painel-carrinho">
       <div class="checkout-corpo-grande">
@@ -342,6 +311,7 @@
         </div>
 
         <div id="formulario-checkout" class="checkout-colunas-grande">
+          <!-- COLUNA 1 (ESQUERDA): MINIATURAS VERTICAIS + FOTO GRANDE + VÍDEO -->
           <div class="checkout-coluna-esq">
             <div class="detalhe-produto-box" id="box-detalhe-produto" style="display:none;">
               <div class="detalhe-galeria-ml">
@@ -353,6 +323,7 @@
               </div>
             </div>
 
+            <!-- Vídeo alinhado com ID, Nome e Descrição quando videoId estiver preenchido -->
             <div class="video-checkout-box" id="box-video-produto">
               <p class="video-checkout-titulo">Vídeo do produto:</p>
               <div class="video-ficha-item">
@@ -372,6 +343,7 @@
             </div>
           </div>
 
+          <!-- COLUNA 2 (MEIO): TÍTULO, PREÇO EM DESTAQUE, VER MEIOS DE PAGAMENTO, DESCRIÇÃO E ITENS DO PEDIDO -->
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
               <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
@@ -397,6 +369,7 @@
             </div>
           </div>
 
+          <!-- COLUNA 3 (DIREITA): CAIXA DE COMPRA (ENTREGA/CEP, DADOS, ANEXO, TOTAL E PAGAMENTO) -->
           <div class="checkout-coluna-dir ml-caixa-compra">
             <div class="bloco-checkout" style="margin-top:0;">
               <h3>1. Entrega e Frete *</h3>
@@ -418,6 +391,7 @@
               <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo *" oninput="limparErroCampo(this)">
               <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD *" oninput="limparErroCampo(this)">
 
+              <!-- Escondido por padrão; aparece apenas quando o item clicado permite anexo -->
               <div class="anexo-checkout-box" id="box-anexo-arte">
                 <label for="anexo-arte-checkout">Anexar foto ou arte:</label>
                 <p>Envie aqui a imagem ou logo do seu pedido. Ajustamos o tamanho e a montagem para produção.</p>
@@ -446,6 +420,7 @@
                 <div class="resumo-total"><span>Total:</span><span id="valor-total">R$ 0,00</span></div>
               </div>
 
+              <!-- Opções de pagamento direto na vitrine -->
               <div class="grupo-pagamentos">
                 <button class="btn-pag-mercadopago" id="btn-mp-checkout" type="button" onclick="pagarComMercadoPago()">Pagar com Mercado Pago</button>
                 <button class="btn-pag-pix" type="button" onclick="pagarComPix()">Pagar com Pix</button>
@@ -459,35 +434,28 @@
 
   <script>
     // ============================================================
-    // MANUAL COMPLETO DE COMO MEXER NOS QUADRADOS E VITRINES:
+    // MANUAL RÁPIDO PARA QUEM FOR EDITAR OS PRODUTOS NO FUTURO:
     // ============================================================
-    // A) COMO ADICIONAR UM NOVO QUADRADO (PRODUTO):
-    //    1. Copie um bloco inteiro de produto, desde a chave { até },
-    //    2. Cole logo abaixo do último item dentro de itens: [ ... ]
-    //    3. REGRA DA VÍRGULA:
-    //       - Todo item que NÃO é o último precisa ter vírgula depois do } -> },
-    //       - O ÚLTIMO item antes de ] NÃO leva vírgula -> }
-    //
-    // B) COMO APAGAR UM QUADRADO (PRODUTO):
-    //    - Apague desde o { até o }, daquele produto.
-    //    - Confira se o item que ficou por último antes de ] não ficou com vírgula sobrando.
-    //
-    // C) COMO CRIAR UMA NOVA VITRINE (NOVA CATEGORIA NO SITE):
-    //    1. Copie o bloco inteiro var VITRINE_2 = { ... }; e mude o nome para var VITRINE_3 = { ... };
-    //    2. Mude o id (ex: "secao-aromatizadores") e o titulo (ex: "Aromatizadores e Pretinho").
-    //    3. Adicione VITRINE_3 na lista abaixo:
-    //       var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
-    //
-    // D) CAMPOS DE CADA QUADRADO (PRODUTO):
+    // 1. CAMPOS DE TEXTO:
     //    - id:        Código do item entre aspas. Ex: "01"
-    //    - nome:      Título do card entre aspas. Ex: "Caneca Personalizada"
-    //    - descricao: Texto entre CRASES `...` (pode pular linhas com Enter!)
-    //    - foto1:     Arquivo da foto principal (entre aspas). Ex: "07.jpg"
-    //    - foto2, foto3, foto4: Fotos extras opcionais (deixe "" se não tiver).
-    //    - videoId:   Código do YouTube (deixe "" se não tiver). Ex: "dQw4w9WgXcQ"
-    //    - preco:         Número com ponto, SEM aspas e SEM R$. Ex: 39.95
-    //    - alturaCm, larguraCm, comprimentoCm, pesoKg: Medidas ocultas para cálculo de frete (SEM aspas).
-    //    - exigeArte: true (mostra botão para anexar foto/arte) ou false (não mostra).
+    //    - nome:      Nome do produto entre aspas. Ex: "Caneca Personalizada"
+    //    - descricao: Texto grande ou curto entre CRASES `...` (aceita pular linhas com Enter!)
+    //    - foto1:     Nome do arquivo da foto principal entre aspas. Ex: "01.jpg"
+    //    - foto2, foto3, foto4: Fotos extras opcionais entre aspas (deixe "" se não tiver).
+    //    - videoId:   Código do vídeo do YouTube entre aspas (deixe "" se não tiver).
+    //
+    // 2. CAMPOS NUMÉRICOS (NÃO USE ASPAS, NÃO ESCREVA R$, cm OU kg):
+    //    - preco:         Use ponto no lugar da vírgula. Ex: 39.90
+    //    - alturaCm:      Altura (A) da caixa em centímetros. Ex: 20
+    //    - larguraCm:     Largura (L) da caixa em centímetros. Ex: 15
+    //    - comprimentoCm: Comprimento (C) da caixa em centímetros. Ex: 25
+    //    - pesoKg:        Peso em quilos (use ponto para quebrados). Ex: 1 ou 0.50
+    //    * Essas medidas da caixa ficam 100% OCULTAS do cliente na tela e servem
+    //      apenas para o site calcular a cubagem do frete automaticamente pelo CEP.
+    //
+    // 3. CAMPO DE ANEXO DE ARTE (true ou false, SEM ASPAS):
+    //    - exigeArte: true  -> Mostra botão para o cliente anexar foto/arte.
+    //    - exigeArte: false -> Não pede anexo de arte no carrinho.
     // ============================================================
 
     // VITRINE 1 (TOPO): SERVIÇOS DE ELÉTRICA (ITENS 01 A 06)
@@ -597,22 +565,13 @@ Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite
         },
         {
           id: "05",
-          nome: "Rabicho Adaptador Reforçado Entrada 10A para Saída 20A Cabo PP 2x1,5mm SIL Margirius",
-          descricao: `Rabicho adaptador reforçado montado com Cabo PP Flexível 2x1,5mm² SIL (100% cobre), trazendo plug macho de 10A (pino fino padrão) na entrada e tomada fêmea de 20A (pino grosso) na saída, ambos MarGirius com prensa-cabo.
-
-Especificações Técnicas:
-- Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla isolação em PVC)
-- Entrada (Macho): Plug 2 Polos 10A (pino fino) Preto – Marca MarGirius com prensa-cabo
-- Saída (Fêmea): Tomada 2 Polos 20A (pino grosso) Preta – Marca MarGirius com prensa-cabo
-- Limite de corrente: Respeitar o limite máximo de 10A da tomada e do cabo (até 1.270W em 127V ou 2.200W em 220V)
-
-Indicação de uso: Permite conectar aparelhos com plugue de 20A em tomadas de 10A com firmeza e prensa-cabo, evitando adaptadores soltos direto na parede (respeitando sempre o limite de 10A).
-Produto montado e testado antes do envio.`,
+          nome: "Produto 05",
+          descricao: `Descrição curta do produto 11.`,
           preco: 0.00,
-          alturaCm: 8,
-          larguraCm: 12,
-          comprimentoCm: 18,
-          pesoKg: 0.25,
+          alturaCm: 10,
+          larguraCm: 15,
+          comprimentoCm: 20,
+          pesoKg: 0.50,
           foto1: "11.jpg",
           foto2: "",
           foto3: "",
@@ -622,20 +581,13 @@ Produto montado e testado antes do envio.`,
         },
         {
           id: "06",
-          nome: "Utilidades Elétricas — Chave Teste 110V / 220V e Acessórios",
-          descricao: `Utilidades elétricas práticas do dia a dia para casa, bancada, instalação e caixa de ferramentas — incluindo chave teste / lanterninha de contato para conferir tensão (110V ou 220V) em tomadas e circuitos, além de plugues e acessórios avulsos.
-
-Especificações Técnicas:
-- Aplicação: Verificação rápida de tensão 110V / 220V em tomadas e suportes elétricos do dia a dia
-- Uso: Residencial, manutenção rápida, testes de tomada e bancada
-
-Indicação de uso: Ideal para conferir se a tomada está funcionando em 110V ou 220V antes de ligar equipamentos e ter utilidades sempre à mão.
-Consulte disponibilidade e modelos em estoque.`,
+          nome: "Produto 06",
+          descricao: `Descrição curta do produto 12.`,
           preco: 0.00,
-          alturaCm: 6,
-          larguraCm: 10,
-          comprimentoCm: 18,
-          pesoKg: 0.15,
+          alturaCm: 10,
+          larguraCm: 15,
+          comprimentoCm: 20,
+          pesoKg: 0.50,
           foto1: "12.jpg",
           foto2: "",
           foto3: "",
@@ -646,7 +598,7 @@ Consulte disponibilidade e modelos em estoque.`,
       ]
     };
 
-    // VITRINE 2 (ABAIXO): SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
+    // VITRINE 2: SUBLIMAÇÃO E BRINDES (ITENS 01 A 06)
     var VITRINE_2 = {
       id: "secao-sublimacao",
       titulo: "Sublimação e Brindes",
@@ -802,8 +754,135 @@ Envie a foto desejada no pedido.`,
       ]
     };
 
-    // LISTA DAS VITRINES QUE APARECEM NA TELA (na ordem da lista)
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2];
+    // VITRINE 3: AROMATIZADORES AUTOMOTIVOS (10 ML, 100 ML, 200 ML, 1 L) E PRETINHO
+    var VITRINE_3 = {
+      id: "secao-automotivo-pretinho",
+      titulo: "Aromatizadores e Pretinho",
+      itens: [
+        {
+          id: "01",
+          nome: "Aromatizador Automotivo Difusor 10 ml",
+          descricao: `Difusor automotivo compacto de 10 ml com aroma marcante e vedação reforçada para o dia a dia no carro.
+
+Especificações Técnicas:
+- Volume: 10 ml
+- Indicação: Uso automotivo com fechamento seguro para evitar vazamentos no transporte.`,
+          preco: 0.00,
+          alturaCm: 8,
+          larguraCm: 8,
+          comprimentoCm: 10,
+          pesoKg: 0.08,
+          foto1: "aromatizador-10ml.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "02",
+          nome: "Aromatizador Automotivo 100 ml",
+          descricao: `Aromatizador de alta fixação em frasco de 100 ml, ideal para manter o carro sempre cheiroso e com ótimo rendimento.
+
+Especificações Técnicas:
+- Volume: 100 ml
+- Indicação: Uso automotivo com fechamento reforçado.`,
+          preco: 0.00,
+          alturaCm: 14,
+          larguraCm: 8,
+          comprimentoCm: 8,
+          pesoKg: 0.18,
+          foto1: "aromatizador-100ml.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "03",
+          nome: "Aromatizador Automotivo Spray 200 ml",
+          descricao: `Aromatizador em frasco spray de 200 ml com aroma intenso e duradouro, feito para quem curte o carro impecável no dia a dia.
+
+Especificações Técnicas:
+- Volume: 200 ml
+- Indicação: Aplicação rápida no interior do veículo com válvula bem vedada.`,
+          preco: 0.00,
+          alturaCm: 16,
+          larguraCm: 9,
+          comprimentoCm: 9,
+          pesoKg: 0.28,
+          foto1: "aromatizador-200ml.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "04",
+          nome: "Aromatizador Automotivo Refil / Galão 1 Litro",
+          descricao: `Aromatizador de alta fixação em embalagem de 1 litro (1.000 ml), ideal para maior rendimento, reposição ou quem cuida de vários veículos.
+
+Especificações Técnicas:
+- Volume: 1 litro (1.000 ml)
+- Indicação: Uso automotivo e abastecimento de frascos menores com tampa vedada.`,
+          preco: 0.00,
+          alturaCm: 24,
+          larguraCm: 12,
+          comprimentoCm: 12,
+          pesoKg: 1.05,
+          foto1: "aromatizador-1l.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "05",
+          nome: "Pretinho Automotivo para Pneus 500 ml",
+          descricao: `Pretinho automotivo para acabamento e revitalização visual dos pneus do carro, ideal para completar o cuidado automotivo.
+
+Especificações Técnicas:
+- Volume: 500 ml
+- Indicação: Uso automotivo em pneus limpos e secos.`,
+          preco: 0.00,
+          alturaCm: 18,
+          larguraCm: 9,
+          comprimentoCm: 9,
+          pesoKg: 0.55,
+          foto1: "pretinho-500ml.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        },
+        {
+          id: "06",
+          nome: "Pretinho Automotivo para Pneus 1 Litro",
+          descricao: `Pretinho automotivo em embalagem de 1 litro (1.000 ml) para maior rendimento no cuidado frequente dos pneus.
+
+Especificações Técnicas:
+- Volume: 1 litro (1.000 ml)
+- Indicação: Uso automotivo em pneus limpos e secos.`,
+          preco: 0.00,
+          alturaCm: 24,
+          larguraCm: 12,
+          comprimentoCm: 12,
+          pesoKg: 1.05,
+          foto1: "pretinho-1l.jpg",
+          foto2: "",
+          foto3: "",
+          foto4: "",
+          exigeArte: false,
+          videoId: ""
+        }
+      ]
+    };
+
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
     // ============================================================
     // LINKS DE PAGAMENTO E CONFIGURAÇÕES DA LOJA (MANTENHA AS ASPAS "")
@@ -813,6 +892,7 @@ Envie a foto desejada no pedido.`,
     var CHAVE_PIX_LOJA = "11971416225";
     var NOME_RECEBEDOR_PIX = "Anderson Alves da Rocha";
     var WHATSAPP_LOJA = "5511971416225";
+
     var DURACAO_ROLAGEM_MS = 1100;
 
     var arteCheckoutArquivo = null;
