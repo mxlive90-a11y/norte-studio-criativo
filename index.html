@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <!-- =========================================================================
-       MANUAL DE MANUTENÇÃO E SEGURANÇA — NOTCH5 STUDIO CRIATIVO (VERSÃO 11)
+       MANUAL DE MANUTENÇÃO E SEGURANÇA — NOTCH5 STUDIO CRIATIVO (VERSÃO 12)
        =========================================================================
        LEIA ANTES DE EDITAR NO GITHUB:
        1. BACKUP OBRIGATÓRIO: Antes de alterar qualquer linha, salve uma cópia
@@ -15,6 +15,9 @@
           - [EDITAR AQUI: VITRINE 2 - SUBLIMAÇÃO] -> Itens personalizados
             (exigeArte: true habilita o campo de anexo de foto/logo no checkout).
           - [EDITAR AQUI: VITRINE 3 - AROMATIZANTES] -> Fragrâncias e valores.
+          - [EDITAR AQUI: VITRINE EXTRA - MAIS PRODUTO] -> Itens das abas
+            (Cama, Mesa & Banho, Utilidades de Cozinha, Bijuterias & Acessórios,
+            Decoração & Casa, Brinquedos & Variedades, Achados & Promoções).
           - [EDITAR AQUI: DEPOIMENTOS APROVADOS] -> Lista DEPOIMENTOS_CLIENTES
             (adicione aqui apenas fotos e textos já revisados por você).
        3. NÃO MEXER (TRAVA DE SEGURANÇA):
@@ -24,7 +27,7 @@
        ========================================================================= -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
+  <title>NOTCH5 STUDIO CRIATIVO — Vitrine (Versão 12)</title>
   <style>
     /* =========================================================================
        NÃO MEXER (TRAVA DE SEGURANÇA): ESTILOS GERAIS E RESPONSIVIDADE DA VITRINE
@@ -129,6 +132,47 @@
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
+
+    /* =========================================================================
+       NOVO NA VERSÃO 12: BOTÃO MAIS PRODUTO + VITRINE EXPANSÍVEL COM ABAS
+       ========================================================================= */
+    .mais-produto-wrapper { margin-top: 28px; text-align: center; }
+    .btn-mais-produto { background: #111; color: #fff; border: 1px solid #111; padding: 13px 28px; border-radius: 8px; font-weight: bold; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+    .btn-mais-produto:hover, .btn-mais-produto:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
+    .dica-hover-mais-produto { display: none; margin-left: 4px; font-size: 11.5px; font-weight: normal; background: rgba(255,255,255,0.18); padding: 2px 7px; border-radius: 4px; text-transform: lowercase; }
+    .btn-mais-produto:hover .dica-hover-mais-produto { display: inline-block; }
+
+    .painel-mais-produtos { display: none; margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); text-align: left; }
+    .painel-mais-produtos.aberto { display: block; }
+    .grade-mais-produtos-layout { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 760px) {
+      .grade-mais-produtos-layout { grid-template-columns: 1fr; }
+    }
+
+    .abas-laterais-extra { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+    .abas-laterais-titulo { font-size: 12px; font-weight: 800; text-transform: uppercase; color: #475569; padding: 2px 6px 6px; border-bottom: 1px solid #e2e8f0; margin-bottom: 2px; }
+    .btn-aba-extra { background: #fff; color: #111; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; font-size: 13px; font-weight: bold; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-aba-extra:hover { border-color: #0033c6; color: #0033c6; }
+    .btn-aba-extra.ativa { background: #111; color: #fff; border-color: #111; border-left: 4px solid #0033c6; }
+
+    .topo-grade-extra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    .titulo-aba-ativa { margin: 0; font-size: 18px; color: #111; }
+    .contador-itens-extra { font-size: 12.5px; color: #64748b; font-weight: bold; }
+
+    .vitrine-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    .card-extra { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, box-shadow 0.2s; }
+    .card-extra:hover { border-color: #0033c6; box-shadow: 0 3px 10px rgba(0,51,198,0.12); background: #fff; }
+    .card-extra-img-wrap { width: 100%; height: 125px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+    .card-extra-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-extra-cat { font-size: 10.5px; font-weight: bold; text-transform: uppercase; color: #0033c6; margin-bottom: 4px; }
+    .card-extra-titulo { margin: 0 0 6px; font-size: 14.5px; font-weight: bold; color: #111; line-height: 1.3; }
+    .card-extra-preco { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 8px; }
+    .btn-ver-whatsapp-card { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; font-weight: bold; text-decoration: none; text-align: center; display: inline-block; box-sizing: border-box; cursor: pointer; transition: background 0.2s; }
+    .btn-ver-whatsapp-card:hover { background: #15803d; }
+
+    .rodape-ver-mais-extra { margin-top: 16px; text-align: center; }
+    .btn-ver-mais-50 { background: #e2e8f0; color: #111; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 20px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .btn-ver-mais-50:hover { background: #111; color: #fff; border-color: #111; }
 
     /* Ficha do produto e galeria */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
@@ -420,6 +464,46 @@
 
     <!-- Onde os produtos das 3 vitrines são exibidos automaticamente -->
     <div id="vitrine-produtos"></div>
+
+    <!-- =====================================================================
+         NOVO NA VERSÃO 12: BOTÃO MAIS PRODUTO + ABA LATERAL EXPANSÍVEL
+         (Fica logo acima de MAIS INFORMAÇÕES, sem alterar a base da V11)
+         ===================================================================== -->
+    <div class="mais-produto-wrapper" id="bloco-mais-produto">
+      <button type="button" class="btn-mais-produto" id="btn-mais-produto" onclick="alternarMaisProdutos()">
+        <span>MAIS PRODUTO</span>
+        <span id="seta-mais-produto">&#9662;</span>
+        <span class="dica-hover-mais-produto">clicar</span>
+      </button>
+
+      <div class="painel-mais-produtos" id="painel-mais-produtos">
+        <div class="grade-mais-produtos-layout">
+          <aside class="abas-laterais-extra" aria-label="Categorias de mais produtos">
+            <div class="abas-laterais-titulo">Categorias</div>
+            <button type="button" class="btn-aba-extra ativa" data-aba="Todos os Itens" onclick="selecionarAbaExtra('Todos os Itens', this)">Todos os Itens</button>
+            <button type="button" class="btn-aba-extra" data-aba="Cama, Mesa & Banho" onclick="selecionarAbaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
+            <button type="button" class="btn-aba-extra" data-aba="Utilidades de Cozinha" onclick="selecionarAbaExtra('Utilidades de Cozinha', this)">Utilidades de Cozinha</button>
+            <button type="button" class="btn-aba-extra" data-aba="Bijuterias & Acessórios" onclick="selecionarAbaExtra('Bijuterias & Acessórios', this)">Bijuterias &amp; Acessórios</button>
+            <button type="button" class="btn-aba-extra" data-aba="Decoração & Casa" onclick="selecionarAbaExtra('Decoração & Casa', this)">Decoração &amp; Casa</button>
+            <button type="button" class="btn-aba-extra" data-aba="Brinquedos & Variedades" onclick="selecionarAbaExtra('Brinquedos & Variedades', this)">Brinquedos &amp; Variedades</button>
+            <button type="button" class="btn-aba-extra" data-aba="Achados & Promoções" onclick="selecionarAbaExtra('Achados & Promoções', this)">Achados &amp; Promoções</button>
+          </aside>
+
+          <div>
+            <div class="topo-grade-extra">
+              <h3 class="titulo-aba-ativa" id="titulo-aba-extra">Todos os Itens</h3>
+              <span class="contador-itens-extra" id="contador-itens-extra"></span>
+            </div>
+
+            <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
+
+            <div class="rodape-ver-mais-extra" id="rodape-ver-mais-extra" style="display:none;">
+              <button type="button" class="btn-ver-mais-50" id="btn-ver-mais-50" onclick="alternarExibicaoCompletaExtra()">Ver mais (+50)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Sanfona Mais Informações no rodapé -->
     <div class="info-sanfona-box" id="bloco-mais-informacoes">
@@ -841,6 +925,15 @@
         '<rect x="101" y="72" width="38" height="48" rx="4" fill="#eff6ff" stroke="#0033c6" stroke-width="1.5"/>' +
         '<text x="120" y="94" font-family="Arial" font-size="9.5" font-weight="bold" fill="#111" text-anchor="middle">AROMA</text>' +
         '<text x="120" y="108" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
+    var SVG_EXTRA = function(categoria, rotulo) {
+      return svgDataUri(
+        '<rect x="34" y="32" width="172" height="116" rx="12" fill="#eff6ff" stroke="#111" stroke-width="2"/>' +
+        '<rect x="52" y="48" width="136" height="24" rx="6" fill="#111"/>' +
+        '<text x="120" y="64" font-family="Arial" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">' + categoria + '</text>' +
+        '<text x="120" y="105" font-family="Arial" font-size="11.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
       );
     };
 
@@ -1276,6 +1369,69 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
 
     /* =========================================================================
+       [EDITAR AQUI: VITRINE EXTRA - MAIS PRODUTO (ABAS LATERAIS)]
+       Cadastre aqui os itens de Cama, Mesa & Banho, Utilidades de Cozinha,
+       Bijuterias & Acessórios, Decoração & Casa, Brinquedos & Variedades
+       e Achados & Promoções.
+       ========================================================================= */
+    var PRODUTOS_MAIS_ITENS = [
+      {
+        categoria: "Cama, Mesa & Banho",
+        nome: "Jogo de Cama Casal Microfibra Estampado",
+        preco: 45.90,
+        foto: SVG_EXTRA("CAMA & BANHO", "JOGO CASAL")
+      },
+      {
+        categoria: "Cama, Mesa & Banho",
+        nome: "Manta Soft Solteiro Macia para o Dia a Dia",
+        preco: 38.00,
+        foto: SVG_EXTRA("CAMA & BANHO", "MANTA SOFT")
+      },
+      {
+        categoria: "Utilidades de Cozinha",
+        nome: "Kit Potes Herméticos Organizadores",
+        preco: 29.90,
+        foto: SVG_EXTRA("COZINHA", "POTES")
+      },
+      {
+        categoria: "Utilidades de Cozinha",
+        nome: "Organizador de Geladeira / Despensa",
+        preco: 19.00,
+        foto: SVG_EXTRA("COZINHA", "ORGANIZADOR")
+      },
+      {
+        categoria: "Bijuterias & Acessórios",
+        nome: "Conjunto Brinco e Colar Folheado / Bijuteria",
+        preco: 19.00,
+        foto: SVG_EXTRA("BIJUTERIAS", "CONJUNTO")
+      },
+      {
+        categoria: "Bijuterias & Acessórios",
+        nome: "Pulseira e Acessórios Selecionados",
+        preco: 15.00,
+        foto: SVG_EXTRA("BIJUTERIAS", "ACESSÓRIOS")
+      },
+      {
+        categoria: "Decoração & Casa",
+        nome: "Item Decorativo para Sala e Escritório",
+        preco: 24.90,
+        foto: SVG_EXTRA("DECORAÇÃO", "CASA & SALA")
+      },
+      {
+        categoria: "Brinquedos & Variedades",
+        nome: "Kit Brinquedo / Variedades Infantis",
+        preco: 25.00,
+        foto: SVG_EXTRA("BRINQUEDOS", "VARIEDADES")
+      },
+      {
+        categoria: "Achados & Promoções",
+        nome: "Achadinho da Semana — Preço Especial",
+        preco: 19.00,
+        foto: SVG_EXTRA("PROMOÇÃO", "ACHADINHO")
+      }
+    ];
+
+    /* =========================================================================
        [EDITAR AQUI: DEPOIMENTOS APROVADOS DOS CLIENTES]
        Só aparecem no site os itens cadastrados aqui por você.
        ========================================================================= */
@@ -1323,6 +1479,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     var produtoSelecionadoDetalhe = null;
     var ultimoCepConsultado = null;
     var categoriaFiltroAtual = "todos";
+    var abaExtraAtual = "Todos os Itens";
+    var exibirTodosExtra = false;
 
     function formatarReal(valor) {
       return "R$ " + Number(valor || 0).toFixed(2).replace(".", ",");
@@ -1383,6 +1541,115 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
         if (botao) botao.innerHTML = "MENOS INFORMAÇÕES &#708;";
       }
       rolarParaSecao(null, "bloco-mais-informacoes");
+    }
+
+    /* Funções da Vitrine Expansível MAIS PRODUTO (Versão 12) */
+    function alternarMaisProdutos() {
+      var painel = document.getElementById("painel-mais-produtos");
+      var seta = document.getElementById("seta-mais-produto");
+      if (!painel) return;
+      var aberto = painel.classList.toggle("aberto");
+      if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
+      if (aberto) {
+        renderizarMaisProdutos();
+      }
+    }
+
+    function selecionarAbaExtra(nomeAba, botaoClicado) {
+      abaExtraAtual = nomeAba || "Todos os Itens";
+      exibirTodosExtra = false;
+      document.querySelectorAll(".btn-aba-extra").forEach(function(btn) {
+        btn.classList.remove("ativa");
+      });
+      if (botaoClicado) {
+        botaoClicado.classList.add("ativa");
+      }
+      renderizarMaisProdutos();
+    }
+
+    function alternarExibicaoCompletaExtra() {
+      exibirTodosExtra = !exibirTodosExtra;
+      renderizarMaisProdutos();
+    }
+
+    function renderizarMaisProdutos() {
+      var grid = document.getElementById("grid-mais-produtos");
+      var tituloEl = document.getElementById("titulo-aba-extra");
+      var contadorEl = document.getElementById("contador-itens-extra");
+      var rodapeMais = document.getElementById("rodape-ver-mais-extra");
+      var btnMais50 = document.getElementById("btn-ver-mais-50");
+      if (!grid) return;
+
+      if (tituloEl) tituloEl.textContent = abaExtraAtual;
+
+      var lista = (PRODUTOS_MAIS_ITENS || []).filter(function(item) {
+        return abaExtraAtual === "Todos os Itens" || item.categoria === abaExtraAtual;
+      });
+
+      var limiteInicial = 6;
+      var mostrarBotao50 = lista.length > limiteInicial;
+      var itensExibidos = (!exibirTodosExtra && mostrarBotao50) ? lista.slice(0, limiteInicial) : lista;
+
+      if (contadorEl) {
+        contadorEl.textContent = "Exibindo " + itensExibidos.length + " de " + lista.length;
+      }
+
+      grid.innerHTML = "";
+      if (itensExibidos.length === 0) {
+        grid.innerHTML = '<p style="color:#64748b; font-size:14px;">Nenhum item cadastrado nesta categoria ainda.</p>';
+      } else {
+        itensExibidos.forEach(function(item) {
+          var card = document.createElement("div");
+          card.className = "card-extra";
+
+          var imgWrap = document.createElement("div");
+          imgWrap.className = "card-extra-img-wrap";
+          var img = document.createElement("img");
+          img.src = item.foto || "";
+          img.alt = item.nome || "Produto";
+          imgWrap.appendChild(img);
+
+          var infoWrap = document.createElement("div");
+          var catTag = document.createElement("div");
+          catTag.className = "card-extra-cat";
+          catTag.textContent = item.categoria || "";
+
+          var nomeEl = document.createElement("h4");
+          nomeEl.className = "card-extra-titulo";
+          nomeEl.textContent = item.nome || "Produto";
+
+          var precoEl = document.createElement("div");
+          precoEl.className = "card-extra-preco";
+          precoEl.textContent = formatarReal(item.preco);
+
+          infoWrap.appendChild(catTag);
+          infoWrap.appendChild(nomeEl);
+          infoWrap.appendChild(precoEl);
+
+          var textoZap = encodeURIComponent(
+            "Olá! Vim pelo site da NOTCH5 STUDIO CRIATIVO e tenho interesse em: " +
+            (item.nome || "") + " (" + (item.categoria || "") + " - " + formatarReal(item.preco) + ")."
+          );
+          var linkZap = document.createElement("a");
+          linkZap.className = "btn-ver-whatsapp-card";
+          linkZap.href = "https://wa.me/" + WHATSAPP_LOJA + "?text=" + textoZap;
+          linkZap.target = "_blank";
+          linkZap.rel = "noopener noreferrer";
+          linkZap.textContent = "Ver no WhatsApp";
+
+          card.appendChild(imgWrap);
+          card.appendChild(infoWrap);
+          card.appendChild(linkZap);
+          grid.appendChild(card);
+        });
+      }
+
+      if (rodapeMais) {
+        rodapeMais.style.display = mostrarBotao50 ? "block" : "none";
+      }
+      if (btnMais50) {
+        btnMais50.textContent = exibirTodosExtra ? "Mostrar menos" : "Ver mais (+50)";
+      }
     }
 
     function selecionarFiltroCategoria(categoriaId, botaoClicado) {
