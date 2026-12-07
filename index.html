@@ -1,37 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- =========================================================================
-       MANUAL DE MANUTENÇÃO E SEGURANÇA — NOTCH5 STUDIO CRIATIVO (VERSÃO 12)
-       =========================================================================
-       LEIA ANTES DE EDITAR NO GITHUB:
-       1. BACKUP OBRIGATÓRIO: Antes de alterar qualquer linha, salve uma cópia
-          deste arquivo (ex: index-backup-v11.html) para restaurar se precisar.
-       2. ONDE PODE EDITAR COM SEGURANÇA (Procure pelos blocos marcados):
-          - [EDITAR AQUI: CONTATOS E LINKS] -> Chave Pix, link Mercado Pago,
-            e-mail e endpoint do Formspree.
-          - [EDITAR AQUI: VITRINE 1 - ELÉTRICA] -> Preços, nomes, descrições,
-            fotos (foto1..foto4) e vídeo (videoId) dos itens de elétrica.
-          - [EDITAR AQUI: VITRINE 2 - SUBLIMAÇÃO] -> Itens personalizados
-            (exigeArte: true habilita o campo de anexo de foto/logo no checkout).
-          - [EDITAR AQUI: VITRINE 3 - AROMATIZANTES] -> Fragrâncias e valores.
-          - [EDITAR AQUI: VITRINE EXTRA - MAIS PRODUTO] -> Itens das abas
-            (Cama, Mesa & Banho, Utilidades de Cozinha, Bijuterias & Acessórios,
-            Decoração & Casa, Brinquedos & Variedades, Achados & Promoções).
-          - [EDITAR AQUI: DEPOIMENTOS APROVADOS] -> Lista DEPOIMENTOS_CLIENTES
-            (adicione aqui apenas fotos e textos já revisados por você).
-       3. NÃO MEXER (TRAVA DE SEGURANÇA):
-          - Não altere funções de cálculo de CEP/cubagem, validação obrigatória
-            do checkout, envio ao Formspree, busca/filtros nem os IDs dos
-            elementos HTML, pois isso pode travar o carrinho ou os formulários.
-       ========================================================================= -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>NOTCH5 STUDIO CRIATIVO — Vitrine (Versão 12)</title>
+  <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
   <style>
-    /* =========================================================================
-       NÃO MEXER (TRAVA DE SEGURANÇA): ESTILOS GERAIS E RESPONSIVIDADE DA VITRINE
-       ========================================================================= */
+    /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
 
@@ -43,7 +17,7 @@
     .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
     .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
 
-    /* Barra de CEP em destaque */
+    /* Barra de CEP */
     .barra-cep-topo { background: #1a1a1a; color: #fff; padding: 10px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); border-top: 1px solid #333; }
     .barra-cep-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .cep-chamada { display: flex; align-items: center; gap: 8px; font-size: 14px; }
@@ -54,34 +28,26 @@
     .cep-form-topo button:hover, .cep-form-topo button:active { background: #0033c6; color: #fff; }
     .cep-resultado-topo { font-size: 13px; color: #e5e7eb; width: 100%; }
 
-    /* Barra de atalhos rápidos no topo */
-    .barra-atalhos-topo { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-    .barra-atalhos-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-    .btn-atalho-topo { background: #f8fafc; color: #111; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .btn-atalho-topo:hover, .btn-atalho-topo:active { background: #0033c6; color: #fff; border-color: #0033c6; }
-    .btn-atalho-topo.destaque-info { background: #111; color: #fff; border-color: #111; }
-    .btn-atalho-topo.destaque-info:hover, .btn-atalho-topo.destaque-info:active { background: #0033c6; border-color: #0033c6; }
-
     main { max-width: 960px; margin: 24px auto 32px; padding: 0 16px; }
     h2 { margin: 0 0 16px; }
 
-    /* Slider */
+    /* Slider com setas limpas (sem círculo preto cobrindo texto) */
     .slider-wrapper { margin-bottom: 20px; }
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
-    .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; color: #fff; }
+    .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 44px; color: #fff; }
     .slide-conteudo { position: relative; z-index: 2; max-width: 62%; text-align: left; }
     .slide-tag { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
-    .slide-conteudo h3 { margin: 0 0 8px; font-size: 28px; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
+    .slide-conteudo h3 { margin: 0 0 8px; font-size: 26px; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
     .slide-conteudo p { margin: 0 0 14px; font-size: 14px; color: #f0f0f0; }
     .slide-btn { display: inline-block; background: #fff; color: #111; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
     .slide-btn:hover, .slide-btn:active { background: #0033c6; color: #fff; }
-    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 150px; height: 150px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: #fff; }
+    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 145px; height: 145px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: #fff; }
 
-    .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; transition: background 0.2s; }
-    .slider-seta:hover, .slider-seta:active { background: #0033c6; }
-    .slider-seta.ant { left: 10px; }
-    .slider-seta.prox { right: 10px; }
+    .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: transparent; color: #fff; border: none; width: 32px; height: 48px; font-size: 24px; font-weight: bold; cursor: pointer; z-index: 10; text-shadow: 0 2px 6px rgba(0,0,0,0.85); transition: color 0.2s, transform 0.15s; }
+    .slider-seta:hover, .slider-seta:active { color: #60a5fa; transform: translateY(-50%) scale(1.15); }
+    .slider-seta.ant { left: 6px; }
+    .slider-seta.prox { right: 6px; }
 
     .slider-pontos { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
     .ponto { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; border: none; cursor: pointer; padding: 0; transition: all 0.25s ease; }
@@ -91,13 +57,13 @@
     @media (max-width: 600px) {
       header h1 { font-size: 22px; }
       .header-headline { font-size: 14.5px; }
-      .slide { height: 200px; padding: 18px 20px; }
-      .slide-conteudo { max-width: 65%; }
-      .slide-conteudo h3 { font-size: 20px; }
-      .slide-destaque-img { width: 105px; height: 105px; }
+      .slide { height: 200px; padding: 18px 34px; }
+      .slide-conteudo { max-width: 64%; }
+      .slide-conteudo h3 { font-size: 18px; }
+      .slide-destaque-img { width: 98px; height: 98px; }
     }
 
-    /* Barra compacta de Busca Rápida e Filtro por Categoria */
+    /* Barra de Busca e Filtros (Botões pretos padrão e branco/azul quando selecionado) */
     .barra-busca-vitrine { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .busca-input-wrap { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; transition: border-color 0.2s; }
     .busca-input-wrap:focus-within { border-color: #0033c6; background: #fff; }
@@ -106,17 +72,23 @@
     .btn-limpar-busca { display: none; background: #e2e8f0; color: #111; border: none; border-radius: 5px; padding: 4px 8px; font-size: 11.5px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s; }
     .btn-limpar-busca:hover { background: #0033c6; color: #fff; }
     .filtros-categoria-grupo { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btn-filtro-cat { background: #f8fafc; color: #111; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 12px; font-size: 12.5px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .btn-filtro-cat:hover { border-color: #0033c6; color: #0033c6; }
-    .btn-filtro-cat.ativo { background: #111; color: #fff; border-color: #111; }
+    .btn-filtro-cat { background: #111; color: #fff; border: 2px solid #111; border-radius: 7px; padding: 7px 12px; font-size: 12.5px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-filtro-cat:hover { background: #0033c6; border-color: #0033c6; color: #fff; }
+    .btn-filtro-cat.ativo { background: #fff; color: #0033c6; border-color: #0033c6; }
     .aviso-sem-resultados { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px 16px; text-align: center; color: #475569; font-size: 14.5px; margin-bottom: 20px; }
     .aviso-sem-resultados strong { color: #111; display: block; margin-bottom: 6px; font-size: 16px; }
 
-    /* Seções e vitrine */
+    /* Seções e vitrine principal */
     .secao-categoria { margin-top: 28px; scroll-margin-top: 20px; }
     .secao-categoria:first-child { margin-top: 0; }
     .secao-titulo { margin: 0 0 14px; font-size: 20px; color: #111; border-left: 4px solid #111; padding-left: 10px; }
-    .vitrine { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .vitrine { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 900px) {
+      .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (max-width: 480px) {
+      .vitrine { grid-template-columns: 1fr; gap: 14px; }
+    }
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
     .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f8fafc; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
@@ -134,47 +106,37 @@
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
 
     /* =========================================================================
-       NOVO NA VERSÃO 12: BOTÃO MAIS PRODUTO + VITRINE EXPANSÍVEL COM ABAS
+       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 150/300 ITENS)
        ========================================================================= */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
     .btn-mais-produto { background: #111; color: #fff; border: 1px solid #111; padding: 13px 28px; border-radius: 8px; font-weight: bold; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
     .btn-mais-produto:hover, .btn-mais-produto:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
-    .dica-hover-mais-produto { display: none; margin-left: 4px; font-size: 11.5px; font-weight: normal; background: rgba(255,255,255,0.18); padding: 2px 7px; border-radius: 4px; text-transform: lowercase; }
-    .btn-mais-produto:hover .dica-hover-mais-produto { display: inline-block; }
 
     .painel-mais-produtos { display: none; margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); text-align: left; }
     .painel-mais-produtos.aberto { display: block; }
-    .grade-mais-produtos-layout { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 760px) {
-      .grade-mais-produtos-layout { grid-template-columns: 1fr; }
-    }
 
-    .abas-laterais-extra { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
-    .abas-laterais-titulo { font-size: 12px; font-weight: 800; text-transform: uppercase; color: #475569; padding: 2px 6px 6px; border-bottom: 1px solid #e2e8f0; margin-bottom: 2px; }
-    .btn-aba-extra { background: #fff; color: #111; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; font-size: 13px; font-weight: bold; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .btn-aba-extra:hover { border-color: #0033c6; color: #0033c6; }
-    .btn-aba-extra.ativa { background: #111; color: #fff; border-color: #111; border-left: 4px solid #0033c6; }
+    .barra-categorias-horizontal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+    .btn-cat-extra-horiz { background: #111; color: #fff; border: 2px solid #111; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .btn-cat-extra-horiz:hover { background: #0033c6; border-color: #0033c6; color: #fff; }
+    .btn-cat-extra-horiz.ativa { background: #fff; color: #0033c6; border-color: #0033c6; }
 
-    .topo-grade-extra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .titulo-aba-ativa { margin: 0; font-size: 18px; color: #111; }
-    .contador-itens-extra { font-size: 12.5px; color: #64748b; font-weight: bold; }
-
+    .titulo-secao-extra-topo { margin: 0 0 14px; font-size: 16px; font-weight: 800; color: #111; text-transform: uppercase; letter-spacing: 0.4px; }
     .vitrine-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
-    .card-extra { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s, box-shadow 0.2s; }
+    .card-extra { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
     .card-extra:hover { border-color: #0033c6; box-shadow: 0 3px 10px rgba(0,51,198,0.12); background: #fff; }
     .card-extra-img-wrap { width: 100%; height: 125px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
     .card-extra-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-extra-cat { font-size: 10.5px; font-weight: bold; text-transform: uppercase; color: #0033c6; margin-bottom: 4px; }
-    .card-extra-titulo { margin: 0 0 6px; font-size: 14.5px; font-weight: bold; color: #111; line-height: 1.3; }
+    .card-extra-titulo { margin: 0 0 6px; font-size: 14px; font-weight: bold; color: #111; line-height: 1.3; }
     .card-extra-preco { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 8px; }
-    .btn-ver-whatsapp-card { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; font-weight: bold; text-decoration: none; text-align: center; display: inline-block; box-sizing: border-box; cursor: pointer; transition: background 0.2s; }
-    .btn-ver-whatsapp-card:hover { background: #15803d; }
+    .btn-comprar-extra { width: 100%; background: #111; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    .btn-comprar-extra:hover { background: #0033c6; }
 
-    .rodape-ver-mais-extra { margin-top: 16px; text-align: center; }
-    .btn-ver-mais-50 { background: #e2e8f0; color: #111; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 20px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s, color 0.2s; }
-    .btn-ver-mais-50:hover { background: #111; color: #fff; border-color: #111; }
+    .rodape-ver-mais-extra { margin-top: 18px; text-align: center; }
+    .btn-ver-mais-150 { background: #111; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    .btn-ver-mais-150:hover { background: #0033c6; }
 
-    /* Ficha do produto e galeria */
+    /* Ficha do produto e galeria no checkout */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .detalhe-galeria-ml { display: flex; gap: 12px; align-items: flex-start; }
     .galeria-thumbs-vertical { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
@@ -268,7 +230,7 @@
     .btn-whatsapp-flutuante:hover, .btn-whatsapp-flutuante:active { background: #15803d; transform: scale(1.03); }
     .btn-whatsapp-flutuante svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 
-    /* Modais da Área do Cliente (Galeria, Enviar Depoimento, Atendimento) */
+    /* Modais da Área do Cliente */
     .modal-cliente-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 1100; justify-content: center; align-items: center; padding: 16px; overflow-y: auto; }
     .modal-cliente-overlay.ativo { display: flex; }
     .modal-cliente-card { background: #fff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); box-sizing: border-box; }
@@ -291,7 +253,7 @@
     .status-form-modal.erro { display: block; background: #fef2f2; border: 1px solid #dc2626; color: #991b1b; }
     .status-form-modal.sucesso { display: block; background: #f0fdf4; border: 1px solid #16a34a; color: #166534; }
 
-    /* Aba de Compra em 3 colunas */
+    /* Aba / Janela de Compra em 3 colunas */
     .overlay { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 1000; justify-content: center; align-items: stretch; padding: 0; overflow-y: auto; }
     .overlay.ativo { display: flex; }
     .painel-carrinho { background: #f4f4f4; width: 100%; max-width: 100%; min-height: 100vh; max-height: none; overflow-y: visible; padding: 20px 28px 40px; border-radius: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: none; }
@@ -372,11 +334,11 @@
   <!-- Botão fixo do carrinho no topo direito -->
   <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
 
-  <!-- [PODE EDITAR COM SEGURANÇA]: Título e frase principal (Headline) do topo -->
+  <!-- [EDITAR AQUI]: Nome da loja e textos principais do topo -->
   <header>
     <h1>NOTCH5 STUDIO CRIATIVO</h1>
-    <p class="header-headline">Extensões elétricas reforçadas e produtos personalizados feitos com capricho.</p>
-    <p class="header-subheadline">Cabos PP 100% cobre SIL, plugs MarGirius, sublimação em alta definição e aromatizantes automotivos com envio para todo o Brasil.</p>
+    <p class="header-headline">Extensões elétricas reforçadas, ferramentas e produtos personalizados feitos com capricho.</p>
+    <p class="header-subheadline">Cabos PP 100% cobre SIL, componentes certificados de grandes marcas, sublimação em alta definição e aromatizantes automotivos com envio para todo o Brasil.</p>
   </header>
 
   <!-- Barra de consulta rápida de CEP -->
@@ -394,41 +356,47 @@
     </div>
   </div>
 
-  <!-- Barra de atalhos rápidos no topo -->
-  <nav class="barra-atalhos-topo" aria-label="Atalhos das seções">
-    <div class="barra-atalhos-interna">
-      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-eletrica')">Serviços de Elétrica</button>
-      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-sublimacao')">Sublimação e Brindes</button>
-      <button type="button" class="btn-atalho-topo" onclick="atalhoParaCategoria('secao-aromatizantes')">Aromatizantes</button>
-      <button type="button" class="btn-atalho-topo destaque-info" onclick="abrirMaisInformacoesRodape()">Mais Informações</button>
-    </div>
-  </nav>
-
   <main>
     <h2>Produtos em Destaque</h2>
 
-    <!-- Slider de destaques -->
-    <div class="slider-wrapper">
+    <!-- [EDITAR AQUI]: Banners rotativos do topo (4 linhas de produtos à venda) -->
+    <div class="slider-wrapper" id="bloco-slider-topo">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
           <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
             <div class="slide-conteudo">
-              <span class="slide-tag">Atendimento Rápido</span>
-              <h3>Serviços de Elétrica</h3>
-              <p>Extensões reforçadas, rabicho 10A/20A e utilidades elétricas com segurança.</p>
-              <a class="slide-btn" href="#secao-eletrica" onclick="rolarParaSecao(event, 'secao-eletrica')">Confira</a>
+              <span class="slide-tag">Venda Direta</span>
+              <h3>Produtos de Elétrica</h3>
+              <p>Extensões reforçadas, rabicho 10A/20A e utilidades elétricas prontas para entrega.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-1" alt="Elétrica">
+            <img class="slide-destaque-img" id="slide-img-1" alt="Produtos de Elétrica">
+          </div>
+
+          <div class="slide" style="background: linear-gradient(125deg, #09090b 0%, #18181b 65%, #27272a 100%);">
+            <div class="slide-conteudo">
+              <span class="slide-tag">Bancada &amp; Obra</span>
+              <h3>Produtos de Ferramentas</h3>
+              <p>Chaves teste, alicates, trenas e ferramentas práticas para casa e manutenção.</p>
+            </div>
+            <img class="slide-destaque-img" id="slide-img-2" alt="Produtos de Ferramentas">
           </div>
 
           <div class="slide" style="background: linear-gradient(125deg, #0a0a0a 0%, #1f1f1f 65%, #3a3a3a 100%);">
             <div class="slide-conteudo">
               <span class="slide-tag">Linha Personalizada</span>
-              <h3>Sublimação &amp; Brindes</h3>
-              <p>Arte exclusiva e acabamento profissional para você ou sua empresa.</p>
-              <a class="slide-btn" href="#secao-sublimacao" onclick="rolarParaSecao(event, 'secao-sublimacao')">Confira</a>
+              <h3>Produtos de Sublimação &amp; Brindes</h3>
+              <p>Canecas, squeezes e placas com arte exclusiva e acabamento profissional.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-2" alt="Sublimação">
+            <img class="slide-destaque-img" id="slide-img-3" alt="Produtos de Sublimação">
+          </div>
+
+          <div class="slide" style="background: linear-gradient(125deg, #050505 0%, #171717 65%, #2e2e2e 100%);">
+            <div class="slide-conteudo">
+              <span class="slide-tag">Perfume Automotivo</span>
+              <h3>Produtos de Aromatizantes</h3>
+              <p>Sprays 100ml de alta fixação para carros, caminhões e ambientes.</p>
+            </div>
+            <img class="slide-destaque-img" id="slide-img-4" alt="Produtos de Aromatizantes">
           </div>
         </div>
 
@@ -439,21 +407,25 @@
       <div class="slider-pontos" id="slider-pontos">
         <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
         <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
+        <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
+        <button class="ponto" type="button" onclick="irParaSlide(3)"></button>
       </div>
     </div>
 
     <!-- Barra compacta de Busca Rápida e Filtro por Categoria -->
-    <div class="barra-busca-vitrine" aria-label="Busca e filtro de produtos">
+    <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
-        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, caneca, lavanda, rabicho)..." oninput="filtrarVitrine()">
+        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, alicate, caneca, lavanda)..." oninput="filtrarVitrine()">
         <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
       </div>
       <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
         <button type="button" class="btn-filtro-cat ativo" data-cat="todos" onclick="selecionarFiltroCategoria('todos', this)">Todos</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-eletrica" onclick="selecionarFiltroCategoria('secao-eletrica', this)">Elétrica</button>
+        <button type="button" class="btn-filtro-cat" data-cat="secao-ferramentas" onclick="selecionarFiltroCategoria('secao-ferramentas', this)">Ferramentas</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-sublimacao" onclick="selecionarFiltroCategoria('secao-sublimacao', this)">Sublimação</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-aromatizantes" onclick="selecionarFiltroCategoria('secao-aromatizantes', this)">Aromatizantes</button>
+        <button type="button" class="btn-filtro-cat" id="btn-atalho-mais-produto" onclick="irParaMaisProdutos()">Mais Produto</button>
       </div>
     </div>
 
@@ -462,45 +434,35 @@
       Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
     </div>
 
-    <!-- Onde os produtos das 3 vitrines são exibidos automaticamente -->
+    <!-- [SITE 1 PRINCIPAL]: Onde as 4 vitrines principais aparecem -->
     <div id="vitrine-produtos"></div>
 
     <!-- =====================================================================
-         NOVO NA VERSÃO 12: BOTÃO MAIS PRODUTO + ABA LATERAL EXPANSÍVEL
-         (Fica logo acima de MAIS INFORMAÇÕES, sem alterar a base da V11)
+         [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (300 ITENS: 150 + 150)
+         Para desativar este bloco, mude ATIVAR_SITE_2_CATALOGO_EXTRA para false
          ===================================================================== -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto" onclick="alternarMaisProdutos()">
         <span>MAIS PRODUTO</span>
         <span id="seta-mais-produto">&#9662;</span>
-        <span class="dica-hover-mais-produto">clicar</span>
       </button>
 
       <div class="painel-mais-produtos" id="painel-mais-produtos">
-        <div class="grade-mais-produtos-layout">
-          <aside class="abas-laterais-extra" aria-label="Categorias de mais produtos">
-            <div class="abas-laterais-titulo">Categorias</div>
-            <button type="button" class="btn-aba-extra ativa" data-aba="Todos os Itens" onclick="selecionarAbaExtra('Todos os Itens', this)">Todos os Itens</button>
-            <button type="button" class="btn-aba-extra" data-aba="Cama, Mesa & Banho" onclick="selecionarAbaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
-            <button type="button" class="btn-aba-extra" data-aba="Utilidades de Cozinha" onclick="selecionarAbaExtra('Utilidades de Cozinha', this)">Utilidades de Cozinha</button>
-            <button type="button" class="btn-aba-extra" data-aba="Bijuterias & Acessórios" onclick="selecionarAbaExtra('Bijuterias & Acessórios', this)">Bijuterias &amp; Acessórios</button>
-            <button type="button" class="btn-aba-extra" data-aba="Decoração & Casa" onclick="selecionarAbaExtra('Decoração & Casa', this)">Decoração &amp; Casa</button>
-            <button type="button" class="btn-aba-extra" data-aba="Brinquedos & Variedades" onclick="selecionarAbaExtra('Brinquedos & Variedades', this)">Brinquedos &amp; Variedades</button>
-            <button type="button" class="btn-aba-extra" data-aba="Achados & Promoções" onclick="selecionarAbaExtra('Achados & Promoções', this)">Achados &amp; Promoções</button>
-          </aside>
+        <!-- 6 Categorias limpas lado a lado -->
+        <div class="barra-categorias-horizontal" id="barra-categorias-extra">
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho" onclick="selecionarCategoriaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decoração" onclick="selecionarCategoriaExtra('Decoração', this)">Decoração</button>
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cozinha" onclick="selecionarCategoriaExtra('Cozinha', this)">Cozinha</button>
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Organização" onclick="selecionarCategoriaExtra('Organização', this)">Organização</button>
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Bijuterias" onclick="selecionarCategoriaExtra('Bijuterias', this)">Bijuterias</button>
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Kids" onclick="selecionarCategoriaExtra('Kids', this)">Kids</button>
+        </div>
 
-          <div>
-            <div class="topo-grade-extra">
-              <h3 class="titulo-aba-ativa" id="titulo-aba-extra">Todos os Itens</h3>
-              <span class="contador-itens-extra" id="contador-itens-extra"></span>
-            </div>
+        <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
+        <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
 
-            <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
-
-            <div class="rodape-ver-mais-extra" id="rodape-ver-mais-extra" style="display:none;">
-              <button type="button" class="btn-ver-mais-50" id="btn-ver-mais-50" onclick="alternarExibicaoCompletaExtra()">Ver mais (+50)</button>
-            </div>
-          </div>
+        <div class="rodape-ver-mais-extra" id="rodape-ver-mais-extra" style="display:none;">
+          <button type="button" class="btn-ver-mais-150" id="btn-ver-mais-150" onclick="carregarMais150Extra()">Ver mais (+150)</button>
         </div>
       </div>
     </div>
@@ -536,7 +498,6 @@
             <p>Os dados informados no pedido são utilizados exclusivamente para orçamento, produção, pagamento e entrega dos pedidos, sem compartilhamento com terceiros.</p>
           </div>
 
-          <!-- Aba organizada: Contatos e Área do Cliente -->
           <div class="info-coluna">
             <h3>Contatos e Área do Cliente</h3>
             <button type="button" class="btn-aba-area-cliente" id="btn-aba-area-cliente" onclick="alternarAbaAreaCliente()">
@@ -594,7 +555,7 @@
     <span>WhatsApp</span>
   </a>
 
-  <!-- Modal 1: Galeria de Fotos e Depoimentos Aprovados -->
+  <!-- Modal 1: Galeria de Fotos e Depoimentos -->
   <div class="modal-cliente-overlay" id="modal-depoimentos" onclick="if(event.target===this) fecharModalCliente('modal-depoimentos')">
     <div class="modal-cliente-card">
       <div class="modal-cliente-topo">
@@ -839,7 +800,14 @@
 
   <script>
     /* =========================================================================
-       NÃO MEXER (TRAVA DE SEGURANÇA): GERADOR DE ILUSTRAÇÕES SVG PADRÃO
+       [EDITAR AQUI]: CHAVES PARA SEPARAR OU COMBINAR OS DOIS SITES
+       ========================================================================= */
+    var ATIVAR_SITE_1_PRINCIPAL = true;       // true = mostra vitrine NOTCH5 | false = esconde
+    var ATIVAR_SITE_2_CATALOGO_EXTRA = true;  // true = mostra botão MAIS PRODUTO (300 itens) | false = esconde
+    var ABRIR_SITE_2_DIRETO_NA_TELA = false;  // true = abre os 300 itens já abertos sem precisar clicar
+
+    /* =========================================================================
+       [NÃO MEXER]: GERADOR DE ILUSTRAÇÕES SVG PADRÃO
        ========================================================================= */
     function svgDataUri(svgContent) {
       return "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -893,6 +861,16 @@
       '<text x="164" y="140" font-family="Arial" font-size="9" font-weight="bold" fill="#0033c6" text-anchor="middle">&amp; PLUGUES</text>'
     );
 
+    var SVG_FERRAMENTA = function(rotulo) {
+      return svgDataUri(
+        '<rect x="34" y="32" width="172" height="116" rx="12" fill="#f1f5f9" stroke="#111" stroke-width="2"/>' +
+        '<path d="M75 72 l20 -20 l14 14 l-20 20 z" fill="#0033c6" stroke="#111" stroke-width="2"/>' +
+        '<line x1="98" y1="75" x2="148" y2="125" stroke="#111" stroke-width="8" stroke-linecap="round"/>' +
+        '<rect x="52" y="116" width="136" height="22" rx="5" fill="#111"/>' +
+        '<text x="120" y="131" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>'
+      );
+    };
+
     var SVG_CANECA = function(cor, rotulo) {
       return svgDataUri(
         '<path d="M150 62 h16 a15 18 0 0 1 0 38 h-16" fill="none" stroke="' + cor + '" stroke-width="8"/>' +
@@ -939,143 +917,110 @@
 
     var slide1Img = document.getElementById("slide-img-1");
     var slide2Img = document.getElementById("slide-img-2");
+    var slide3Img = document.getElementById("slide-img-3");
+    var slide4Img = document.getElementById("slide-img-4");
     if (slide1Img) slide1Img.src = SVG_RABICHO_10_20;
-    if (slide2Img) slide2Img.src = SVG_CANECA("#fff", "NOTCH5");
+    if (slide2Img) slide2Img.src = SVG_FERRAMENTA("FERRAMENTAS");
+    if (slide3Img) slide3Img.src = SVG_CANECA("#fff", "NOTCH5");
+    if (slide4Img) slide4Img.src = SVG_AROMATIZANTE("100ML");
 
     /* =========================================================================
-       [EDITAR AQUI: VITRINE 1 - SERVIÇOS DE ELÉTRICA]
-       Dica: Para trocar a foto por um arquivo real do GitHub, coloque o nome
-       do arquivo entre aspas em foto1 (ex: foto1: "extensao-3m.jpg").
+       [EDITAR AQUI: VITRINE 1 - PRODUTOS DE ELÉTRICA]
        ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
-      titulo: "Serviços de Elétrica",
-      resumoRapidoPadrao: "Cabo PP 2x1,5mm² SIL 100% Cobre • Plugues MarGirius • 10A (127V/220V)",
+      titulo: "Produtos de Elétrica",
+      resumoRapidoPadrao: "Cabo PP 2x1,5mm² SIL 100% Cobre • Plugues certificados de grandes marcas • 10A (127V/220V)",
       itens: [
         {
           id: "01",
-          nome: "Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plug Margirius 10A",
-          descricao: `Extensão elétrica profissional de 3 metros (rabicho reforçado), montada manualmente com materiais originais de primeira linha para máxima segurança e durabilidade.
+          nome: "Extensão Elétrica Reforçada 3 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
+          descricao: `Extensão elétrica profissional de 3 metros (rabicho reforçado), montada manualmente com componentes certificados de grandes marcas do setor elétrico para máxima segurança e durabilidade.
 
 Especificações Técnicas:
 - Comprimento: 3 metros
 - Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla isolação em PVC resistente a abrasão e dobras, norma NBR NM 247-5)
-- Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Marca MarGirius com prensa-cabo parafusado (evita que o fio solte ao puxar)
+- Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Grandes marcas com prensa-cabo parafusado (evita que o fio solte ao puxar)
 - Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
 
 Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
 Produto montado e testado antes do envio.`,
           preco: 39.95,
-          alturaCm: 10,
-          larguraCm: 15,
-          comprimentoCm: 20,
-          pesoKg: 0.30,
-          foto1: SVG_EXTENSAO("3M"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
+          foto1: SVG_EXTENSAO("3M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "02",
-          nome: "Extensão Elétrica Profissional 5 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A",
-          descricao: `Extensão elétrica reforçada de 5 metros, fabricada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo. Muito mais resistência, flexibilidade e segurança do que extensões comuns de fio paralelo.
+          nome: "Extensão Elétrica Profissional 5 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
+          descricao: `Extensão elétrica reforçada de 5 metros, fabricada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues desmontáveis de grandes marcas com prensa-cabo. Muito mais resistência, flexibilidade e segurança do que extensões comuns de fio paralelo.
 
 Especificações Técnicas:
 - Comprimento: 5 metros
 - Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla capa em PVC antichama, 500V)
-- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo integrado
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo integrado
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
 Recomenda-se desenrolar totalmente o cabo durante o uso.`,
           preco: 55.90,
-          alturaCm: 10,
-          larguraCm: 15,
-          comprimentoCm: 20,
-          pesoKg: 0.45,
-          foto1: SVG_EXTENSAO("5M"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
+          foto1: SVG_EXTENSAO("5M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "03",
-          nome: "Extensão Elétrica Pesada 10 Metros Cabo PP 2x1,5mm SIL Cobre Puro Plugs Margirius 10A",
-          descricao: `Extensão elétrica reforçada de 10 metros para quem precisa de alcance sem abrir mão da segurança. Montada com Cabo PP 2x1,5mm² SIL original (100% cobre) e conectores MarGirius de alta resistência com trava prensa-cabo.
+          nome: "Extensão Elétrica Pesada 10 Metros Cabo PP 2x1,5mm SIL Cobre Puro Plugues 10A",
+          descricao: `Extensão elétrica reforçada de 10 metros para quem precisa de alcance sem abrir mão da segurança. Montada com Cabo PP 2x1,5mm² SIL original (100% cobre) e conectores de alta resistência de grandes marcas com trava prensa-cabo.
 
 Especificações Técnicas:
 - Comprimento: 10 metros
 - Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre eletrolítico, dupla isolação em PVC, resistente a arrasto)
-- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
 Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`,
           preco: 88.70,
-          alturaCm: 12,
-          larguraCm: 18,
-          comprimentoCm: 22,
-          pesoKg: 0.75,
-          foto1: SVG_EXTENSAO("10M"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
+          foto1: SVG_EXTENSAO("10M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "04",
-          nome: "Extensão Elétrica Longa 15 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugs Margirius 10A",
-          descricao: `Extensão elétrica reforçada de 15 metros, ideal para longas distâncias com total segurança. Produzida com Cabo PP 2x1,5mm² SIL original (100% cobre) e plugues desmontáveis MarGirius com prensa-cabo reforçado.
+          nome: "Extensão Elétrica Longa 15 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
+          descricao: `Extensão elétrica reforçada de 15 metros, ideal para longas distâncias com total segurança. Produzida com Cabo PP 2x1,5mm² SIL original (100% cobre) e plugues desmontáveis de grandes marcas com prensa-cabo reforçado.
 
 Especificações Técnicas:
 - Comprimento: 15 metros
 - Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla cobertura em PVC altamente resistente)
-- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Marca MarGirius com prensa-cabo
+- Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
 Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
 Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`,
           preco: 126.90,
-          alturaCm: 14,
-          larguraCm: 20,
-          comprimentoCm: 24,
-          pesoKg: 1.10,
-          foto1: SVG_EXTENSAO("15M"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
+          foto1: SVG_EXTENSAO("15M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "05",
-          nome: "Rabicho Adaptador Reforçado Entrada 10A para Saída 20A Cabo PP 2x1,5mm SIL Margirius",
-          descricao: `Rabicho adaptador reforçado montado com Cabo PP Flexível 2x1,5mm² SIL (100% cobre), trazendo plug macho de 10A (pino fino padrão) na entrada e tomada fêmea de 20A (pino grosso) na saída, ambos MarGirius com prensa-cabo.
+          nome: "Rabicho Adaptador Reforçado Entrada 10A para Saída 20A Cabo PP 2x1,5mm SIL",
+          descricao: `Rabicho adaptador reforçado montado com Cabo PP Flexível 2x1,5mm² SIL (100% cobre), trazendo plug macho de 10A (pino fino padrão) na entrada e tomada fêmea de 20A (pino grosso) na saída, ambos de grandes marcas certificadas com prensa-cabo.
 
 Especificações Técnicas:
 - Cabo: Cabo PP Flexível 2x1,5mm² Preto – Marca SIL (100% cobre, dupla isolação em PVC)
-- Entrada (Macho): Plug 2 Polos 10A (pino fino) Preto – Marca MarGirius com prensa-cabo
-- Saída (Fêmea): Tomada 2 Polos 20A (pino grosso) Preta – Marca MarGirius com prensa-cabo
+- Entrada (Macho): Plug 2 Polos 10A (pino fino) Preto – Grandes marcas com prensa-cabo
+- Saída (Fêmea): Tomada 2 Polos 20A (pino grosso) Preta – Grandes marcas com prensa-cabo
 - Limite de corrente: Respeitar o limite máximo de 10A da tomada e do cabo (até 1.270W em 127V ou 2.200W em 220V)
 
 Indicação de uso: Permite conectar aparelhos com plugue de 20A em tomadas de 10A com firmeza e prensa-cabo, evitando adaptadores soltos direto na parede (respeitando sempre o limite de 10A).
 Produto montado e testado antes do envio.`,
           preco: 0.00,
-          alturaCm: 8,
-          larguraCm: 12,
-          comprimentoCm: 18,
-          pesoKg: 0.25,
-          foto1: SVG_RABICHO_10_20,
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 8, larguraCm: 12, comprimentoCm: 18, pesoKg: 0.25,
+          foto1: SVG_RABICHO_10_20, foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "06",
@@ -1089,358 +1034,363 @@ Especificações Técnicas:
 Indicação de uso: Ideal para conferir se a tomada está funcionando em 110V ou 220V antes de ligar equipamentos e ter utilidades sempre à mão.
 Consulte disponibilidade e modelos em estoque.`,
           preco: 0.00,
-          alturaCm: 6,
-          larguraCm: 10,
-          comprimentoCm: 18,
-          pesoKg: 0.15,
-          foto1: SVG_UTILIDADES_TESTE,
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 6, larguraCm: 10, comprimentoCm: 18, pesoKg: 0.15,
+          foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         }
       ]
     };
 
     /* =========================================================================
-       [EDITAR AQUI: VITRINE 2 - SUBLIMAÇÃO E BRINDES]
+       [EDITAR AQUI: VITRINE 2 - PRODUTOS DE FERRAMENTAS (7 VITRINES)]
+       ========================================================================= */
+    var VITRINE_FERRAMENTAS = {
+      id: "secao-ferramentas",
+      titulo: "Produtos de Ferramentas",
+      resumoRapidoPadrao: "Ferramentas manuais e acessórios de bancada selecionados para manutenção e uso diário",
+      itens: [
+        {
+          id: "01",
+          nome: "Chave Teste Digital / Neon 110V e 220V para Tomadas",
+          descricao: `Chave teste prática e segura para identificar fase, neutro e presença de tensão 110V ou 220V em tomadas, disjuntores e fios elétricos.`,
+          preco: 14.90,
+          alturaCm: 4, larguraCm: 8, comprimentoCm: 18, pesoKg: 0.10,
+          foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "07",
+          nome: "Extensão Elétrica Reforçada 20 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
+          descricao: `Extensão elétrica reforçada de 20 metros para longos alcances em áreas externas, eventos, oficinas e obras leves, montada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues certificados de grandes marcas com prensa-cabo.`,
+          preco: 164.90,
+          alturaCm: 16, larguraCm: 22, comprimentoCm: 26, pesoKg: 1.45,
+          foto1: SVG_EXTENSAO("20M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "08",
+          nome: "Régua / Filtro de Linha Reforçado 4 Tomadas Cabo PP 2x1,5mm SIL 1,5m",
+          descricao: `Régua elétrica reforçada de 4 tomadas montada com Cabo PP 2x1,5mm² SIL (100% cobre) de 1,5 metro e plugue certificado de grandes marcas com prensa-cabo para bancada, escritório e eletrônicos.`,
+          preco: 49.90,
+          alturaCm: 8, larguraCm: 12, comprimentoCm: 24, pesoKg: 0.35,
+          foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        }
+      ]
+    };
+
+    /* =========================================================================
+       [EDITAR AQUI: VITRINE 2 - PRODUTOS DE FERRAMENTAS (8 VITRINES)]
+       ========================================================================= */
+    var VITRINE_FERRAMENTAS = {
+      id: "secao-ferramentas",
+      titulo: "Produtos de Ferramentas",
+      resumoRapidoPadrao: "Ferramentas manuais e acessórios de bancada selecionados para manutenção e uso diário",
+      itens: [
+        {
+          id: "01",
+          nome: "Chave Teste Digital / Neon 110V e 220V para Tomadas",
+          descricao: `Chave teste prática e segura para identificar fase, neutro e presença de tensão 110V ou 220V em tomadas, disjuntores e fios elétricos.`,
+          preco: 14.90,
+          alturaCm: 4, larguraCm: 8, comprimentoCm: 18, pesoKg: 0.10,
+          foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "02",
+          nome: "Alicate Universal 8 Polegadas Cabo Isolado Reforçado",
+          descricao: `Alicate universal de 8 polegadas em aço carbono temperado com cabo anatômico isolado, ideal para cortar, dobrar e segurar fios e arames.`,
+          preco: 34.90,
+          alturaCm: 4, larguraCm: 10, comprimentoCm: 22, pesoKg: 0.35,
+          foto1: SVG_FERRAMENTA("ALICATE 8\""), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "03",
+          nome: "Jogo de Chaves de Fenda e Phillips Imantadas (6 Peças)",
+          descricao: `Kit completo com 6 chaves de fenda e Phillips com ponta imantada e cabo emborrachado antiderrapante para reparos elétricos e domésticos.`,
+          preco: 39.90,
+          alturaCm: 5, larguraCm: 14, comprimentoCm: 24, pesoKg: 0.45,
+          foto1: SVG_FERRAMENTA("KIT CHAVES 6PÇ"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "04",
+          nome: "Trena Emborrachada 5 Metros com Trava e Clipe",
+          descricao: `Trena métrica retrátil de 5 metros com fita larga de fácil leitura, ponta imantada, trava rápida e corpo emborrachado resistente a quedas.`,
+          preco: 22.90,
+          alturaCm: 5, larguraCm: 9, comprimentoCm: 10, pesoKg: 0.25,
+          foto1: SVG_FERRAMENTA("TRENA 5M"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "05",
+          nome: "Fita Isolante Antichama 20 Metros Uso Profissional",
+          descricao: `Fita isolante elétrica preta de 20 metros com alta aderência e classe de tensão até 750V, ideal para emendas e acabamento seguro.`,
+          preco: 12.90,
+          alturaCm: 3, larguraCm: 9, comprimentoCm: 9, pesoKg: 0.12,
+          foto1: SVG_FERRAMENTA("FITA ISOLANTE"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "06",
+          nome: "Estilete Profissional Largo 18mm com Trava Metálica",
+          descricao: `Estilete reforçado de 18mm com guia metálica e trava de segurança para cortes precisos em cabos, embalagens, MDF e artesanato.`,
+          preco: 15.90,
+          alturaCm: 3, larguraCm: 7, comprimentoCm: 18, pesoKg: 0.15,
+          foto1: SVG_FERRAMENTA("ESTILETE 18MM"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "07",
+          nome: "Kit Abraçadeiras de Nylon (Enforca Gato) 100 Unidades",
+          descricao: `Pacote com 100 abraçadeiras plásticas de nylon de alta resistência para organização de cabos, extensões, painéis e fixações diversas.`,
+          preco: 16.90,
+          alturaCm: 4, larguraCm: 12, comprimentoCm: 22, pesoKg: 0.18,
+          foto1: SVG_FERRAMENTA("ABRAÇADEIRAS"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        },
+        {
+          id: "08",
+          nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
+          descricao: `Alicate de corte diagonal de 6 polegadas em aço temperado com cabo anatômico isolado para cortes precisos de fios, cabos e abraçadeiras.`,
+          preco: 29.90,
+          alturaCm: 4, larguraCm: 9, comprimentoCm: 18, pesoKg: 0.25,
+          foto1: SVG_FERRAMENTA("CORTE 6\""), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
+        }
+      ]
+    };
+
+    /* =========================================================================
+       [EDITAR AQUI: VITRINE 3 - PRODUTOS DE SUBLIMAÇÃO E BRINDES]
        ========================================================================= */
     var VITRINE_2 = {
       id: "secao-sublimacao",
-      titulo: "Sublimação e Brindes",
+      titulo: "Produtos de Sublimação e Brindes",
       resumoRapidoPadrao: "Personalização em alta definição • Envie sua foto/logo no checkout (produção em 3 a 5 dias úteis)",
       itens: [
         {
           id: "01",
           nome: "Caneca Branca de Porcelana Live 325ml Personalizada",
-          descricao: `Caneca de porcelana branca alto brilho 325ml (linha Live) personalizada com sua foto, logo, frase ou arte exclusiva. Estampa em alta definição com cores vivas que não desbotam.
-
-Especificações Técnicas:
-- Capacidade: 325ml (aprox. 9,5cm de altura x 8cm de diâmetro)
-- Material: Porcelana branca resinada de alto brilho (classe AAA)
-- Personalização: Sublimação em alta definição (área ampla ao redor da caneca)
-- Uso: Pode ir ao micro-ondas
-
-Indicação de uso: Presentes personalizados, aniversários, lembrancinhas, uso diário e brindes corporativos com a marca da sua empresa.
-Envie sua foto ou logo no pedido que ajustamos a montagem antes de produzir.`,
+          descricao: `Caneca de porcelana branca alto brilho 325ml (linha Live) personalizada com sua foto, logo, frase ou arte exclusiva. Estampa em alta definição com cores vivas que não desbotam.`,
           preco: 34.90,
-          alturaCm: 12,
-          larguraCm: 12,
-          comprimentoCm: 16,
-          pesoKg: 0.45,
+          alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#fff", "LIVE 325ML"),
           foto2: SVG_CANECA("#eff6ff", "FRENTE"),
           foto3: SVG_CANECA("#f8fafc", "VERSO"),
           foto4: "",
-          exigeArte: true,
-          videoId: ""
+          exigeArte: true, videoId: ""
         },
         {
           id: "02",
           nome: "Caneca Mágica Preta Fosca 325ml Personalizada (Revela Foto no Calor)",
-          descricao: `Caneca mágica preta fosca de porcelana 325ml personalizada com sua foto, mensagem ou arte. Quando fria, fica toda preta fosca ocultando a estampa; ao colocar bebida quente (café, chá ou leite), a arte aparece como mágica!
-
-Especificações Técnicas:
-- Capacidade: 325ml
-- Material: Porcelana importada com resina termossensível preta fosca
-- Efeito: Revela a estampa ao entrar em contato com líquido quente e volta a escurecer ao esfriar
-- Cuidados: Lavar com esponja macia (não utilizar lado abrasivo nem lava-louças para preservar a camada mágica)
-
-Indicação de uso: Presente criativo e surpreendente para namorados, amigos secretos, datas especiais e revelações.
-Anexe sua imagem no checkout que montamos a arte sob medida.`,
+          descricao: `Caneca mágica preta fosca de porcelana 325ml personalizada com sua foto, mensagem ou arte. Ao colocar bebida quente, a arte aparece como mágica!`,
           preco: 44.90,
-          alturaCm: 12,
-          larguraCm: 12,
-          comprimentoCm: 16,
-          pesoKg: 0.45,
-          foto1: SVG_CANECA("#111", "MÁGICA"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: true,
-          videoId: ""
+          alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
+          foto1: SVG_CANECA("#111", "MÁGICA"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
         },
         {
           id: "03",
           nome: "Squeeze Alumínio Sport Branco 600ml Personalizado com Nome ou Logo",
-          descricao: `Garrafa Squeeze Sport em alumínio branco 600ml leve e resistente, personalizada com nome, foto, time ou logotipo da sua empresa. Ideal para academia, trabalho, escola e passeios.
-
-Especificações Técnicas:
-- Capacidade: 600ml
-- Material: Alumínio leve com acabamento branco brilhante resinado para sublimação
-- Tampa: Rosqueável com bico/alça prática para transporte no dia a dia
-- Personalização: Impressão sublimática de alta durabilidade (não descasca)
-
-Indicação de uso: Academia, corrida, ciclismo, escritório, uso escolar e kits corporativos.
-Envie sua arte ou o nome desejado ao fechar o pedido.`,
+          descricao: `Garrafa Squeeze Sport em alumínio branco 600ml leve e resistente, personalizada com nome, foto, time ou logotipo da sua empresa.`,
           preco: 54.90,
-          alturaCm: 10,
-          larguraCm: 10,
-          comprimentoCm: 24,
-          pesoKg: 0.30,
-          foto1: SVG_SQUEEZE("600ML"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: true,
-          videoId: ""
+          alturaCm: 10, larguraCm: 10, comprimentoCm: 24, pesoKg: 0.30,
+          foto1: SVG_SQUEEZE("600ML"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
         },
         {
           id: "04",
           nome: "Squeeze Alumínio Bolinha 750ml Branco Personalizado com Mosquetão",
-          descricao: `Garrafa Squeeze modelo Bolinha em alumínio branco 750ml de grande capacidade, personalizada com sua arte, foto ou logotipo. Acompanha tampa rosqueável com mosquetão para prender na mochila ou bolsa.
-
-Especificações Técnicas:
-- Capacidade: 750ml
-- Material: Alumínio resistente com revestimento branco brilhante
-- Tampa: Tampa bolinha com vedação segura e gancho mosquetão
-- Personalização: Sublimação em alta definição e brilho intenso
-
-Indicação de uso: Trilhas, academia, viagens, trabalho, presentes personalizados e eventos esportivos.
-Anexe sua foto ou logo no pedido que fazemos o ajuste gratuito.`,
+          descricao: `Garrafa Squeeze modelo Bolinha em alumínio branco 750ml de grande capacidade, personalizada com sua arte, foto ou logotipo e tampa com mosquetão.`,
           preco: 49.90,
-          alturaCm: 10,
-          larguraCm: 10,
-          comprimentoCm: 26,
-          pesoKg: 0.35,
-          foto1: SVG_SQUEEZE("750ML"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: true,
-          videoId: ""
+          alturaCm: 10, larguraCm: 10, comprimentoCm: 26, pesoKg: 0.35,
+          foto1: SVG_SQUEEZE("750ML"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
         },
         {
           id: "05",
           nome: "Quadro Placa Decorativa MDF 6mm 20x27,5cm Personalizada com Foto ou Arte",
-          descricao: `Placa decorativa rígida em MDF 6mm de alta espessura (20x27,5cm) com acabamento resinado brilhante, personalizada com sua foto favorita, frase, placa de homenagem ou arte decorativa.
-
-Especificações Técnicas:
-- Dimensões: 20cm x 27,5cm (tamanho próximo ao A4)
-- Espessura e Material: MDF robusto de 6mm com resina sublimática brilhante
-- Acabamento: Impressão direta em alta resolução com brilho intenso e fácil limpeza com pano seco
-
-Indicação de uso: Decoração de sala, quarto, escritório, estúdio, homenagens, placas de Wi-Fi/Pix e presentes afetivos.
-Envie sua imagem ao finalizar o pedido.`,
+          descricao: `Placa decorativa rígida em MDF 6mm de alta espessura (20x27,5cm) com acabamento resinado brilhante, personalizada com sua foto favorita ou arte.`,
           preco: 34.90,
-          alturaCm: 4,
-          larguraCm: 22,
-          comprimentoCm: 30,
-          pesoKg: 0.40,
-          foto1: SVG_PLACA("20x27,5cm"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: true,
-          videoId: ""
+          alturaCm: 4, larguraCm: 22, comprimentoCm: 30, pesoKg: 0.40,
+          foto1: SVG_PLACA("20x27,5cm"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
         },
         {
           id: "06",
           nome: "Mini Placa Decorativa MDF 3mm 10x15cm Personalizada com Foto ou Frase",
-          descricao: `Mini placa decorativa em MDF 3mm no formato tradicional de foto 10x15cm com acabamento resinado brilhante. Perfeita para eternizar momentos, montar painéis de fotos ou dar de lembrança.
-
-Especificações Técnicas:
-- Dimensões: 10cm x 15cm
-- Espessura e Material: MDF 3mm resinado para sublimação
-- Acabamento: Cores vivas e brilho fotográfico
-
-Indicação de uso: Porta-retrato moderno, mural de fotos, lembrancinhas de aniversário, casamento e decoração de mesa ou estante.
-Envie a foto desejada no pedido.`,
+          descricao: `Mini placa decorativa em MDF 3mm no formato tradicional de foto 10x15cm com acabamento resinado brilhante.`,
           preco: 18.90,
-          alturaCm: 3,
-          larguraCm: 13,
-          comprimentoCm: 18,
-          pesoKg: 0.15,
-          foto1: SVG_PLACA("10x15cm"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: true,
-          videoId: ""
+          alturaCm: 3, larguraCm: 13, comprimentoCm: 18, pesoKg: 0.15,
+          foto1: SVG_PLACA("10x15cm"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
+        },
+        {
+          id: "07",
+          nome: "Caneca de Polímero Inquebrável 325ml Personalizada (Infantil / Escolar)",
+          descricao: `Caneca de polímero resistente a quedas 325ml personalizada com nome, tema infantil ou foto. Leve, segura e ideal para crianças e brindes.`,
+          preco: 27.90,
+          alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.25,
+          foto1: SVG_CANECA("#fff", "POLÍMERO"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
+        },
+        {
+          id: "08",
+          nome: "Azulejo Decorativo Personalizado 15x15cm com Suporte de Mesa",
+          descricao: `Azulejo cerâmico 15x15cm com brilho intenso personalizado com foto, homenagem ou arte exclusiva, acompanha pezinho suporte para mesa ou estante.`,
+          preco: 36.90,
+          alturaCm: 4, larguraCm: 17, comprimentoCm: 17, pesoKg: 0.40,
+          foto1: SVG_PLACA("AZULEJO 15x15"), foto2: "", foto3: "", foto4: "",
+          exigeArte: true, videoId: ""
         }
       ]
     };
 
     /* =========================================================================
-       [EDITAR AQUI: VITRINE 3 - AROMATIZANTES]
+       [EDITAR AQUI: VITRINE 4 - PRODUTOS DE AROMATIZANTES]
        ========================================================================= */
     var VITRINE_3 = {
       id: "secao-aromatizantes",
-      titulo: "Aromatizantes",
+      titulo: "Produtos de Aromatizantes",
       resumoRapidoPadrao: "Spray 100ml de alta fixação para uso automotivo e ambientes",
       itens: [
         {
           id: "01",
           nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
-          descricao: `Aromatizante automotivo spray de alta fixação com fragrância clássica de Carro Novo. Desenvolvido para perfumar o interior do veículo de forma agradável e duradoura sem manchar tecidos ou painéis.
-
-Especificações Técnicas:
-- Volume: 100ml (frasco spray borrifador prático)
-- Fragrância: Carro Novo (notas limpas e sofisticadas)
-- Fixação: Alta concentração com fixador para maior duração no ambiente interno
-
-Indicação de uso: Carros, caminhões, vans, motorhomes e também ambientes compactos como guarda-roupas e escritórios.
-Modo de usar: Borrifar 2 a 3 jatos nos tapetes ou bancos de tecido.`,
+          descricao: `Aromatizante automotivo spray de alta fixação com fragrância clássica de Carro Novo.`,
           preco: 19.90,
-          alturaCm: 15,
-          larguraCm: 5,
-          comprimentoCm: 5,
-          pesoKg: 0.15,
-          foto1: SVG_AROMATIZANTE("CARRO NOVO"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("CARRO NOVO"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "02",
           nome: "Aromatizante Automotivo Spray Lavanda Suave 100ml",
-          descricao: `Aromatizante spray perfumado com essência de Lavanda Suave e fixador de longa duração. Proporciona sensação imediata de limpeza, frescor e bem-estar dentro do veículo ou em casa.
-
-Especificações Técnicas:
-- Volume: 100ml (frasco spray borrifador)
-- Fragrância: Lavanda Suave
-- Fixação: Fórmula balanceada de rápida dispersão e aroma prolongado
-
-Indicação de uso: Interior de automóveis, estofados, tapetes automotivos, quartos e escritórios.`,
+          descricao: `Aromatizante spray perfumado com essência de Lavanda Suave e fixador de longa duração.`,
           preco: 19.90,
-          alturaCm: 15,
-          larguraCm: 5,
-          comprimentoCm: 5,
-          pesoKg: 0.15,
-          foto1: SVG_AROMATIZANTE("LAVANDA"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("LAVANDA"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "03",
           nome: "Aromatizante Automotivo Spray Tutti-Frutti 100ml",
-          descricao: `Aromatizante automotivo spray com aroma doce e marcante de Tutti-Frutti. Ideal para quem gosta de perfume vibrante e duradouro no carro no dia a dia.
-
-Especificações Técnicas:
-- Volume: 100ml (frasco spray borrifador)
-- Fragrância: Tutti-Frutti
-- Fixação: Alta fixação com válvula spray de névoa fina
-
-Indicação de uso: Automóveis de passeio, carros de aplicativo, frotas e ambientes internos.`,
+          descricao: `Aromatizante automotivo spray com aroma doce e marcante de Tutti-Frutti.`,
           preco: 19.90,
-          alturaCm: 15,
-          larguraCm: 5,
-          comprimentoCm: 5,
-          pesoKg: 0.15,
-          foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         },
         {
           id: "04",
           nome: "Aromatizante Automotivo Spray Kaiak / Masculino 100ml",
-          descricao: `Aromatizante spray automotivo inspirado em perfumaria masculina refrescante (notas amadeiradas e aquáticas). Sofisticação e frescor prolongado para o seu veículo.
-
-Especificações Técnicas:
-- Volume: 100ml (frasco spray borrifador)
-- Fragrância: Masculino Refrescante
-- Fixação: Alta fixação para uso automotivo e residencial
-
-Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
+          descricao: `Aromatizante spray automotivo inspirado em perfumaria masculina refrescante.`,
           preco: 19.90,
-          alturaCm: 15,
-          larguraCm: 5,
-          comprimentoCm: 5,
-          pesoKg: 0.15,
-          foto1: SVG_AROMATIZANTE("MASCULINO"),
-          foto2: "",
-          foto3: "",
-          foto4: "",
-          exigeArte: false,
-          videoId: ""
+          alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
+          foto1: SVG_AROMATIZANTE("MASCULINO"), foto2: "", foto3: "", foto4: "",
+          exigeArte: false, videoId: ""
         }
       ]
     };
 
-    var vitrinesNotch5 = [VITRINE_1, VITRINE_2, VITRINE_3];
+    var vitrinesNotch5 = [VITRINE_1, VITRINE_FERRAMENTAS, VITRINE_2, VITRINE_3];
 
     /* =========================================================================
-       [EDITAR AQUI: VITRINE EXTRA - MAIS PRODUTO (ABAS LATERAIS)]
-       Cadastre aqui os itens de Cama, Mesa & Banho, Utilidades de Cozinha,
-       Bijuterias & Acessórios, Decoração & Casa, Brinquedos & Variedades
-       e Achados & Promoções.
+       [EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (300 ITENS: 6 x 50)]
+       Ao clicar em MAIS PRODUTO, abre 150 vitrines direto e o botão Ver mais
+       carrega as outras 150 vitrines.
        ========================================================================= */
-    var PRODUTOS_MAIS_ITENS = [
+    var CATEGORIAS_EXTRA_CONFIG = [
       {
-        categoria: "Cama, Mesa & Banho",
-        nome: "Jogo de Cama Casal Microfibra Estampado",
-        preco: 45.90,
-        foto: SVG_EXTRA("CAMA & BANHO", "JOGO CASAL")
+        nome: "Cama, Mesa & Banho",
+        quantidade: 50,
+        modelos: [
+          { nome: "Jogo de Cama Casal Microfibra Estampado", preco: 45.90, rotuloSvg: "JOGO CASAL", foto: "" },
+          { nome: "Manta Soft Solteiro Macia para o Dia a Dia", preco: 38.00, rotuloSvg: "MANTA SOFT", foto: "" },
+          { nome: "Kit Toalha de Banho e Rosto Algodão", preco: 42.50, rotuloSvg: "TOALHAS", foto: "" }
+        ]
       },
       {
-        categoria: "Cama, Mesa & Banho",
-        nome: "Manta Soft Solteiro Macia para o Dia a Dia",
-        preco: 38.00,
-        foto: SVG_EXTRA("CAMA & BANHO", "MANTA SOFT")
+        nome: "Decoração",
+        quantidade: 50,
+        modelos: [
+          { nome: "Item Decorativo Moderno para Sala", preco: 24.90, rotuloSvg: "SALA", foto: "" },
+          { nome: "Vaso Decorativo Minimalista de Mesa", preco: 22.00, rotuloSvg: "VASO", foto: "" },
+          { nome: "Quadro Decorativo Temático para Ambiente", preco: 29.90, rotuloSvg: "QUADRO", foto: "" }
+        ]
       },
       {
-        categoria: "Utilidades de Cozinha",
-        nome: "Kit Potes Herméticos Organizadores",
-        preco: 29.90,
-        foto: SVG_EXTRA("COZINHA", "POTES")
+        nome: "Cozinha",
+        quantidade: 50,
+        modelos: [
+          { nome: "Kit Potes Herméticos Organizadores", preco: 29.90, rotuloSvg: "POTES", foto: "" },
+          { nome: "Conjunto Utensílios de Silicone para Cozinha", preco: 34.90, rotuloSvg: "UTENSÍLIOS", foto: "" },
+          { nome: "Garrafa Térmica / Jarra Prática 1 Litro", preco: 39.90, rotuloSvg: "JARRA", foto: "" }
+        ]
       },
       {
-        categoria: "Utilidades de Cozinha",
-        nome: "Organizador de Geladeira / Despensa",
-        preco: 19.00,
-        foto: SVG_EXTRA("COZINHA", "ORGANIZADOR")
+        nome: "Organização",
+        quantidade: 50,
+        modelos: [
+          { nome: "Organizador de Geladeira / Despensa", preco: 19.00, rotuloSvg: "GELADEIRA", foto: "" },
+          { nome: "Caixa Organizadora Dobrável com Tampa", preco: 27.90, rotuloSvg: "CAIXA ORG.", foto: "" },
+          { nome: "Organizador Multiuso para Gaveta e Bancada", preco: 18.50, rotuloSvg: "GAVETA", foto: "" }
+        ]
       },
       {
-        categoria: "Bijuterias & Acessórios",
-        nome: "Conjunto Brinco e Colar Folheado / Bijuteria",
-        preco: 19.00,
-        foto: SVG_EXTRA("BIJUTERIAS", "CONJUNTO")
+        nome: "Bijuterias",
+        quantidade: 50,
+        modelos: [
+          { nome: "Conjunto Brinco e Colar Delicado", preco: 19.00, rotuloSvg: "CONJUNTO", foto: "" },
+          { nome: "Pulseira Feminina Ajustável Estilo Fino", preco: 15.00, rotuloSvg: "PULSEIRA", foto: "" },
+          { nome: "Kit Brincos Variados para o Dia a Dia", preco: 16.90, rotuloSvg: "KIT BRINCOS", foto: "" }
+        ]
       },
       {
-        categoria: "Bijuterias & Acessórios",
-        nome: "Pulseira e Acessórios Selecionados",
-        preco: 15.00,
-        foto: SVG_EXTRA("BIJUTERIAS", "ACESSÓRIOS")
-      },
-      {
-        categoria: "Decoração & Casa",
-        nome: "Item Decorativo para Sala e Escritório",
-        preco: 24.90,
-        foto: SVG_EXTRA("DECORAÇÃO", "CASA & SALA")
-      },
-      {
-        categoria: "Brinquedos & Variedades",
-        nome: "Kit Brinquedo / Variedades Infantis",
-        preco: 25.00,
-        foto: SVG_EXTRA("BRINQUEDOS", "VARIEDADES")
-      },
-      {
-        categoria: "Achados & Promoções",
-        nome: "Achadinho da Semana — Preço Especial",
-        preco: 19.00,
-        foto: SVG_EXTRA("PROMOÇÃO", "ACHADINHO")
+        nome: "Kids",
+        quantidade: 50,
+        modelos: [
+          { nome: "Kit Brinquedo Educativo e Criativo Infantil", preco: 25.00, rotuloSvg: "EDUCATIVO", foto: "" },
+          { nome: "Garrafinha Infantil com Alça e Canudo", preco: 24.90, rotuloSvg: "GARRAFINHA", foto: "" },
+          { nome: "Jogo de Montar / Variedades Kids", preco: 29.90, rotuloSvg: "MONTAR", foto: "" }
+        ]
       }
     ];
 
+    function gerarLista300ProdutosExtra() {
+      var listaCompleta = [];
+      var contadorGlobal = 1;
+      CATEGORIAS_EXTRA_CONFIG.forEach(function(cat) {
+        for (var i = 0; i < cat.quantidade; i++) {
+          var modelo = cat.modelos[i % cat.modelos.length];
+          var numItem = String(i + 1).padStart(2, "0");
+          listaCompleta.push({
+            id: "EX-" + String(contadorGlobal).padStart(3, "0"),
+            categoria: cat.nome,
+            nome: modelo.nome + " #" + numItem,
+            preco: modelo.preco,
+            foto: (modelo.foto && modelo.foto.trim()) ? modelo.foto.trim() : SVG_EXTRA(cat.nome.toUpperCase(), modelo.rotuloSvg + " #" + numItem),
+            descricao: "Item da linha " + cat.nome + " (" + modelo.nome + " #" + numItem + "). Produto selecionado com excelente acabamento e envio para todo o Brasil."
+          });
+          contadorGlobal++;
+        }
+      });
+      return listaCompleta;
+    }
+
+    var PRODUTOS_MAIS_ITENS = gerarLista300ProdutosExtra();
+
     /* =========================================================================
        [EDITAR AQUI: DEPOIMENTOS APROVADOS DOS CLIENTES]
-       Só aparecem no site os itens cadastrados aqui por você.
        ========================================================================= */
     var DEPOIMENTOS_CLIENTES = [
       {
         nome: "Marcos Vinícius",
         cidade: "Diadema / SP",
         produto: "Extensão 10m Cabo PP 2x1,5mm SIL",
-        texto: "Cabo firme de verdade, plugue MarGirius não solta fácil e aguenta o tranco na bancada e na garagem.",
+        texto: "Cabo firme de verdade, plugue não solta fácil e aguenta o tranco na bancada e na garagem.",
         foto: SVG_EXTENSAO("10M • USO REAL")
       },
       {
@@ -1460,7 +1410,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     ];
 
     /* =========================================================================
-       [EDITAR AQUI: CONTATOS, CHAVE PIX E LINKS DE PAGAMENTO/FORMULÁRIOS]
+       [EDITAR AQUI: CONTATOS, CHAVE PIX E LINKS DE PAGAMENTO]
        ========================================================================= */
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
@@ -1471,7 +1421,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     var DURACAO_ROLAGEM_MS = 1100;
 
     /* =========================================================================
-       NÃO MEXER (TRAVA DE SEGURANÇA): ESTADO INTERNO E FUNÇÕES DA VITRINE
+       [NÃO MEXER]: ESTADO INTERNO E FUNÇÕES DA VITRINE
        ========================================================================= */
     var arteCheckoutArquivo = null;
     var ultimoItemPermiteArte = false;
@@ -1479,8 +1429,8 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     var produtoSelecionadoDetalhe = null;
     var ultimoCepConsultado = null;
     var categoriaFiltroAtual = "todos";
-    var abaExtraAtual = "Todos os Itens";
-    var exibirTodosExtra = false;
+    var categoriaExtraAtual = null;
+    var limiteExibicaoExtra = 150;
 
     function formatarReal(valor) {
       return "R$ " + Number(valor || 0).toFixed(2).replace(".", ",");
@@ -1527,23 +1477,26 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       requestAnimationFrame(animarPasso);
     }
 
-    function atalhoParaCategoria(idSecao) {
-      var btnCat = document.querySelector('.btn-filtro-cat[data-cat="todos"]');
-      selecionarFiltroCategoria("todos", btnCat);
-      rolarParaSecao(null, idSecao);
-    }
-
-    function abrirMaisInformacoesRodape() {
-      var caixa = document.getElementById("conteudo-mais-info");
-      var botao = document.getElementById("btn-mais-info");
-      if (caixa && !caixa.classList.contains("aberto")) {
-        caixa.classList.add("aberto");
-        if (botao) botao.innerHTML = "MENOS INFORMAÇÕES &#708;";
+    /* Funções do Catálogo Extra MAIS PRODUTO (150 + 150 vitrines) */
+    function irParaMaisProdutos() {
+      var painel = document.getElementById("painel-mais-produtos");
+      var seta = document.getElementById("seta-mais-produto");
+      var bloco = document.getElementById("bloco-mais-produto");
+      if (painel && !painel.classList.contains("aberto")) {
+        painel.classList.add("aberto");
+        if (seta) seta.innerHTML = "&#9652;";
+        categoriaExtraAtual = null;
+        limiteExibicaoExtra = 150;
+        document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) {
+          btn.classList.remove("ativa");
+        });
+        renderizarMaisProdutos();
       }
-      rolarParaSecao(null, "bloco-mais-informacoes");
+      if (bloco) {
+        rolarParaSecao(null, "bloco-mais-produto");
+      }
     }
 
-    /* Funções da Vitrine Expansível MAIS PRODUTO (Versão 12) */
     function alternarMaisProdutos() {
       var painel = document.getElementById("painel-mais-produtos");
       var seta = document.getElementById("seta-mais-produto");
@@ -1551,104 +1504,116 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       var aberto = painel.classList.toggle("aberto");
       if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
       if (aberto) {
+        categoriaExtraAtual = null;
+        limiteExibicaoExtra = 150;
+        document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) {
+          btn.classList.remove("ativa");
+        });
         renderizarMaisProdutos();
       }
     }
 
-    function selecionarAbaExtra(nomeAba, botaoClicado) {
-      abaExtraAtual = nomeAba || "Todos os Itens";
-      exibirTodosExtra = false;
-      document.querySelectorAll(".btn-aba-extra").forEach(function(btn) {
+    function selecionarCategoriaExtra(nomeCat, botaoClicado) {
+      var estavaAtiva = (categoriaExtraAtual === nomeCat);
+      document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) {
         btn.classList.remove("ativa");
       });
-      if (botaoClicado) {
-        botaoClicado.classList.add("ativa");
+
+      if (estavaAtiva) {
+        categoriaExtraAtual = null;
+        limiteExibicaoExtra = 150;
+      } else {
+        categoriaExtraAtual = nomeCat;
+        limiteExibicaoExtra = 150;
+        if (botaoClicado) botaoClicado.classList.add("ativa");
       }
       renderizarMaisProdutos();
     }
 
-    function alternarExibicaoCompletaExtra() {
-      exibirTodosExtra = !exibirTodosExtra;
+    function carregarMais150Extra() {
+      limiteExibicaoExtra += 150;
       renderizarMaisProdutos();
     }
 
     function renderizarMaisProdutos() {
       var grid = document.getElementById("grid-mais-produtos");
-      var tituloEl = document.getElementById("titulo-aba-extra");
-      var contadorEl = document.getElementById("contador-itens-extra");
+      var tituloEl = document.getElementById("titulo-categoria-extra");
       var rodapeMais = document.getElementById("rodape-ver-mais-extra");
-      var btnMais50 = document.getElementById("btn-ver-mais-50");
       if (!grid) return;
 
-      if (tituloEl) tituloEl.textContent = abaExtraAtual;
+      if (tituloEl) {
+        tituloEl.textContent = categoriaExtraAtual ? categoriaExtraAtual : "Variedades & Utilidades";
+      }
 
       var lista = (PRODUTOS_MAIS_ITENS || []).filter(function(item) {
-        return abaExtraAtual === "Todos os Itens" || item.categoria === abaExtraAtual;
+        return !categoriaExtraAtual || item.categoria === categoriaExtraAtual;
       });
 
-      var limiteInicial = 6;
-      var mostrarBotao50 = lista.length > limiteInicial;
-      var itensExibidos = (!exibirTodosExtra && mostrarBotao50) ? lista.slice(0, limiteInicial) : lista;
-
-      if (contadorEl) {
-        contadorEl.textContent = "Exibindo " + itensExibidos.length + " de " + lista.length;
-      }
-
+      var itensExibidos = lista.slice(0, limiteExibicaoExtra);
       grid.innerHTML = "";
-      if (itensExibidos.length === 0) {
-        grid.innerHTML = '<p style="color:#64748b; font-size:14px;">Nenhum item cadastrado nesta categoria ainda.</p>';
-      } else {
-        itensExibidos.forEach(function(item) {
-          var card = document.createElement("div");
-          card.className = "card-extra";
 
-          var imgWrap = document.createElement("div");
-          imgWrap.className = "card-extra-img-wrap";
-          var img = document.createElement("img");
-          img.src = item.foto || "";
-          img.alt = item.nome || "Produto";
-          imgWrap.appendChild(img);
+      itensExibidos.forEach(function(item) {
+        var card = document.createElement("div");
+        card.className = "card-extra";
 
-          var infoWrap = document.createElement("div");
-          var catTag = document.createElement("div");
-          catTag.className = "card-extra-cat";
-          catTag.textContent = item.categoria || "";
+        var abrirProdutoExtra = function() {
+          adicionarAoCarrinho(item.nome, item.preco, false, {
+            chaveProduto: item.id,
+            id: item.id,
+            nome: item.nome,
+            descricao: item.descricao,
+            resumoRapido: item.categoria + " • Envio rápido para todo o Brasil",
+            imagem: item.foto,
+            imagens: [item.foto],
+            videoId: "",
+            caixa: { alturaCm: 12, larguraCm: 18, comprimentoCm: 24, pesoKg: 0.45 }
+          });
+        };
 
-          var nomeEl = document.createElement("h4");
-          nomeEl.className = "card-extra-titulo";
-          nomeEl.textContent = item.nome || "Produto";
+        card.onclick = abrirProdutoExtra;
 
-          var precoEl = document.createElement("div");
-          precoEl.className = "card-extra-preco";
-          precoEl.textContent = formatarReal(item.preco);
+        var imgWrap = document.createElement("div");
+        imgWrap.className = "card-extra-img-wrap";
+        var img = document.createElement("img");
+        img.src = item.foto || "";
+        img.alt = item.nome || "Produto";
+        img.loading = "lazy";
+        imgWrap.appendChild(img);
 
-          infoWrap.appendChild(catTag);
-          infoWrap.appendChild(nomeEl);
-          infoWrap.appendChild(precoEl);
+        var infoWrap = document.createElement("div");
+        var catTag = document.createElement("div");
+        catTag.className = "card-extra-cat";
+        catTag.textContent = item.categoria || "";
 
-          var textoZap = encodeURIComponent(
-            "Olá! Vim pelo site da NOTCH5 STUDIO CRIATIVO e tenho interesse em: " +
-            (item.nome || "") + " (" + (item.categoria || "") + " - " + formatarReal(item.preco) + ")."
-          );
-          var linkZap = document.createElement("a");
-          linkZap.className = "btn-ver-whatsapp-card";
-          linkZap.href = "https://wa.me/" + WHATSAPP_LOJA + "?text=" + textoZap;
-          linkZap.target = "_blank";
-          linkZap.rel = "noopener noreferrer";
-          linkZap.textContent = "Ver no WhatsApp";
+        var nomeEl = document.createElement("h4");
+        nomeEl.className = "card-extra-titulo";
+        nomeEl.textContent = item.nome || "Produto";
 
-          card.appendChild(imgWrap);
-          card.appendChild(infoWrap);
-          card.appendChild(linkZap);
-          grid.appendChild(card);
-        });
-      }
+        var precoEl = document.createElement("div");
+        precoEl.className = "card-extra-preco";
+        precoEl.textContent = formatarReal(item.preco);
+
+        infoWrap.appendChild(catTag);
+        infoWrap.appendChild(nomeEl);
+        infoWrap.appendChild(precoEl);
+
+        var btnComprar = document.createElement("button");
+        btnComprar.type = "button";
+        btnComprar.className = "btn-comprar-extra";
+        btnComprar.textContent = "Comprar";
+        btnComprar.onclick = function(ev) {
+          if (ev) ev.stopPropagation();
+          abrirProdutoExtra();
+        };
+
+        card.appendChild(imgWrap);
+        card.appendChild(infoWrap);
+        card.appendChild(btnComprar);
+        grid.appendChild(card);
+      });
 
       if (rodapeMais) {
-        rodapeMais.style.display = mostrarBotao50 ? "block" : "none";
-      }
-      if (btnMais50) {
-        btnMais50.textContent = exibirTodosExtra ? "Mostrar menos" : "Ver mais (+50)";
+        rodapeMais.style.display = (lista.length > itensExibidos.length) ? "block" : "none";
       }
     }
 
@@ -1856,7 +1821,31 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
       });
     }
 
+    function aplicarConfiguracaoDoisSites() {
+      var vitrinePrincipal = document.getElementById("vitrine-produtos");
+      var sliderTopo = document.getElementById("bloco-slider-topo");
+      var buscaVitrine = document.getElementById("bloco-busca-vitrine");
+      var blocoMaisProduto = document.getElementById("bloco-mais-produto");
+      var painelMais = document.getElementById("painel-mais-produtos");
+      var setaMais = document.getElementById("seta-mais-produto");
+
+      if (!ATIVAR_SITE_1_PRINCIPAL) {
+        if (vitrinePrincipal) vitrinePrincipal.style.display = "none";
+        if (sliderTopo) sliderTopo.style.display = "none";
+        if (buscaVitrine) buscaVitrine.style.display = "none";
+      }
+
+      if (!ATIVAR_SITE_2_CATALOGO_EXTRA) {
+        if (blocoMaisProduto) blocoMaisProduto.style.display = "none";
+      } else if (ABRIR_SITE_2_DIRETO_NA_TELA && painelMais) {
+        painelMais.classList.add("aberto");
+        if (setaMais) setaMais.innerHTML = "&#9652;";
+        renderizarMaisProdutos();
+      }
+    }
+
     renderizarVitrine();
+    aplicarConfiguracaoDoisSites();
 
     function abrirProdutoPorParametroUrl() {
       try {
@@ -2120,13 +2109,14 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     var pontos = document.querySelectorAll(".ponto");
 
     function mostrarSlide(indice) {
+      if (!trilho || totalSlides === 0) return;
       if (indice >= totalSlides) slideAtual = 0;
       else if (indice < 0) slideAtual = totalSlides - 1;
       else slideAtual = indice;
 
       trilho.style.transform = "translateX(-" + (slideAtual * 100) + "%)";
       pontos.forEach(function(p) { p.classList.remove("ativo"); });
-      pontos[slideAtual].classList.add("ativo");
+      if (pontos[slideAtual]) pontos[slideAtual].classList.add("ativo");
     }
 
     function mudarSlide(direcao) {
@@ -2324,7 +2314,7 @@ Indicação de uso: Carros, caminhonetes, escritórios e ambientes masculinos.`,
     }
 
     /* =========================================================================
-       NÃO MEXER (TRAVA DE SEGURANÇA): FRETE, CUBAGEM, CARRINHO E CHECKOUT
+       [NÃO MEXER]: FRETE, CUBAGEM, CARRINHO E CHECKOUT
        ========================================================================= */
     var freteCalculado = 0;
     var prazoEstimadoTexto = "3 a 5 dias úteis (produção para personalizados)";
