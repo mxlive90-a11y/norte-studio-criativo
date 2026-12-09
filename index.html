@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
-  <style>
   <title>NORTCH5 SHOP — Vitrine</title>
   <style>
     /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
@@ -177,8 +175,15 @@
     .ml-desc-titulo { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #111; margin: 0 0 6px; }
     .detalhe-produto-desc { color: #334155; font-size: 14px; line-height: 1.55; margin: 0; white-space: pre-line; }
 
+    /* Bloco Separado de Redes Sociais & Links Oficiais (sempre visível, sem precisar caçar) */
+    .redes-oficiais-destaque-box { margin-top: 28px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+    .redes-oficiais-destaque-titulo { margin: 0 0 12px; font-size: 14.5px; font-weight: 800; text-transform: uppercase; color: #111; letter-spacing: 0.4px; }
+    .grid-redes-oficiais-destaque { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .btn-rede-oficial-destaque { background: #111; color: #fff; border: 1px solid #111; border-radius: 7px; padding: 9px 15px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+    .btn-rede-oficial-destaque:hover, .btn-rede-oficial-destaque:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
+
     /* Sanfona Mais / Menos Informações */
-    .info-sanfona-box { margin-top: 32px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; scroll-margin-top: 20px; }
+    .info-sanfona-box { margin-top: 18px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; scroll-margin-top: 20px; }
     .info-conteudo-expansivel { display: none; padding: 22px 20px 16px; border-bottom: 1px solid #e5e7eb; }
     .info-conteudo-expansivel.aberto { display: block; }
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
@@ -462,6 +467,19 @@
       </div>
     </div>
 
+    <!-- Bloco Separado de Redes Sociais & Links Oficiais (sempre visível para facilitar ao cliente) -->
+    <div class="redes-oficiais-destaque-box" aria-label="Redes Sociais e Links Oficiais">
+      <p class="redes-oficiais-destaque-titulo">Redes Sociais &amp; Links Oficiais</p>
+      <div class="grid-redes-oficiais-destaque">
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('whatsapp')">WhatsApp Oficial</button>
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('instagram')">Instagram</button>
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('tiktok')">TikTok</button>
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('youtube')">YouTube</button>
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('facebook')">Facebook</button>
+        <button type="button" class="btn-rede-oficial-destaque" onclick="abrirLinkOficial('google')">Avaliação no Google</button>
+      </div>
+    </div>
+
     <!-- Sanfona Mais Informações no rodapé -->
     <div class="info-sanfona-box" id="bloco-mais-informacoes">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
@@ -546,7 +564,7 @@
   </main>
 
   <!-- Botão flutuante do WhatsApp -->
-  <a class="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NOTCH5%20STUDIO%20CRIATIVO." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <a class="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -642,6 +660,18 @@
     </div>
   </div>
 
+  <!-- Modal 5: Aviso amigável para Rede Social em configuração -->
+  <div class="modal-cliente-overlay" id="modal-aviso-rede" onclick="if(event.target===this) fecharModalCliente('modal-aviso-rede')">
+    <div class="modal-cliente-card" style="max-width:440px;">
+      <div class="modal-cliente-topo">
+        <h3 id="titulo-aviso-rede">Perfil Oficial</h3>
+        <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-aviso-rede')">✕ Fechar</button>
+      </div>
+      <p id="texto-aviso-rede" style="font-size:14px; color:#334155; line-height:1.5; margin:0 0 14px;"></p>
+      <a href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#16a34a;color:#fff;padding:11px;border-radius:8px;font-weight:bold;text-decoration:none;">Falar no WhatsApp Agora</a>
+    </div>
+  </div>
+
   <!-- Aba / Janela de Compra em 3 colunas -->
   <div class="overlay" id="overlay-carrinho">
     <div class="painel-carrinho">
@@ -687,7 +717,7 @@
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
               <div class="ml-topo-selo-linha">
-                <span class="ml-selo-loja">NOTCH5 Studio Criativo</span>
+                <span class="ml-selo-loja">NORTCH5 SHOP</span>
                 <button type="button" class="btn-compartilhar-produto" id="btn-compartilhar-produto" onclick="compartilharProdutoAtual()">&#128279; Compartilhar produto</button>
               </div>
               <h3 class="ml-titulo-produto" id="detalhe-produto-nome"></h3>
@@ -817,6 +847,44 @@
     var ATIVAR_SITE_1_PRINCIPAL = true;       // true = mostra vitrine NOTCH5 | false = esconde
     var ATIVAR_SITE_2_CATALOGO_EXTRA = true;  // true = mostra botão MAIS PRODUTO (300 itens) | false = esconde
     var ABRIR_SITE_2_DIRETO_NA_TELA = false;  // true = abre os 300 itens já abertos sem precisar clicar
+
+    /* =========================================================================
+       [EDITAR AQUI: LINKS OFICIAIS E REDES SOCIAIS]
+       Cole cada link entre as aspas conforme você for criando as contas
+       ========================================================================= */
+    var LINKS_OFICIAIS_LOJA = {
+      whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
+      instagram: "",
+      tiktok: "",
+      youtube: "",
+      facebook: "",
+      google: ""
+    };
+
+    var NOMES_REDES_OFICIAIS = {
+      whatsapp: "WhatsApp Oficial",
+      instagram: "Instagram",
+      tiktok: "TikTok",
+      youtube: "YouTube",
+      facebook: "Facebook",
+      google: "Avaliação no Google"
+    };
+
+    function abrirLinkOficial(chaveRede) {
+      var url = (LINKS_OFICIAIS_LOJA[chaveRede] || "").trim();
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      var nomeRede = NOMES_REDES_OFICIAIS[chaveRede] || "Canal Oficial";
+      var tituloEl = document.getElementById("titulo-aviso-rede");
+      var textoEl = document.getElementById("texto-aviso-rede");
+      if (tituloEl) tituloEl.textContent = nomeRede + " — NORTCH5 SHOP";
+      if (textoEl) {
+        textoEl.textContent = "Nosso perfil oficial no " + nomeRede + " está sendo finalizado! Enquanto isso, você pode falar direto com a gente pelo WhatsApp abaixo.";
+      }
+      abrirModalCliente("modal-aviso-rede");
+    }
 
     /* =========================================================================
        [NÃO MEXER]: GERADOR DE ILUSTRAÇÕES SVG PADRÃO
@@ -1869,7 +1937,7 @@ Consulte disponibilidade e modelos em estoque.`,
       }
 
       boxResumo.style.display = "block";
-      specEl.textContent = produtoSelecionadoDetalhe.resumoRapido || "Produto original NOTCH5 Studio Criativo.";
+      specEl.textContent = produtoSelecionadoDetalhe.resumoRapido || "Produto original NORTCH5 SHOP.";
 
       freteEl.innerHTML =
         '&#128666; <button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button> ou Retirada Grátis.';
@@ -2044,7 +2112,7 @@ Consulte disponibilidade e modelos em estoque.`,
       if (!FORMSPREE_ENDPOINT) return true;
       try {
         var formData = new FormData();
-        formData.append("_subject", "Novo Pedido NOTCH5 (" + dados.numeroPedido + ") - " + meioPagamento);
+        formData.append("_subject", "Novo Pedido NORTCH5 SHOP (" + dados.numeroPedido + ") - " + meioPagamento);
         formData.append("Pedido", dados.numeroPedido);
         formData.append("Meio_de_Pagamento", meioPagamento);
         formData.append("Cliente", dados.nome);
@@ -2273,7 +2341,50 @@ Consulte disponibilidade e modelos em estoque.`,
       btnSubmit.disabled = true;
       try {
         var formData = new FormData();
-        formData.append("_subject", "Atendimento Site NOTCH5: " + assunto);
+        formData.append("_subject", "Novo Depoimento NORTCH5 SHOP: " + nome);
+        formData.append("Tipo_Formulario", "Foto e Depoimento de Cliente");
+        formData.append("Nome_Cliente", nome);
+        formData.append("Cidade", cidade);
+        formData.append("Produto", produto);
+        formData.append("Depoimento", texto);
+        formData.append("Foto_Cliente", fotoInput.files[0]);
+
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        statusEl.className = "status-form-modal sucesso";
+        statusEl.textContent = "Foto e depoimento enviados com sucesso! Obrigado por compartilhar sua experiência.";
+        document.getElementById("form-enviar-depoimento").reset();
+      } catch (e) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Não foi possível enviar agora. Se preferir, envie diretamente para " + EMAIL_LOJA;
+      } finally {
+        btnSubmit.disabled = false;
+      }
+    }
+
+    async function enviarAtendimentoCliente(event) {
+      event.preventDefault();
+      var nome = document.getElementById("atend-nome").value.trim();
+      var contato = document.getElementById("atend-contato").value.trim();
+      var assunto = document.getElementById("atend-assunto").value.trim();
+      var mensagem = document.getElementById("atend-mensagem").value.trim();
+      var statusEl = document.getElementById("status-form-atendimento");
+      var btnSubmit = document.getElementById("btn-submit-atendimento");
+
+      if (!nome || !contato || !assunto || !mensagem) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = "Preencha todos os campos obrigatórios antes de enviar.";
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      try {
+        var formData = new FormData();
+        formData.append("_subject", "Atendimento Site NORTCH5 SHOP: " + assunto);
         if (contato.indexOf("@") !== -1) {
           formData.append("_replyto", contato);
         }
