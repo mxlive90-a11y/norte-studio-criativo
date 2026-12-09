@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>NOTCH5 STUDIO CRIATIVO — Vitrine</title>
   <style>
+  <title>NORTCH5 SHOP — Vitrine</title>
+  <style>
     /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
 
-    header { background: #111; color: #fff; padding: 30px 20px 26px; text-align: center; position: relative; }
-    header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0.5px; }
-    .header-headline { margin: 0 auto 6px; max-width: 720px; font-size: 16.5px; font-weight: bold; color: #ffffff; line-height: 1.35; }
-    .header-subheadline { margin: 0 auto; max-width: 720px; font-size: 13.5px; color: #cbd5e1; line-height: 1.4; }
+    header { background: #111; color: #fff; padding: 26px 20px; text-align: center; position: relative; }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
 
     .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
     .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
@@ -37,14 +37,13 @@
     .slider-wrapper { margin-bottom: 20px; }
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
-    .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 24px 44px; color: #fff; }
-    .slide-conteudo { position: relative; z-index: 2; max-width: 62%; text-align: left; }
+    .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; padding: 24px 44px; color: #fff; }
+    .slide-conteudo { position: relative; z-index: 2; max-width: 100%; text-align: left; }
     .slide-tag { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
-    .slide-conteudo h3 { margin: 0 0 8px; font-size: 26px; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
-    .slide-conteudo p { margin: 0 0 14px; font-size: 14px; color: #f0f0f0; }
+    .slide-conteudo h3 { margin: 0 0 8px; font-size: 24px; font-weight: 900; line-height: 1.2; text-transform: uppercase; }
+    .slide-conteudo p { margin: 0; font-size: 14.5px; color: #f0f0f0; line-height: 1.45; }
     .slide-btn { display: inline-block; background: #fff; color: #111; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
     .slide-btn:hover, .slide-btn:active { background: #0033c6; color: #fff; }
-    .slide-destaque-img { position: relative; z-index: 2; flex-shrink: 0; width: 145px; height: 145px; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,0.35); background: #fff; }
 
     .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: transparent; color: #fff; border: none; width: 32px; height: 48px; font-size: 24px; font-weight: bold; cursor: pointer; z-index: 10; text-shadow: 0 2px 6px rgba(0,0,0,0.85); transition: color 0.2s, transform 0.15s; }
     .slider-seta:hover, .slider-seta:active { color: #60a5fa; transform: translateY(-50%) scale(1.15); }
@@ -59,10 +58,10 @@
     @media (max-width: 600px) {
       header h1 { font-size: 22px; }
       .header-headline { font-size: 14.5px; }
-      .slide { height: 200px; padding: 18px 34px; }
-      .slide-conteudo { max-width: 64%; }
-      .slide-conteudo h3 { font-size: 18px; }
-      .slide-destaque-img { width: 98px; height: 98px; }
+      .slide { height: auto; min-height: 190px; padding: 20px 36px; }
+      .slide-conteudo { max-width: 100%; }
+      .slide-conteudo h3 { font-size: 17px; }
+      .slide-conteudo p { font-size: 13px; }
     }
 
     /* Barra de Busca e Filtros (Botões pretos padrão e branco/azul quando selecionado) */
@@ -339,11 +338,9 @@
   <!-- Botão fixo do carrinho no topo direito -->
   <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
 
-  <!-- [EDITAR AQUI]: Nome da loja e textos principais do topo -->
+  <!-- [EDITAR AQUI]: Nome da loja no topo -->
   <header>
-    <h1>NOTCH5 STUDIO CRIATIVO</h1>
-    <p class="header-headline">Extensões elétricas reforçadas, ferramentas e produtos personalizados feitos com capricho.</p>
-    <p class="header-subheadline">Cabos PP 100% cobre SIL, componentes certificados de grandes marcas, sublimação em alta definição e aromatizantes automotivos com envio para todo o Brasil.</p>
+    <h1>NORTCH5 SHOP</h1>
   </header>
 
   <!-- Barra de consulta rápida de CEP -->
@@ -365,40 +362,36 @@
   <main>
     <h2>Produtos em Destaque</h2>
 
-    <!-- [EDITAR AQUI]: Banners rotativos do topo (4 linhas de produtos à venda) -->
+    <!-- [EDITAR AQUI]: Banners rotativos do topo (sem fotos laterais, com apresentação completa) -->
     <div class="slider-wrapper" id="bloco-slider-topo">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
           <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
             <div class="slide-conteudo">
-              <h3>Produtos de Elétrica</h3>
-              <p>Extensões reforçadas, rabicho 10A/20A e utilidades elétricas prontas para entrega.</p>
+              <h3>Elétrica, Ferramentas &amp; Personalizados</h3>
+              <p>Cabos PP 100% cobre SIL, componentes certificados, sublimação em alta definição e aromatizantes.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-1" alt="Produtos de Elétrica">
           </div>
 
           <div class="slide" style="background: linear-gradient(125deg, #09090b 0%, #18181b 65%, #27272a 100%);">
             <div class="slide-conteudo">
-              <h3>Produtos de Ferramentas</h3>
-              <p>Chaves teste, alicates, trenas e ferramentas práticas para casa e manutenção.</p>
+              <h3>Produtos de Elétrica &amp; Ferramentas</h3>
+              <p>Extensões reforçadas, rabicho 10A/20A, cabos PP 100% cobre SIL, componentes certificados de grandes marcas e ferramentas práticas prontas para entrega.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-2" alt="Produtos de Ferramentas">
           </div>
 
           <div class="slide" style="background: linear-gradient(125deg, #0a0a0a 0%, #1f1f1f 65%, #3a3a3a 100%);">
             <div class="slide-conteudo">
-              <h3>Produtos de Sublimação &amp; Brindes</h3>
-              <p>Canecas, squeezes e placas com arte exclusiva e acabamento profissional.</p>
+              <h3>Produtos Personalizados &amp; Sublimação em Alta Definição</h3>
+              <p>Canecas, squeezes, placas e brindes feitos com capricho, arte exclusiva e acabamento profissional.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-3" alt="Produtos de Sublimação">
           </div>
 
           <div class="slide" style="background: linear-gradient(125deg, #050505 0%, #171717 65%, #2e2e2e 100%);">
             <div class="slide-conteudo">
-              <h3>Produtos de Aromatizantes</h3>
-              <p>Sprays 100ml de alta fixação para carros, caminhões e ambientes.</p>
+              <h3>Aromatizantes Automotivos</h3>
+              <p>Sprays 100ml de alta fixação para carros, caminhões e ambientes com envio para todo o Brasil.</p>
             </div>
-            <img class="slide-destaque-img" id="slide-img-4" alt="Produtos de Aromatizantes">
           </div>
         </div>
 
@@ -934,15 +927,6 @@
       );
     };
 
-    var slide1Img = document.getElementById("slide-img-1");
-    var slide2Img = document.getElementById("slide-img-2");
-    var slide3Img = document.getElementById("slide-img-3");
-    var slide4Img = document.getElementById("slide-img-4");
-    if (slide1Img) slide1Img.src = SVG_RABICHO_10_20;
-    if (slide2Img) slide2Img.src = SVG_FERRAMENTA("FERRAMENTAS");
-    if (slide3Img) slide3Img.src = SVG_CANECA("#fff", "NOTCH5");
-    if (slide4Img) slide4Img.src = SVG_AROMATIZANTE("100ML");
-
     /* =========================================================================
        [EDITAR AQUI: VITRINE 1 - PRODUTOS DE ELÉTRICA]
        ========================================================================= */
@@ -962,9 +946,9 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Grandes marcas com prensa-cabo parafusado (evita que o fio solte ao puxar)
 - Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
 
-Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
+          Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
 Produto montado e testado antes do envio.`,
-          preco: 39.95,
+          preco: 0.00,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
           foto1: SVG_EXTENSAO("3M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -980,9 +964,9 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo integrado
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
+          Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
 Recomenda-se desenrolar totalmente o cabo durante o uso.`,
-          preco: 55.90,
+          preco: 0.00,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
           foto1: SVG_EXTENSAO("5M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -998,9 +982,9 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
+          Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
 Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`,
-          preco: 88.70,
+          preco: 0.00,
           alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
           foto1: SVG_EXTENSAO("10M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1016,9 +1000,9 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
+          Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
 Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`,
-          preco: 126.90,
+          preco: 0.00,
           alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
           foto1: SVG_EXTENSAO("15M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1061,7 +1045,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "07",
           nome: "Extensão Elétrica Reforçada 20 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
           descricao: `Extensão elétrica reforçada de 20 metros para longos alcances em áreas externas, eventos, oficinas e obras leves, montada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues certificados de grandes marcas com prensa-cabo.`,
-          preco: 164.90,
+          preco: 0.00,
           alturaCm: 16, larguraCm: 22, comprimentoCm: 26, pesoKg: 1.45,
           foto1: SVG_EXTENSAO("20M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1070,7 +1054,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "08",
           nome: "Régua / Filtro de Linha Reforçado 4 Tomadas Cabo PP 2x1,5mm SIL 1,5m",
           descricao: `Régua elétrica reforçada de 4 tomadas montada com Cabo PP 2x1,5mm² SIL (100% cobre) de 1,5 metro e plugue certificado de grandes marcas com prensa-cabo para bancada, escritório e eletrônicos.`,
-          preco: 49.90,
+          preco: 0.00,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 24, pesoKg: 0.35,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1090,7 +1074,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "01",
           nome: "Chave Teste Digital / Neon 110V e 220V para Tomadas",
           descricao: `Chave teste prática e segura para identificar fase, neutro e presença de tensão 110V ou 220V em tomadas, disjuntores e fios elétricos.`,
-          preco: 14.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 8, comprimentoCm: 18, pesoKg: 0.10,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1099,7 +1083,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "02",
           nome: "Alicate Universal 8 Polegadas Cabo Isolado Reforçado",
           descricao: `Alicate universal de 8 polegadas em aço carbono temperado com cabo anatômico isolado, ideal para cortar, dobrar e segurar fios e arames.`,
-          preco: 34.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 10, comprimentoCm: 22, pesoKg: 0.35,
           foto1: SVG_FERRAMENTA("ALICATE 8\""), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1108,7 +1092,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "03",
           nome: "Jogo de Chaves de Fenda e Phillips Imantadas (6 Peças)",
           descricao: `Kit completo com 6 chaves de fenda e Phillips com ponta imantada e cabo emborrachado antiderrapante para reparos elétricos e domésticos.`,
-          preco: 39.90,
+          preco: 0.00,
           alturaCm: 5, larguraCm: 14, comprimentoCm: 24, pesoKg: 0.45,
           foto1: SVG_FERRAMENTA("KIT CHAVES 6PÇ"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1117,7 +1101,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "04",
           nome: "Trena Emborrachada 5 Metros com Trava e Clipe",
           descricao: `Trena métrica retrátil de 5 metros com fita larga de fácil leitura, ponta imantada, trava rápida e corpo emborrachado resistente a quedas.`,
-          preco: 22.90,
+          preco: 0.00,
           alturaCm: 5, larguraCm: 9, comprimentoCm: 10, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("TRENA 5M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1126,7 +1110,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "05",
           nome: "Fita Isolante Antichama 20 Metros Uso Profissional",
           descricao: `Fita isolante elétrica preta de 20 metros com alta aderência e classe de tensão até 750V, ideal para emendas e acabamento seguro.`,
-          preco: 12.90,
+          preco: 0.00,
           alturaCm: 3, larguraCm: 9, comprimentoCm: 9, pesoKg: 0.12,
           foto1: SVG_FERRAMENTA("FITA ISOLANTE"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1135,7 +1119,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "06",
           nome: "Estilete Profissional Largo 18mm com Trava Metálica",
           descricao: `Estilete reforçado de 18mm com guia metálica e trava de segurança para cortes precisos em cabos, embalagens, MDF e artesanato.`,
-          preco: 15.90,
+          preco: 0.00,
           alturaCm: 3, larguraCm: 7, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_FERRAMENTA("ESTILETE 18MM"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1144,7 +1128,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "07",
           nome: "Kit Abraçadeiras de Nylon (Enforca Gato) 100 Unidades",
           descricao: `Pacote com 100 abraçadeiras plásticas de nylon de alta resistência para organização de cabos, extensões, painéis e fixações diversas.`,
-          preco: 16.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 12, comprimentoCm: 22, pesoKg: 0.18,
           foto1: SVG_FERRAMENTA("ABRAÇADEIRAS"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1153,7 +1137,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "08",
           nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
           descricao: `Alicate de corte diagonal de 6 polegadas em aço temperado com cabo anatômico isolado para cortes precisos de fios, cabos e abraçadeiras.`,
-          preco: 29.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 9, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("CORTE 6\""), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1173,7 +1157,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "01",
           nome: "Caneca Branca de Porcelana Live 325ml Personalizada",
           descricao: `Caneca de porcelana branca alto brilho 325ml (linha Live) personalizada com sua foto, logo, frase ou arte exclusiva. Estampa em alta definição com cores vivas que não desbotam.`,
-          preco: 34.90,
+          preco: 0.00,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#fff", "LIVE 325ML"),
           foto2: SVG_CANECA("#eff6ff", "FRENTE"),
@@ -1185,7 +1169,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "02",
           nome: "Caneca Mágica Preta Fosca 325ml Personalizada (Revela Foto no Calor)",
           descricao: `Caneca mágica preta fosca de porcelana 325ml personalizada com sua foto, mensagem ou arte. Ao colocar bebida quente, a arte aparece como mágica!`,
-          preco: 44.90,
+          preco: 0.00,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#111", "MÁGICA"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1194,7 +1178,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "03",
           nome: "Squeeze Alumínio Sport Branco 600ml Personalizado com Nome ou Logo",
           descricao: `Garrafa Squeeze Sport em alumínio branco 600ml leve e resistente, personalizada com nome, foto, time ou logotipo da sua empresa.`,
-          preco: 54.90,
+          preco: 0.00,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 24, pesoKg: 0.30,
           foto1: SVG_SQUEEZE("600ML"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1203,7 +1187,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "04",
           nome: "Squeeze Alumínio Bolinha 750ml Branco Personalizado com Mosquetão",
           descricao: `Garrafa Squeeze modelo Bolinha em alumínio branco 750ml de grande capacidade, personalizada com sua arte, foto ou logotipo e tampa com mosquetão.`,
-          preco: 49.90,
+          preco: 0.00,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 26, pesoKg: 0.35,
           foto1: SVG_SQUEEZE("750ML"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1212,7 +1196,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "05",
           nome: "Quadro Placa Decorativa MDF 6mm 20x27,5cm Personalizada com Foto ou Arte",
           descricao: `Placa decorativa rígida em MDF 6mm de alta espessura (20x27,5cm) com acabamento resinado brilhante, personalizada com sua foto favorita ou arte.`,
-          preco: 34.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 22, comprimentoCm: 30, pesoKg: 0.40,
           foto1: SVG_PLACA("20x27,5cm"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1221,7 +1205,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "06",
           nome: "Mini Placa Decorativa MDF 3mm 10x15cm Personalizada com Foto ou Frase",
           descricao: `Mini placa decorativa em MDF 3mm no formato tradicional de foto 10x15cm com acabamento resinado brilhante.`,
-          preco: 18.90,
+          preco: 0.00,
           alturaCm: 3, larguraCm: 13, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_PLACA("10x15cm"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1230,7 +1214,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "07",
           nome: "Caneca de Polímero Inquebrável 325ml Personalizada (Infantil / Escolar)",
           descricao: `Caneca de polímero resistente a quedas 325ml personalizada com nome, tema infantil ou foto. Leve, segura e ideal para crianças e brindes.`,
-          preco: 27.90,
+          preco: 0.00,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.25,
           foto1: SVG_CANECA("#fff", "POLÍMERO"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1239,7 +1223,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "08",
           nome: "Azulejo Decorativo Personalizado 15x15cm com Suporte de Mesa",
           descricao: `Azulejo cerâmico 15x15cm com brilho intenso personalizado com foto, homenagem ou arte exclusiva, acompanha pezinho suporte para mesa ou estante.`,
-          preco: 36.90,
+          preco: 0.00,
           alturaCm: 4, larguraCm: 17, comprimentoCm: 17, pesoKg: 0.40,
           foto1: SVG_PLACA("AZULEJO 15x15"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1259,7 +1243,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "01",
           nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
           descricao: `Aromatizante automotivo spray de alta fixação com fragrância clássica de Carro Novo.`,
-          preco: 19.90,
+          preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("CARRO NOVO"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1268,7 +1252,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "02",
           nome: "Aromatizante Automotivo Spray Lavanda Suave 100ml",
           descricao: `Aromatizante spray perfumado com essência de Lavanda Suave e fixador de longa duração.`,
-          preco: 19.90,
+          preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("LAVANDA"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1277,7 +1261,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "03",
           nome: "Aromatizante Automotivo Spray Tutti-Frutti 100ml",
           descricao: `Aromatizante automotivo spray com aroma doce e marcante de Tutti-Frutti.`,
-          preco: 19.90,
+          preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1286,7 +1270,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "04",
           nome: "Aromatizante Automotivo Spray Kaiak / Masculino 100ml",
           descricao: `Aromatizante spray automotivo inspirado em perfumaria masculina refrescante.`,
-          preco: 19.90,
+          preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("MASCULINO"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1306,54 +1290,54 @@ Consulte disponibilidade e modelos em estoque.`,
         nome: "Cama, Mesa & Banho",
         quantidade: 50,
         modelos: [
-          { nome: "Jogo de Cama Casal Microfibra Estampado", preco: 45.90, rotuloSvg: "JOGO CASAL", foto: "" },
-          { nome: "Manta Soft Solteiro Macia para o Dia a Dia", preco: 38.00, rotuloSvg: "MANTA SOFT", foto: "" },
-          { nome: "Kit Toalha de Banho e Rosto Algodão", preco: 42.50, rotuloSvg: "TOALHAS", foto: "" }
+          { nome: "Jogo de Cama Casal Microfibra Estampado", preco: 0.00, rotuloSvg: "JOGO CASAL", foto: "" },
+          { nome: "Manta Soft Solteiro Macia para o Dia a Dia", preco: 0.00, rotuloSvg: "MANTA SOFT", foto: "" },
+          { nome: "Kit Toalha de Banho e Rosto Algodão", preco: 0.00, rotuloSvg: "TOALHAS", foto: "" }
         ]
       },
       {
         nome: "Decoração",
         quantidade: 50,
         modelos: [
-          { nome: "Item Decorativo Moderno para Sala", preco: 24.90, rotuloSvg: "SALA", foto: "" },
-          { nome: "Vaso Decorativo Minimalista de Mesa", preco: 22.00, rotuloSvg: "VASO", foto: "" },
-          { nome: "Quadro Decorativo Temático para Ambiente", preco: 29.90, rotuloSvg: "QUADRO", foto: "" }
+          { nome: "Item Decorativo Moderno para Sala", preco: 0.00, rotuloSvg: "SALA", foto: "" },
+          { nome: "Vaso Decorativo Minimalista de Mesa", preco: 0.00, rotuloSvg: "VASO", foto: "" },
+          { nome: "Quadro Decorativo Temático para Ambiente", preco: 0.00, rotuloSvg: "QUADRO", foto: "" }
         ]
       },
       {
         nome: "Cozinha",
         quantidade: 50,
         modelos: [
-          { nome: "Kit Potes Herméticos Organizadores", preco: 29.90, rotuloSvg: "POTES", foto: "" },
-          { nome: "Conjunto Utensílios de Silicone para Cozinha", preco: 34.90, rotuloSvg: "UTENSÍLIOS", foto: "" },
-          { nome: "Garrafa Térmica / Jarra Prática 1 Litro", preco: 39.90, rotuloSvg: "JARRA", foto: "" }
+          { nome: "Kit Potes Herméticos Organizadores", preco: 0.00, rotuloSvg: "POTES", foto: "" },
+          { nome: "Conjunto Utensílios de Silicone para Cozinha", preco: 0.00, rotuloSvg: "UTENSÍLIOS", foto: "" },
+          { nome: "Garrafa Térmica / Jarra Prática 1 Litro", preco: 0.00, rotuloSvg: "JARRA", foto: "" }
         ]
       },
       {
         nome: "Organização",
         quantidade: 50,
         modelos: [
-          { nome: "Organizador de Geladeira / Despensa", preco: 19.00, rotuloSvg: "GELADEIRA", foto: "" },
-          { nome: "Caixa Organizadora Dobrável com Tampa", preco: 27.90, rotuloSvg: "CAIXA ORG.", foto: "" },
-          { nome: "Organizador Multiuso para Gaveta e Bancada", preco: 18.50, rotuloSvg: "GAVETA", foto: "" }
+          { nome: "Organizador de Geladeira / Despensa", preco: 0.00, rotuloSvg: "GELADEIRA", foto: "" },
+          { nome: "Caixa Organizadora Dobrável com Tampa", preco: 0.00, rotuloSvg: "CAIXA ORG.", foto: "" },
+          { nome: "Organizador Multiuso para Gaveta e Bancada", preco: 0.00, rotuloSvg: "GAVETA", foto: "" }
         ]
       },
       {
         nome: "Bijuterias",
         quantidade: 50,
         modelos: [
-          { nome: "Conjunto Brinco e Colar Delicado", preco: 19.00, rotuloSvg: "CONJUNTO", foto: "" },
-          { nome: "Pulseira Feminina Ajustável Estilo Fino", preco: 15.00, rotuloSvg: "PULSEIRA", foto: "" },
-          { nome: "Kit Brincos Variados para o Dia a Dia", preco: 16.90, rotuloSvg: "KIT BRINCOS", foto: "" }
+          { nome: "Conjunto Brinco e Colar Delicado", preco: 0.00, rotuloSvg: "CONJUNTO", foto: "" },
+          { nome: "Pulseira Feminina Ajustável Estilo Fino", preco: 0.00, rotuloSvg: "PULSEIRA", foto: "" },
+          { nome: "Kit Brincos Variados para o Dia a Dia", preco: 0.00, rotuloSvg: "KIT BRINCOS", foto: "" }
         ]
       },
       {
         nome: "Kids",
         quantidade: 50,
         modelos: [
-          { nome: "Kit Brinquedo Educativo e Criativo Infantil", preco: 25.00, rotuloSvg: "EDUCATIVO", foto: "" },
-          { nome: "Garrafinha Infantil com Alça e Canudo", preco: 24.90, rotuloSvg: "GARRAFINHA", foto: "" },
-          { nome: "Jogo de Montar / Variedades Kids", preco: 29.90, rotuloSvg: "MONTAR", foto: "" }
+          { nome: "Kit Brinquedo Educativo e Criativo Infantil", preco: 0.00, rotuloSvg: "EDUCATIVO", foto: "" },
+          { nome: "Garrafinha Infantil com Alça e Canudo", preco: 0.00, rotuloSvg: "GARRAFINHA", foto: "" },
+          { nome: "Jogo de Montar / Variedades Kids", preco: 0.00, rotuloSvg: "MONTAR", foto: "" }
         ]
       }
     ];
