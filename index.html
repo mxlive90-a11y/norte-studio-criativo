@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>NORTCH5 SHOP — Vitrine</title>
+  <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes automotivos. Envio para todo o Brasil!">
+
+  <!-- Tags Open Graph para cartão bonito ao compartilhar no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NORTCH5 SHOP">
+  <meta property="og:title" content="NORTCH5 SHOP — Elétrica, Ferramentas &amp; Personalizados">
+  <meta property="og:description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes. Envio para todo o Brasil!">
+  <!-- Dica: Quando subir uma imagem de capa/logo (ex: capa-nortch5.jpg) no GitHub, coloque a URL completa dela no content abaixo -->
+  <meta property="og:image" content="capa-nortch5.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
     html { scroll-behavior: smooth; }
@@ -512,6 +522,21 @@
           </div>
 
           <div class="info-coluna">
+            <h3>Garantia, Troca &amp; FAQ</h3>
+            <p>
+              <strong>Garantia &amp; Troca:</strong> 7 dias corridos para arrependimento em itens padrão sem uso. Todos os produtos têm garantia contra defeito de montagem ou fabricação.
+              <span class="entrega-resto" id="garantia-faq-resto">
+                Itens personalizados (com foto, nome ou arte exclusiva) são feitos sob encomenda e não possuem troca por arrependimento, exceto em caso de defeito ou erro na gravação.<br><br>
+                <strong>Dúvidas Rápidas (FAQ):</strong><br>
+                • <strong>10A ou 20A?</strong> Plugues 10A (pino fino 4,0mm) atendem até 1.270W em 127V ou 2.200W em 220V. Aparelhos de pino grosso exigem tomada 20A.<br>
+                • <strong>Uso da extensão:</strong> Sempre desenrole totalmente o cabo antes de ligar equipamentos para evitar aquecimento.<br>
+                • <strong>Prazo de personalização:</strong> Produção em 3 a 5 dias úteis após confirmação do pagamento e aprovação da arte.
+              </span>
+            </p>
+            <button class="btn-ler-mais-texto" id="btn-ler-mais-garantia" type="button" onclick="alternarLeituraGarantiaFaq()">Ver regras e FAQ</button>
+          </div>
+
+          <div class="info-coluna">
             <h3>Contatos e Área do Cliente</h3>
             <button type="button" class="btn-aba-area-cliente" id="btn-aba-area-cliente" onclick="alternarAbaAreaCliente()">
               <span>Abrir Contatos &amp; Depoimentos</span>
@@ -997,6 +1022,11 @@
 
     /* =========================================================================
        [EDITAR AQUI: VITRINE 1 - PRODUTOS DE ELÉTRICA]
+       COMO TROCAR AS FOTOS PROVISÓRIAS PELAS FOTOS REAIS (ITEM 2):
+       1. Suba as fotos (.jpg ou .png) na mesma pasta do index.html no GitHub.
+       2. Substitua SVG_EXTENSAO("3M") pelo nome exato do arquivo entre aspas:
+          Exemplo: foto1: "extensao-3m-frente.jpg", foto2: "extensao-3m-plugue.jpg"
+       3. Você pode colocar até 4 fotos por produto (foto1, foto2, foto3, foto4).
        ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
@@ -2185,6 +2215,13 @@ Consulte disponibilidade e modelos em estoque.`,
       var botao = document.getElementById("btn-ler-mais-entrega");
       var aberto = resto.classList.toggle("aberto");
       botao.textContent = aberto ? "Mostrar menos" : "Leia mais";
+    }
+
+    function alternarLeituraGarantiaFaq() {
+      var resto = document.getElementById("garantia-faq-resto");
+      var botao = document.getElementById("btn-ler-mais-garantia");
+      var aberto = resto.classList.toggle("aberto");
+      botao.textContent = aberto ? "Mostrar menos" : "Ver regras e FAQ";
     }
 
     function alternarAbaAreaCliente() {
