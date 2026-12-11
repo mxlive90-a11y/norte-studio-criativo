@@ -166,6 +166,7 @@
     .btn-compartilhar-produto:hover, .btn-compartilhar-produto:active { background: #0033c6; color: #fff; border-color: #0033c6; }
     .ml-titulo-produto { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #111; line-height: 1.25; }
     .ml-preco-destaque { font-size: 30px; font-weight: 800; color: #111; margin: 6px 0 4px; }
+    .ml-parcelamento-destaque { font-size: 14.5px; font-weight: bold; color: #16a34a; margin: 0 0 6px; }
     .btn-ver-meios-pag { background: none; border: none; padding: 0; margin: 2px 0 10px; color: #0033c6; font-size: 13.5px; font-weight: bold; cursor: pointer; text-decoration: underline; display: inline-block; text-align: left; }
     .btn-ver-meios-pag:hover, .btn-ver-meios-pag:active { color: #111; }
     .box-meios-pagamento-info { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 11px 12px; margin-bottom: 12px; font-size: 13px; color: #1e293b; line-height: 1.5; }
@@ -327,8 +328,12 @@
     .linha-cep input { flex: 1; margin-bottom: 0; }
     .btn-cep { background: #111; color: #fff; border: none; padding: 0 14px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     .btn-cep:hover, .btn-cep:active { background: #0033c6; }
+    .box-cupom-checkout { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    .box-cupom-checkout label { display: block; font-size: 12.5px; font-weight: bold; color: #111; margin-bottom: 5px; }
+    .status-cupom-checkout { font-size: 12.5px; font-weight: bold; margin-top: 4px; }
     .resumo-valores { border-top: 1px solid #ddd; margin-top: 14px; padding-top: 12px; font-size: 15px; }
     .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .resumo-linha.desconto { color: #16a34a; font-weight: bold; }
     .resumo-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #111; margin-top: 8px; }
 
     .grupo-pagamentos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -366,7 +371,7 @@
         <span id="texto-cep-topo"><strong>Informe seu CEP</strong> para consultar prazo e entrega</span>
       </div>
       <div class="cep-form-topo">
-        <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" onkeydown="if(event.key==='Enter') consultarCepTopo()">
+        <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" oninput="aoDigitarCepTopo(this)" onkeydown="if(event.key==='Enter') consultarCepTopo()">
         <button type="button" onclick="consultarCepTopo()">OK</button>
         <button type="button" class="btn-rastrear-topo" onclick="abrirModalRastreio()">&#128230; Rastrear Pedido</button>
       </div>
@@ -747,17 +752,17 @@
               </div>
               <h3 class="ml-titulo-produto" id="detalhe-produto-nome"></h3>
               <div class="ml-preco-destaque" id="detalhe-produto-preco"></div>
+              <div class="ml-parcelamento-destaque" id="detalhe-produto-parcelas"></div>
               <button type="button" class="btn-ver-meios-pag" id="btn-ver-meios-pag" onclick="alternarMeiosPagamento()">Ver os meios de pagamento</button>
               <div class="box-meios-pagamento-info" id="box-meios-pagamento-info">
                 <strong>Formas de pagamento aceitas:</strong>
                 <ul>
-                  <li><strong>Cartão de Crédito ou Débito (Mercado Pago):</strong> Aceita cartões Bradesco, Itaú, Nubank, Santander, Caixa e demais bancos (Visa, Mastercard, Elo, Hipercard, Amex) em até 12x conforme condições do Mercado Pago.</li>
+                  <li><strong>Cartão de Crédito ou Débito (Mercado Pago):</strong> Aceita cartões Banco Inter, Bradesco, Itaú, Nubank, Santander, Caixa e demais bancos (Visa, Mastercard, Elo, Hipercard, Amex) em <strong>até 4x</strong> pelo Mercado Pago.</li>
                   <li><strong>Pix:</strong> Pagamento instantâneo via chave/código Pix sem taxas extras.</li>
                 </ul>
                 <span>Escolha a forma de entrega e preencha seus dados na coluna ao lado para prosseguir.</span>
               </div>
-              <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago (Cartão/Boleto) ou Pix</p>
-
+              <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago (até 4x no cartão) ou Pix</p>
               <!-- Resumo Prático de Especificação e Frete/Prazo -->
               <div class="resumo-rapido-produto-box" id="box-resumo-rapido-produto">
                 <div class="rr-titulo">Resumo Rápido &amp; Entrega</div>
@@ -785,7 +790,7 @@
                 <option value="Entrega / Envio">Entrega / Envio pelo CEP</option>
               </select>
               <div class="linha-cep">
-                <input class="campo" type="text" id="cep-cliente" maxlength="9" placeholder="Digite seu CEP (ex: 09900-000)" oninput="limparErroCampo(this)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); consultarCep(); }">
+                <input class="campo" type="text" id="cep-cliente" maxlength="9" placeholder="Digite seu CEP (ex: 09900-000)" oninput="aoDigitarCepCheckout(this)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); consultarCep(); }">
                 <button class="btn-cep" type="button" onclick="consultarCep()">Calcular</button>
               </div>
               <div id="status-cep" style="font-size:13px; color:#555; margin-bottom:6px;"></div>
@@ -802,6 +807,15 @@
                 <p>Envie aqui a imagem ou logo do seu pedido. Ajustamos o tamanho e a montagem para produção.</p>
                 <input type="file" id="anexo-arte-checkout" accept="image/*,.pdf" onchange="selecionarArteCheckout(this)">
                 <div class="status-anexo-checkout" id="status-anexo-checkout"></div>
+              </div>
+
+              <div class="box-cupom-checkout">
+                <label for="input-cupom-desconto">Cupom de Desconto (Opcional):</label>
+                <div class="linha-cep" style="margin-bottom:0;">
+                  <input class="campo" type="text" id="input-cupom-desconto" placeholder="Ex: NOTCH5" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
+                  <button class="btn-cep" type="button" onclick="aplicarCupomDesconto()">Aplicar</button>
+                </div>
+                <div class="status-cupom-checkout" id="status-cupom-checkout"></div>
               </div>
             </div>
 
@@ -821,6 +835,7 @@
             <div id="rodape-checkout">
               <div class="resumo-valores">
                 <div class="resumo-linha"><span>Subtotal:</span><span id="valor-subtotal">R$ 0,00</span></div>
+                <div class="resumo-linha desconto" id="linha-desconto-cupom" style="display:none;"><span>Desconto (<span id="nome-cupom-aplicado"></span>):</span><span id="valor-desconto-cupom">- R$ 0,00</span></div>
                 <div class="resumo-linha"><span>Frete:</span><span id="valor-frete"><button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button></span></div>
                 <div class="resumo-total"><span>Total:</span><span id="valor-total">R$ 0,00</span></div>
               </div>
@@ -836,7 +851,7 @@
                     <span class="bandeira-badge">AMEX</span>
                     <span class="bandeira-badge mp">MERCADO PAGO</span>
                   </div>
-                  <div class="bandeiras-nota">Aceita cartões <strong>Bradesco</strong>, Itaú, Nubank, Santander, Caixa e outros bancos (até 12x no Mercado Pago).</div>
+                  <div class="bandeiras-nota">Aceita cartões <strong>Banco Inter</strong>, Bradesco, Itaú, Nubank, Santander, Caixa e outros bancos (<strong>até 4x</strong> no Mercado Pago).</div>
                 </div>
                 <button class="btn-pag-pix" type="button" onclick="pagarComPix()">Pagar com Pix</button>
               </div>
@@ -1046,7 +1061,7 @@ Especificações Técnicas:
 
           Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
 Produto montado e testado antes do envio.`,
-          preco: 1.99,
+          preco: 47.90,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
           foto1: SVG_EXTENSAO("3M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1064,7 +1079,7 @@ Especificações Técnicas:
 
           Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
 Recomenda-se desenrolar totalmente o cabo durante o uso.`,
-          preco: 0.00,
+          preco: 62.90,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
           foto1: SVG_EXTENSAO("5M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1082,7 +1097,7 @@ Especificações Técnicas:
 
           Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
 Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`,
-          preco: 0.00,
+          preco: 92.90,
           alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
           foto1: SVG_EXTENSAO("10M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1100,7 +1115,7 @@ Especificações Técnicas:
 
           Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
 Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`,
-          preco: 0.00,
+          preco: 122.90,
           alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
           foto1: SVG_EXTENSAO("15M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1118,7 +1133,7 @@ Especificações Técnicas:
 
 Indicação de uso: Permite conectar aparelhos com plugue de 20A em tomadas de 10A com firmeza e prensa-cabo, evitando adaptadores soltos direto na parede (respeitando sempre o limite de 10A).
 Produto montado e testado antes do envio.`,
-          preco: 0.00,
+          preco: 42.90,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_RABICHO_10_20, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1143,7 +1158,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "07",
           nome: "Extensão Elétrica Reforçada 20 Metros Cabo PP 2x1,5mm SIL 100% Cobre Plugues 10A",
           descricao: `Extensão elétrica reforçada de 20 metros para longos alcances em áreas externas, eventos, oficinas e obras leves, montada com Cabo PP 2x1,5mm² SIL (100% cobre) e plugues certificados de grandes marcas com prensa-cabo.`,
-          preco: 0.00,
+          preco: 152.90,
           alturaCm: 16, larguraCm: 22, comprimentoCm: 26, pesoKg: 1.45,
           foto1: SVG_EXTENSAO("20M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1152,7 +1167,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "08",
           nome: "Régua / Filtro de Linha Reforçado 4 Tomadas Cabo PP 2x1,5mm SIL 1,5m",
           descricao: `Régua elétrica reforçada de 4 tomadas montada com Cabo PP 2x1,5mm² SIL (100% cobre) de 1,5 metro e plugue certificado de grandes marcas com prensa-cabo para bancada, escritório e eletrônicos.`,
-          preco: 0.00,
+          preco: 57.90,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 24, pesoKg: 0.35,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: ""
@@ -1255,7 +1270,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "01",
           nome: "Caneca Branca de Porcelana Live 325ml Personalizada",
           descricao: `Caneca de porcelana branca alto brilho 325ml (linha Live) personalizada com sua foto, logo, frase ou arte exclusiva. Estampa em alta definição com cores vivas que não desbotam.`,
-          preco: 0.00,
+          preco: 34.90,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#fff", "LIVE 325ML"),
           foto2: SVG_CANECA("#eff6ff", "FRENTE"),
@@ -1267,7 +1282,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "02",
           nome: "Caneca Mágica Preta Fosca 325ml Personalizada (Revela Foto no Calor)",
           descricao: `Caneca mágica preta fosca de porcelana 325ml personalizada com sua foto, mensagem ou arte. Ao colocar bebida quente, a arte aparece como mágica!`,
-          preco: 0.00,
+          preco: 49.90,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#111", "MÁGICA"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1276,7 +1291,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "03",
           nome: "Squeeze Alumínio Sport Branco 600ml Personalizado com Nome ou Logo",
           descricao: `Garrafa Squeeze Sport em alumínio branco 600ml leve e resistente, personalizada com nome, foto, time ou logotipo da sua empresa.`,
-          preco: 0.00,
+          preco: 54.90,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 24, pesoKg: 0.30,
           foto1: SVG_SQUEEZE("600ML"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1285,7 +1300,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "04",
           nome: "Squeeze Alumínio Bolinha 750ml Branco Personalizado com Mosquetão",
           descricao: `Garrafa Squeeze modelo Bolinha em alumínio branco 750ml de grande capacidade, personalizada com sua arte, foto ou logotipo e tampa com mosquetão.`,
-          preco: 0.00,
+          preco: 49.90,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 26, pesoKg: 0.35,
           foto1: SVG_SQUEEZE("750ML"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1294,7 +1309,7 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "05",
           nome: "Quadro Placa Decorativa MDF 6mm 20x27,5cm Personalizada com Foto ou Arte",
           descricao: `Placa decorativa rígida em MDF 6mm de alta espessura (20x27,5cm) com acabamento resinado brilhante, personalizada com sua foto favorita ou arte.`,
-          preco: 0.00,
+          preco: 39.90,
           alturaCm: 4, larguraCm: 22, comprimentoCm: 30, pesoKg: 0.40,
           foto1: SVG_PLACA("20x27,5cm"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
@@ -1303,26 +1318,26 @@ Consulte disponibilidade e modelos em estoque.`,
           id: "06",
           nome: "Mini Placa Decorativa MDF 3mm 10x15cm Personalizada com Foto ou Frase",
           descricao: `Mini placa decorativa em MDF 3mm no formato tradicional de foto 10x15cm com acabamento resinado brilhante.`,
-          preco: 0.00,
+          preco: 22.90,
           alturaCm: 3, larguraCm: 13, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_PLACA("10x15cm"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
         },
         {
           id: "07",
-          nome: "Caneca de Polímero Inquebrável 325ml Personalizada (Infantil / Escolar)",
-          descricao: `Caneca de polímero resistente a quedas 325ml personalizada com nome, tema infantil ou foto. Leve, segura e ideal para crianças e brindes.`,
+          nome: "Caneca de Polímero 325ml Inquebrável Personalizada Infantil / Eventos",
+          descricao: `Caneca de polímero resistente a quedas (não quebra), ideal para crianças, escolas, festas e eventos.`,
           preco: 0.00,
-          alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.25,
-          foto1: SVG_CANECA("#fff", "POLÍMERO"), foto2: "", foto3: "", foto4: "",
+          alturaCm: 11, larguraCm: 11, comprimentoCm: 15, pesoKg: 0.20,
+          foto1: SVG_CANECA("#f1f5f9", "POLÍMERO"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
         },
         {
           id: "08",
-          nome: "Azulejo Decorativo Personalizado 15x15cm com Suporte de Mesa",
-          descricao: `Azulejo cerâmico 15x15cm com brilho intenso personalizado com foto, homenagem ou arte exclusiva, acompanha pezinho suporte para mesa ou estante.`,
+          nome: "Azulejo Personalizado 15x15cm com Suporte de Mesa",
+          descricao: `Azulejo cerâmico 15x15cm estampado em alta definição com foto ou homenagem + suporte de mesa.`,
           preco: 0.00,
-          alturaCm: 4, larguraCm: 17, comprimentoCm: 17, pesoKg: 0.40,
+          alturaCm: 4, larguraCm: 17, comprimentoCm: 17, pesoKg: 0.35,
           foto1: SVG_PLACA("AZULEJO 15x15"), foto2: "", foto3: "", foto4: "",
           exigeArte: true, videoId: ""
         }
@@ -1502,17 +1517,12 @@ Consulte disponibilidade e modelos em estoque.`,
     var DURACAO_ROLAGEM_MS = 1100;
 
     /* =========================================================================
-       [EDITAR AQUI: STATUS DOS PEDIDOS PARA RASTREIO NO SITE]
-       Para atualizar o pedido de um cliente, basta colocar o número N5-XXXXX,
-       o status atual e o código dos Correios (se já tiver sido postado).
+       [EDITAR AQUI: CUPONS DE DESCONTO DA LOJA]
+       Coloque o código em MAIÚSCULO e o percentual de desconto (ex: 10 = 10% OFF)
        ========================================================================= */
-    var PEDIDOS_RASTREIO = {
-      "N5-12345": {
-        cliente: "Exemplo de Pedido",
-        status: "Em produção / separação",
-        detalhe: "Seu item está sendo montado/personalizado com todo capricho pela equipe NOTCH5.",
-        codigoCorreios: ""
-      }
+    var CUPONS_DESCONTO = {
+      "NOTCH5": 10,
+      "ANDERSON10": 10
     };
 
     /* =========================================================================
@@ -2023,6 +2033,7 @@ Consulte disponibilidade e modelos em estoque.`,
       var nomeEl = document.getElementById("detalhe-produto-nome");
       var descEl = document.getElementById("detalhe-produto-desc");
       var precoEl = document.getElementById("detalhe-produto-preco");
+      var parcelasEl = document.getElementById("detalhe-produto-parcelas");
       var thumbsBox = document.getElementById("galeria-thumbs-produto");
       var infoCentroBox = document.getElementById("box-info-centro-produto");
 
@@ -2054,6 +2065,13 @@ Consulte disponibilidade e modelos em estoque.`,
       if (nomeEl) nomeEl.textContent = produtoSelecionadoDetalhe.nome || "";
       if (descEl) descEl.textContent = produtoSelecionadoDetalhe.descricao || "";
       if (precoEl) precoEl.textContent = formatarReal(produtoSelecionadoDetalhe.preco);
+      if (parcelasEl) {
+        var precoBase = Number(produtoSelecionadoDetalhe.preco) || 0;
+        var valorParcela4x = precoBase > 0 ? (precoBase / 4) : 0;
+        parcelasEl.textContent = precoBase > 0
+          ? ("ou em até 4x de " + formatarReal(valorParcela4x) + " no cartão")
+          : "Parcelamento em até 4x no cartão via Mercado Pago";
+      }
 
       atualizarResumoRapidoProduto();
 
@@ -2163,6 +2181,9 @@ Consulte disponibilidade e modelos em estoque.`,
         formData.append("CEP", dados.cep || "");
         formData.append("Endereco", dados.endereco || "");
         formData.append("Subtotal", formatarReal(dados.subtotal));
+        if (dados.cupom) {
+          formData.append("Cupom_Aplicado", dados.cupom + " (-" + formatarReal(dados.desconto) + ")");
+        }
         formData.append("Total", formatarReal(dados.total));
         if (arteCheckoutArquivo) {
           formData.append("Arte_Anexada", arteCheckoutArquivo);
@@ -2590,6 +2611,30 @@ Consulte disponibilidade e modelos em estoque.`,
       atualizarResumo();
     }
 
+    function aoDigitarCepTopo(input) {
+      if (!input) return;
+      var digitos = input.value.replace(/\D/g, "").slice(0, 8);
+      input.value = digitos.length > 5 ? (digitos.slice(0, 5) + "-" + digitos.slice(5)) : digitos;
+      if (digitos.length === 8 && (!ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== digitos)) {
+        consultarCepTopo();
+      }
+    }
+
+    function aoDigitarCepCheckout(input) {
+      limparErroCampo(input);
+      if (!input) return;
+      var digitos = input.value.replace(/\D/g, "").slice(0, 8);
+      input.value = digitos.length > 5 ? (digitos.slice(0, 5) + "-" + digitos.slice(5)) : digitos;
+      if (digitos.length === 8 && (!ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== digitos)) {
+        var selectEntrega = document.getElementById("tipo-entrega");
+        if (selectEntrega && selectEntrega.value !== "Entrega / Envio") {
+          selectEntrega.value = "Entrega / Envio";
+          limparErroCampo(selectEntrega);
+        }
+        consultarCep();
+      }
+    }
+
     function consultarCepTopo() {
       var inputTopo = document.getElementById("cep-topo-input");
       var cep = inputTopo.value.replace(/\D/g, "");
@@ -2621,92 +2666,98 @@ Consulte disponibilidade e modelos em estoque.`,
 
     var carrinho = [];
     var pedidoAtual = null;
+    var cupomAtivo = null;
+    var PEDIDOS_RASTREIO = {};
 
-    function adicionarAoCarrinho(nome, preco, exigeArte, infoVideo) {
-      var pedeArte = exigeArte === true;
-      var listaImgs = infoVideo && typeof infoVideo === "object" && Array.isArray(infoVideo.imagens) && infoVideo.imagens.length > 0
-        ? infoVideo.imagens.filter(Boolean)
-        : (infoVideo && typeof infoVideo === "object" && infoVideo.imagem ? [infoVideo.imagem] : []);
-      var caixaProduto = (infoVideo && typeof infoVideo === "object" && infoVideo.caixa)
-        ? infoVideo.caixa
-        : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 };
-      var metaVideo = infoVideo && typeof infoVideo === "object"
-        ? {
-            chaveProduto: infoVideo.chaveProduto || "",
-            id: infoVideo.id || "",
-            nome: infoVideo.nome || nome,
-            descricao: infoVideo.descricao || "",
-            resumoRapido: infoVideo.resumoRapido || "",
-            imagem: infoVideo.imagem || listaImgs[0] || "",
-            imagens: listaImgs,
-            videoId: (infoVideo.videoId || "").trim()
-          }
-        : {
-            chaveProduto: "",
-            id: "",
-            nome: nome,
-            descricao: "",
-            resumoRapido: "",
-            imagem: "",
-            imagens: [],
-            videoId: String(infoVideo || "").trim()
-          };
+    function adicionarAoCarrinho(nome, preco, exigeArte, detalhes) {
+      detalhes = detalhes || {};
+      var chave = detalhes.chaveProduto || nome;
+      var existente = carrinho.find(function(item) { return item.chaveProduto === chave; });
 
-      produtoSelecionadoDetalhe = {
-        chaveProduto: metaVideo.chaveProduto,
-        nome: metaVideo.nome,
-        descricao: metaVideo.descricao,
-        resumoRapido: metaVideo.resumoRapido,
-        preco: preco,
-        imagem: metaVideo.imagem,
-        imagens: metaVideo.imagens
-      };
-      atualizarFichaDetalheProduto();
-
-      ultimoItemPermiteArte = pedeArte;
-      ultimoVideoAtivo = metaVideo;
-      document.getElementById("titulo-aba-compra").textContent = "Comprar — " + nome;
-      var existente = carrinho.find(function(item) { return item.nome === nome; });
       if (existente) {
         existente.qtd += 1;
-        existente.exigeArte = pedeArte;
-        existente.metaVideo = metaVideo;
-        existente.caixa = caixaProduto;
       } else {
-        carrinho.push({ nome: nome, preco: preco, qtd: 1, exigeArte: pedeArte, metaVideo: metaVideo, caixa: caixaProduto });
+        carrinho.push({
+          chaveProduto: chave,
+          id: detalhes.id || "",
+          nome: nome,
+          preco: Number(preco) || 0,
+          qtd: 1,
+          exigeArte: exigeArte === true,
+          caixa: detalhes.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 }
+        });
       }
+
+      produtoSelecionadoDetalhe = {
+        chaveProduto: chave,
+        id: detalhes.id || "",
+        nome: detalhes.nome || nome,
+        descricao: detalhes.descricao || "",
+        resumoRapido: detalhes.resumoRapido || "",
+        preco: Number(preco) || 0,
+        imagem: detalhes.imagem || "",
+        imagens: Array.isArray(detalhes.imagens) ? detalhes.imagens : (detalhes.imagem ? [detalhes.imagem] : []),
+        videoId: detalhes.videoId || ""
+      };
+
+      ultimoItemPermiteArte = exigeArte === true;
+      ultimoVideoAtivo = {
+        id: detalhes.id || "",
+        nome: detalhes.nome || nome,
+        descricao: detalhes.descricao || "",
+        videoId: detalhes.videoId || ""
+      };
+
+      var boxRetorno = document.getElementById("box-retorno-pagamento");
+      if (boxRetorno) boxRetorno.style.display = "none";
+      var boxPix = document.getElementById("box-pix-pagamento");
+      if (boxPix) boxPix.classList.remove("ativo");
+
       recalcularFreteComCepSalvo();
-      atualizarVisibilidadeAnexoEVideo();
       atualizarResumo();
       abrirCarrinho();
     }
 
-    function alterarQtd(index, delta) {
-      carrinho[index].qtd += delta;
-      if (carrinho[index].qtd <= 0) {
-        carrinho.splice(index, 1);
+    function alterarQtd(indice, delta) {
+      if (!carrinho[indice]) return;
+      carrinho[indice].qtd += delta;
+      if (carrinho[indice].qtd <= 0) {
+        carrinho.splice(indice, 1);
       }
       if (carrinho.length === 0) {
+        produtoSelecionadoDetalhe = null;
         ultimoItemPermiteArte = false;
         ultimoVideoAtivo = null;
-        produtoSelecionadoDetalhe = null;
-      } else {
-        var ultimo = carrinho[carrinho.length - 1];
-        ultimoItemPermiteArte = ultimo.exigeArte === true;
-        ultimoVideoAtivo = ultimo.metaVideo || null;
-        produtoSelecionadoDetalhe = {
-          chaveProduto: (ultimo.metaVideo && ultimo.metaVideo.chaveProduto) || "",
-          nome: ultimo.nome,
-          descricao: (ultimo.metaVideo && ultimo.metaVideo.descricao) || "",
-          resumoRapido: (ultimo.metaVideo && ultimo.metaVideo.resumoRapido) || "",
-          preco: ultimo.preco,
-          imagem: (ultimo.metaVideo && ultimo.metaVideo.imagem) || "",
-          imagens: (ultimo.metaVideo && ultimo.metaVideo.imagens) || []
-        };
       }
       recalcularFreteComCepSalvo();
       atualizarFichaDetalheProduto();
       atualizarVisibilidadeAnexoEVideo();
+      atualizarResumo();
+    }
+
+    function aplicarCupomDesconto() {
+      var inputCupom = document.getElementById("input-cupom-desconto");
+      var statusEl = document.getElementById("status-cupom-checkout");
+      if (!inputCupom || !statusEl) return;
+
+      var codigo = inputCupom.value.trim().toUpperCase();
+      if (!codigo) {
+        cupomAtivo = null;
+        statusEl.textContent = "";
+        atualizarResumo();
+        return;
+      }
+
+      var percentual = CUPONS_DESCONTO[codigo];
+      if (percentual && percentual > 0) {
+        cupomAtivo = { codigo: codigo, percentual: percentual };
+        statusEl.style.color = "#16a34a";
+        statusEl.textContent = "✓ Cupom " + codigo + " aplicado (" + percentual + "% de desconto nos produtos)!";
+      } else {
+        cupomAtivo = null;
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Cupom inválido ou expirado.";
+      }
       atualizarResumo();
     }
 
@@ -2779,9 +2830,25 @@ Consulte disponibilidade e modelos em estoque.`,
         }
       }
 
+      var descontoCupom = 0;
+      var linhaDescEl = document.getElementById("linha-desconto-cupom");
+      var nomeCupomEl = document.getElementById("nome-cupom-aplicado");
+      var valDescEl = document.getElementById("valor-desconto-cupom");
+
+      if (cupomAtivo && subtotal > 0) {
+        descontoCupom = Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2));
+        if (linhaDescEl) linhaDescEl.style.display = "flex";
+        if (nomeCupomEl) nomeCupomEl.textContent = cupomAtivo.codigo + " -" + cupomAtivo.percentual + "%";
+        if (valDescEl) valDescEl.textContent = "- " + formatarReal(descontoCupom);
+      } else if (linhaDescEl) {
+        linhaDescEl.style.display = "none";
+      }
+
+      var totalFinal = Math.max(0, subtotal - descontoCupom) + freteAtual;
+
       contador.textContent = totalItens;
       document.getElementById("valor-subtotal").textContent = formatarReal(subtotal);
-      document.getElementById("valor-total").textContent = formatarReal(subtotal + freteAtual);
+      document.getElementById("valor-total").textContent = formatarReal(totalFinal);
     }
 
     function abrirCarrinho() {
@@ -2874,8 +2941,9 @@ Consulte disponibilidade e modelos em estoque.`,
       }
 
       var subtotal = carrinho.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
+      var descontoCupom = (cupomAtivo && subtotal > 0) ? Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2)) : 0;
       var freteAtual = entrega === "Retirada no local" ? 0 : freteCalculado;
-      var total = subtotal + freteAtual;
+      var total = Math.max(0, subtotal - descontoCupom) + freteAtual;
 
       if (total <= 0) {
         exibirAvisoValidacao("O valor total do pedido está R$ 0,00. Defina um valor no produto antes de pagar.", null);
@@ -2890,6 +2958,8 @@ Consulte disponibilidade e modelos em estoque.`,
         entrega: entrega,
         frete: freteAtual,
         subtotal: subtotal,
+        desconto: descontoCupom,
+        cupom: cupomAtivo ? cupomAtivo.codigo : "",
         total: total,
         itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", "),
         numeroPedido: "N5-" + String(Date.now()).slice(-5)
