@@ -958,8 +958,8 @@
        1) O cliente digita o nome do cupom (ex: WESLEY)
        2) Abre a caixinha para digitar um dos códigos numéricos que o Wesley passar
        COMO PAUSAR / SUSPENDER UM CUPOM TEMPORARIAMENTE:
-       - Mude ativo: true para ativo: false (não precisa apagar o cupom!)
-       - Quando quiser reativar depois, basta voltar para ativo: true
+- Mude ativo: true para ativo: false (não precisa apagar o cupom!)
+- Quando quiser reativar depois, basta voltar para ativo: true
        ========================================================================= */
     var CUPONS_ENTREGA_EM_MAOS = {
       // --- DIVISÓRIA CUPOM 1 (WESLEY) ---
@@ -3275,6 +3275,68 @@ Produto montado e testado antes do envio.`,
       box.textContent = "Pedido enviado e registrado para conferência:\n" + resumo;
       box.style.display = "block";
     }
+  </script>
+
+  <!-- =========================================================================
+       [NO FINAL DO HTML]: CHAVE E TELA DE SITE EM CONSTRUÇÃO (LIGAR / DESLIGAR)
+       - true  = Site em construção (bloqueia a vitrine e o carrinho para visitantes)
+       - false = Site liberado e no ar normalmente
+       ========================================================================= -->
+  <div id="tela-em-construcao-notch5" style="display:none; position:fixed; inset:0; z-index:99999; background:#111; color:#fff; font-family:Arial,sans-serif; padding:24px; box-sizing:border-box; align-items:center; justify-content:center; text-align:center;">
+    <div style="max-width:460px; width:100%; background:#1a1a1a; border:1px solid #333; border-radius:12px; padding:28px 22px; box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+      <div style="display:inline-block; background:#0033c6; color:#fff; font-size:12px; font-weight:bold; padding:4px 10px; border-radius:999px; margin-bottom:12px; text-transform:uppercase;">Em Construção</div>
+      <h2 style="margin:0 0 10px; font-size:24px; color:#fff;">NORTCH5 SHOP</h2>
+      <p style="margin:0 0 20px; font-size:14.5px; line-height:1.5; color:#d1d5db;">
+        Estamos organizando o catálogo e os itens da loja. Em breve tudo estará disponível por aqui.
+      </p>
+      <a href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" style="display:block; background:#16a34a; color:#fff; text-decoration:none; font-weight:bold; font-size:15px; padding:12px 16px; border-radius:8px; margin-bottom:12px;">
+        Falar no WhatsApp
+      </a>
+      <button type="button" onclick="alternarModoConstrucaoNotch5()" style="background:transparent; color:#9ca3af; border:1px solid #374151; border-radius:6px; padding:8px 12px; font-size:12px; cursor:pointer;">
+        Desligar modo construção agora
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* Mude para true para ligar "Em construção" ou false para desligar */
+    var SITE_EM_CONSTRUCAO = false;
+
+    function aplicarModoConstrucaoNotch5() {
+      var tela = document.getElementById("tela-em-construcao-notch5");
+      var btnCarrinho = document.querySelector(".btn-carrinho-topo");
+      var btnWhats = document.querySelector(".btn-whatsapp-flutuante");
+      var header = document.querySelector("header");
+      var barraCep = document.querySelector(".barra-cep-topo");
+      var main = document.querySelector("main");
+
+      if (!tela) return;
+
+      if (SITE_EM_CONSTRUCAO) {
+        tela.style.display = "flex";
+        document.body.style.overflow = "hidden";
+        if (btnCarrinho) btnCarrinho.style.display = "none";
+        if (btnWhats) btnWhats.style.display = "none";
+        if (header) header.style.display = "none";
+        if (barraCep) barraCep.style.display = "none";
+        if (main) main.style.display = "none";
+      } else {
+        tela.style.display = "none";
+        document.body.style.overflow = "";
+        if (btnCarrinho) btnCarrinho.style.display = "";
+        if (btnWhats) btnWhats.style.display = "";
+        if (header) header.style.display = "";
+        if (barraCep) barraCep.style.display = "";
+        if (main) main.style.display = "";
+      }
+    }
+
+    function alternarModoConstrucaoNotch5() {
+      SITE_EM_CONSTRUCAO = !SITE_EM_CONSTRUCAO;
+      aplicarModoConstrucaoNotch5();
+    }
+
+    aplicarModoConstrucaoNotch5();
   </script>
 </body>
 </html>
