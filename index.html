@@ -11,18 +11,35 @@
   <meta property="og:site_name" content="NORTCH5 SHOP">
   <meta property="og:title" content="NORTCH5 SHOP — Elétrica, Ferramentas &amp; Personalizados">
   <meta property="og:description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes. Envio para todo o Brasil!">
-  <!-- Dica: Quando subir uma imagem de capa/logo (ex: capa-nortch5.jpg) no GitHub, coloque a URL completa dela no content abaixo -->
   <meta property="og:image" content="capa-nortch5.jpg">
   <meta name="twitter:card" content="summary_large_image">
+
   <style>
-    /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
+    /* =========================================================================
+       [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO DA VITRINE
+       ========================================================================= */
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
 
     header { background: #111; color: #fff; padding: 26px 20px; text-align: center; position: relative; }
     header h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
 
-    .btn-carrinho-topo { position: fixed; top: 16px; right: 16px; z-index: 900; background: #111; color: #fff; border: 1px solid #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); transition: background 0.2s, border-color 0.2s; }
+    .btn-carrinho-topo {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+      background: #111;
+      color: #fff;
+      border: 1px solid #fff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      transition: background 0.2s, border-color 0.2s;
+    }
     .btn-carrinho-topo:hover, .btn-carrinho-topo:active { background: #0033c6; border-color: #0033c6; }
 
     /* Barra de CEP */
@@ -30,8 +47,8 @@
     .barra-cep-interna { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .cep-chamada { display: flex; align-items: center; gap: 8px; font-size: 14px; }
     .cep-chamada strong { font-size: 14px; }
-    .cep-form-topo { display: flex; align-items: center; gap: 6px; }
-    .cep-form-topo input { padding: 7px 11px; border: none; border-radius: 6px; font-size: 14px; width: 155px; outline: none; }
+    .cep-form-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .cep-form-topo input { padding: 7px 11px; border: none; border-radius: 6px; font-size: 14px; width: 155px; outline: none; color: #111; background: #fff; }
     .cep-form-topo button { background: #fff; color: #111; border: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
     .cep-form-topo button:hover, .cep-form-topo button:active { background: #0033c6; color: #fff; }
     .btn-rastrear-topo { background: #0033c6 !important; color: #fff !important; border: 1px solid #60a5fa !important; }
@@ -41,17 +58,14 @@
     main { max-width: 960px; margin: 24px auto 32px; padding: 0 16px; }
     h2 { margin: 0 0 16px; }
 
-    /* Slider com setas limpas (sem círculo preto cobrindo texto) */
+    /* Slider rotativo de banners */
     .slider-wrapper { margin-bottom: 20px; }
     .slider-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 12px; }
     .slider-trilho { display: flex; width: 100%; transition: transform 0.45s ease; }
     .slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; height: 230px; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; padding: 24px 44px; color: #fff; }
     .slide-conteudo { position: relative; z-index: 2; max-width: 100%; text-align: left; }
-    .slide-tag { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
     .slide-conteudo h3 { margin: 0 0 8px; font-size: 24px; font-weight: 900; line-height: 1.2; text-transform: uppercase; }
     .slide-conteudo p { margin: 0; font-size: 14.5px; color: #f0f0f0; line-height: 1.45; }
-    .slide-btn { display: inline-block; background: #fff; color: #111; border: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; }
-    .slide-btn:hover, .slide-btn:active { background: #0033c6; color: #fff; }
 
     .slider-seta { position: absolute; top: 50%; transform: translateY(-50%); background: transparent; color: #fff; border: none; width: 32px; height: 48px; font-size: 24px; font-weight: bold; cursor: pointer; z-index: 10; text-shadow: 0 2px 6px rgba(0,0,0,0.85); transition: color 0.2s, transform 0.15s; }
     .slider-seta:hover, .slider-seta:active { color: #60a5fa; transform: translateY(-50%) scale(1.15); }
@@ -65,14 +79,12 @@
 
     @media (max-width: 600px) {
       header h1 { font-size: 22px; }
-      .header-headline { font-size: 14.5px; }
       .slide { height: auto; min-height: 190px; padding: 20px 36px; }
-      .slide-conteudo { max-width: 100%; }
       .slide-conteudo h3 { font-size: 17px; }
       .slide-conteudo p { font-size: 13px; }
     }
 
-    /* Barra de Busca e Filtros (Botões pretos padrão e branco/azul quando selecionado) */
+    /* Barra de Busca e Filtros */
     .barra-busca-vitrine { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .busca-input-wrap { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; transition: border-color 0.2s; }
     .busca-input-wrap:focus-within { border-color: #0033c6; background: #fff; }
@@ -98,24 +110,32 @@
     @media (max-width: 480px) {
       .vitrine { grid-template-columns: 1fr; gap: 14px; }
     }
+
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
+    .produto.produto-em-breve { cursor: default; border-color: #e2e8f0; background: #fafafa; }
+    .produto.produto-em-breve:hover { border-color: #cbd5e1; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
     .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f8fafc; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
-    .produto-img-box:hover, .produto-img-box:active, .produto:hover .produto-img-box, .produto:active .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
+    .produto-img-box:hover, .produto-img-box:active, .produto:not(.produto-em-breve):hover .produto-img-box, .produto:not(.produto-em-breve):active .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-    .produto-img-box:hover img, .produto-img-box:active img { transform: scale(1.03); }
+    .produto:not(.produto-em-breve) .produto-img-box:hover img { transform: scale(1.03); }
+
     .produto-miniaturas-card { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .produto-miniatura-item { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 2px solid #e2e8f0; background: #f3f4f6; cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; }
     .produto-miniatura-item:hover, .produto-miniatura-item:active { border-color: #0033c6; box-shadow: 0 0 0 2px rgba(0,51,198,0.2); transform: scale(1.04); }
     .produto-miniatura-item.ativa { border-color: #0033c6; }
+
     .produto h3 { margin: 0 0 8px; font-size: 16.5px; line-height: 1.3; }
     .produto p { margin: 0 0 12px; color: #111; font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
+    .preco-em-breve { font-size: 15px; font-weight: bold; color: #0033c6; margin-bottom: 10px; }
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
+    .btn-comprar-em-breve { width: 100%; background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 13.5px; cursor: not-allowed; }
 
     /* =========================================================================
-       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 150/300 ITENS)
+       [SITE 2 / CATÁLOGO EXTRA]: MAIS PRODUTO (6 CATEGORIAS + 300 ITENS)
        ========================================================================= */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
     .btn-mais-produto { background: #111; color: #fff; border: 1px solid #111; padding: 13px 28px; border-radius: 8px; font-weight: bold; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
@@ -176,7 +196,6 @@
     .box-meios-pagamento-info li { margin-bottom: 3px; }
     .ml-condicao-pag { font-size: 13px; color: #475569; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
 
-    /* Quadro Resumo Rápido e Entrega na Ficha do Produto */
     .resumo-rapido-produto-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0033c6; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; color: #1e293b; line-height: 1.45; }
     .resumo-rapido-produto-box .rr-titulo { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #111; margin-bottom: 4px; letter-spacing: 0.3px; }
     .resumo-rapido-produto-box .rr-spec { margin-bottom: 6px; color: #334155; }
@@ -186,14 +205,14 @@
     .ml-desc-titulo { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #111; margin: 0 0 6px; }
     .detalhe-produto-desc { color: #334155; font-size: 14px; line-height: 1.55; margin: 0; white-space: pre-line; }
 
-    /* Bloco Separado de Redes Sociais & Links Oficiais (sempre visível para facilitar ao cliente) */
+    /* Redes Sociais & Links Oficiais */
     .redes-oficiais-destaque-box { margin-top: 28px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
     .redes-oficiais-destaque-titulo { margin: 0 0 12px; font-size: 14.5px; font-weight: 800; text-transform: uppercase; color: #111; letter-spacing: 0.4px; }
     .grid-redes-oficiais-destaque { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .btn-rede-oficial-destaque { background: #111; color: #fff; border: 1px solid #111; border-radius: 7px; padding: 9px 15px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
     .btn-rede-oficial-destaque:hover, .btn-rede-oficial-destaque:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
 
-    /* Sanfona Mais / Menos Informações */
+    /* Sanfona Mais Informações */
     .info-sanfona-box { margin-top: 18px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; scroll-margin-top: 20px; }
     .info-conteudo-expansivel { display: none; padding: 22px 20px 16px; border-bottom: 1px solid #e5e7eb; }
     .info-conteudo-expansivel.aberto { display: block; }
@@ -209,7 +228,7 @@
     .btn-info-toggle { background: #fff; color: #111; border: 1px solid #111; padding: 11px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
     .btn-info-toggle:hover, .btn-info-toggle:active { background: #0033c6; color: #fff; border-color: #0033c6; }
 
-    /* Aba Contatos e Área do Cliente dentro de Mais Informações */
+    /* Área do Cliente */
     .btn-aba-area-cliente { width: 100%; background: #111; color: #fff; border: none; border-radius: 8px; padding: 10px 12px; font-weight: bold; font-size: 13.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
     .btn-aba-area-cliente:hover, .btn-aba-area-cliente:active { background: #0033c6; }
     .painel-area-cliente { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 8px; }
@@ -235,14 +254,14 @@
     .selo-checkout-pill strong { font-size: 11px; color: #111; line-height: 1.15; }
     .selo-checkout-pill span { font-size: 10px; color: #475569; line-height: 1.15; }
 
-    /* Bandeiras de Cartão no Checkout */
+    /* Bandeiras de Cartão */
     .bandeiras-cartao-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; text-align: center; }
     .bandeiras-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 5px; }
     .bandeira-badge { background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; color: #111; letter-spacing: 0.4px; }
     .bandeira-badge.mp { background: #0033c6; color: #fff; border-color: #0033c6; }
     .bandeiras-nota { font-size: 11.5px; color: #475569; line-height: 1.35; }
 
-    /* Botão Flutuante do WhatsApp */
+    /* Botão Flutuante WhatsApp */
     .btn-whatsapp-flutuante { position: fixed; bottom: 18px; right: 18px; z-index: 920; background: #16a34a; color: #fff; border: 2px solid #fff; border-radius: 50px; padding: 11px 16px; font-weight: bold; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: background 0.2s, transform 0.2s; }
     .btn-whatsapp-flutuante:hover, .btn-whatsapp-flutuante:active { background: #15803d; transform: scale(1.03); }
     .btn-whatsapp-flutuante svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
@@ -363,7 +382,7 @@
     <h1>NORTCH5 SHOP</h1>
   </header>
 
-  <!-- Barra de consulta rápida de CEP -->
+  <!-- Barra de consulta rápida de CEP e rastreio -->
   <div class="barra-cep-topo">
     <div class="barra-cep-interna">
       <div class="cep-chamada">
@@ -382,7 +401,7 @@
   <main>
     <h2>Produtos em Destaque</h2>
 
-    <!-- [EDITAR AQUI]: Banners rotativos do topo (sem fotos laterais, com apresentação completa) -->
+    <!-- [EDITAR AQUI]: Banners rotativos do topo -->
     <div class="slider-wrapper" id="bloco-slider-topo">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
@@ -431,7 +450,7 @@
     <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
-        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, alicate, caneca, lavanda)..." oninput="filtrarVitrine()">
+        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, rabicho, caneca, lavanda)..." oninput="filtrarVitrine()">
         <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
       </div>
       <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
@@ -454,7 +473,6 @@
 
     <!-- =====================================================================
          [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (300 ITENS: 150 + 150)
-         Para desativar este bloco, mude ATIVAR_SITE_2_CATALOGO_EXTRA para false
          ===================================================================== -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto" onclick="alternarMaisProdutos()">
@@ -463,7 +481,6 @@
       </button>
 
       <div class="painel-mais-produtos" id="painel-mais-produtos">
-        <!-- 6 Categorias limpas lado a lado -->
         <div class="barra-categorias-horizontal" id="barra-categorias-extra">
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho" onclick="selecionarCategoriaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decoração" onclick="selecionarCategoriaExtra('Decoração', this)">Decoração</button>
@@ -482,7 +499,7 @@
       </div>
     </div>
 
-    <!-- Bloco Separado de Redes Sociais & Links Oficiais (sempre visível para facilitar ao cliente) -->
+    <!-- Bloco Separado de Redes Sociais & Links Oficiais -->
     <div class="redes-oficiais-destaque-box" aria-label="Redes Sociais e Links Oficiais">
       <p class="redes-oficiais-destaque-titulo">Redes Sociais &amp; Links Oficiais</p>
       <div class="grid-redes-oficiais-destaque">
@@ -533,9 +550,9 @@
               <span class="entrega-resto" id="garantia-faq-resto">
                 Itens personalizados (com foto, nome ou arte exclusiva) são feitos sob encomenda e não possuem troca por arrependimento, exceto em caso de defeito ou erro na gravação.<br><br>
                 <strong>Dúvidas Rápidas (FAQ):</strong><br>
-                • <strong>10A ou 20A?</strong> Plugues 10A (pino fino 4,0mm) atendem até 1.270W em 127V ou 2.200W em 220V. Aparelhos de pino grosso exigem tomada 20A.<br>
-                • <strong>Uso da extensão:</strong> Sempre desenrole totalmente o cabo antes de ligar equipamentos para evitar aquecimento.<br>
-                • <strong>Prazo de personalização:</strong> Produção em 3 a 5 dias úteis após confirmação do pagamento e aprovação da arte.
+- <strong>10A ou 20A?</strong> Plugues 10A (pino fino 4,0mm) atendem até 1.270W em 127V ou 2.200W em 220V. Aparelhos de pino grosso exigem tomada 20A.<br>
+- <strong>Uso da extensão:</strong> Sempre desenrole totalmente o cabo antes de ligar equipamentos para evitar aquecimento.<br>
+- <strong>Prazo de personalização:</strong> Produção em 3 a 5 dias úteis após confirmação do pagamento e aprovação da arte.
               </span>
             </p>
             <button class="btn-ler-mais-texto" id="btn-ler-mais-garantia" type="button" onclick="alternarLeituraGarantiaFaq()">Ver regras e FAQ</button>
@@ -690,7 +707,7 @@
     </div>
   </div>
 
-  <!-- Modal 5: Aviso amigável para Rede Social em configuração -->
+  <!-- Modal 5: Aviso amigável para Rede Social -->
   <div class="modal-cliente-overlay" id="modal-aviso-rede" onclick="if(event.target===this) fecharModalCliente('modal-aviso-rede')">
     <div class="modal-cliente-card" style="max-width:440px;">
       <div class="modal-cliente-topo">
@@ -743,7 +760,7 @@
             </div>
           </div>
 
-          <!-- Coluna do Meio: Ficha do Produto, Compartilhar, Resumo Técnico e Itens -->
+          <!-- Coluna do Meio: Ficha do Produto, Resumo, Compartilhar e Itens -->
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
               <div class="ml-topo-selo-linha">
@@ -763,7 +780,8 @@
                 <span>Escolha a forma de entrega e preencha seus dados na coluna ao lado para prosseguir.</span>
               </div>
               <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago (até 4x no cartão) ou Pix</p>
-              <!-- Resumo Prático de Especificação e Frete/Prazo -->
+
+              <!-- Resumo Prático de Especificação e Entrega/Prazo -->
               <div class="resumo-rapido-produto-box" id="box-resumo-rapido-produto">
                 <div class="rr-titulo">Resumo Rápido &amp; Entrega</div>
                 <div class="rr-spec" id="rr-spec-texto"></div>
@@ -789,12 +807,15 @@
                 <option value="Retirada no local">Retirada no local (Grátis)</option>
                 <option value="Entrega / Envio">Entrega / Envio pelo CEP</option>
               </select>
-              <div class="linha-cep">
-                <input class="campo" type="text" id="cep-cliente" maxlength="9" placeholder="Digite seu CEP (ex: 09900-000)" oninput="aoDigitarCepCheckout(this)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); consultarCep(); }">
-                <button class="btn-cep" type="button" onclick="consultarCep()">Calcular</button>
+              <div id="area-cep-endereco-checkout">
+                <div class="linha-cep">
+                  <input class="campo" type="text" id="cep-cliente" maxlength="9" placeholder="Digite seu CEP (ex: 09900-000)" oninput="aoDigitarCepCheckout(this)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); consultarCep(); }">
+                  <button class="btn-cep" type="button" onclick="consultarCep()">Calcular</button>
+                </div>
+                <div id="status-cep" style="font-size:13px; color:#555; margin-bottom:6px;"></div>
+                <input class="campo" type="text" id="endereco-cliente" placeholder="Rua, número, bairro e cidade" oninput="limparErroCampo(this)">
               </div>
-              <div id="status-cep" style="font-size:13px; color:#555; margin-bottom:6px;"></div>
-              <input class="campo" type="text" id="endereco-cliente" placeholder="Rua, número, bairro e cidade" oninput="limparErroCampo(this)">
+              <div id="aviso-entrega-em-maos-checkout" style="display:none; background:#f0fdf4; border:1px solid #16a34a; color:#166534; border-radius:6px; padding:9px 10px; font-size:13px; font-weight:bold; line-height:1.4;"></div>
             </div>
 
             <div class="bloco-checkout">
@@ -810,10 +831,17 @@
               </div>
 
               <div class="box-cupom-checkout">
-                <label for="input-cupom-desconto">Cupom de Desconto (Opcional):</label>
+                <label for="input-cupom-desconto">Cupom de Entrega em Mãos (Opcional):</label>
                 <div class="linha-cep" style="margin-bottom:0;">
-                  <input class="campo" type="text" id="input-cupom-desconto" placeholder="Ex: NOTCH5" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
-                  <button class="btn-cep" type="button" onclick="aplicarCupomDesconto()">Aplicar</button>
+                  <input class="campo" type="text" id="input-cupom-desconto" placeholder="Digite o nome do cupom (ex: WESLEY)" oninput="this.value = this.value.toUpperCase(); verificarLimpezaCupom(this);" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
+                  <button class="btn-cep" type="button" onclick="aplicarCupomDesconto()">Verificar</button>
+                </div>
+                <div id="box-pin-cupom" style="display:none; margin-top:8px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px;">
+                  <label for="input-pin-cupom" id="label-pin-cupom" style="font-size:12px; color:#0033c6; margin-bottom:4px;">Digite o código numérico passado pelo entregador:</label>
+                  <div class="linha-cep" style="margin-bottom:0;">
+                    <input class="campo" type="text" id="input-pin-cupom" inputmode="numeric" maxlength="10" placeholder="Ex: 4829 ou 7418529" oninput="this.value = this.value.replace(/\D/g, '');" onkeydown="if(event.key==='Enter'){ event.preventDefault(); validarPinCupom(); }">
+                    <button class="btn-cep" type="button" onclick="validarPinCupom()">Confirmar Código</button>
+                  </div>
                 </div>
                 <div class="status-cupom-checkout" id="status-cupom-checkout"></div>
               </div>
@@ -835,7 +863,6 @@
             <div id="rodape-checkout">
               <div class="resumo-valores">
                 <div class="resumo-linha"><span>Subtotal:</span><span id="valor-subtotal">R$ 0,00</span></div>
-                <div class="resumo-linha desconto" id="linha-desconto-cupom" style="display:none;"><span>Desconto (<span id="nome-cupom-aplicado"></span>):</span><span id="valor-desconto-cupom">- R$ 0,00</span></div>
                 <div class="resumo-linha"><span>Frete:</span><span id="valor-frete"><button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button></span></div>
                 <div class="resumo-total"><span>Total:</span><span id="valor-total">R$ 0,00</span></div>
               </div>
@@ -890,7 +917,6 @@
 
     /* =========================================================================
        [EDITAR AQUI: LINKS OFICIAIS E REDES SOCIAIS]
-       Cole cada link entre as aspas conforme você for criando as contas
        ========================================================================= */
     var LINKS_OFICIAIS_LOJA = {
       whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
@@ -925,6 +951,53 @@
       }
       abrirModalCliente("modal-aviso-rede");
     }
+
+    /* =========================================================================
+       [EDITAR AQUI: CUPONS DE ENTREGA EM MÃOS COM CÓDIGO NUMÉRICO / PIN]
+       Fluxo em 2 passos:
+       1) O cliente digita o nome do cupom (ex: WESLEY)
+       2) Abre a caixinha para digitar um dos códigos numéricos que o Wesley passar
+       COMO PAUSAR / SUSPENDER UM CUPOM TEMPORARIAMENTE:
+       - Mude ativo: true para ativo: false (não precisa apagar o cupom!)
+       - Quando quiser reativar depois, basta voltar para ativo: true
+       ========================================================================= */
+    var CUPONS_ENTREGA_EM_MAOS = {
+      // --- DIVISÓRIA CUPOM 1 (WESLEY) ---
+      "WESLEY": {
+        ativo: true, // true = ligado | false = suspenso/pausado temporariamente
+        mensagemSuspenso: "O cupom WESLEY está temporariamente suspenso/pausado no momento.",
+        responsavel: "Wesley — A Lenda",
+        codigosValidos: ["2580", "7418529", "90412836"],
+        regras: "Válido exclusivamente para Entrega em Mãos combinada diretamente com o Wesley (Frete R$ 0,00). Envio pelo CEP/Correios fica desativado para este cupom."
+      },
+      "WESLEYALENDA": {
+        ativo: true, // true = ligado | false = suspenso/pausado temporariamente
+        mensagemSuspenso: "O cupom WESLEY está temporariamente suspenso/pausado no momento.",
+        responsavel: "Wesley — A Lenda",
+        codigosValidos: ["2580", "7418529", "90412836"],
+        regras: "Válido exclusivamente para Entrega em Mãos combinada diretamente com o Wesley (Frete R$ 0,00). Envio pelo CEP/Correios fica desativado para este cupom."
+      },
+
+      // --- DIVISÓRIA CUPOM 2 (DALVILENE) ---
+      "DALVILENE": {
+        ativo: true, // true = ligado | false = suspenso/pausado temporariamente
+        mensagemSuspenso: "O cupom DALVILENE está temporariamente suspenso/pausado no momento.",
+        responsavel: "Dalvilene",
+        codigosValidos: ["1470", "3692581"],
+        regras: "Válido exclusivamente para Entrega em Mãos combinada com a Dalvilene (Frete R$ 0,00). Envio pelo CEP/Correios fica desativado para este cupom."
+      },
+
+      // --- DIVISÓRIA CUPOM 3 (RESERVA / ANÔNIMO) ---
+      "ENTREGA3": {
+        ativo: true, // true = ligado | false = suspenso/pausado temporariamente
+        mensagemSuspenso: "Este cupom está temporariamente suspenso/pausado no momento.",
+        responsavel: "Entrega em Mãos",
+        codigosValidos: ["1020", "5588990"],
+        regras: "Válido exclusivamente para Entrega em Mãos (Frete R$ 0,00). Envio pelo CEP/Correios fica desativado para este cupom."
+      }
+    };
+
+    var cupomPendentePin = null;
 
     /* =========================================================================
        [NÃO MEXER]: GERADOR DE ILUSTRAÇÕES SVG PADRÃO
@@ -1037,11 +1110,6 @@
 
     /* =========================================================================
        [EDITAR AQUI: VITRINE 1 - PRODUTOS DE ELÉTRICA]
-       COMO TROCAR AS FOTOS PROVISÓRIAS PELAS FOTOS REAIS (ITEM 2):
-       1. Suba as fotos (.jpg ou .png) na mesma pasta do index.html no GitHub.
-       2. Substitua SVG_EXTENSAO("3M") pelo nome exato do arquivo entre aspas:
-          Exemplo: foto1: "extensao-3m-frente.jpg", foto2: "extensao-3m-plugue.jpg"
-       3. Você pode colocar até 4 fotos por produto (foto1, foto2, foto3, foto4).
        ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
@@ -1059,7 +1127,7 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2 Polos (Fase + Neutro) 10A / 250V Preto – Grandes marcas com prensa-cabo parafusado (evita que o fio solte ao puxar)
 - Corrente / Potência máxima: 10A (até 1.270W em 127V ou 2.200W em 220V)
 
-          Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
+Indicação de uso: Ideal para bancadas, TV, computador, som, carregadores, ventiladores, ferramentas elétricas leves e eletrodomésticos de até 10A.
 Produto montado e testado antes do envio.`,
           preco: 47.90,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
@@ -1077,7 +1145,7 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo integrado
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-          Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
+Indicação de uso: Perfeita para uso residencial, oficinas, manutenção, eletrodomésticos, furadeiras, lixadeiras leves e equipamentos eletrônicos.
 Recomenda-se desenrolar totalmente o cabo durante o uso.`,
           preco: 62.90,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
@@ -1095,7 +1163,7 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-          Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
+Indicação de uso: Ideal para obras leves, quintal, garagem, eventos, som, iluminação e ferramentas portáteis de até 10A.
 Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para evitar aquecimento.`,
           preco: 92.90,
           alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
@@ -1113,7 +1181,7 @@ Especificações Técnicas:
 - Plugues: Macho e Fêmea 2P 10A / 250V Preto – Grandes marcas com prensa-cabo
 - Capacidade: 10A (até 1.270W em 127V / 2.200W em 220V)
 
-          Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
+Indicação de uso: Excelente para áreas externas, chácaras, manutenção predial, eventos, equipamentos de áudio, iluminação e ferramentas leves até 10A.
 Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite de 10A.`,
           preco: 122.90,
           alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
@@ -1141,14 +1209,7 @@ Produto montado e testado antes do envio.`,
         {
           id: "06",
           nome: "Utilidades Elétricas — Chave Teste 110V / 220V e Acessórios",
-          descricao: `Utilidades elétricas práticas do dia a dia para casa, bancada, instalação e caixa de ferramentas — incluindo chave teste / lanterninha de contato para conferir tensão (110V ou 220V) em tomadas e circuitos, além de plugues e acessórios avulsos.
-
-Especificações Técnicas:
-- Aplicação: Verificação rápida de tensão 110V / 220V em tomadas e suportes elétricos do dia a dia
-- Uso: Residencial, manutenção rápida, testes de tomada e bancada
-
-Indicação de uso: Ideal para conferir se a tomada está funcionando em 110V ou 220V antes de ligar equipamentos e ter utilidades sempre à mão.
-Consulte disponibilidade e modelos em estoque.`,
+          descricao: `Utilidades elétricas práticas do dia a dia para casa, bancada, instalação e caixa de ferramentas — incluindo chave teste / lanterninha de contato para conferir tensão (110V ou 220V) em tomadas e circuitos, além de plugues e acessórios avulsos.`,
           preco: 0.00,
           alturaCm: 6, larguraCm: 10, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
@@ -1176,7 +1237,7 @@ Consulte disponibilidade e modelos em estoque.`,
     };
 
     /* =========================================================================
-       [EDITAR AQUI: VITRINE 2 - PRODUTOS DE FERRAMENTAS (8 VITRINES)]
+       [EDITAR AQUI: VITRINE 2 - PRODUTOS DE FERRAMENTAS]
        ========================================================================= */
     var VITRINE_FERRAMENTAS = {
       id: "secao-ferramentas",
@@ -1395,8 +1456,6 @@ Consulte disponibilidade e modelos em estoque.`,
 
     /* =========================================================================
        [EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (300 ITENS: 6 x 50)]
-       Ao clicar em MAIS PRODUTO, abre 150 vitrines direto e o botão Ver mais
-       carrega as outras 150 vitrines.
        ========================================================================= */
     var CATEGORIAS_EXTRA_CONFIG = [
       {
@@ -1517,15 +1576,6 @@ Consulte disponibilidade e modelos em estoque.`,
     var DURACAO_ROLAGEM_MS = 1100;
 
     /* =========================================================================
-       [EDITAR AQUI: CUPONS DE DESCONTO DA LOJA]
-       Coloque o código em MAIÚSCULO e o percentual de desconto (ex: 10 = 10% OFF)
-       ========================================================================= */
-    var CUPONS_DESCONTO = {
-      "NOTCH5": 10,
-      "ANDERSON10": 10
-    };
-
-    /* =========================================================================
        [NÃO MEXER]: ESTADO GLOBAL, FORMATAÇÃO E CATÁLOGO EXTRA
        ========================================================================= */
     var categoriaFiltroAtual = "todos";
@@ -1636,6 +1686,7 @@ Consulte disponibilidade e modelos em estoque.`,
             resumoRapido: "Linha " + item.categoria + " • Envio para todo o Brasil",
             imagem: item.foto,
             imagens: item.foto ? [item.foto] : [],
+            linkMercadoPago: "",
             videoId: "",
             caixa: { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.4 }
           });
@@ -1773,6 +1824,8 @@ Consulte disponibilidade e modelos em estoque.`,
           var fotoCapa = listaFotos[0] || "";
           var pedeArte = item.exigeArte === true;
           var vidId = (item.videoId || "").trim();
+          var linkMpItem = (item.linkMercadoPago || "").trim();
+          var isEmBreve = item.emBreve === true;
           var resumoRapido = (item.resumoRapido || secao.resumoRapidoPadrao || "").trim();
 
           var caixaOculta = {
@@ -1783,6 +1836,7 @@ Consulte disponibilidade e modelos em estoque.`,
           };
 
           var abrirDetalhe = function(fotoInicialEscolhida) {
+            if (isEmBreve) return;
             var imagensOrdenadas = listaFotos.slice();
             if (fotoInicialEscolhida && imagensOrdenadas.indexOf(fotoInicialEscolhida) > 0) {
               imagensOrdenadas = [fotoInicialEscolhida].concat(
@@ -1797,17 +1851,20 @@ Consulte disponibilidade e modelos em estoque.`,
               resumoRapido: resumoRapido,
               imagem: imagensOrdenadas[0] || fotoCapa,
               imagens: imagensOrdenadas,
+              linkMercadoPago: linkMpItem,
               videoId: vidId,
               caixa: caixaOculta
             });
           };
 
           var card = document.createElement("div");
-          card.className = "produto";
+          card.className = "produto" + (isEmBreve ? " produto-em-breve" : "");
           card.setAttribute("data-card-index", itemIdStr);
           card.setAttribute("data-produto-chave", chaveProduto);
           card.setAttribute("data-busca", (itemNomeStr + " " + itemDescStr + " " + secao.titulo).toLowerCase());
-          card.onclick = function() { abrirDetalhe(); };
+          if (!isEmBreve) {
+            card.onclick = function() { abrirDetalhe(); };
+          }
 
           var topoCard = document.createElement("div");
 
@@ -1821,7 +1878,7 @@ Consulte disponibilidade e modelos em estoque.`,
 
           topoCard.appendChild(imgBox);
 
-          if (listaFotos.length > 1) {
+          if (!isEmBreve && listaFotos.length > 1) {
             var faixaMiniaturas = document.createElement("div");
             faixaMiniaturas.className = "produto-miniaturas-card";
 
@@ -1865,21 +1922,36 @@ Consulte disponibilidade e modelos em estoque.`,
 
           var baseCard = document.createElement("div");
 
-          var precoEl = document.createElement("div");
-          precoEl.className = "preco";
-          precoEl.textContent = formatarReal(precoNum);
+          if (isEmBreve) {
+            var statusEmBreve = document.createElement("div");
+            statusEmBreve.className = "preco-em-breve";
+            statusEmBreve.textContent = "Em breve • Novo item";
 
-          var btnComprar = document.createElement("button");
-          btnComprar.className = "btn-comprar";
-          btnComprar.type = "button";
-          btnComprar.textContent = "Comprar";
-          btnComprar.onclick = function(ev) {
-            if (ev) ev.stopPropagation();
-            abrirDetalhe();
-          };
+            var btnAguardando = document.createElement("button");
+            btnAguardando.className = "btn-comprar-em-breve";
+            btnAguardando.type = "button";
+            btnAguardando.disabled = true;
+            btnAguardando.textContent = "Aguardando reposição";
 
-          baseCard.appendChild(precoEl);
-          baseCard.appendChild(btnComprar);
+            baseCard.appendChild(statusEmBreve);
+            baseCard.appendChild(btnAguardando);
+          } else {
+            var precoEl = document.createElement("div");
+            precoEl.className = "preco";
+            precoEl.textContent = formatarReal(precoNum);
+
+            var btnComprar = document.createElement("button");
+            btnComprar.className = "btn-comprar";
+            btnComprar.type = "button";
+            btnComprar.textContent = "Comprar";
+            btnComprar.onclick = function(ev) {
+              if (ev) ev.stopPropagation();
+              abrirDetalhe();
+            };
+
+            baseCard.appendChild(precoEl);
+            baseCard.appendChild(btnComprar);
+          }
 
           card.appendChild(topoCard);
           card.appendChild(baseCard);
@@ -1978,6 +2050,11 @@ Consulte disponibilidade e modelos em estoque.`,
 
       boxResumo.style.display = "block";
       specEl.textContent = produtoSelecionadoDetalhe.resumoRapido || "Produto original NORTCH5 SHOP.";
+
+      if (cupomAtivo) {
+        freteEl.innerHTML = '&#129309; <strong>Entrega em mãos</strong> (Cupom ' + cupomAtivo.codigo + ' — Frete Grátis)';
+        return;
+      }
 
       if (ultimoCepConsultado && ultimoCepConsultado.cepFormatado) {
         freteEl.innerHTML =
@@ -2182,7 +2259,7 @@ Consulte disponibilidade e modelos em estoque.`,
         formData.append("Endereco", dados.endereco || "");
         formData.append("Subtotal", formatarReal(dados.subtotal));
         if (dados.cupom) {
-          formData.append("Cupom_Aplicado", dados.cupom + " (-" + formatarReal(dados.desconto) + ")");
+          formData.append("Cupom_Entrega_Em_Maos", dados.cupom + " (" + dados.cupomResponsavel + ")");
         }
         formData.append("Total", formatarReal(dados.total));
         if (arteCheckoutArquivo) {
@@ -2226,7 +2303,7 @@ Consulte disponibilidade e modelos em estoque.`,
       mudarSlide(1);
     }, 4000);
 
-    /* Sanfona Mais Informações e Área do Cliente */
+    /* Sanfona e Área do Cliente */
     function alternarMaisInformacoes() {
       var caixa = document.getElementById("conteudo-mais-info");
       var botao = document.getElementById("btn-mais-info");
@@ -2600,7 +2677,6 @@ Consulte disponibilidade e modelos em estoque.`,
       resultadoTopo.style.display = "block";
       resultadoTopo.textContent = "Prazo estimado: " + prazoEstimadoTexto + ".";
 
-      var selectEntrega = document.getElementById("tipo-entrega");
       document.getElementById("cep-cliente").value = cepFormatado;
       document.getElementById("endereco-cliente").value = enderecoCompleto;
       limparErroCampo(document.getElementById("cep-cliente"));
@@ -2683,6 +2759,7 @@ Consulte disponibilidade e modelos em estoque.`,
           nome: nome,
           preco: Number(preco) || 0,
           qtd: 1,
+          linkMercadoPago: (detalhes.linkMercadoPago || "").trim(),
           exigeArte: exigeArte === true,
           caixa: detalhes.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 }
         });
@@ -2697,6 +2774,7 @@ Consulte disponibilidade e modelos em estoque.`,
         preco: Number(preco) || 0,
         imagem: detalhes.imagem || "",
         imagens: Array.isArray(detalhes.imagens) ? detalhes.imagens : (detalhes.imagem ? [detalhes.imagem] : []),
+        linkMercadoPago: (detalhes.linkMercadoPago || "").trim(),
         videoId: detalhes.videoId || ""
       };
 
@@ -2735,30 +2813,178 @@ Consulte disponibilidade e modelos em estoque.`,
       atualizarResumo();
     }
 
+    function atualizarModoEntregaCupom() {
+      var selectEntrega = document.getElementById("tipo-entrega");
+      var areaCepEndereco = document.getElementById("area-cep-endereco-checkout");
+      var avisoEmMaos = document.getElementById("aviso-entrega-em-maos-checkout");
+      if (!selectEntrega) return;
+
+      var optEnvio = selectEntrega.querySelector('option[value="Entrega / Envio"]');
+      var optRetirada = selectEntrega.querySelector('option[value="Retirada no local"]');
+      var optPadrao = selectEntrega.querySelector('option[value=""]');
+      var optEmMaos = selectEntrega.querySelector('option[value="Entrega em mãos"]');
+
+      if (cupomAtivo) {
+        if (!optEmMaos) {
+          optEmMaos = document.createElement("option");
+          optEmMaos.value = "Entrega em mãos";
+          optEmMaos.textContent = "Entrega em mãos (Cupom " + cupomAtivo.codigo + " — R$ 0,00)";
+          selectEntrega.appendChild(optEmMaos);
+        } else {
+          optEmMaos.textContent = "Entrega em mãos (Cupom " + cupomAtivo.codigo + " — R$ 0,00)";
+          optEmMaos.hidden = false;
+          optEmMaos.disabled = false;
+        }
+        if (optEnvio) { optEnvio.hidden = true; optEnvio.disabled = true; }
+        if (optRetirada) { optRetirada.hidden = true; optRetirada.disabled = true; }
+        if (optPadrao) { optPadrao.hidden = true; optPadrao.disabled = true; }
+
+        selectEntrega.value = "Entrega em mãos";
+        limparErroCampo(selectEntrega);
+
+        if (areaCepEndereco) areaCepEndereco.style.display = "none";
+        if (avisoEmMaos) {
+          avisoEmMaos.style.display = "block";
+          avisoEmMaos.innerHTML =
+            "&#129309; <strong>Entrega em Mãos liberada!</strong><br>" +
+            "Cupom: <strong>" + cupomAtivo.codigo + "</strong> (Código: <strong>" + cupomAtivo.pinUsado + "</strong>) — " + cupomAtivo.responsavel + "<br>" +
+            "<span style='font-weight:normal; font-size:12.5px; display:block; margin-top:4px;'><strong>Regras:</strong> " + cupomAtivo.regras + "</span>";
+        }
+      } else {
+        if (optEmMaos) optEmMaos.remove();
+        if (optEnvio) { optEnvio.hidden = false; optEnvio.disabled = false; }
+        if (optRetirada) { optRetirada.hidden = false; optRetirada.disabled = false; }
+        if (optPadrao) { optPadrao.hidden = false; optPadrao.disabled = false; }
+
+        if (selectEntrega.value === "Entrega em mãos") {
+          selectEntrega.value = "";
+        }
+        if (areaCepEndereco) areaCepEndereco.style.display = "block";
+        if (avisoEmMaos) {
+          avisoEmMaos.style.display = "none";
+          avisoEmMaos.innerHTML = "";
+        }
+      }
+    }
+
+    function verificarLimpezaCupom(input) {
+      if (!input) return;
+      var valorAtual = input.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (valorAtual === "" || (cupomPendentePin && cupomPendentePin.codigo !== valorAtual) || (cupomAtivo && cupomAtivo.codigo !== valorAtual)) {
+        cupomAtivo = null;
+        cupomPendentePin = null;
+        var boxPin = document.getElementById("box-pin-cupom");
+        var inputPin = document.getElementById("input-pin-cupom");
+        var statusEl = document.getElementById("status-cupom-checkout");
+        if (boxPin) boxPin.style.display = "none";
+        if (inputPin) inputPin.value = "";
+        if (statusEl) statusEl.textContent = "";
+        atualizarModoEntregaCupom();
+        atualizarResumoRapidoProduto();
+        atualizarResumo();
+      }
+    }
+
     function aplicarCupomDesconto() {
       var inputCupom = document.getElementById("input-cupom-desconto");
+      var boxPin = document.getElementById("box-pin-cupom");
+      var inputPin = document.getElementById("input-pin-cupom");
+      var labelPin = document.getElementById("label-pin-cupom");
       var statusEl = document.getElementById("status-cupom-checkout");
       if (!inputCupom || !statusEl) return;
 
       var codigo = inputCupom.value.trim().toUpperCase();
+      var codigoSemEspacos = codigo.replace(/\s+/g, "");
       if (!codigo) {
         cupomAtivo = null;
+        cupomPendentePin = null;
+        if (boxPin) boxPin.style.display = "none";
+        if (inputPin) inputPin.value = "";
         statusEl.textContent = "";
+        atualizarModoEntregaCupom();
+        atualizarResumoRapidoProduto();
         atualizarResumo();
         return;
       }
 
-      var percentual = CUPONS_DESCONTO[codigo];
-      if (percentual && percentual > 0) {
-        cupomAtivo = { codigo: codigo, percentual: percentual };
+      var dadosCupom = CUPONS_ENTREGA_EM_MAOS[codigo] || CUPONS_ENTREGA_EM_MAOS[codigoSemEspacos];
+      if (dadosCupom && dadosCupom.ativo === false) {
+        cupomAtivo = null;
+        cupomPendentePin = null;
+        if (boxPin) boxPin.style.display = "none";
+        if (inputPin) inputPin.value = "";
+        statusEl.style.color = "#d97706";
+        statusEl.textContent = dadosCupom.mensagemSuspenso || "Este cupom está temporariamente suspenso no momento.";
+      } else if (dadosCupom) {
+        cupomAtivo = null;
+        cupomPendentePin = {
+          codigo: codigoSemEspacos,
+          responsavel: dadosCupom.responsavel,
+          codigosValidos: dadosCupom.codigosValidos || [],
+          regras: dadosCupom.regras || "Válido somente para Entrega em Mãos (Frete R$ 0,00)."
+        };
+        if (boxPin) boxPin.style.display = "block";
+        if (labelPin) {
+          labelPin.textContent = "Cupom " + codigoSemEspacos + " (" + dadosCupom.responsavel + ") encontrado! Digite o código numérico que ele te passou:";
+        }
+        if (inputPin) {
+          inputPin.value = "";
+          inputPin.focus();
+        }
+        statusEl.style.color = "#0033c6";
+        statusEl.textContent = "Aguardando o código numérico (4 a 8 dígitos) para liberar a Entrega em Mãos...";
+      } else {
+        cupomAtivo = null;
+        cupomPendentePin = null;
+        if (boxPin) boxPin.style.display = "none";
+        if (inputPin) inputPin.value = "";
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Nome de cupom inválido ou não cadastrado.";
+      }
+      atualizarModoEntregaCupom();
+      atualizarResumoRapidoProduto();
+      atualizarResumo();
+    }
+
+    function validarPinCupom() {
+      var inputPin = document.getElementById("input-pin-cupom");
+      var statusEl = document.getElementById("status-cupom-checkout");
+      var boxPin = document.getElementById("box-pin-cupom");
+      if (!inputPin || !statusEl) return;
+
+      if (!cupomPendentePin) {
+        aplicarCupomDesconto();
+        return;
+      }
+
+      var pinDigitado = inputPin.value.replace(/\D/g, "");
+      if (pinDigitado.length < 4) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Digite o código numérico completo (mínimo 4 números) passado pelo entregador.";
+        inputPin.focus();
+        return;
+      }
+
+      if (cupomPendentePin.codigosValidos.indexOf(pinDigitado) !== -1) {
+        cupomAtivo = {
+          codigo: cupomPendentePin.codigo,
+          pinUsado: pinDigitado,
+          responsavel: cupomPendentePin.responsavel,
+          regras: cupomPendentePin.regras
+        };
+        if (boxPin) boxPin.style.display = "none";
         statusEl.style.color = "#16a34a";
-        statusEl.textContent = "✓ Cupom " + codigo + " aplicado (" + percentual + "% de desconto nos produtos)!";
+        statusEl.innerHTML =
+          "✓ Código <strong>" + pinDigitado + "</strong> validado! <strong>" + cupomAtivo.responsavel + "</strong> — Entrega em Mãos liberada (Frete R$ 0,00).";
+        atualizarModoEntregaCupom();
+        atualizarResumoRapidoProduto();
+        atualizarResumo();
       } else {
         cupomAtivo = null;
         statusEl.style.color = "#dc2626";
-        statusEl.textContent = "Cupom inválido ou expirado.";
+        statusEl.textContent = "Código numérico incorreto para o cupom " + cupomPendentePin.codigo + ". Confira os números com quem te entregou o cupom.";
+        inputPin.focus();
       }
-      atualizarResumo();
     }
 
     function consultarCep() {
@@ -2814,7 +3040,10 @@ Consulte disponibilidade e modelos em estoque.`,
       var freteAtual = 0;
       var valorFreteEl = document.getElementById("valor-frete");
 
-      if (!tipoEntrega) {
+      if (cupomAtivo || tipoEntrega === "Entrega em mãos") {
+        freteAtual = 0;
+        valorFreteEl.textContent = "R$ 0,00 (Entrega em mãos)";
+      } else if (!tipoEntrega) {
         freteAtual = 0;
         valorFreteEl.innerHTML = '<button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button>';
       } else if (tipoEntrega === "Retirada no local") {
@@ -2830,21 +3059,7 @@ Consulte disponibilidade e modelos em estoque.`,
         }
       }
 
-      var descontoCupom = 0;
-      var linhaDescEl = document.getElementById("linha-desconto-cupom");
-      var nomeCupomEl = document.getElementById("nome-cupom-aplicado");
-      var valDescEl = document.getElementById("valor-desconto-cupom");
-
-      if (cupomAtivo && subtotal > 0) {
-        descontoCupom = Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2));
-        if (linhaDescEl) linhaDescEl.style.display = "flex";
-        if (nomeCupomEl) nomeCupomEl.textContent = cupomAtivo.codigo + " -" + cupomAtivo.percentual + "%";
-        if (valDescEl) valDescEl.textContent = "- " + formatarReal(descontoCupom);
-      } else if (linhaDescEl) {
-        linhaDescEl.style.display = "none";
-      }
-
-      var totalFinal = Math.max(0, subtotal - descontoCupom) + freteAtual;
+      var totalFinal = subtotal + freteAtual;
 
       contador.textContent = totalItens;
       document.getElementById("valor-subtotal").textContent = formatarReal(subtotal);
@@ -2897,11 +3112,15 @@ Consulte disponibilidade e modelos em estoque.`,
         return null;
       }
 
+      var temFreteGratisCupom = cupomAtivo && cupomAtivo.tipo === "frete_gratis";
       var entregaEl = document.getElementById("tipo-entrega");
       var entrega = entregaEl.value;
-      if (!entrega) {
+      if (!entrega && !temFreteGratisCupom) {
         exibirAvisoValidacao("Obrigatório: selecione a forma de entrega (Retirada no local ou Entrega / Envio pelo CEP).", entregaEl);
         return null;
+      }
+      if (temFreteGratisCupom) {
+        entrega = "Entrega em mãos (Cupom " + cupomAtivo.codigo + ")";
       }
 
       var cepEl = document.getElementById("cep-cliente");
@@ -2910,7 +3129,7 @@ Consulte disponibilidade e modelos em estoque.`,
       var enderecoEl = document.getElementById("endereco-cliente");
       var endereco = enderecoEl.value.trim();
 
-      if (entrega === "Entrega / Envio") {
+      if (entrega === "Entrega / Envio" && !cupomAtivo) {
         if (cepLimpo.length !== 8) {
           exibirAvisoValidacao("Obrigatório: informe um CEP válido com 8 números e clique em Calcular.", cepEl);
           return null;
@@ -2941,9 +3160,8 @@ Consulte disponibilidade e modelos em estoque.`,
       }
 
       var subtotal = carrinho.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
-      var descontoCupom = (cupomAtivo && subtotal > 0) ? Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2)) : 0;
-      var freteAtual = entrega === "Retirada no local" ? 0 : freteCalculado;
-      var total = Math.max(0, subtotal - descontoCupom) + freteAtual;
+      var freteAtual = (cupomAtivo || entrega === "Retirada no local" || entrega === "Entrega em mãos") ? 0 : freteCalculado;
+      var total = subtotal + freteAtual;
 
       if (total <= 0) {
         exibirAvisoValidacao("O valor total do pedido está R$ 0,00. Defina um valor no produto antes de pagar.", null);
@@ -2953,19 +3171,33 @@ Consulte disponibilidade e modelos em estoque.`,
       pedidoAtual = {
         nome: nome,
         whats: whats,
-        cep: cep,
-        endereco: endereco,
-        entrega: entrega,
+        cep: cupomAtivo ? "" : cep,
+        endereco: cupomAtivo ? "" : endereco,
+        entrega: cupomAtivo ? "Entrega em mãos" : entrega,
         frete: freteAtual,
         subtotal: subtotal,
-        desconto: descontoCupom,
-        cupom: cupomAtivo ? cupomAtivo.codigo : "",
+        desconto: 0,
+        cupom: cupomAtivo ? (cupomAtivo.codigo + " (Cód: " + cupomAtivo.pinUsado + ")") : "",
+        cupomResponsavel: cupomAtivo ? cupomAtivo.responsavel : "",
         total: total,
         itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", "),
         numeroPedido: "N5-" + String(Date.now()).slice(-5)
       };
 
       return pedidoAtual;
+    }
+
+    function obterLinkMercadoPagoParaPedido(dados) {
+      if (
+        carrinho.length === 1 &&
+        carrinho[0].qtd === 1 &&
+        carrinho[0].linkMercadoPago &&
+        dados.frete === 0 &&
+        (dados.desconto || 0) === 0
+      ) {
+        return carrinho[0].linkMercadoPago;
+      }
+      return LINK_MERCADO_PAGO;
     }
 
     async function pagarComMercadoPago() {
@@ -2979,13 +3211,15 @@ Consulte disponibilidade e modelos em estoque.`,
 
       if (btnMp) btnMp.disabled = false;
 
+      var linkDestinoMp = obterLinkMercadoPagoParaPedido(dados);
+
       var box = document.getElementById("box-retorno-pagamento");
       box.textContent =
         "Pedido " + dados.numeroPedido + " registrado! Abrindo Mercado Pago...\n" +
         "Valor total a pagar: " + formatarReal(dados.total);
       box.style.display = "block";
 
-      window.open(LINK_MERCADO_PAGO, "_blank");
+      window.open(linkDestinoMp, "_blank", "noopener,noreferrer");
     }
 
     function pagarComPix() {
