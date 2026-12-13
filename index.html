@@ -1293,9 +1293,200 @@
       }
     };
 
+    /* =========================================================================
+       [MELHORIAS DE BASTIDORES — 12 MÓDULOS INSPIRADOS NO ALIEXPRESS]:
+       Integrados em window.Nortch5Infra sem alterar o visual da tela.
+       ========================================================================= */
+
+    // 13. DescontoVolumeAliInfra: faixas progressivas por quantidade (respeita R$ 0,00)
+    var DescontoVolumeAliInfra = {
+      faixas: [
+        { minQtd: 3, percentual: 3, rotulo: "Lote 3+ un. (3%)" },
+        { minQtd: 5, percentual: 5, rotulo: "Lote 5+ un. (5%)" },
+        { minQtd: 10, percentual: 8, rotulo: "Atacado 10+ un. (8%)" }
+      ],
+      calcular: function(quantidadeTotal, subtotal) {
+        var qtd = Number(quantidadeTotal) || 0;
+        var base = Number(subtotal) || 0;
+        if (base <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
+          return { elegivel: false, percentual: 0, descontoValor: 0, rotulo: "Travado (R$ 0,00)" };
+        }
+        var faixaAtiva = null;
+        for (var i = 0; i < this.faixas.length; i++) {
+          if (qtd >= this.faixas[i].minQtd) faixaAtiva = this.faixas[i];
+        }
+        if (!faixaAtiva) {
+          return { elegivel: false, percentual: 0, descontoValor: 0, rotulo: "Quantidade unitária" };
+        }
+        return {
+          elegivel: true,
+          percentual: faixaAtiva.percentual,
+          descontoValor: Number((base * (faixaAtiva.percentual / 100)).toFixed(2)),
+          rotulo: faixaAtiva.rotulo
+        };
+      }
+    };
+
+    // 14. RastreioMarcosAliInfra: marcos detalhados de acompanhamento logístico
+    var RastreioMarcosAliInfra = {
+      marcosPadrao: [
+        "Pedido Confirmado",
+        "Separação / Produção",
+        "Embalado",
+        "Coletado / Postado",
+        "Em Trânsito",
+        "Saiu para Entrega",
+        "Entregue"
+      ],
+      gerarLinhaTempo: function(indiceAtual) {
+        var idx = typeof indiceAtual === "number" ? indiceAtual : 0;
+        return this.marcosPadrao.map(function(marco, i) {
+          return {
+            passo: i + 1,
+            marco: marco,
+            concluido: i <= idx,
+            atual: i === idx
+          };
+        });
+      }
+    };
+
+    // 15. ModalidadeChoiceAliInfra: separa pronta entrega vs. produção personalizada
+    var ModalidadeChoiceAliInfra = {
+      classificarItem: function(itemObj) {
+        var personalizado = Boolean(itemObj && itemObj.exigeArte === true);
+        return {
+          modalidade: personalizado ? "sob_encomenda_arte" : "pronta_entrega_rapida",
+          rotulo: personalizado ? "Produção Personalizada (3 a 5 dias úteis)" : "Pronta Entrega / Separação Rápida",
+          exigeArte: personalizado
+        };
+      }
+    };
+
+    // 16. EspecificacaoObrigatoriaAliInfra: valida variação técnica vinculada ao SKU
+    var EspecificacaoObrigatoriaAliInfra = {
+      validar: function(chaveProduto, estoqueObj) {
+        var ativa = SeletorVariacoesInfra.obterAtiva(chaveProduto);
+        var sku = (estoqueObj && estoqueObj.sku) ? estoqueObj.sku : "SEM-SKU";
+        return {
+          sku: sku,
+          variacaoConfirmada: ativa || "Padrão",
+          valido: Boolean(ativa || (estoqueObj && Array.isArray(estoqueObj.variantes)))
+        };
+      }
+    };
+
+    // 17. HistoricoBuscasAliInfra: guarda últimos termos pesquisados na sessão
+    var HistoricoBuscasAliInfra = {
+      termos: [],
+      limite: 10,
+      registrarTermo: function(termo) {
+        var limpo = String(termo || "").trim().toLowerCase();
+        if (limpo.length < 2) return;
+        this.termos = this.termos.filter(function(t) { return t !== limpo; });
+        this.termos.unshift(limpo);
+        if (this.termos.length > this.limite) this.termos.length = this.limite;
+      }
+    };
+
+    // 18. FiltroMultiAtributoAliInfra: estado consolidado de filtros combinados
+    var FiltroMultiAtributoAliInfra = {
+      ultimoFiltro: { categoria: "todas", termo: "", somenteProntaEntrega: false },
+      atualizarEstado: function(categoria, termo, somenteProntaEntrega) {
+        this.ultimoFiltro = {
+          categoria: categoria || "todas",
+          termo: termo || "",
+          somenteProntaEntrega: Boolean(somenteProntaEntrega)
+        };
+        return this.ultimoFiltro;
+      }
+    };
+
+    // 19. PopularidadeSkuAliInfra: contador interno de visualizações/cliques por SKU
+    var PopularidadeSkuAliInfra = {
+      cliquesPorSku: {},
+      registrarInteracao: function(sku) {
+        if (!sku) return 0;
+        this.cliquesPorSku[sku] = (this.cliquesPorSku[sku] || 0) + 1;
+        return this.cliquesPorSku[sku];
+      }
+    };
+
+    // 20. DivisaoEnvioMistoAliInfra: identifica pedido misto (pronta entrega + sublimação)
+    var DivisaoEnvioMistoAliInfra = {
+      analisarCarrinho: function(itensCarrinho) {
+        var lista = itensCarrinho || [];
+        var temPersonalizado = lista.some(function(i) { return i.exigeArte === true; });
+        var temPadrao = lista.some(function(i) { return i.exigeArte !== true; });
+        return {
+          pedidoMisto: temPersonalizado && temPadrao,
+          temPersonalizado: temPersonalizado,
+          temPadrao: temPadrao,
+          prazoProducaoDiasUteis: temPersonalizado ? "3 a 5 dias úteis" : "1 dia útil"
+        };
+      }
+    };
+
+    // 21. CalculadoraLoteCubagemAliInfra: estima volumes/caixas do pedido a partir da cubagem
+    var CalculadoraLoteCubagemAliInfra = {
+      calcularVolumes: function() {
+        var cubagem = calcularCubagemCarrinho();
+        var peso = Number(cubagem.pesoCobradoKg) || 0.5;
+        var caixasEstimadas = Math.max(1, Math.ceil(peso / 10));
+        return {
+          pesoCobradoKg: peso,
+          caixasEstimadas: caixasEstimadas
+        };
+      }
+    };
+
+    // 22. ProtecaoCompradorAliInfra: regras formais de garantia e proteção do pedido
+    var ProtecaoCompradorAliInfra = {
+      diasArrependimentoPadrao: 7,
+      garantiaFabricacao: true,
+      obterPoliticaItem: function(exigeArte) {
+        return exigeArte
+          ? "Item personalizado sob encomenda: garantia contra defeito de gravação ou transporte."
+          : "Garantia contra defeito de fabricação + 7 dias corridos para arrependimento sem uso.";
+      }
+    };
+
+    // 23. SimuladorParcelasLoteAliInfra: simula lote no Pix e em até 4x (respeita R$ 0,00)
+    var SimuladorParcelasLoteAliInfra = {
+      simularLote: function(precoUnitario, quantidade) {
+        var unit = Number(precoUnitario) || 0;
+        var qtd = Math.max(1, Number(quantidade) || 1);
+        if (unit <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
+          return { liberado: false, totalLote: 0, totalPix: 0, parcelas4x: 0 };
+        }
+        var total = Number((unit * qtd).toFixed(2));
+        var cond = CondicoesPagamentoInfra.calcular(total);
+        return {
+          liberado: true,
+          totalLote: total,
+          totalPix: cond.valorPix,
+          parcelas4x: cond.valorParcela
+        };
+      }
+    };
+
+    // 24. CuponsLojaAliInfra: catálogo estruturado de cupons da loja
+    var CuponsLojaAliInfra = {
+      listarRegras: function() {
+        return {
+          descontoPercentual: CUPONS_DESCONTO,
+          entregaEmMaos: CUPONS_ENTREGA_EM_MAOS,
+          ativoNoLancamento: !lojaTodaZerada() && !comprasBloqueadasAtivas()
+        };
+      }
+    };
+
     function atualizarPainelBastidoresInfra() {
       var subtotalAtual = (carrinho || []).reduce(function(soma, item) {
         return soma + ((Number(item.preco) || 0) * (Number(item.qtd) || 1));
+      }, 0);
+      var qtdTotalAtual = (carrinho || []).reduce(function(soma, item) {
+        return soma + (Number(item.qtd) || 1);
       }, 0);
 
       window.Nortch5Infra = {
@@ -1314,7 +1505,19 @@
         },
         condicoesPagamento: CondicoesPagamentoInfra.calcular(subtotalAtual),
         cepInteligenteMagalu: CepInteligenteMagaluInfra.ultimoCepEstruturado,
-        fichaTecnicaEstruturada: FichaTecnicaEstruturadaInfra
+        fichaTecnicaEstruturada: FichaTecnicaEstruturadaInfra,
+        descontoVolumeAli: DescontoVolumeAliInfra.calcular(qtdTotalAtual, subtotalAtual),
+        rastreioMarcosAli: RastreioMarcosAliInfra,
+        modalidadeChoiceAli: ModalidadeChoiceAliInfra,
+        especificacaoObrigatoriaAli: EspecificacaoObrigatoriaAliInfra,
+        historicoBuscasAli: HistoricoBuscasAliInfra,
+        filtroMultiAtributoAli: FiltroMultiAtributoAliInfra,
+        popularidadeSkuAli: PopularidadeSkuAliInfra,
+        divisaoEnvioMistoAli: DivisaoEnvioMistoAliInfra.analisarCarrinho(carrinho),
+        calculadoraLoteCubagemAli: CalculadoraLoteCubagemAliInfra.calcularVolumes(),
+        protecaoCompradorAli: ProtecaoCompradorAliInfra,
+        simuladorParcelasLoteAli: SimuladorParcelasLoteAliInfra,
+        cuponsLojaAli: CuponsLojaAliInfra.listarRegras()
       };
     }
 
@@ -2350,6 +2553,8 @@ Produto montado e testado antes do envio.`,
         avisoVazio.style.display = totalVisiveis === 0 ? "block" : "none";
       }
 
+      HistoricoBuscasAliInfra.registrarTermo(termo);
+      FiltroMultiAtributoAliInfra.atualizarEstado(categoriaFiltroAtual, termo, false);
       ContadorResultadosInfra.atualizar(totalVisiveis, totalCatalogo, categoriaFiltroAtual, termo);
     }
 
@@ -2396,8 +2601,11 @@ Produto montado e testado antes do envio.`,
           var abrirDetalhe = function(fotoInicialEscolhida) {
             SeletorVariacoesInfra.selecionar(chaveProduto, null, itemNomeStr);
             StatusDisponibilidadeInfra.inspecionarItem(item);
+            ModalidadeChoiceAliInfra.classificarItem(item);
+            EspecificacaoObrigatoriaAliInfra.validar(chaveProduto, item.estoque);
             if (item.estoque && item.estoque.sku) {
               CompreJuntoInfra.obterSugestoesParaSku(item.estoque.sku);
+              PopularidadeSkuAliInfra.registrarInteracao(item.estoque.sku);
             }
             VistosRecentementeInfra.registrarProduto({
               chave: chaveProduto,
