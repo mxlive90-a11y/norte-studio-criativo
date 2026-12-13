@@ -13,12 +13,35 @@
   <meta property="og:description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes. Envio para todo o Brasil!">
   <meta property="og:image" content="capa-nortch5.jpg">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Dados Estruturados JSON-LD (Schema.org) para SEO e identificação da loja -->
+  <script type="application/ld+json" id="json-ld-loja">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "NORTCH5 SHOP",
+    "description": "Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes automotivos.",
+    "email": "notch5studiocriativo@gmail.com",
+    "telephone": "+55-11-97141-6225",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/notch5_oficial/",
+      "https://www.tiktok.com/@notch5_oficial",
+      "https://www.youtube.com/@notch5_oficial",
+      "https://www.facebook.com/profile.php?id=61597199259120"
+    ]
+  }
+  </script>
+
   <style>
     /* [NÃO MEXER]: ESTILOS GERAIS E LAYOUT RESPONSIVO */
     html { scroll-behavior: smooth; }
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
 
-    /* Tela de Bloqueio quando SITE_EM_CONSTRUCAO = true */
+    /* Tela de Bloqueio quando SITE_EM_CONSTRUCAO / INFRA_CONFIG.manutencaoAtiva = true */
     .tela-site-construcao { display: none; position: fixed; inset: 0; z-index: 99999; background: #111; color: #fff; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
     .tela-site-construcao.ativo { display: flex; }
     .tela-site-construcao h1 { font-size: 30px; margin: 0 0 12px; letter-spacing: 0.5px; }
@@ -358,15 +381,15 @@
   </style>
 </head>
 <body>
-  <!-- Tela de Site em Construção (aparece quando SITE_EM_CONSTRUCAO = true no final do arquivo) -->
-  <div class="tela-site-construcao" id="tela-site-construcao">
-    <h1>NORTCH5 SHOP</h1>
-    <p>Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento. Em breve estaremos no ar com novidades!</p>
+  <!-- Tela de Site em Construção (aparece quando manutenção estiver ativa em INFRA_CONFIG / SITE_EM_CONSTRUCAO) -->
+  <div class="tela-site-construcao" id="tela-site-construcao" role="dialog" aria-modal="true" aria-labelledby="titulo-manutencao">
+    <h1 id="titulo-manutencao">NORTCH5 SHOP</h1>
+    <p id="mensagem-manutencao">Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento. Em breve estaremos no ar com novidades!</p>
     <a href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vi%20o%20site%20da%20NORTCH5%20SHOP%20em%20atualiza%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
   </div>
 
   <!-- Botão fixo do carrinho no topo direito -->
-  <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
+  <button class="btn-carrinho-topo" id="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">Carrinho (<span id="contador-carrinho">0</span>)</button>
 
   <!-- [EDITAR AQUI]: Nome da loja no topo -->
   <header>
@@ -381,7 +404,7 @@
         <span id="texto-cep-topo"><strong>Informe seu CEP</strong> para consultar prazo e entrega</span>
       </div>
       <div class="cep-form-topo">
-        <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" oninput="aoDigitarCepTopo(this)" onkeydown="if(event.key==='Enter') consultarCepTopo()">
+        <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" aria-label="CEP na barra superior" oninput="aoDigitarCepTopo(this)" onkeydown="if(event.key==='Enter') consultarCepTopo()">
         <button type="button" onclick="consultarCepTopo()">OK</button>
         <button type="button" class="btn-rastrear-topo" onclick="abrirModalRastreio()">&#128230; Rastrear Pedido</button>
       </div>
@@ -425,15 +448,15 @@
           </div>
         </div>
 
-        <button class="slider-seta ant" type="button" onclick="mudarSlide(-1)">&#10094;</button>
-        <button class="slider-seta prox" type="button" onclick="mudarSlide(1)">&#10095;</button>
+        <button class="slider-seta ant" type="button" aria-label="Slide anterior" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="slider-seta prox" type="button" aria-label="Próximo slide" onclick="mudarSlide(1)">&#10095;</button>
       </div>
 
       <div class="slider-pontos" id="slider-pontos">
-        <button class="ponto ativo" type="button" onclick="irParaSlide(0)"></button>
-        <button class="ponto" type="button" onclick="irParaSlide(1)"></button>
-        <button class="ponto" type="button" onclick="irParaSlide(2)"></button>
-        <button class="ponto" type="button" onclick="irParaSlide(3)"></button>
+        <button class="ponto ativo" type="button" aria-label="Ir para slide 1" onclick="irParaSlide(0)"></button>
+        <button class="ponto" type="button" aria-label="Ir para slide 2" onclick="irParaSlide(1)"></button>
+        <button class="ponto" type="button" aria-label="Ir para slide 3" onclick="irParaSlide(2)"></button>
+        <button class="ponto" type="button" aria-label="Ir para slide 4" onclick="irParaSlide(3)"></button>
       </div>
     </div>
 
@@ -603,10 +626,10 @@
   </a>
 
   <!-- Modal 1: Galeria de Fotos e Depoimentos -->
-  <div class="modal-cliente-overlay" id="modal-depoimentos" onclick="if(event.target===this) fecharModalCliente('modal-depoimentos')">
+  <div class="modal-cliente-overlay" id="modal-depoimentos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-depoimentos" onclick="if(event.target===this) fecharModalCliente('modal-depoimentos')">
     <div class="modal-cliente-card">
       <div class="modal-cliente-topo">
-        <h3>Clientes na Prática — Fotos e Depoimentos</h3>
+        <h3 id="titulo-modal-depoimentos">Clientes na Prática — Fotos e Depoimentos</h3>
         <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-depoimentos')">✕ Fechar</button>
       </div>
       <p style="font-size:13.5px; color:#475569; margin:0 0 14px;">Confira fotos reais enviadas por clientes utilizando nossas extensões e produtos personalizados (toque na foto para ampliar):</p>
@@ -615,10 +638,10 @@
   </div>
 
   <!-- Modal 2: Enviar Minha Foto e Depoimento -->
-  <div class="modal-cliente-overlay" id="modal-enviar-depoimento" onclick="if(event.target===this) fecharModalCliente('modal-enviar-depoimento')">
+  <div class="modal-cliente-overlay" id="modal-enviar-depoimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-enviar-depoimento" onclick="if(event.target===this) fecharModalCliente('modal-enviar-depoimento')">
     <div class="modal-cliente-card" style="max-width:520px;">
       <div class="modal-cliente-topo">
-        <h3>Enviar Minha Foto e Depoimento</h3>
+        <h3 id="titulo-modal-enviar-depoimento">Enviar Minha Foto e Depoimento</h3>
         <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-enviar-depoimento')">✕ Fechar</button>
       </div>
       <p style="font-size:13px; color:#475569; margin:0 0 10px;">Comprou conosco? Mande uma foto usando o produto e conte como foi sua experiência. Após revisão, ela poderá aparecer na nossa galeria!</p>
@@ -645,10 +668,10 @@
   </div>
 
   <!-- Modal 3: Fale Conosco / Atendimento -->
-  <div class="modal-cliente-overlay" id="modal-atendimento" onclick="if(event.target===this) fecharModalCliente('modal-atendimento')">
+  <div class="modal-cliente-overlay" id="modal-atendimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-atendimento" onclick="if(event.target===this) fecharModalCliente('modal-atendimento')">
     <div class="modal-cliente-card" style="max-width:520px;">
       <div class="modal-cliente-topo">
-        <h3>Fale Conosco / Atendimento</h3>
+        <h3 id="titulo-modal-atendimento">Fale Conosco / Atendimento</h3>
         <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-atendimento')">✕ Fechar</button>
       </div>
       <p style="font-size:13px; color:#475569; margin:0 0 10px;">Preencha todos os campos abaixo para tirar dúvidas, acompanhar um pedido ou registrar uma solicitação. Retornaremos o mais rápido possível.</p>
@@ -678,10 +701,10 @@
   </div>
 
   <!-- Modal 4: Rastrear Pedido / Entrega -->
-  <div class="modal-cliente-overlay" id="modal-rastreio" onclick="if(event.target===this) fecharModalCliente('modal-rastreio')">
+  <div class="modal-cliente-overlay" id="modal-rastreio" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-rastreio" onclick="if(event.target===this) fecharModalCliente('modal-rastreio')">
     <div class="modal-cliente-card" style="max-width:500px;">
       <div class="modal-cliente-topo">
-        <h3>&#128230; Rastrear Pedido / Entrega</h3>
+        <h3 id="titulo-modal-rastreio">&#128230; Rastrear Pedido / Entrega</h3>
         <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-rastreio')">✕ Fechar</button>
       </div>
       <p style="font-size:13px; color:#475569; margin:0 0 10px;">Digite o <strong>número do seu pedido</strong> (ex: <code>N5-12345</code>) para ver o andamento na loja ou o <strong>código de rastreio dos Correios</strong> (ex: <code>AA123456789BR</code>):</p>
@@ -694,7 +717,7 @@
   </div>
 
   <!-- Modal 5: Aviso amigável para Rede Social -->
-  <div class="modal-cliente-overlay" id="modal-aviso-rede" onclick="if(event.target===this) fecharModalCliente('modal-aviso-rede')">
+  <div class="modal-cliente-overlay" id="modal-aviso-rede" role="dialog" aria-modal="true" aria-labelledby="titulo-aviso-rede" onclick="if(event.target===this) fecharModalCliente('modal-aviso-rede')">
     <div class="modal-cliente-card" style="max-width:440px;">
       <div class="modal-cliente-topo">
         <h3 id="titulo-aviso-rede">Perfil Oficial</h3>
@@ -706,12 +729,12 @@
   </div>
 
   <!-- Aba / Janela de Compra em 3 colunas -->
-  <div class="overlay" id="overlay-carrinho">
+  <div class="overlay" id="overlay-carrinho" role="dialog" aria-modal="true" aria-labelledby="titulo-aba-compra">
     <div class="painel-carrinho">
       <div class="checkout-corpo-grande">
         <div class="topo-carrinho">
           <h2 id="titulo-aba-compra">Comprar</h2>
-          <button class="btn-fechar" type="button" onclick="fecharCarrinho()">✕ Voltar à Vitrine</button>
+          <button class="btn-fechar" id="btn-fechar-carrinho" type="button" onclick="fecharCarrinho()">✕ Voltar à Vitrine</button>
         </div>
 
         <div id="formulario-checkout" class="checkout-colunas-grande">
@@ -886,6 +909,19 @@
 
   <script>
     /* =========================================================================
+       [INFRAESTRUTURA DE BASTIDORES — INFRA_CONFIG]:
+       Chaves mestras para manutenção, trava de compras e políticas operacionais.
+       ========================================================================= */
+    var INFRA_CONFIG = {
+      manutencaoAtiva: false, // true = ativa tela de bloqueio / construção
+      comprasBloqueadas: false, // true = trava abertura de compra / checkout mesmo com preço > 0
+      mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento. Em breve estaremos no ar com novidades!",
+      mensagemCompraBloqueada: "As compras estão temporariamente pausadas para atualização de estoque e preços.",
+      cooldownFormulariosSegundos: 15, // Anti-spam: intervalo mínimo entre envios de formulários
+      maxPedidosEmMemoria: 100
+    };
+
+    /* =========================================================================
        [EDITAR AQUI]: CHAVES PARA SEPARAR OU COMBINAR OS DOIS SITES
        ========================================================================= */
     var ATIVAR_SITE_1_PRINCIPAL = true;       // true = mostra vitrine NOTCH5 | false = esconde
@@ -1048,8 +1084,7 @@
 
     /* =========================================================================
        [EDITAR AQUI: VITRINE 1 - ELÉTRICA]
-       Todos zerados (preco: 0.00). Conforme você for colocando o valor real,
-       aquele produto já libera automaticamente para compra!
+       Todos zerados (preco: 0.00) e com estrutura de estoque/variantes pronta.
        ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
@@ -1072,7 +1107,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
           foto1: SVG_EXTENSAO("3M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-01", variantes: ["3m • 10A (127V/220V)"] }
         },
         {
           id: "02",
@@ -1090,7 +1126,8 @@ Recomenda-se desenrolar totalmente o cabo durante o uso.`,
           preco: 0.00,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
           foto1: SVG_EXTENSAO("5M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-02", variantes: ["5m • 10A (127V/220V)"] }
         },
         {
           id: "03",
@@ -1108,7 +1145,8 @@ Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para e
           preco: 0.00,
           alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
           foto1: SVG_EXTENSAO("10M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-03", variantes: ["10m • 10A (127V/220V)"] }
         },
         {
           id: "04",
@@ -1126,7 +1164,8 @@ Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite
           preco: 0.00,
           alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
           foto1: SVG_EXTENSAO("15M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-04", variantes: ["15m • 10A (127V/220V)"] }
         },
         {
           id: "05",
@@ -1144,7 +1183,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_RABICHO_10_20, foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-05", variantes: ["Entrada 10A -> Saída 20A"] }
         },
         {
           id: "06",
@@ -1153,7 +1193,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 6, larguraCm: 10, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-06", variantes: ["110V / 220V"] }
         },
         {
           id: "07",
@@ -1162,7 +1203,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 16, larguraCm: 22, comprimentoCm: 26, pesoKg: 1.45,
           foto1: SVG_EXTENSAO("20M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-07", variantes: ["20m • 10A (127V/220V)"] }
         },
         {
           id: "08",
@@ -1171,7 +1213,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 24, pesoKg: 0.35,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-08", variantes: ["4 Tomadas • 1,5m"] }
         }
       ]
     };
@@ -1191,7 +1234,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 8, comprimentoCm: 18, pesoKg: 0.10,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-01", variantes: ["110V / 220V"] }
         },
         {
           id: "02",
@@ -1200,7 +1244,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 10, comprimentoCm: 22, pesoKg: 0.35,
           foto1: SVG_FERRAMENTA("ALICATE 8\""), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-02", variantes: ["8 polegadas"] }
         },
         {
           id: "03",
@@ -1209,7 +1254,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 5, larguraCm: 14, comprimentoCm: 24, pesoKg: 0.45,
           foto1: SVG_FERRAMENTA("KIT CHAVES 6PÇ"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-03", variantes: ["Kit 6 Peças"] }
         },
         {
           id: "04",
@@ -1218,7 +1264,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 5, larguraCm: 9, comprimentoCm: 10, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("TRENA 5M"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-04", variantes: ["5 metros"] }
         },
         {
           id: "05",
@@ -1227,7 +1274,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 3, larguraCm: 9, comprimentoCm: 9, pesoKg: 0.12,
           foto1: SVG_FERRAMENTA("FITA ISOLANTE"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-05", variantes: ["20 metros • Até 750V"] }
         },
         {
           id: "06",
@@ -1236,7 +1284,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 3, larguraCm: 7, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_FERRAMENTA("ESTILETE 18MM"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-06", variantes: ["18mm"] }
         },
         {
           id: "07",
@@ -1245,7 +1294,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 12, comprimentoCm: 22, pesoKg: 0.18,
           foto1: SVG_FERRAMENTA("ABRAÇADEIRAS"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-07", variantes: ["100 unidades"] }
         },
         {
           id: "08",
@@ -1254,7 +1304,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 9, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("CORTE 6\""), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-08", variantes: ["6 polegadas"] }
         }
       ]
     };
@@ -1277,7 +1328,8 @@ Produto montado e testado antes do envio.`,
           foto2: SVG_CANECA("#eff6ff", "FRENTE"),
           foto3: SVG_CANECA("#f8fafc", "VERSO"),
           foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-01", variantes: ["325ml • Porcelana"] }
         },
         {
           id: "02",
@@ -1286,7 +1338,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 12, larguraCm: 12, comprimentoCm: 16, pesoKg: 0.45,
           foto1: SVG_CANECA("#111", "MÁGICA"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-02", variantes: ["325ml • Preta Fosca"] }
         },
         {
           id: "03",
@@ -1295,7 +1348,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 24, pesoKg: 0.30,
           foto1: SVG_SQUEEZE("600ML"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-03", variantes: ["600ml • Alumínio"] }
         },
         {
           id: "04",
@@ -1304,7 +1358,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 10, larguraCm: 10, comprimentoCm: 26, pesoKg: 0.35,
           foto1: SVG_SQUEEZE("750ML"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-04", variantes: ["750ml • Alumínio"] }
         },
         {
           id: "05",
@@ -1313,7 +1368,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 22, comprimentoCm: 30, pesoKg: 0.40,
           foto1: SVG_PLACA("20x27,5cm"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-05", variantes: ["20x27,5cm • MDF 6mm"] }
         },
         {
           id: "06",
@@ -1322,7 +1378,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 3, larguraCm: 13, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_PLACA("10x15cm"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-06", variantes: ["10x15cm • MDF 3mm"] }
         },
         {
           id: "07",
@@ -1331,7 +1388,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 11, larguraCm: 11, comprimentoCm: 15, pesoKg: 0.20,
           foto1: SVG_CANECA("#f1f5f9", "POLÍMERO"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-07", variantes: ["325ml • Polímero"] }
         },
         {
           id: "08",
@@ -1340,7 +1398,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 4, larguraCm: 17, comprimentoCm: 17, pesoKg: 0.35,
           foto1: SVG_PLACA("AZULEJO 15x15"), foto2: "", foto3: "", foto4: "",
-          exigeArte: true, videoId: ""
+          exigeArte: true, videoId: "",
+          estoque: { status: "sob_encomenda", quantidadeDisponivel: 0, sku: "N5-SUB-08", variantes: ["15x15cm • Cerâmica"] }
         }
       ]
     };
@@ -1360,7 +1419,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("CARRO NOVO"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-01", variantes: ["100ml • Carro Novo"] }
         },
         {
           id: "02",
@@ -1369,7 +1429,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("LAVANDA"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-02", variantes: ["100ml • Lavanda Suave"] }
         },
         {
           id: "03",
@@ -1378,7 +1439,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-03", variantes: ["100ml • Tutti-Frutti"] }
         },
         {
           id: "04",
@@ -1387,7 +1449,8 @@ Produto montado e testado antes do envio.`,
           preco: 0.00,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("MASCULINO"), foto2: "", foto3: "", foto4: "",
-          exigeArte: false, videoId: ""
+          exigeArte: false, videoId: "",
+          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-04", variantes: ["100ml • Masculino"] }
         }
       ]
     };
@@ -1545,7 +1608,13 @@ Produto montado e testado antes do envio.`,
             nome: prod.nome,
             preco: prod.preco,
             foto: (prod.foto && prod.foto.trim()) ? prod.foto.trim() : SVG_EXTRA(nomeCat.toUpperCase(), prod.rotuloSvg || prod.id),
-            descricao: prod.descricao || ("Produto da linha " + nomeCat + " com excelente acabamento e envio para todo o Brasil.")
+            descricao: prod.descricao || ("Produto da linha " + nomeCat + " com excelente acabamento e envio para todo o Brasil."),
+            estoque: prod.estoque || {
+              status: "sob_consulta",
+              quantidadeDisponivel: 0,
+              sku: "N5-EXT-" + prod.id,
+              variantes: [nomeCat]
+            }
           });
         });
       });
@@ -1601,7 +1670,7 @@ Produto montado e testado antes do envio.`,
     };
 
     /* =========================================================================
-       [NÃO MEXER]: ESTADO GLOBAL, FORMATAÇÃO E CATÁLOGO EXTRA
+       [NÃO MEXER]: ESTADO GLOBAL, REGISTRO CENTRALIZADO, ANTI-SPAM E FOCO
        ========================================================================= */
     var categoriaFiltroAtual = "todas";
     var categoriaExtraAtual = "todas";
@@ -1610,6 +1679,59 @@ Produto montado e testado antes do envio.`,
     var ultimoItemPermiteArte = false;
     var ultimoVideoAtivo = null;
     var arteCheckoutArquivo = null;
+    var ultimoElementoFocoAntesModal = null;
+    var timestampsEnvioFormulario = {};
+
+    /* Registro centralizado de pedidos em memória para consulta de rastreio */
+    var RegistroPedidosCentral = {
+      lista: [],
+      registrar: function(pedidoObj) {
+        if (!pedidoObj || !pedidoObj.numeroPedido) return;
+        var entrada = {
+          numeroPedido: pedidoObj.numeroPedido,
+          cliente: pedidoObj.nome || "Cliente",
+          status: pedidoObj.status || "Pedido registrado — aguardando confirmação",
+          detalhe: pedidoObj.detalhe || ("Itens: " + (pedidoObj.itens || "") + " • Total: " + formatarReal(pedidoObj.total || 0)),
+          meioPagamento: pedidoObj.meioPagamento || "",
+          criadoEm: new Date().toISOString(),
+          codigoCorreios: pedidoObj.codigoCorreios || ""
+        };
+        this.lista = this.lista.filter(function(item) {
+          return item.numeroPedido !== entrada.numeroPedido;
+        });
+        this.lista.unshift(entrada);
+        if (this.lista.length > INFRA_CONFIG.maxPedidosEmMemoria) {
+          this.lista.length = INFRA_CONFIG.maxPedidosEmMemoria;
+        }
+        PEDIDOS_RASTREIO[entrada.numeroPedido] = entrada;
+      },
+      buscar: function(codigo) {
+        var cod = String(codigo || "").trim().toUpperCase();
+        if (!cod) return null;
+        return PEDIDOS_RASTREIO[cod] || null;
+      }
+    };
+
+    /* Guardião anti-spam (rate limiting / cooldown por canal de formulário) */
+    function verificarCooldownFormulario(canal) {
+      var cooldownMs = (Number(INFRA_CONFIG.cooldownFormulariosSegundos) || 15) * 1000;
+      var agora = Date.now();
+      var ultimoEnvio = timestampsEnvioFormulario[canal] || 0;
+      var restanteMs = cooldownMs - (agora - ultimoEnvio);
+      if (restanteMs > 0) {
+        var segRestantes = Math.ceil(restanteMs / 1000);
+        return {
+          permitido: false,
+          segundosRestantes: segRestantes,
+          mensagem: "Aguarde " + segRestantes + "s antes de enviar novamente para evitar envios duplicados."
+        };
+      }
+      return { permitido: true, segundosRestantes: 0, mensagem: "" };
+    }
+
+    function marcarEnvioFormulario(canal) {
+      timestampsEnvioFormulario[canal] = Date.now();
+    }
 
     function formatarReal(valor) {
       var num = Number(valor) || 0;
@@ -1639,6 +1761,10 @@ Produto montado e testado antes do envio.`,
         return Number(it.preco) > 0;
       });
       return !temPrecoPrincipal && !temPrecoExtra;
+    }
+
+    function comprasBloqueadasAtivas() {
+      return INFRA_CONFIG.comprasBloqueadas === true;
     }
 
     function alternarMaisProdutos() {
@@ -1701,7 +1827,7 @@ Produto montado e testado antes do envio.`,
 
       lista.forEach(function(item) {
         var precoNum = Number(item.preco) || 0;
-        var itemZerado = precoNum <= 0;
+        var itemZerado = precoNum <= 0 || comprasBloqueadasAtivas();
 
         var card = document.createElement("div");
         card.className = "card-extra";
@@ -1717,7 +1843,8 @@ Produto montado e testado antes do envio.`,
             imagem: item.foto,
             imagens: item.foto ? [item.foto] : [],
             videoId: "",
-            caixa: { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.4 }
+            caixa: { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.4 },
+            estoque: item.estoque
           });
         };
 
@@ -1846,7 +1973,7 @@ Produto montado e testado antes do envio.`,
 
         (secao.itens || []).forEach(function(item, indiceItem) {
           var precoNum = Number(item.preco) || 0;
-          var itemZerado = precoNum <= 0;
+          var itemZerado = precoNum <= 0 || comprasBloqueadasAtivas();
           var itemIdStr = item.id || String(indiceItem + 1).padStart(2, "0");
           var chaveProduto = secao.id + "-" + itemIdStr;
           var itemNomeStr = (item.nome || "Produto").trim();
@@ -1881,7 +2008,8 @@ Produto montado e testado antes do envio.`,
               imagem: imagensOrdenadas[0] || fotoCapa,
               imagens: imagensOrdenadas,
               videoId: vidId,
-              caixa: caixaOculta
+              caixa: caixaOculta,
+              estoque: item.estoque
             });
           };
 
@@ -2253,6 +2381,16 @@ Produto montado e testado antes do envio.`,
     }
 
     async function enviarDadosEArteFormspree(dados, meioPagamento) {
+      RegistroPedidosCentral.registrar({
+        numeroPedido: dados.numeroPedido,
+        nome: dados.nome,
+        itens: dados.itens,
+        total: dados.total,
+        meioPagamento: meioPagamento,
+        status: "Pedido registrado (" + meioPagamento + ") — aguardando conferência",
+        detalhe: "Cliente: " + dados.nome + " • Itens: " + dados.itens + " • Total: " + formatarReal(dados.total)
+      });
+
       if (!FORMSPREE_ENDPOINT) return true;
       try {
         var formData = new FormData();
@@ -2349,15 +2487,64 @@ Produto montado e testado antes do envio.`,
       if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
     }
 
+    function restaurarFocoAnterior() {
+      var alvo = ultimoElementoFocoAntesModal;
+      ultimoElementoFocoAntesModal = null;
+      if (alvo && typeof alvo.focus === "function" && document.body.contains(alvo)) {
+        setTimeout(function() {
+          try { alvo.focus(); } catch (e) {}
+        }, 10);
+      }
+    }
+
     function abrirModalCliente(idModal) {
       var modal = document.getElementById(idModal);
-      if (modal) modal.classList.add("ativo");
+      if (!modal) return;
+      if (!ultimoElementoFocoAntesModal && document.activeElement && document.activeElement !== document.body) {
+        ultimoElementoFocoAntesModal = document.activeElement;
+      }
+      modal.classList.add("ativo");
+      var btnFechar = modal.querySelector(".btn-fechar-modal-cliente");
+      if (btnFechar) {
+        setTimeout(function() {
+          try { btnFechar.focus(); } catch (e) {}
+        }, 10);
+      }
     }
 
     function fecharModalCliente(idModal) {
       var modal = document.getElementById(idModal);
       if (modal) modal.classList.remove("ativo");
+      restaurarFocoAnterior();
     }
+
+    function obterModalTopoAberto() {
+      var modaisClientes = ["modal-aviso-rede", "modal-rastreio", "modal-atendimento", "modal-enviar-depoimento", "modal-depoimentos"];
+      for (var i = 0; i < modaisClientes.length; i++) {
+        var el = document.getElementById(modaisClientes[i]);
+        if (el && el.classList.contains("ativo")) {
+          return { tipo: "cliente", id: modaisClientes[i] };
+        }
+      }
+      var overlayCarrinho = document.getElementById("overlay-carrinho");
+      if (overlayCarrinho && overlayCarrinho.classList.contains("ativo")) {
+        return { tipo: "carrinho", id: "overlay-carrinho" };
+      }
+      return null;
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" || event.key === "Esc") {
+        var aberto = obterModalTopoAberto();
+        if (!aberto) return;
+        event.preventDefault();
+        if (aberto.tipo === "cliente") {
+          fecharModalCliente(aberto.id);
+        } else if (aberto.tipo === "carrinho") {
+          fecharCarrinho();
+        }
+      }
+    });
 
     function abrirModalDepoimentos() {
       var lista = document.getElementById("lista-depoimentos-aprovados");
@@ -2448,7 +2635,7 @@ Produto montado e testado antes do envio.`,
         return;
       }
 
-      var registro = PEDIDOS_RASTREIO[codigo] || (pedidoAtual && pedidoAtual.numeroPedido === codigo ? {
+      var registro = RegistroPedidosCentral.buscar(codigo) || (pedidoAtual && pedidoAtual.numeroPedido === codigo ? {
         cliente: pedidoAtual.nome,
         status: "Pedido recebido — aguardando confirmação",
         detalhe: "Recebemos seu pedido (" + pedidoAtual.itens + "). Assim que confirmado, iniciamos a separação/produção.",
@@ -2486,6 +2673,13 @@ Produto montado e testado antes do envio.`,
       var statusEl = document.getElementById("status-form-depoimento");
       var btnSubmit = document.getElementById("btn-submit-depoimento");
 
+      var guardiao = verificarCooldownFormulario("depoimento");
+      if (!guardiao.permitido) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = guardiao.mensagem;
+        return;
+      }
+
       if (!nome || !cidade || !produto || !texto || !fotoInput || !fotoInput.files || !fotoInput.files[0]) {
         statusEl.className = "status-form-modal erro";
         statusEl.textContent = "Preencha todos os campos e anexe uma foto antes de enviar.";
@@ -2509,6 +2703,7 @@ Produto montado e testado antes do envio.`,
           headers: { "Accept": "application/json" }
         });
 
+        marcarEnvioFormulario("depoimento");
         statusEl.className = "status-form-modal sucesso";
         statusEl.textContent = "Foto e depoimento enviados com sucesso! Obrigado por compartilhar sua experiência.";
         document.getElementById("form-enviar-depoimento").reset();
@@ -2528,6 +2723,13 @@ Produto montado e testado antes do envio.`,
       var mensagem = document.getElementById("atend-mensagem").value.trim();
       var statusEl = document.getElementById("status-form-atendimento");
       var btnSubmit = document.getElementById("btn-submit-atendimento");
+
+      var guardiao = verificarCooldownFormulario("atendimento");
+      if (!guardiao.permitido) {
+        statusEl.className = "status-form-modal erro";
+        statusEl.textContent = guardiao.mensagem;
+        return;
+      }
 
       if (!nome || !contato || !assunto || !mensagem) {
         statusEl.className = "status-form-modal erro";
@@ -2554,6 +2756,7 @@ Produto montado e testado antes do envio.`,
           headers: { "Accept": "application/json" }
         });
 
+        marcarEnvioFormulario("atendimento");
         statusEl.className = "status-form-modal sucesso";
         statusEl.textContent = "Mensagem enviada com sucesso para nossa equipe! Entraremos em contato pelo dado informado.";
         document.getElementById("form-atendimento-cliente").reset();
@@ -2756,6 +2959,7 @@ Produto montado e testado antes do envio.`,
     var PEDIDOS_RASTREIO = {};
 
     function adicionarAoCarrinho(nome, preco, exigeArte, detalhes) {
+      if (comprasBloqueadasAtivas()) return;
       var precoNum = Number(preco) || 0;
       if (precoNum <= 0) return;
 
@@ -2773,7 +2977,8 @@ Produto montado e testado antes do envio.`,
           preco: precoNum,
           qtd: 1,
           exigeArte: exigeArte === true,
-          caixa: detalhes.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 }
+          caixa: detalhes.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 },
+          estoque: detalhes.estoque || null
         });
       }
 
@@ -2992,13 +3197,24 @@ Produto montado e testado antes do envio.`,
     }
 
     function abrirCarrinho() {
+      if (comprasBloqueadasAtivas()) return;
       if (carrinho.length === 0 && lojaTodaZerada()) {
         return;
+      }
+
+      if (!ultimoElementoFocoAntesModal && document.activeElement && document.activeElement !== document.body) {
+        ultimoElementoFocoAntesModal = document.activeElement;
       }
 
       atualizarFichaDetalheProduto();
       atualizarVisibilidadeAnexoEVideo();
       document.getElementById("overlay-carrinho").classList.add("ativo");
+      var btnFechar = document.getElementById("btn-fechar-carrinho");
+      if (btnFechar) {
+        setTimeout(function() {
+          try { btnFechar.focus(); } catch (e) {}
+        }, 10);
+      }
     }
 
     function fecharCarrinho() {
@@ -3006,6 +3222,7 @@ Produto montado e testado antes do envio.`,
       if (playerVideo) playerVideo.src = "";
       resetarZoomFotoDetalhe();
       document.getElementById("overlay-carrinho").classList.remove("ativo");
+      restaurarFocoAnterior();
     }
 
     function limparErroCampo(el) {
@@ -3035,6 +3252,11 @@ Produto montado e testado antes do envio.`,
       limparErroCampo(document.getElementById("endereco-cliente"));
       limparErroCampo(document.getElementById("nome-cliente"));
       limparErroCampo(document.getElementById("whats-cliente"));
+
+      if (comprasBloqueadasAtivas()) {
+        exibirAvisoValidacao(INFRA_CONFIG.mensagemCompraBloqueada, null);
+        return null;
+      }
 
       if (carrinho.length === 0) {
         exibirAvisoValidacao("Adicione pelo menos um produto no carrinho antes de finalizar.", null);
@@ -3226,10 +3448,25 @@ Produto montado e testado antes do envio.`,
       "R4009988": { responsavel: "Reserva", ativo: false }
     };
 
-    if (SITE_EM_CONSTRUCAO) {
+    function sincronizarEstadoInfraestrutura() {
+      var estaEmConstrucao = Boolean(SITE_EM_CONSTRUCAO || (INFRA_CONFIG && INFRA_CONFIG.manutencaoAtiva));
       var telaBloqueio = document.getElementById("tela-site-construcao");
-      if (telaBloqueio) telaBloqueio.classList.add("ativo");
+      var msgEl = document.getElementById("mensagem-manutencao");
+
+      if (msgEl && INFRA_CONFIG && INFRA_CONFIG.mensagemManutencao) {
+        msgEl.textContent = INFRA_CONFIG.mensagemManutencao;
+      }
+
+      if (telaBloqueio) {
+        if (estaEmConstrucao) {
+          telaBloqueio.classList.add("ativo");
+        } else {
+          telaBloqueio.classList.remove("ativo");
+        }
+      }
     }
+
+    sincronizarEstadoInfraestrutura();
   </script>
 </body>
 </html>
