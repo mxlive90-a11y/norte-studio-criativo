@@ -3010,8 +3010,7 @@ Produto montado e testado antes do envio.`,
       "secao-eletrica",
       "secao-ferramentas",
       "secao-sublimacao",
-      "secao-aromatizantes",
-      "mais-produto"
+      "secao-aromatizantes"
     ];
     var indiceNavegacaoAtual = 0;
     var ultimoCepConsultado = null;
@@ -3109,14 +3108,27 @@ Produto montado e testado antes do envio.`,
     function irParaMaisProdutos() {
       var painel = document.getElementById("painel-mais-produtos");
       var seta = document.getElementById("seta-mais-produto");
-      var bloco = document.getElementById("bloco-mais-produto");
-      if (painel && !painel.classList.contains("aberto")) {
+      var btnMais = document.getElementById("btn-mais-produto");
+      var jaEstavaNoAlvo = false;
+
+      if (btnMais) {
+        var rect = btnMais.getBoundingClientRect();
+        jaEstavaNoAlvo = (rect.top >= -40 && rect.top <= window.innerHeight * 0.85);
+      }
+
+      if (jaEstavaNoAlvo && painel && !painel.classList.contains("aberto")) {
         painel.classList.add("aberto");
         if (seta) seta.innerHTML = "&#9652;";
         renderizarMaisProdutos();
       }
-      if (bloco) {
-        bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (btnMais) {
+        btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        var bloco = document.getElementById("bloco-mais-produto");
+        if (bloco) {
+          bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     }
 
@@ -3265,21 +3277,20 @@ Produto montado e testado antes do envio.`,
       });
 
       var destino = catId || "todas";
+
+      if (destino === "mais-produto") {
+        if (botaoClicado) {
+          botaoClicado.classList.add("ativo");
+        }
+        irParaMaisProdutos();
+        return;
+      }
+
       var idxNovo = ORDEM_NAVEGACAO_TOPO.indexOf(destino);
       var indoParaCimaNaOrdem = (idxNovo !== -1 && idxNovo < indiceNavegacaoAtual);
 
       if (idxNovo !== -1) {
         indiceNavegacaoAtual = idxNovo;
-      }
-
-      if (destino === "mais-produto") {
-        categoriaFiltroAtual = "todas";
-        var btnTodos = document.querySelector('#filtros-categoria-grupo .btn-filtro-cat[data-cat="todas"]');
-        if (btnTodos) btnTodos.classList.add("ativo");
-        if (botaoClicado) botaoClicado.classList.add("ativo");
-        filtrarVitrine();
-        irParaMaisProdutos();
-        return;
       }
 
       categoriaFiltroAtual = "todas";
