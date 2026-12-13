@@ -121,7 +121,7 @@
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
 
     /* =========================================================================
-       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 150/300 ITENS)
+       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 20 PRODUTOS CADA)
        ========================================================================= */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
     .btn-mais-produto { background: #111; color: #fff; border: 1px solid #111; padding: 13px 28px; border-radius: 8px; font-weight: bold; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
@@ -146,10 +146,6 @@
     .card-extra-preco { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 8px; }
     .btn-comprar-extra { width: 100%; background: #111; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     .btn-comprar-extra:hover { background: #0033c6; }
-
-    .rodape-ver-mais-extra { margin-top: 18px; text-align: center; }
-    .btn-ver-mais-150 { background: #111; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
-    .btn-ver-mais-150:hover { background: #0033c6; }
 
     /* Ficha do produto e galeria no checkout */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
@@ -449,7 +445,6 @@
         <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
       </div>
       <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
-        <button type="button" class="btn-filtro-cat ativo" data-cat="todos" onclick="selecionarFiltroCategoria('todos', this)">Todos</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-eletrica" onclick="selecionarFiltroCategoria('secao-eletrica', this)">Elétrica</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-ferramentas" onclick="selecionarFiltroCategoria('secao-ferramentas', this)">Ferramentas</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-sublimacao" onclick="selecionarFiltroCategoria('secao-sublimacao', this)">Sublimação</button>
@@ -460,14 +455,14 @@
 
     <div class="aviso-sem-resultados" id="aviso-sem-resultados">
       <strong>Nenhum produto encontrado com esse termo</strong>
-      Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
+      Tente buscar por outra palavra ou clique novamente na categoria para ver o catálogo completo.
     </div>
 
     <!-- [SITE 1 PRINCIPAL]: Onde as 4 vitrines principais aparecem -->
     <div id="vitrine-produtos"></div>
 
     <!-- =====================================================================
-         [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (300 ITENS: 150 + 150)
+         [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (20 PRODUTOS POR CATEGORIA)
          ===================================================================== -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto" onclick="alternarMaisProdutos()">
@@ -487,10 +482,6 @@
 
         <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
         <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
-
-        <div class="rodape-ver-mais-extra" id="rodape-ver-mais-extra" style="display:none;">
-          <button type="button" class="btn-ver-mais-150" id="btn-ver-mais-150" onclick="carregarMais150Extra()">Ver mais (+150)</button>
-        </div>
       </div>
     </div>
 
@@ -527,7 +518,7 @@
             <p>
               O frete e o prazo são calculados pelo CEP no site com envio para todo o Brasil,
               <span class="entrega-resto" id="entrega-resto">
-                somando o prazo de produção de 3 a 5 dias úteis para itens personalizados ao prazo da entrega/transporte. Você também pode escolher retirada no local (Grátis) e alinhar a confirmação depois pelo WhatsApp.
+                somando o prazo de produção de 3 a 5 dias úteis para produtos personalizados ao prazo da entrega/transporte. Você também pode escolher retirada no local (Grátis) e alinhar a confirmação depois pelo WhatsApp.
               </span>
             </p>
             <button class="btn-ler-mais-texto" id="btn-ler-mais-entrega" type="button" onclick="alternarLeituraEntrega()">Leia mais</button>
@@ -541,9 +532,9 @@
           <div class="info-coluna">
             <h3>Garantia, Troca &amp; FAQ</h3>
             <p>
-              <strong>Garantia &amp; Troca:</strong> 7 dias corridos para arrependimento em itens padrão sem uso. Todos os produtos têm garantia contra defeito de montagem ou fabricação.
+              <strong>Garantia &amp; Troca:</strong> 7 dias corridos para arrependimento em produtos padrão sem uso. Todos os produtos têm garantia contra defeito de montagem ou fabricação.
               <span class="entrega-resto" id="garantia-faq-resto">
-                Itens personalizados (com foto, nome ou arte exclusiva) são feitos sob encomenda e não possuem troca por arrependimento, exceto em caso de defeito ou erro na gravação.<br><br>
+                Produtos personalizados (com foto, nome ou arte exclusiva) são feitos sob encomenda e não possuem troca por arrependimento, exceto em caso de defeito ou erro na gravação.<br><br>
                 <strong>Dúvidas Rápidas (FAQ):</strong><br>
 - <strong>10A ou 20A?</strong> Plugues 10A (pino fino 4,0mm) atendem até 1.270W em 127V ou 2.200W em 220V. Aparelhos de pino grosso exigem tomada 20A.<br>
 - <strong>Uso da extensão:</strong> Sempre desenrole totalmente o cabo antes de ligar equipamentos para evitar aquecimento.<br>
@@ -618,7 +609,7 @@
         <h3>Clientes na Prática — Fotos e Depoimentos</h3>
         <button type="button" class="btn-fechar-modal-cliente" onclick="fecharModalCliente('modal-depoimentos')">✕ Fechar</button>
       </div>
-      <p style="font-size:13.5px; color:#475569; margin:0 0 14px;">Confira fotos reais enviadas por clientes utilizando nossas extensões e itens personalizados (toque na foto para ampliar):</p>
+      <p style="font-size:13.5px; color:#475569; margin:0 0 14px;">Confira fotos reais enviadas por clientes utilizando nossas extensões e produtos personalizados (toque na foto para ampliar):</p>
       <div class="grade-depoimentos" id="lista-depoimentos-aprovados"></div>
     </div>
   </div>
@@ -755,7 +746,7 @@
             </div>
           </div>
 
-          <!-- Coluna do Meio: Ficha do Produto, Compartilhar, Resumo Técnico e Itens -->
+          <!-- Coluna do Meio: Ficha do Produto, Compartilhar, Resumo Técnico e Produtos -->
           <div class="checkout-coluna-meio">
             <div class="ml-info-centro" id="box-info-centro-produto">
               <div class="ml-topo-selo-linha">
@@ -787,7 +778,7 @@
             </div>
 
             <div class="bloco-checkout" style="margin-top:0; background:#fff;">
-              <h3>Itens no Pedido e Quantidade</h3>
+              <h3>Produtos no Pedido e Quantidade</h3>
               <div id="lista-itens-carrinho"></div>
             </div>
           </div>
@@ -898,8 +889,8 @@
        [EDITAR AQUI]: CHAVES PARA SEPARAR OU COMBINAR OS DOIS SITES
        ========================================================================= */
     var ATIVAR_SITE_1_PRINCIPAL = true;       // true = mostra vitrine NOTCH5 | false = esconde
-    var ATIVAR_SITE_2_CATALOGO_EXTRA = true;  // true = mostra botão MAIS PRODUTO (300 itens) | false = esconde
-    var ABRIR_SITE_2_DIRETO_NA_TELA = false;  // true = abre os 300 itens já abertos sem precisar clicar
+    var ATIVAR_SITE_2_CATALOGO_EXTRA = true;  // true = mostra botão MAIS PRODUTO | false = esconde
+    var ABRIR_SITE_2_DIRETO_NA_TELA = false;  // true = abre os produtos extras já abertos sem precisar clicar
 
     /* =========================================================================
        [EDITAR AQUI: LINKS OFICIAIS E REDES SOCIAIS]
@@ -950,6 +941,14 @@
       );
     }
 
+    function escaparXmlSvg(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     var SVG_EXTENSAO = function(metros) {
       return svgDataUri(
         '<ellipse cx="120" cy="92" rx="66" ry="38" fill="none" stroke="#111" stroke-width="11"/>' +
@@ -958,7 +957,7 @@
         '<rect x="64" y="63" width="8" height="9" rx="1" fill="#475569"/>' +
         '<rect x="176" y="102" width="24" height="15" rx="3" fill="#0033c6"/>' +
         '<rect x="74" y="122" width="92" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
-        '<text x="120" y="138" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + metros + '</text>'
+        '<text x="120" y="138" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + escaparXmlSvg(metros) + '</text>'
       );
     };
 
@@ -999,7 +998,7 @@
         '<path d="M75 72 l20 -20 l14 14 l-20 20 z" fill="#0033c6" stroke="#111" stroke-width="2"/>' +
         '<line x1="98" y1="75" x2="148" y2="125" stroke="#111" stroke-width="8" stroke-linecap="round"/>' +
         '<rect x="52" y="116" width="136" height="22" rx="5" fill="#111"/>' +
-        '<text x="120" y="131" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="120" y="131" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1007,7 +1006,7 @@
       return svgDataUri(
         '<path d="M150 62 h16 a15 18 0 0 1 0 38 h-16" fill="none" stroke="' + cor + '" stroke-width="8"/>' +
         '<rect x="74" y="44" width="78" height="88" rx="9" fill="' + cor + '" stroke="#111" stroke-width="2.5"/>' +
-        '<text x="113" y="92" font-family="Arial" font-size="11" font-weight="bold" fill="' + (cor === "#111" ? "#fff" : "#111") + '" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="113" y="92" font-family="Arial" font-size="11" font-weight="bold" fill="' + (cor === "#111" ? "#fff" : "#111") + '" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1015,7 +1014,7 @@
       return svgDataUri(
         '<rect x="104" y="22" width="32" height="14" rx="4" fill="#111"/>' +
         '<rect x="93" y="36" width="54" height="116" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
-        '<text x="120" y="98" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="120" y="98" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1023,7 +1022,7 @@
       return svgDataUri(
         '<rect x="64" y="26" width="112" height="128" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>' +
         '<rect x="73" y="35" width="94" height="110" rx="4" fill="#eff6ff"/>' +
-        '<text x="120" y="94" font-family="Arial" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="120" y="94" font-family="Arial" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1034,7 +1033,7 @@
         '<rect x="95" y="44" width="50" height="108" rx="12" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
         '<rect x="101" y="72" width="38" height="48" rx="4" fill="#eff6ff" stroke="#0033c6" stroke-width="1.5"/>' +
         '<text x="120" y="94" font-family="Arial" font-size="9.5" font-weight="bold" fill="#111" text-anchor="middle">AROMA</text>' +
-        '<text x="120" y="108" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="120" y="108" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1042,8 +1041,8 @@
       return svgDataUri(
         '<rect x="34" y="32" width="172" height="116" rx="12" fill="#eff6ff" stroke="#111" stroke-width="2"/>' +
         '<rect x="52" y="48" width="136" height="24" rx="6" fill="#111"/>' +
-        '<text x="120" y="64" font-family="Arial" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">' + categoria + '</text>' +
-        '<text x="120" y="105" font-family="Arial" font-size="11.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>'
+        '<text x="120" y="64" font-family="Arial" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">' + escaparXmlSvg(categoria) + '</text>' +
+        '<text x="120" y="105" font-family="Arial" font-size="11.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
       );
     };
 
@@ -1396,87 +1395,164 @@ Produto montado e testado antes do envio.`,
     var vitrinesNotch5 = [VITRINE_1, VITRINE_FERRAMENTAS, VITRINE_2, VITRINE_3];
 
     /* =========================================================================
-       [EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (300 ITENS: 6 x 50)]
+       [EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (20 PRODUTOS POR CATEGORIA)]
+       Cada produto abaixo é 100% individual! Edite nome, preco, foto e descricao
+       de qualquer um deles livremente. Enquanto preco estiver 0.00, fica travado.
        ========================================================================= */
-    var CATEGORIAS_EXTRA_CONFIG = [
-      {
-        nome: "Cama, Mesa & Banho",
-        quantidade: 50,
-        modelos: [
-          { nome: "Jogo de Cama Casal Microfibra Estampado", preco: 0.00, rotuloSvg: "JOGO CASAL", foto: "" },
-          { nome: "Manta Soft Solteiro Macia para o Dia a Dia", preco: 0.00, rotuloSvg: "MANTA SOFT", foto: "" },
-          { nome: "Kit Toalha de Banho e Rosto Algodão", preco: 0.00, rotuloSvg: "TOALHAS", foto: "" }
-        ]
-      },
-      {
-        nome: "Decoração",
-        quantidade: 50,
-        modelos: [
-          { nome: "Item Decorativo Moderno para Sala", preco: 0.00, rotuloSvg: "SALA", foto: "" },
-          { nome: "Vaso Decorativo Minimalista de Mesa", preco: 0.00, rotuloSvg: "VASO", foto: "" },
-          { nome: "Quadro Decorativo Temático para Ambiente", preco: 0.00, rotuloSvg: "QUADRO", foto: "" }
-        ]
-      },
-      {
-        nome: "Cozinha",
-        quantidade: 50,
-        modelos: [
-          { nome: "Kit Potes Herméticos Organizadores", preco: 0.00, rotuloSvg: "POTES", foto: "" },
-          { nome: "Conjunto Utensílios de Silicone para Cozinha", preco: 0.00, rotuloSvg: "UTENSÍLIOS", foto: "" },
-          { nome: "Garrafa Térmica / Jarra Prática 1 Litro", preco: 0.00, rotuloSvg: "JARRA", foto: "" }
-        ]
-      },
-      {
-        nome: "Organização",
-        quantidade: 50,
-        modelos: [
-          { nome: "Organizador de Geladeira / Despensa", preco: 0.00, rotuloSvg: "GELADEIRA", foto: "" },
-          { nome: "Caixa Organizadora Dobrável com Tampa", preco: 0.00, rotuloSvg: "CAIXA ORG.", foto: "" },
-          { nome: "Organizador Multiuso para Gaveta e Bancada", preco: 0.00, rotuloSvg: "GAVETA", foto: "" }
-        ]
-      },
-      {
-        nome: "Bijuterias",
-        quantidade: 50,
-        modelos: [
-          { nome: "Conjunto Brinco e Colar Delicado", preco: 0.00, rotuloSvg: "CONJUNTO", foto: "" },
-          { nome: "Pulseira Feminina Ajustável Estilo Fino", preco: 0.00, rotuloSvg: "PULSEIRA", foto: "" },
-          { nome: "Kit Brincos Variados para o Dia a Dia", preco: 0.00, rotuloSvg: "KIT BRINCOS", foto: "" }
-        ]
-      },
-      {
-        nome: "Kids",
-        quantidade: 50,
-        modelos: [
-          { nome: "Kit Brinquedo Educativo e Criativo Infantil", preco: 0.00, rotuloSvg: "EDUCATIVO", foto: "" },
-          { nome: "Garrafinha Infantil com Alça e Canudo", preco: 0.00, rotuloSvg: "GARRAFINHA", foto: "" },
-          { nome: "Jogo de Montar / Variedades Kids", preco: 0.00, rotuloSvg: "MONTAR", foto: "" }
-        ]
-      }
-    ];
+    var CATALOGO_EXTRA_POR_CATEGORIA = {
+      "Cama, Mesa & Banho": [
+        { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra 01", preco: 0.00, foto: "", rotuloSvg: "JOGO CASAL 01", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-02", nome: "Manta Soft Solteiro 02", preco: 0.00, foto: "", rotuloSvg: "MANTA 02", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-03", nome: "Kit Toalha de Banho e Rosto 03", preco: 0.00, foto: "", rotuloSvg: "TOALHAS 03", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-04", nome: "Capa de Travesseiro Estampada 04", preco: 0.00, foto: "", rotuloSvg: "TRAVESSEIRO 04", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-05", nome: "Toalha de Mesa Retangular 05", preco: 0.00, foto: "", rotuloSvg: "TOALHA MESA 05", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-06", nome: "Lençol Avulso com Elástico 06", preco: 0.00, foto: "", rotuloSvg: "LENÇOL 06", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-07", nome: "Tapete de Banheiro Antiderrapante 07", preco: 0.00, foto: "", rotuloSvg: "TAPETE 07", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-08", nome: "Caminho de Mesa Decorativo 08", preco: 0.00, foto: "", rotuloSvg: "CAMINHO 08", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-09", nome: "Kit Pano de Prato Estampado 09", preco: 0.00, foto: "", rotuloSvg: "PANO PRATO 09", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-10", nome: "Cobre-Leito Casal Dupla Face 10", preco: 0.00, foto: "", rotuloSvg: "COBRE-LEITO 10", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-11", nome: "Toalha de Rosto Algodão 11", preco: 0.00, foto: "", rotuloSvg: "ROSTO 11", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-12", nome: "Fronha Avulsa Microfibra 12", preco: 0.00, foto: "", rotuloSvg: "FRONHA 12", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-13", nome: "Jogo Americano Kit 4 Peças 13", preco: 0.00, foto: "", rotuloSvg: "AMERICANO 13", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-14", nome: "Manta Casal Microfibra 14", preco: 0.00, foto: "", rotuloSvg: "MANTA CASAL 14", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-15", nome: "Toalha de Banho Gigante 15", preco: 0.00, foto: "", rotuloSvg: "BANHÃO 15", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-16", nome: "Protetor de Colchão Impermeável 16", preco: 0.00, foto: "", rotuloSvg: "PROTETOR 16", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-17", nome: "Toalha de Mesa Redonda 17", preco: 0.00, foto: "", rotuloSvg: "REDONDA 17", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-18", nome: "Kit Lavabo Toalha e Saboneteira 18", preco: 0.00, foto: "", rotuloSvg: "LAVABO 18", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-19", nome: "Edredom Solteiro Macio 19", preco: 0.00, foto: "", rotuloSvg: "EDREDOM 19", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." },
+        { id: "CMB-20", nome: "Jogo de Cama Queen 4 Peças 20", preco: 0.00, foto: "", rotuloSvg: "JOGO QUEEN 20", descricao: "Produto da linha Cama, Mesa & Banho com excelente acabamento e envio para todo o Brasil." }
+      ],
+      "Decoração": [
+        { id: "DEC-01", nome: "Enfeite Decorativo para Sala 01", preco: 0.00, foto: "", rotuloSvg: "ENFEITE 01", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-02", nome: "Vaso Decorativo Minimalista 02", preco: 0.00, foto: "", rotuloSvg: "VASO 02", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-03", nome: "Quadro Decorativo Temático 03", preco: 0.00, foto: "", rotuloSvg: "QUADRO 03", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-04", nome: "Porta-Retrato Moderno 15x20cm 04", preco: 0.00, foto: "", rotuloSvg: "RETRATO 04", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-05", nome: "Luminária Decorativa de Mesa 05", preco: 0.00, foto: "", rotuloSvg: "LUMINÁRIA 05", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-06", nome: "Planta Artificial Decorativa 06", preco: 0.00, foto: "", rotuloSvg: "PLANTA 06", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-07", nome: "Relógio de Parede Moderno 07", preco: 0.00, foto: "", rotuloSvg: "RELÓGIO 07", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-08", nome: "Escultura Decorativa Abstrata 08", preco: 0.00, foto: "", rotuloSvg: "ESCULTURA 08", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-09", nome: "Capa de Almofada Decorativa 09", preco: 0.00, foto: "", rotuloSvg: "ALMOFADA 09", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-10", nome: "Espelho Decorativo Redondo 10", preco: 0.00, foto: "", rotuloSvg: "ESPELHO 10", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-11", nome: "Bandeja Decorativa Espelhada 11", preco: 0.00, foto: "", rotuloSvg: "BANDEJA 11", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-12", nome: "Difusor de Varetas Decorativo 12", preco: 0.00, foto: "", rotuloSvg: "DIFUSOR 12", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-13", nome: "Placa Decorativa Frase Motivacional 13", preco: 0.00, foto: "", rotuloSvg: "PLACA 13", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-14", nome: "Cachepô Decorativo de Mesa 14", preco: 0.00, foto: "", rotuloSvg: "CACHEPÔ 14", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-15", nome: "Castiçal / Porta-Vela Decorativo 15", preco: 0.00, foto: "", rotuloSvg: "CASTIÇAL 15", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-16", nome: "Kit 3 Quadros Decorativos 16", preco: 0.00, foto: "", rotuloSvg: "KIT QUADROS 16", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-17", nome: "Nicho Decorativo de Parede 17", preco: 0.00, foto: "", rotuloSvg: "NICHO 17", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-18", nome: "Letreiro Decorativo LED 18", preco: 0.00, foto: "", rotuloSvg: "LETREIRO 18", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-19", nome: "Tapete Decorativo Sala 19", preco: 0.00, foto: "", rotuloSvg: "TAPETE SALA 19", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." },
+        { id: "DEC-20", nome: "Arranjo Floral Artificial 20", preco: 0.00, foto: "", rotuloSvg: "ARRANJO 20", descricao: "Produto da linha Decoração com excelente acabamento e envio para todo o Brasil." }
+      ],
+      "Cozinha": [
+        { id: "COZ-01", nome: "Kit Potes Herméticos Organizadores 01", preco: 0.00, foto: "", rotuloSvg: "POTES 01", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-02", nome: "Conjunto Utensílios de Silicone 02", preco: 0.00, foto: "", rotuloSvg: "UTENSÍLIOS 02", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-03", nome: "Garrafa Térmica / Jarra 1 Litro 03", preco: 0.00, foto: "", rotuloSvg: "GARRAFA 03", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-04", nome: "Escorredor de Louças Compacto 04", preco: 0.00, foto: "", rotuloSvg: "ESCORREDOR 04", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-05", nome: "Porta-Temperos Giratório 05", preco: 0.00, foto: "", rotuloSvg: "TEMPEROS 05", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-06", nome: "Tábua de Corte Antiderrapante 06", preco: 0.00, foto: "", rotuloSvg: "TÁBUA 06", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-07", nome: "Jogo de Facas Cozinha Inox 07", preco: 0.00, foto: "", rotuloSvg: "FACAS 07", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-08", nome: "Jarra de Suco Acrílico 2 Litros 08", preco: 0.00, foto: "", rotuloSvg: "JARRA 08", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-09", nome: "Dispenser Detergente e Esponja 09", preco: 0.00, foto: "", rotuloSvg: "DISPENSER 09", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-10", nome: "Kit Tigelas Bowl Inox / Plástico 10", preco: 0.00, foto: "", rotuloSvg: "TIGELAS 10", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-11", nome: "Forma de Silicone Airfryer 11", preco: 0.00, foto: "", rotuloSvg: "AIRFRYER 11", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-12", nome: "Afiador de Facas Manual 12", preco: 0.00, foto: "", rotuloSvg: "AFIADOR 12", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-13", nome: "Balança Digital de Cozinha 13", preco: 0.00, foto: "", rotuloSvg: "BALANÇA 13", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-14", nome: "Mini Processador Manual de Alimentos 14", preco: 0.00, foto: "", rotuloSvg: "PROCESSADOR 14", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-15", nome: "Porta-Mantimentos Kit 4 Potes 15", preco: 0.00, foto: "", rotuloSvg: "MANTIMENTOS 15", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-16", nome: "Ralador Multifuncional Inox 16", preco: 0.00, foto: "", rotuloSvg: "RALADOR 16", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-17", nome: "Lixeira de Pia Cozinha 5 Litros 17", preco: 0.00, foto: "", rotuloSvg: "LIXEIRA 17", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-18", nome: "Tapete Escorredor de Pia 18", preco: 0.00, foto: "", rotuloSvg: "TAPETE PIA 18", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-19", nome: "Kit Medidores Culinários 19", preco: 0.00, foto: "", rotuloSvg: "MEDIDORES 19", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." },
+        { id: "COZ-20", nome: "Marmita Térmica com Divisórias 20", preco: 0.00, foto: "", rotuloSvg: "MARMITA 20", descricao: "Produto da linha Cozinha com excelente acabamento e envio para todo o Brasil." }
+      ],
+      "Organização": [
+        { id: "ORG-01", nome: "Organizador de Geladeira Transparente 01", preco: 0.00, foto: "", rotuloSvg: "GELADEIRA 01", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-02", nome: "Caixa Organizadora Dobrável com Tampa 02", preco: 0.00, foto: "", rotuloSvg: "CAIXA 02", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-03", nome: "Organizador Multiuso de Gaveta 03", preco: 0.00, foto: "", rotuloSvg: "GAVETA 03", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-04", nome: "Organizador de Cabos e Fios 04", preco: 0.00, foto: "", rotuloSvg: "CABOS 04", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-05", nome: "Cesto Organizador Telado 05", preco: 0.00, foto: "", rotuloSvg: "CESTO 05", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-06", nome: "Organizador de Maquiagem Acrílico 06", preco: 0.00, foto: "", rotuloSvg: "MAQUIAGEM 06", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-07", nome: "Sapateira Organizadora Empilhável 07", preco: 0.00, foto: "", rotuloSvg: "SAPATEIRA 07", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-08", nome: "Saco Organizador a Vácuo 08", preco: 0.00, foto: "", rotuloSvg: "SACO VÁCUO 08", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-09", nome: "Porta-Objetos de Mesa / Escritório 09", preco: 0.00, foto: "", rotuloSvg: "ESCRITÓRIO 09", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-10", nome: "Organizador de Guarda-Roupa Colmeia 10", preco: 0.00, foto: "", rotuloSvg: "COLMEIA 10", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-11", nome: "Suporte Adesivo Multiuso Parede 11", preco: 0.00, foto: "", rotuloSvg: "SUPORTE 11", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-12", nome: "Caixa Organizadora Plástica 20L 12", preco: 0.00, foto: "", rotuloSvg: "CAIXA 20L 12", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-13", nome: "Organizador de Banheiro Bancada 13", preco: 0.00, foto: "", rotuloSvg: "BANHEIRO 13", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-14", nome: "Cabide Veludo Antideslizante Kit 14", preco: 0.00, foto: "", rotuloSvg: "CABIDES 14", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-15", nome: "Organizador de Ferramentas Maleta 15", preco: 0.00, foto: "", rotuloSvg: "MALETA 15", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-16", nome: "Porta-Chaves Organizador de Parede 16", preco: 0.00, foto: "", rotuloSvg: "PORTA-CHAVES 16", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-17", nome: "Organizador de Lavanderia Cesto 17", preco: 0.00, foto: "", rotuloSvg: "LAVANDERIA 17", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-18", nome: "Necessaire Organizadora de Viagem 18", preco: 0.00, foto: "", rotuloSvg: "NECESSAIRE 18", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-19", nome: "Organizador Giratório Multiuso 19", preco: 0.00, foto: "", rotuloSvg: "GIRATÓRIO 19", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." },
+        { id: "ORG-20", nome: "Divisória Ajustável para Gaveta 20", preco: 0.00, foto: "", rotuloSvg: "DIVISÓRIA 20", descricao: "Produto da linha Organização com excelente acabamento e envio para todo o Brasil." }
+      ],
+      "Bijuterias": [
+        { id: "BIJ-01", nome: "Conjunto Brinco e Colar Delicado 01", preco: 0.00, foto: "", rotuloSvg: "CONJUNTO 01", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-02", nome: "Pulseira Feminina Ajustável 02", preco: 0.00, foto: "", rotuloSvg: "PULSEIRA 02", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-03", nome: "Kit Brincos Variados Dia a Dia 03", preco: 0.00, foto: "", rotuloSvg: "BRINCOS 03", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-04", nome: "Colar Corrente Fina com Pingente 04", preco: 0.00, foto: "", rotuloSvg: "COLAR 04", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-05", nome: "Brinco Argola Dourada Média 05", preco: 0.00, foto: "", rotuloSvg: "ARGOLA 05", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-06", nome: "Anel Ajustável Estilo Moderno 06", preco: 0.00, foto: "", rotuloSvg: "ANEL 06", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-07", nome: "Tornozeleira Delicada Feminina 07", preco: 0.00, foto: "", rotuloSvg: "TORNOZELEIRA 07", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-08", nome: "Kit Pulseiras Combinadas 08", preco: 0.00, foto: "", rotuloSvg: "KIT PULSEIRA 08", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-09", nome: "Brinco Ponto de Luz Clássico 09", preco: 0.00, foto: "", rotuloSvg: "PONTO LUZ 09", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-10", nome: "Choker Gargantilha Moderna 10", preco: 0.00, foto: "", rotuloSvg: "CHOKER 10", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-11", nome: "Porta-Joias Compacto de Bolsa 11", preco: 0.00, foto: "", rotuloSvg: "PORTA-JOIAS 11", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-12", nome: "Brinco Ear Cuff Moderno 12", preco: 0.00, foto: "", rotuloSvg: "EAR CUFF 12", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-13", nome: "Colar Duplo Camadas Delicado 13", preco: 0.00, foto: "", rotuloSvg: "COLAR DUPLO 13", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-14", nome: "Presilha / Piranha de Cabelo Elegante 14", preco: 0.00, foto: "", rotuloSvg: "PRESILHA 14", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-15", nome: "Kit 3 Pares de Argolas 15", preco: 0.00, foto: "", rotuloSvg: "KIT ARGOLAS 15", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-16", nome: "Pulseira Elo Português 16", preco: 0.00, foto: "", rotuloSvg: "ELO 16", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-17", nome: "Brinco Pérola Clássica 17", preco: 0.00, foto: "", rotuloSvg: "PÉROLA 17", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-18", nome: "Colar Coração Vazado 18", preco: 0.00, foto: "", rotuloSvg: "CORAÇÃO 18", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-19", nome: "Kit Anéis Falange Variados 19", preco: 0.00, foto: "", rotuloSvg: "KIT ANÉIS 19", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." },
+        { id: "BIJ-20", nome: "Conjunto Festa Brilho 20", preco: 0.00, foto: "", rotuloSvg: "FESTA 20", descricao: "Produto da linha Bijuterias com excelente acabamento e envio para todo o Brasil." }
+      ],
+      "Kids": [
+        { id: "KID-01", nome: "Kit Brinquedo Educativo Infantil 01", preco: 0.00, foto: "", rotuloSvg: "EDUCATIVO 01", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-02", nome: "Garrafinha Infantil com Alça e Canudo 02", preco: 0.00, foto: "", rotuloSvg: "GARRAFINHA 02", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-03", nome: "Jogo de Montar Blocos Criativos 03", preco: 0.00, foto: "", rotuloSvg: "BLOCOS 03", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-04", nome: "Kit Lancheira e Potinho Infantil 04", preco: 0.00, foto: "", rotuloSvg: "LANCHEIRA 04", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-05", nome: "Jogo da Memória Educativo 05", preco: 0.00, foto: "", rotuloSvg: "MEMÓRIA 05", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-06", nome: "Kit Desenho e Pintura Infantil 06", preco: 0.00, foto: "", rotuloSvg: "PINTURA 06", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-07", nome: "Copo Infantil Antivazamento 07", preco: 0.00, foto: "", rotuloSvg: "COPO KIDS 07", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-08", nome: "Carrinho / Miniatura Colecionável 08", preco: 0.00, foto: "", rotuloSvg: "CARRINHO 08", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-09", nome: "Quebra-Cabeça Infantil Ilustrado 09", preco: 0.00, foto: "", rotuloSvg: "QUEBRA-CABEÇA 09", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-10", nome: "Mochilinha Infantil Passeio 10", preco: 0.00, foto: "", rotuloSvg: "MOCHILA 10", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-11", nome: "Kit Talheres Infantis Divertidos 11", preco: 0.00, foto: "", rotuloSvg: "TALHERES 11", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-12", nome: "Massinha de Modelar Kit Criativo 12", preco: 0.00, foto: "", rotuloSvg: "MASSINHA 12", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-13", nome: "Luminária Infantil Noturna 13", preco: 0.00, foto: "", rotuloSvg: "LUMINÁRIA 13", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-14", nome: "Estojo Escolar Infantil Duplo 14", preco: 0.00, foto: "", rotuloSvg: "ESTOJO 14", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-15", nome: "Bola Infantil Leve Colorida 15", preco: 0.00, foto: "", rotuloSvg: "BOLA 15", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-16", nome: "Pratinho Infantil com Divisórias 16", preco: 0.00, foto: "", rotuloSvg: "PRATINHO 16", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-17", nome: "Kit Acessórios de Cabelo Infantil 17", preco: 0.00, foto: "", rotuloSvg: "ACESSÓRIOS 17", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-18", nome: "Jogo Dominó Infantil Temático 18", preco: 0.00, foto: "", rotuloSvg: "DOMINÓ 18", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-19", nome: "Toalha Infantil com Capuz 19", preco: 0.00, foto: "", rotuloSvg: "TOALHA KIDS 19", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." },
+        { id: "KID-20", nome: "Kit Presente Criativo Kids 20", preco: 0.00, foto: "", rotuloSvg: "PRESENTE 20", descricao: "Produto da linha Kids com excelente acabamento e envio para todo o Brasil." }
+      ]
+    };
 
-    function gerarLista300ProdutosExtra() {
+    function montarListaProdutosExtra() {
       var listaCompleta = [];
-      var contadorGlobal = 1;
-      CATEGORIAS_EXTRA_CONFIG.forEach(function(cat) {
-        for (var i = 0; i < cat.quantidade; i++) {
-          var modelo = cat.modelos[i % cat.modelos.length];
-          var numItem = String(i + 1).padStart(2, "0");
+      Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(nomeCat) {
+        var listaCat = CATALOGO_EXTRA_POR_CATEGORIA[nomeCat] || [];
+        listaCat.forEach(function(prod) {
           listaCompleta.push({
-            id: "EX-" + String(contadorGlobal).padStart(3, "0"),
-            categoria: cat.nome,
-            nome: modelo.nome + " #" + numItem,
-            preco: modelo.preco,
-            foto: (modelo.foto && modelo.foto.trim()) ? modelo.foto.trim() : SVG_EXTRA(cat.nome.toUpperCase(), modelo.rotuloSvg + " #" + numItem),
-            descricao: "Item da linha " + cat.nome + " (" + modelo.nome + " #" + numItem + "). Produto selecionado com excelente acabamento e envio para todo o Brasil."
+            id: prod.id,
+            categoria: nomeCat,
+            nome: prod.nome,
+            preco: prod.preco,
+            foto: (prod.foto && prod.foto.trim()) ? prod.foto.trim() : SVG_EXTRA(nomeCat.toUpperCase(), prod.rotuloSvg || prod.id),
+            descricao: prod.descricao || ("Produto da linha " + nomeCat + " com excelente acabamento e envio para todo o Brasil.")
           });
-          contadorGlobal++;
-        }
+        });
       });
       return listaCompleta;
     }
 
-    var PRODUTOS_MAIS_ITENS = gerarLista300ProdutosExtra();
+    var PRODUTOS_MAIS_ITENS = montarListaProdutosExtra();
 
     /* =========================================================================
        [EDITAR AQUI: DEPOIMENTOS APROVADOS DOS CLIENTES]
@@ -1527,9 +1603,8 @@ Produto montado e testado antes do envio.`,
     /* =========================================================================
        [NÃO MEXER]: ESTADO GLOBAL, FORMATAÇÃO E CATÁLOGO EXTRA
        ========================================================================= */
-    var categoriaFiltroAtual = "todos";
+    var categoriaFiltroAtual = "todas";
     var categoriaExtraAtual = "todas";
-    var limiteExtraVisivel = 150;
     var ultimoCepConsultado = null;
     var produtoSelecionadoDetalhe = null;
     var ultimoItemPermiteArte = false;
@@ -1604,19 +1679,12 @@ Produto montado e testado antes do envio.`,
         if (botaoClicado) botaoClicado.classList.add("ativa");
       }
 
-      limiteExtraVisivel = 150;
-      renderizarMaisProdutos();
-    }
-
-    function carregarMais150Extra() {
-      limiteExtraVisivel += 150;
       renderizarMaisProdutos();
     }
 
     function renderizarMaisProdutos() {
       var grid = document.getElementById("grid-mais-produtos");
       var tituloEl = document.getElementById("titulo-categoria-extra");
-      var rodapeMais = document.getElementById("rodape-ver-mais-extra");
       if (!grid) return;
 
       var lista = PRODUTOS_MAIS_ITENS.filter(function(item) {
@@ -1625,14 +1693,13 @@ Produto montado e testado antes do envio.`,
 
       if (tituloEl) {
         tituloEl.textContent = categoriaExtraAtual === "todas"
-          ? "Variedades & Utilidades (" + lista.length + " itens)"
-          : categoriaExtraAtual + " (" + lista.length + " itens)";
+          ? "Variedades & Utilidades"
+          : categoriaExtraAtual;
       }
 
       grid.innerHTML = "";
-      var itensExibidos = lista.slice(0, limiteExtraVisivel);
 
-      itensExibidos.forEach(function(item) {
+      lista.forEach(function(item) {
         var precoNum = Number(item.preco) || 0;
         var itemZerado = precoNum <= 0;
 
@@ -1695,20 +1762,21 @@ Produto montado e testado antes do envio.`,
         card.appendChild(btnComprar);
         grid.appendChild(card);
       });
-
-      if (rodapeMais) {
-        rodapeMais.style.display = (lista.length > itensExibidos.length) ? "block" : "none";
-      }
     }
 
     function selecionarFiltroCategoria(categoriaId, botaoClicado) {
-      categoriaFiltroAtual = categoriaId || "todos";
+      var jaAtiva = botaoClicado && botaoClicado.classList.contains("ativo");
       document.querySelectorAll(".btn-filtro-cat").forEach(function(btn) {
         btn.classList.remove("ativo");
       });
-      if (botaoClicado) {
-        botaoClicado.classList.add("ativo");
+
+      if (jaAtiva) {
+        categoriaFiltroAtual = "todas";
+      } else {
+        categoriaFiltroAtual = categoriaId || "todas";
+        if (botaoClicado) botaoClicado.classList.add("ativo");
       }
+
       filtrarVitrine();
     }
 
@@ -1734,7 +1802,7 @@ Produto montado e testado antes do envio.`,
 
       document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
         var idSecao = secaoEl.id;
-        var passaCategoria = (categoriaFiltroAtual === "todos" || categoriaFiltroAtual === idSecao);
+        var passaCategoria = (categoriaFiltroAtual === "todas" || categoriaFiltroAtual === idSecao);
         var cardsVisiveisNaSecao = 0;
 
         secaoEl.querySelectorAll(".produto").forEach(function(cardEl) {
@@ -2193,7 +2261,7 @@ Produto montado e testado antes do envio.`,
         formData.append("Meio_de_Pagamento", meioPagamento);
         formData.append("Cliente", dados.nome);
         formData.append("WhatsApp", dados.whats);
-        formData.append("Itens", dados.itens);
+        formData.append("Produtos", dados.itens);
         formData.append("Entrega", dados.entrega);
         formData.append("Frete", formatarReal(dados.frete));
         formData.append("CEP", dados.cep || "");
@@ -3112,7 +3180,7 @@ Produto montado e testado antes do envio.`,
         "\nPagamento: Pix (aguardando conferência no banco)" +
         "\nCliente: " + dados.nome +
         (dados.whats ? "\nWhatsApp: " + dados.whats : "") +
-        "\nItens: " + dados.itens +
+        "\nProdutos: " + dados.itens +
         (arteCheckoutArquivo ? "\nImagem anexada: " + arteCheckoutArquivo.name : "") +
         (dados.cupom ? "\nCupom: " + dados.cupom : "") +
         "\nEntrega: " + dados.entrega + " (" + formatarReal(dados.frete) + ")" +
