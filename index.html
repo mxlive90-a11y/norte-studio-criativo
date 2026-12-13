@@ -93,7 +93,9 @@
     .ponto.ativo { width: 13px; height: 13px; background: #111; }
 
     @media (max-width: 600px) {
-      header h1 { font-size: 22px; }
+      header { padding: 14px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      header h1 { font-size: 20px; line-height: 1.2; text-align: center; width: 100%; }
+      .btn-carrinho-topo { position: static; align-self: flex-end; padding: 7px 12px; font-size: 12.5px; box-shadow: none; }
       .header-headline { font-size: 14.5px; }
       .slide { height: auto; min-height: 190px; padding: 20px 36px; }
       .slide-conteudo { max-width: 100%; }
@@ -496,6 +498,7 @@
 
       <div class="painel-mais-produtos" id="painel-mais-produtos">
         <div class="barra-categorias-horizontal" id="barra-categorias-extra">
+          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="todas" onclick="selecionarCategoriaExtra('todas', this)">Todos</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho" onclick="selecionarCategoriaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decoração" onclick="selecionarCategoriaExtra('Decoração', this)">Decoração</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cozinha" onclick="selecionarCategoriaExtra('Cozinha', this)">Cozinha</button>
@@ -2992,6 +2995,16 @@ Produto montado e testado antes do envio.`,
     var timestampsEnvioFormulario = {};
     var categoriaFiltroAtual = "todas";
     var categoriaExtraAtual = "todas";
+    var ORDEM_CATEGORIAS_EXTRA = [
+      "todas",
+      "Cama, Mesa & Banho",
+      "Decoração",
+      "Cozinha",
+      "Organização",
+      "Bijuterias",
+      "Kids"
+    ];
+    var indiceCategoriaExtraAtual = 0;
     var ORDEM_NAVEGACAO_TOPO = [
       "todas",
       "secao-eletrica",
@@ -3112,12 +3125,35 @@ Produto montado e testado antes do envio.`,
         btn.classList.remove("ativa");
       });
 
-      categoriaExtraAtual = nomeCat || "todas";
+      var destinoExtra = nomeCat || "todas";
+      var idxNovoExtra = ORDEM_CATEGORIAS_EXTRA.indexOf(destinoExtra);
+      var subindoNaOrdemExtra = (idxNovoExtra !== -1 && idxNovoExtra < indiceCategoriaExtraAtual);
+
+      if (idxNovoExtra !== -1) {
+        indiceCategoriaExtraAtual = idxNovoExtra;
+      }
+
+      categoriaExtraAtual = destinoExtra;
       if (botaoClicado) {
         botaoClicado.classList.add("ativa");
       }
 
       renderizarMaisProdutos();
+
+      if (subindoNaOrdemExtra) {
+        if (destinoExtra === "todas") {
+          var blocoMais = document.getElementById("bloco-mais-produto");
+          if (blocoMais) {
+            blocoMais.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+        }
+        var painelExtra = document.getElementById("painel-mais-produtos");
+        if (painelExtra) {
+          painelExtra.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
 
       var tituloExtra = document.getElementById("titulo-categoria-extra");
       if (tituloExtra) {
