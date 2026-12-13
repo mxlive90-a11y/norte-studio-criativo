@@ -11,7 +11,6 @@
   <meta property="og:site_name" content="NORTCH5 SHOP">
   <meta property="og:title" content="NORTCH5 SHOP — Elétrica, Ferramentas &amp; Personalizados">
   <meta property="og:description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes. Envio para todo o Brasil!">
-  <!-- Dica: Quando subir uma imagem de capa/logo (ex: capa-nortch5.jpg) no GitHub, coloque a URL completa dela no content abaixo -->
   <meta property="og:image" content="capa-nortch5.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <style>
@@ -107,12 +106,10 @@
     }
     .produto { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
     .produto:hover, .produto:active { border-color: #0033c6; box-shadow: 0 4px 14px rgba(0,51,198,0.16); }
-    .produto.produto-zerado { cursor: default; }
-    .produto.produto-zerado:hover, .produto.produto-zerado:active { border-color: #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .produto-img-box { width: 100%; height: 155px; border-radius: 8px; background: #f8fafc; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 13px; font-weight: bold; position: relative; border: 2px solid transparent; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
-    .produto:not(.produto-zerado) .produto-img-box:hover, .produto:not(.produto-zerado):hover .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
+    .produto-img-box:hover, .produto:hover .produto-img-box { border-color: #0033c6; box-shadow: 0 2px 8px rgba(0,51,198,0.18); }
     .produto-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-    .produto:not(.produto-zerado) .produto-img-box:hover img { transform: scale(1.03); }
+    .produto-img-box:hover img { transform: scale(1.03); }
     .produto-miniaturas-card { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .produto-miniatura-item { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 2px solid #e2e8f0; background: #f3f4f6; cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s; }
     .produto-miniatura-item:hover, .produto-miniatura-item:active { border-color: #0033c6; box-shadow: 0 0 0 2px rgba(0,51,198,0.2); transform: scale(1.04); }
@@ -122,7 +119,6 @@
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
     .btn-comprar { width: 100%; background: #111; color: #fff; border: none; padding: 11px 14px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.2s; }
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
-    .btn-comprar.travado-zero, .btn-comprar.travado-zero:hover, .btn-comprar.travado-zero:active { background: #94a3b8; color: #fff; cursor: not-allowed; }
 
     /* =========================================================================
        SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 150/300 ITENS)
@@ -143,8 +139,6 @@
     .vitrine-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
     .card-extra { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
     .card-extra:hover { border-color: #0033c6; box-shadow: 0 3px 10px rgba(0,51,198,0.12); background: #fff; }
-    .card-extra.produto-zerado { cursor: default; }
-    .card-extra.produto-zerado:hover { border-color: #e2e8f0; box-shadow: none; background: #f8fafc; }
     .card-extra-img-wrap { width: 100%; height: 125px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
     .card-extra-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-extra-cat { font-size: 10.5px; font-weight: bold; text-transform: uppercase; color: #0033c6; margin-bottom: 4px; }
@@ -152,7 +146,6 @@
     .card-extra-preco { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 8px; }
     .btn-comprar-extra { width: 100%; background: #111; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     .btn-comprar-extra:hover { background: #0033c6; }
-    .btn-comprar-extra.travado-zero, .btn-comprar-extra.travado-zero:hover { background: #94a3b8; color: #fff; cursor: not-allowed; }
 
     .rodape-ver-mais-extra { margin-top: 18px; text-align: center; }
     .btn-ver-mais-150 { background: #111; color: #fff; border: none; border-radius: 8px; padding: 11px 26px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
@@ -709,7 +702,7 @@
     </div>
   </div>
 
-  <!-- Modal 5: Aviso amigável para Rede Social ou Vitrine Pausada -->
+  <!-- Modal 5: Aviso amigável para Rede Social -->
   <div class="modal-cliente-overlay" id="modal-aviso-rede" onclick="if(event.target===this) fecharModalCliente('modal-aviso-rede')">
     <div class="modal-cliente-card" style="max-width:440px;">
       <div class="modal-cliente-topo">
@@ -1056,7 +1049,8 @@
 
     /* =========================================================================
        [EDITAR AQUI: VITRINE 1 - PRODUTOS DE ELÉTRICA]
-       Todos zerados (preco: 0.00). Quando liberar um item, troque 0.00 pelo valor.
+       Todos zerados (preco: 0.00). Conforme você for colocando o valor real,
+       aquele produto já libera automaticamente para compra!
        ========================================================================= */
     var VITRINE_1 = {
       id: "secao-eletrica",
@@ -1643,7 +1637,7 @@ Produto montado e testado antes do envio.`,
         var itemZerado = precoNum <= 0;
 
         var card = document.createElement("div");
-        card.className = "card-extra" + (itemZerado ? " produto-zerado" : "");
+        card.className = "card-extra";
 
         var abrirProdutoExtra = function() {
           if (itemZerado) return;
@@ -1660,9 +1654,7 @@ Produto montado e testado antes do envio.`,
           });
         };
 
-        if (!itemZerado) {
-          card.onclick = abrirProdutoExtra;
-        }
+        card.onclick = abrirProdutoExtra;
 
         var imgWrap = document.createElement("div");
         imgWrap.className = "card-extra-img-wrap";
@@ -1691,9 +1683,8 @@ Produto montado e testado antes do envio.`,
 
         var btnComprar = document.createElement("button");
         btnComprar.type = "button";
-        btnComprar.className = "btn-comprar-extra" + (itemZerado ? " travado-zero" : "");
-        btnComprar.textContent = itemZerado ? "Em breve" : "Comprar";
-        btnComprar.disabled = itemZerado;
+        btnComprar.className = "btn-comprar-extra";
+        btnComprar.textContent = "Comprar";
         btnComprar.onclick = function(ev) {
           if (ev) ev.stopPropagation();
           abrirProdutoExtra();
@@ -1827,13 +1818,11 @@ Produto montado e testado antes do envio.`,
           };
 
           var card = document.createElement("div");
-          card.className = "produto" + (itemZerado ? " produto-zerado" : "");
+          card.className = "produto";
           card.setAttribute("data-card-index", itemIdStr);
           card.setAttribute("data-produto-chave", chaveProduto);
           card.setAttribute("data-busca", (itemNomeStr + " " + itemDescStr + " " + secao.titulo).toLowerCase());
-          if (!itemZerado) {
-            card.onclick = function() { abrirDetalhe(); };
-          }
+          card.onclick = function() { abrirDetalhe(); };
 
           var topoCard = document.createElement("div");
 
@@ -1872,7 +1861,7 @@ Produto montado e testado antes do envio.`,
                   el.classList.remove("ativa");
                 });
                 miniImg.classList.add("ativa");
-                if (!itemZerado) abrirDetalhe(srcMini);
+                abrirDetalhe(srcMini);
               };
               faixaMiniaturas.appendChild(miniImg);
             });
@@ -1896,10 +1885,9 @@ Produto montado e testado antes do envio.`,
           precoEl.textContent = formatarReal(precoNum);
 
           var btnComprar = document.createElement("button");
-          btnComprar.className = "btn-comprar" + (itemZerado ? " travado-zero" : "");
+          btnComprar.className = "btn-comprar";
           btnComprar.type = "button";
-          btnComprar.textContent = itemZerado ? "Em breve" : "Comprar";
-          btnComprar.disabled = itemZerado;
+          btnComprar.textContent = "Comprar";
           btnComprar.onclick = function(ev) {
             if (ev) ev.stopPropagation();
             abrirDetalhe();
@@ -1951,7 +1939,7 @@ Produto montado e testado antes do envio.`,
         var chaveAlvo = params.get("produto");
         if (!chaveAlvo) return;
         var cardAlvo = document.querySelector('.produto[data-produto-chave="' + CSS.escape(chaveAlvo) + '"]');
-        if (cardAlvo && !cardAlvo.classList.contains("produto-zerado")) {
+        if (cardAlvo) {
           cardAlvo.click();
         }
       } catch (e) {}
@@ -2782,7 +2770,6 @@ Produto montado e testado antes do envio.`,
 
       var codigo = inputCupom.value.trim().toUpperCase();
 
-      // Reseta estado anterior antes de validar o novo código
       cupomAtivo = null;
       cupomEntregaEmMaosAtivo = null;
       if (optMaos) optMaos.style.display = "none";
@@ -2797,7 +2784,6 @@ Produto montado e testado antes do envio.`,
         return;
       }
 
-      // 1. Verifica se é código de Entrega em Mãos (Wesley, Dalvilene, Thais, Reserva)
       var regMaos = (typeof CUPONS_ENTREGA_EM_MAOS !== "undefined") ? CUPONS_ENTREGA_EM_MAOS[codigo] : null;
       if (regMaos && regMaos.ativo === true) {
         cupomEntregaEmMaosAtivo = {
@@ -2832,7 +2818,6 @@ Produto montado e testado antes do envio.`,
         return;
       }
 
-      // 2. Verifica se é cupom de desconto percentual
       var percentual = CUPONS_DESCONTO[codigo];
       if (percentual && percentual > 0) {
         cupomAtivo = { codigo: codigo, percentual: percentual };
@@ -2940,13 +2925,6 @@ Produto montado e testado antes do envio.`,
 
     function abrirCarrinho() {
       if (carrinho.length === 0 && lojaTodaZerada()) {
-        var tituloEl = document.getElementById("titulo-aviso-rede");
-        var textoEl = document.getElementById("texto-aviso-rede");
-        if (tituloEl) tituloEl.textContent = "Vitrine em Atualização — NORTCH5 SHOP";
-        if (textoEl) {
-          textoEl.textContent = "Os produtos estão com valores em atualização (R$ 0,00) e as compras online estão temporariamente pausadas. Se precisar de orçamento agora, chame no WhatsApp abaixo!";
-        }
-        abrirModalCliente("modal-aviso-rede");
         return;
       }
 
@@ -3044,7 +3022,6 @@ Produto montado e testado antes do envio.`,
       var total = Math.max(0, subtotal - descontoCupom) + freteAtual;
 
       if (subtotal <= 0 || total <= 0) {
-        exibirAvisoValidacao("Compra não autorizada com valor R$ 0,00. Defina o preço do produto antes de finalizar.", null);
         return null;
       }
 
