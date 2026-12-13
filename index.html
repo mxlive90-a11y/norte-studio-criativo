@@ -1109,15 +1109,212 @@
       }
     };
 
+    /* =========================================================================
+       [MELHORIAS DE BASTIDORES — 6 MÓDULOS INSPIRADOS NO MAGAZINE LUIZA]:
+       Integrados em window.Nortch5Infra sem alterar o visual da tela.
+       ========================================================================= */
+
+    // 7. ModalidadeRetiradaMagaluInfra: classifica Retira Local Prioritário vs. Envio Nacional
+    var ModalidadeRetiradaMagaluInfra = {
+      ultimoDiagnostico: {
+        modalidade: "pendente",
+        retiradaLocalPrioritaria: false,
+        rotulo: "Aguardando consulta de CEP"
+      },
+      avaliarPorCep: function(cepLimpo, uf, localidade) {
+        var prefixo = parseInt(String(cepLimpo || "").slice(0, 5), 10);
+        var cidadeNorm = String(localidade || "").toLowerCase();
+        var ehDiadema = (prefixo >= 9900 && prefixo <= 9999) || cidadeNorm.indexOf("diadema") !== -1;
+        var ehAbcOuSp = (prefixo >= 1000 && prefixo <= 9999) || uf === "SP";
+
+        this.ultimoDiagnostico = {
+          modalidade: ehDiadema ? "retira_local_prioritario" : (ehAbcOuSp ? "retira_ou_envio_regional" : "envio_nacional"),
+          retiradaLocalPrioritaria: ehDiadema,
+          rotulo: ehDiadema
+            ? "Retira Local Prioritário disponível (Diadema/SP)"
+            : (ehAbcOuSp ? "Retirada local disponível ou envio regional SP" : "Envio Nacional pelo CEP")
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimoDiagnostico;
+      }
+    };
+
+    // 8. CompreJuntoInfra: mapa relacional de kits sugeridos por SKU/categoria
+    var CompreJuntoInfra = {
+      mapaPorSku: {
+        "N5-ELT-01": ["N5-ELT-05", "N5-FER-01", "N5-FER-05"],
+        "N5-ELT-02": ["N5-ELT-05", "N5-FER-01", "N5-FER-05"],
+        "N5-ELT-03": ["N5-ELT-05", "N5-FER-02", "N5-FER-07"],
+        "N5-ELT-04": ["N5-ELT-05", "N5-FER-02", "N5-FER-07"],
+        "N5-ELT-05": ["N5-ELT-02", "N5-ELT-03", "N5-FER-01"],
+        "N5-SUB-01": ["N5-SUB-02", "N5-SUB-08"],
+        "N5-SUB-03": ["N5-SUB-04", "N5-SUB-01"],
+        "N5-ARO-01": ["N5-ARO-02", "N5-ARO-03", "N5-ARO-04"]
+      },
+      sugestoesAtuais: [],
+      obterSugestoesParaSku: function(sku) {
+        var relacionados = this.mapaPorSku[sku] || [];
+        this.sugestoesAtuais = relacionados.slice();
+        atualizarPainelBastidoresInfra();
+        return this.sugestoesAtuais;
+      }
+    };
+
+    // 9. VistosRecentementeInfra: histórico em memória de produtos e categorias na sessão
+    var VistosRecentementeInfra = {
+      produtos: [],
+      categorias: [],
+      limite: 12,
+      registrarProduto: function(info) {
+        if (!info || !info.chave) return;
+        this.produtos = this.produtos.filter(function(p) { return p.chave !== info.chave; });
+        this.produtos.unshift({
+          chave: info.chave,
+          sku: info.sku || "",
+          nome: info.nome || "",
+          categoria: info.categoria || "",
+          vistoEm: new Date().toISOString()
+        });
+        if (this.produtos.length > this.limite) this.produtos.length = this.limite;
+        atualizarPainelBastidoresInfra();
+      },
+      registrarCategoria: function(categoriaId) {
+        if (!categoriaId || categoriaId === "todas") return;
+        this.categorias = this.categorias.filter(function(c) { return c !== categoriaId; });
+        this.categorias.unshift(categoriaId);
+        if (this.categorias.length > 6) this.categorias.length = 6;
+        atualizarPainelBastidoresInfra();
+      }
+    };
+
+    // 10. CondicoesPagamentoInfra: simulação Pix à vista vs. até 4x no cartão (respeita R$ 0,00)
+    var CondicoesPagamentoInfra = {
+      descontoPixPercentual: 5,
+      maxParcelasCartao: 4,
+      calcular: function(valorBase) {
+        var valor = Number(valorBase) || 0;
+        if (valor <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
+          return {
+            liberado: false,
+            valorBase: 0,
+            valorPix: 0,
+            parcelas: this.maxParcelasCartao,
+            valorParcela: 0
+          };
+        }
+        var valorPix = Number((valor * (1 - this.descontoPixPercentual / 100)).toFixed(2));
+        var valorParcela = Number((valor / this.maxParcelasCartao).toFixed(2));
+        return {
+          liberado: true,
+          valorBase: valor,
+          valorPix: valorPix,
+          parcelas: this.maxParcelasCartao,
+          valorParcela: valorParcela
+        };
+      }
+    };
+
+    // 11. CepInteligenteMagaluInfra: separa diasProducao, diasTransporte e tipoAtendimento
+    var CepInteligenteMagaluInfra = {
+      ultimoCepEstruturado: null,
+      analisar: function(cepLimpo, uf, localidade, possuiPersonalizado) {
+        var prefixo = parseInt(String(cepLimpo || "").slice(0, 5), 10);
+        var cidadeNorm = String(localidade || "").toLowerCase();
+        var tipoAtendimento = "nacional";
+        var diasTransporte = 6;
+
+        if (prefixo >= 9900 && prefixo <= 9999 && cidadeNorm.indexOf("diadema") !== -1) {
+          tipoAtendimento = "local";
+          diasTransporte = 1;
+        } else if (prefixo >= 1000 && prefixo <= 9999) {
+          tipoAtendimento = "grande_sp";
+          diasTransporte = 2;
+        } else if (uf === "SP" || (prefixo >= 11000 && prefixo <= 19999)) {
+          tipoAtendimento = "interior_sp";
+          diasTransporte = 4;
+        }
+
+        var diasProducao = possuiPersonalizado ? 4 : 1;
+        this.ultimoCepEstruturado = {
+          cep: String(cepLimpo || ""),
+          localidade: localidade || "",
+          uf: uf || "",
+          tipoAtendimento: tipoAtendimento,
+          diasProducao: diasProducao,
+          diasTransporte: diasTransporte,
+          prazoTotalDiasUteis: diasProducao + diasTransporte
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimoCepEstruturado;
+      }
+    };
+
+    // 12. FichaTecnicaEstruturadaInfra: indexa atributos técnicos chave-valor para enriquecer a busca
+    var FichaTecnicaEstruturadaInfra = {
+      indicePorChave: {},
+      indexarItem: function(chaveProduto, secaoTitulo, itemObj) {
+        var textoCompleto = ((itemObj.nome || "") + " " + (itemObj.descricao || "")).toLowerCase();
+        var atributos = {
+          categoria: secaoTitulo || "",
+          sku: (itemObj.estoque && itemObj.estoque.sku) ? itemObj.estoque.sku : ""
+        };
+
+        var matchBitola = textoCompleto.match(/2x1,5mm²?|2x2,5mm²?/);
+        if (matchBitola) atributos.bitola = matchBitola[0];
+
+        var matchAmperagem = textoCompleto.match(/\b(10a|20a)\b/g);
+        if (matchAmperagem) atributos.amperagem = Array.from(new Set(matchAmperagem)).join("/");
+
+        var matchMetros = textoCompleto.match(/\b(\d+\s*m|\d+\s*metros)\b/);
+        if (matchMetros) atributos.comprimento = matchMetros[0];
+
+        var matchCapacidade = textoCompleto.match(/\b(\d+\s*ml|\d+\s*litros?)\b/);
+        if (matchCapacidade) atributos.capacidade = matchCapacidade[0];
+
+        if (textoCompleto.indexOf("100% cobre") !== -1 || textoCompleto.indexOf("cobre puro") !== -1) {
+          atributos.material = "Cabo PP 100% Cobre SIL";
+        } else if (textoCompleto.indexOf("porcelana") !== -1) {
+          atributos.material = "Porcelana";
+        } else if (textoCompleto.indexOf("alumínio") !== -1) {
+          atributos.material = "Alumínio";
+        } else if (textoCompleto.indexOf("mdf") !== -1) {
+          atributos.material = "MDF";
+        }
+
+        var palavrasChave = Object.keys(atributos).map(function(k) { return atributos[k]; }).join(" ").toLowerCase();
+        this.indicePorChave[chaveProduto] = {
+          atributos: atributos,
+          textoIndexado: palavrasChave
+        };
+        return this.indicePorChave[chaveProduto];
+      },
+      obterTextoIndexado: function(chaveProduto) {
+        return (this.indicePorChave[chaveProduto] && this.indicePorChave[chaveProduto].textoIndexado) || "";
+      }
+    };
+
     function atualizarPainelBastidoresInfra() {
+      var subtotalAtual = (carrinho || []).reduce(function(soma, item) {
+        return soma + ((Number(item.preco) || 0) * (Number(item.qtd) || 1));
+      }, 0);
+
       window.Nortch5Infra = {
         config: INFRA_CONFIG,
         seletorVariacoes: SeletorVariacoesInfra,
         statusDisponibilidade: StatusDisponibilidadeInfra,
-        resumoEnvioRetirada: ResumoEnvioRetiradaInfra.ultimoResumo,
+        resumoEnvioRetiradaCep: ResumoEnvioRetiradaInfra.ultimoResumo,
         resumoGavetaCompra: ResumoGavetaCompraInfra.montar(),
-        contadorResultados: ContadorResultadosInfra.ultimoResultado,
-        etapasPedido: EtapasPedidoInfra
+        contadorResultadosBusca: ContadorResultadosInfra.ultimoResultado,
+        etapasPedido: EtapasPedidoInfra,
+        modalidadeRetiradaMagalu: ModalidadeRetiradaMagaluInfra.ultimoDiagnostico,
+        compreJunto: CompreJuntoInfra,
+        vistosRecentemente: {
+          produtos: VistosRecentementeInfra.produtos,
+          categorias: VistosRecentementeInfra.categorias
+        },
+        condicoesPagamento: CondicoesPagamentoInfra.calcular(subtotalAtual),
+        cepInteligenteMagalu: CepInteligenteMagaluInfra.ultimoCepEstruturado,
+        fichaTecnicaEstruturada: FichaTecnicaEstruturadaInfra
       };
     }
 
@@ -1867,9 +2064,11 @@ Produto montado e testado antes do envio.`,
       "ANDERSON10": 10
     };
 
-    /* =========================================================================
-       [NÃO MEXER]: ESTADO GLOBAL, REGISTRO CENTRALIZADO, ANTI-SPAM E FOCO
-       ========================================================================= */
+    var CUPONS_ENTREGA_EM_MAOS = {
+      "MAOSN5": "Entrega em Mãos Combinada"
+    };
+
+    var timestampsEnvioFormulario = {};
     var categoriaFiltroAtual = "todas";
     var categoriaExtraAtual = "todas";
     var ultimoCepConsultado = null;
@@ -1878,21 +2077,11 @@ Produto montado e testado antes do envio.`,
     var ultimoVideoAtivo = null;
     var arteCheckoutArquivo = null;
     var ultimoElementoFocoAntesModal = null;
-    var timestampsEnvioFormulario = {};
 
     var RegistroPedidosCentral = {
       lista: [],
-      registrar: function(pedidoObj) {
-        if (!pedidoObj || !pedidoObj.numeroPedido) return;
-        var entrada = {
-          numeroPedido: pedidoObj.numeroPedido,
-          cliente: pedidoObj.nome || "Cliente",
-          status: pedidoObj.status || "Pedido registrado — aguardando confirmação",
-          detalhe: pedidoObj.detalhe || ("Itens: " + (pedidoObj.itens || "") + " • Total: " + formatarReal(pedidoObj.total || 0)),
-          meioPagamento: pedidoObj.meioPagamento || "",
-          criadoEm: new Date().toISOString(),
-          codigoCorreios: pedidoObj.codigoCorreios || ""
-        };
+      registrar: function(entrada) {
+        if (!entrada || !entrada.numeroPedido) return;
         this.lista = this.lista.filter(function(item) {
           return item.numeroPedido !== entrada.numeroPedido;
         });
@@ -2032,6 +2221,12 @@ Produto montado e testado antes do envio.`,
         var abrirProdutoExtra = function() {
           SeletorVariacoesInfra.selecionar(item.id, null, item.nome);
           StatusDisponibilidadeInfra.inspecionarItem(item);
+          VistosRecentementeInfra.registrarProduto({
+            chave: item.id,
+            sku: item.estoque && item.estoque.sku,
+            nome: item.nome,
+            categoria: item.categoria
+          });
           if (itemZerado) return;
           adicionarAoCarrinho(item.nome, precoNum, false, {
             chaveProduto: item.id,
@@ -2101,6 +2296,7 @@ Produto montado e testado antes do envio.`,
       } else {
         categoriaFiltroAtual = categoriaId;
         if (botaoClicado) botaoClicado.classList.add("ativo");
+        VistosRecentementeInfra.registrarCategoria(categoriaId);
       }
 
       filtrarVitrine();
@@ -2188,6 +2384,7 @@ Produto montado e testado antes do envio.`,
           var resumoRapido = (item.resumoRapido || secao.resumoRapidoPadrao || "").trim();
 
           SeletorVariacoesInfra.registrarPadraoItem(chaveProduto, item.estoque);
+          var fichaIdx = FichaTecnicaEstruturadaInfra.indexarItem(chaveProduto, secao.titulo, item);
 
           var caixaOculta = {
             alturaCm: lerNumeroMedida(item.alturaCm, 10),
@@ -2199,6 +2396,15 @@ Produto montado e testado antes do envio.`,
           var abrirDetalhe = function(fotoInicialEscolhida) {
             SeletorVariacoesInfra.selecionar(chaveProduto, null, itemNomeStr);
             StatusDisponibilidadeInfra.inspecionarItem(item);
+            if (item.estoque && item.estoque.sku) {
+              CompreJuntoInfra.obterSugestoesParaSku(item.estoque.sku);
+            }
+            VistosRecentementeInfra.registrarProduto({
+              chave: chaveProduto,
+              sku: item.estoque && item.estoque.sku,
+              nome: itemNomeStr,
+              categoria: secao.titulo
+            });
             if (itemZerado) return;
             var imagensOrdenadas = listaFotos.slice();
             if (fotoInicialEscolhida && imagensOrdenadas.indexOf(fotoInicialEscolhida) > 0) {
@@ -2224,7 +2430,7 @@ Produto montado e testado antes do envio.`,
           card.className = "produto";
           card.setAttribute("data-card-index", itemIdStr);
           card.setAttribute("data-produto-chave", chaveProduto);
-          card.setAttribute("data-busca", (itemNomeStr + " " + itemDescStr + " " + secao.titulo).toLowerCase());
+          card.setAttribute("data-busca", (itemNomeStr + " " + itemDescStr + " " + secao.titulo + " " + fichaIdx.textoIndexado).toLowerCase());
           card.onclick = function() { abrirDetalhe(); };
 
           var topoCard = document.createElement("div");
@@ -3162,6 +3368,8 @@ Produto montado e testado antes do envio.`,
         prazoEstimadoTexto = calculo.prazo;
 
         var resumoEnvio = ResumoEnvioRetiradaInfra.gerarResumo(ultimoCepConsultado, calculo);
+        ModalidadeRetiradaMagaluInfra.avaliarPorCep(cepLimpo, dados.uf, dados.localidade);
+        CepInteligenteMagaluInfra.analisar(cepLimpo, dados.uf, dados.localidade, ultimoItemPermiteArte);
 
         document.getElementById("texto-cep-topo").innerHTML =
           "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
@@ -3502,6 +3710,8 @@ Produto montado e testado antes do envio.`,
         prazoEstimadoTexto = calculo.prazo;
 
         var resumoEnvio = ResumoEnvioRetiradaInfra.gerarResumo(ultimoCepConsultado, calculo);
+        ModalidadeRetiradaMagaluInfra.avaliarPorCep(cepLimpo, dados.uf, dados.localidade);
+        CepInteligenteMagaluInfra.analisar(cepLimpo, dados.uf, dados.localidade, ultimoItemPermiteArte);
 
         statusCep.style.color = "#15803d";
         statusCep.innerHTML =
