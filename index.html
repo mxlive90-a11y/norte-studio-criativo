@@ -468,6 +468,7 @@
         <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
       </div>
       <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
+        <button type="button" class="btn-filtro-cat" data-cat="todas" onclick="selecionarFiltroCategoria('todas', this)">Todos</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-eletrica" onclick="selecionarFiltroCategoria('secao-eletrica', this)">Elétrica</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-ferramentas" onclick="selecionarFiltroCategoria('secao-ferramentas', this)">Ferramentas</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-sublimacao" onclick="selecionarFiltroCategoria('secao-sublimacao', this)">Sublimação</button>
@@ -2095,10 +2096,10 @@ Produto montado e testado antes do envio.`,
         btn.classList.remove("ativo");
       });
 
-      if (jaAtiva) {
+      if (!categoriaId || categoriaId === "todas" || jaAtiva) {
         categoriaFiltroAtual = "todas";
       } else {
-        categoriaFiltroAtual = categoriaId || "todas";
+        categoriaFiltroAtual = categoriaId;
         if (botaoClicado) botaoClicado.classList.add("ativo");
       }
 
