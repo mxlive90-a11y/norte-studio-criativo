@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>NORTCH5 SHOP — Vitrine</title>
+  <title>NORTCH5 SHOP — Vitrine (Prévia Visual)</title>
   <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes automotivos. Envio para todo o Brasil!">
 
   <!-- Tags Open Graph para cartão bonito ao compartilhar no WhatsApp, Instagram e Facebook -->
@@ -267,7 +267,7 @@
     .bandeiras-nota { font-size: 11.5px; color: #475569; line-height: 1.35; }
 
     /* Botão Flutuante do WhatsApp */
-    .btn-whatsapp-flutuante { position: fixed; bottom: 18px; right: 18px; z-index: 920; background: #16a34a; color: #fff; border: 2px solid #fff; border-radius: 50px; padding: 11px 16px; font-weight: bold; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: background 0.2s, transform 0.2s; }
+    .btn-whatsapp-flutuante { position: fixed; bottom: 56px; right: 18px; z-index: 920; background: #16a34a; color: #fff; border: 2px solid #fff; border-radius: 50px; padding: 11px 16px; font-weight: bold; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: background 0.2s, transform 0.2s; }
     .btn-whatsapp-flutuante:hover, .btn-whatsapp-flutuante:active { background: #15803d; transform: scale(1.03); }
     .btn-whatsapp-flutuante svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 
@@ -912,14 +912,213 @@
        [INFRAESTRUTURA DE BASTIDORES — INFRA_CONFIG]:
        Chaves mestras para manutenção, trava de compras e políticas operacionais.
        ========================================================================= */
+    var SITE_EM_CONSTRUCAO = false;
     var INFRA_CONFIG = {
-      manutencaoAtiva: false, // true = ativa tela de bloqueio / construção
-      comprasBloqueadas: false, // true = trava abertura de compra / checkout mesmo com preço > 0
+      manutencaoAtiva: SITE_EM_CONSTRUCAO, // true = ativa tela de bloqueio / construção
+      comprasBloqueadas: false, // false com preços R$ 0,00 mantém compras travadas até o lançamento
       mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento. Em breve estaremos no ar com novidades!",
       mensagemCompraBloqueada: "As compras estão temporariamente pausadas para atualização de estoque e preços.",
       cooldownFormulariosSegundos: 15, // Anti-spam: intervalo mínimo entre envios de formulários
       maxPedidosEmMemoria: 100
     };
+
+    /* =========================================================================
+       [MELHORIAS DE BASTIDORES — 6 MÓDULOS DE INFRAESTRUTURA]:
+       Aplicados nos bastidores (window.Nortch5Infra) sem alterar o visual da tela.
+       ========================================================================= */
+
+    // 1. SeletorVariacoesInfra: gerencia variação ativa por item nos bastidores
+    var SeletorVariacoesInfra = {
+      selecaoPorItem: {},
+      ultimaSelecao: null,
+      registrarPadraoItem: function(chaveProduto, estoqueObj) {
+        if (!chaveProduto) return null;
+        var variantes = (estoqueObj && Array.isArray(estoqueObj.variantes)) ? estoqueObj.variantes : [];
+        var padrao = variantes.length > 0 ? variantes[0] : "Padrão";
+        if (!this.selecaoPorItem[chaveProduto]) {
+          this.selecaoPorItem[chaveProduto] = {
+            varianteAtiva: padrao,
+            opcoes: variantes.length > 0 ? variantes.slice() : [padrao]
+          };
+        }
+        return this.selecaoPorItem[chaveProduto];
+      },
+      selecionar: function(chaveProduto, nomeVariante, nomeItem) {
+        var registro = this.selecaoPorItem[chaveProduto] || { varianteAtiva: null, opcoes: [] };
+        var escolhida = nomeVariante || registro.varianteAtiva || (registro.opcoes[0] || "Padrão");
+        registro.varianteAtiva = escolhida;
+        this.selecaoPorItem[chaveProduto] = registro;
+        this.ultimaSelecao = {
+          chaveProduto: chaveProduto,
+          nomeItem: nomeItem || chaveProduto,
+          variante: escolhida,
+          opcoes: registro.opcoes.slice()
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimaSelecao;
+      },
+      obterAtiva: function(chaveProduto) {
+        if (chaveProduto && this.selecaoPorItem[chaveProduto]) {
+          return this.selecaoPorItem[chaveProduto].varianteAtiva;
+        }
+        return this.ultimaSelecao ? this.ultimaSelecao.variante : null;
+      }
+    };
+
+    // 2. StatusDisponibilidadeInfra: organiza status e disponibilidade ligados ao estoque/SKU
+    var StatusDisponibilidadeInfra = {
+      rotulos: {
+        disponivel: "Disponível",
+        reposicao: "Reposição",
+        sob_encomenda: "Sob encomenda",
+        aguardando_lancamento: "Aguardando lançamento",
+        sob_consulta: "Sob consulta"
+      },
+      normalizar: function(estoqueObj) {
+        var codigo = (estoqueObj && estoqueObj.status) ? String(estoqueObj.status).trim().toLowerCase() : "aguardando_lancamento";
+        var qtd = Number(estoqueObj && estoqueObj.quantidadeDisponivel);
+        if (isNaN(qtd)) qtd = 0;
+        var sku = (estoqueObj && estoqueObj.sku) ? String(estoqueObj.sku) : "SEM-SKU";
+        var rotulo = this.rotulos[codigo] || "Aguardando lançamento";
+        if (Number(precoZeradoGlobalCheck()) && codigo !== "sob_encomenda") {
+          rotulo = this.rotulos[codigo] || "Aguardando lançamento";
+        }
+        return {
+          codigo: codigo,
+          rotulo: rotulo,
+          quantidadeDisponivel: qtd,
+          sku: sku,
+          disponivelParaCompraDireta: qtd > 0 && !comprasBloqueadasAtivas() && !lojaTodaZerada()
+        };
+      },
+      ultimoStatusInspecionado: null,
+      inspecionarItem: function(itemObj) {
+        var info = this.normalizar(itemObj ? itemObj.estoque : null);
+        this.ultimoStatusInspecionado = {
+          nome: itemObj && itemObj.nome ? itemObj.nome : "Item",
+          sku: info.sku,
+          status: info.rotulo,
+          qtd: info.quantidadeDisponivel
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimoStatusInspecionado;
+      }
+    };
+
+    function precoZeradoGlobalCheck() {
+      return lojaTodaZerada();
+    }
+
+    // 3. Resumo de envio ou retirada na consulta de CEP (respeitando travas de compra)
+    var ResumoEnvioRetiradaInfra = {
+      ultimoResumo: {
+        modo: "pendente",
+        resumoTexto: "Informe um CEP para conferir estimativa de envio ou retirada.",
+        compraLiberada: false
+      },
+      gerarResumo: function(dadosCep, calculoFrete) {
+        var bloqueadoPorPrecoOuTrava = comprasBloqueadasAtivas() || lojaTodaZerada();
+        var modoTexto = dadosCep
+          ? ("Envio estimado para " + dadosCep.localidade + "/" + dadosCep.uf + " (" + dadosCep.cepFormatado + ") • Retirada no local disponível")
+          : "Retirada no local disponível • Envio calculado por CEP";
+        var detalhePrazo = calculoFrete && calculoFrete.prazo
+          ? calculoFrete.prazo
+          : "Prazo de produção/envio sob consulta";
+        var travaNota = bloqueadoPorPrecoOuTrava
+          ? "Compra em modo prévia/bloqueio (preços R$ 0,00 ou trava ativa)."
+          : "Compra liberada.";
+
+        this.ultimoResumo = {
+          modo: dadosCep ? "envio_e_retirada" : "retirada_padrao",
+          cep: dadosCep ? dadosCep.cepFormatado : "",
+          prazo: detalhePrazo,
+          resumoTexto: modoTexto + " — " + detalhePrazo + ". " + travaNota,
+          compraLiberada: !bloqueadoPorPrecoOuTrava
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimoResumo;
+      }
+    };
+
+    // 4. Resumo estruturado na gaveta de compra (itens, variação, quantidade, cupom, status)
+    var ResumoGavetaCompraInfra = {
+      montar: function() {
+        var totalQtd = 0;
+        var nomesItens = [];
+        var variacoesAtivas = [];
+
+        (carrinho || []).forEach(function(item) {
+          var q = Number(item.qtd) || 1;
+          totalQtd += q;
+          nomesItens.push(q + "x " + item.nome);
+          var varItem = SeletorVariacoesInfra.obterAtiva(item.chaveProduto);
+          if (varItem) variacoesAtivas.push(varItem);
+        });
+
+        var variacaoResumo = variacoesAtivas.length > 0
+          ? variacoesAtivas.join(", ")
+          : (SeletorVariacoesInfra.ultimaSelecao ? SeletorVariacoesInfra.ultimaSelecao.variante : "—");
+
+        var cupomResumo = cupomEntregaEmMaosAtivo
+          ? cupomEntregaEmMaosAtivo.codigo + " (Entrega em Mãos)"
+          : (cupomAtivo ? (cupomAtivo.codigo + " (-" + cupomAtivo.percentual + "%)") : "—");
+
+        var statusPedidoResumo = comprasBloqueadasAtivas()
+          ? "Compras pausadas"
+          : (lojaTodaZerada() ? "Vitrine em preparação (R$ 0,00)" : (carrinho.length > 0 ? "Aguardando dados/pagamento" : "Carrinho vazio"));
+
+        return {
+          itensSelecionados: nomesItens.length > 0 ? nomesItens : ["Nenhum item selecionado"],
+          variacaoEscolhida: variacaoResumo,
+          quantidade: totalQtd,
+          cupom: cupomResumo,
+          statusPedido: statusPedidoResumo
+        };
+      }
+    };
+
+    // 5. Contador de resultados na busca e filtros
+    var ContadorResultadosInfra = {
+      ultimoResultado: { totalVisiveis: 0, totalCatalogo: 0, categoria: "todas", termo: "" },
+      atualizar: function(totalVisiveis, totalCatalogo, categoriaId, termo) {
+        this.ultimoResultado = {
+          totalVisiveis: Number(totalVisiveis) || 0,
+          totalCatalogo: Number(totalCatalogo) || 0,
+          categoria: categoriaId || "todas",
+          termo: termo || ""
+        };
+        atualizarPainelBastidoresInfra();
+        return this.ultimoResultado;
+      }
+    };
+
+    // 6. EtapasPedidoInfra: etapas visuais do pedido no rastreio
+    var EtapasPedidoInfra = {
+      etapasPadrao: ["Recebido", "Em preparo", "Enviado", "Entregue"],
+      obterEtapasComEstado: function(indiceAtual) {
+        var idx = typeof indiceAtual === "number" ? indiceAtual : 0;
+        return this.etapasPadrao.map(function(nomeEtapa, i) {
+          return {
+            ordem: i + 1,
+            nome: nomeEtapa,
+            concluida: i <= idx,
+            atual: i === idx
+          };
+        });
+      }
+    };
+
+    function atualizarPainelBastidoresInfra() {
+      window.Nortch5Infra = {
+        config: INFRA_CONFIG,
+        seletorVariacoes: SeletorVariacoesInfra,
+        statusDisponibilidade: StatusDisponibilidadeInfra,
+        resumoEnvioRetirada: ResumoEnvioRetiradaInfra.ultimoResumo,
+        resumoGavetaCompra: ResumoGavetaCompraInfra.montar(),
+        contadorResultados: ContadorResultadosInfra.ultimoResultado,
+        etapasPedido: EtapasPedidoInfra
+      };
+    }
 
     /* =========================================================================
        [EDITAR AQUI]: CHAVES PARA SEPARAR OU COMBINAR OS DOIS SITES
@@ -1108,7 +1307,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.30,
           foto1: SVG_EXTENSAO("3M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-01", variantes: ["3m • 10A (127V/220V)"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-01", variantes: ["3m • 10A (127V/220V)"] }
         },
         {
           id: "02",
@@ -1127,7 +1326,7 @@ Recomenda-se desenrolar totalmente o cabo durante o uso.`,
           alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.45,
           foto1: SVG_EXTENSAO("5M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-02", variantes: ["5m • 10A (127V/220V)"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-02", variantes: ["5m • 10A (127V/220V)"] }
         },
         {
           id: "03",
@@ -1146,7 +1345,7 @@ Importante: Sempre desenrole toda a extensão antes de ligar equipamentos para e
           alturaCm: 12, larguraCm: 18, comprimentoCm: 22, pesoKg: 0.75,
           foto1: SVG_EXTENSAO("10M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-03", variantes: ["10m • 10A (127V/220V)"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-03", variantes: ["10m • 10A (127V/220V)"] }
         },
         {
           id: "04",
@@ -1165,7 +1364,7 @@ Atenção: Desenrole completamente os 15 metros antes do uso e respeite o limite
           alturaCm: 14, larguraCm: 20, comprimentoCm: 24, pesoKg: 1.10,
           foto1: SVG_EXTENSAO("15M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-04", variantes: ["15m • 10A (127V/220V)"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-04", variantes: ["15m • 10A (127V/220V)"] }
         },
         {
           id: "05",
@@ -1184,7 +1383,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_RABICHO_10_20, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-05", variantes: ["Entrada 10A -> Saída 20A"] }
+          estoque: { status: "reposicao", quantidadeDisponivel: 0, sku: "N5-ELT-05", variantes: ["Entrada 10A -> Saída 20A"] }
         },
         {
           id: "06",
@@ -1204,7 +1403,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 16, larguraCm: 22, comprimentoCm: 26, pesoKg: 1.45,
           foto1: SVG_EXTENSAO("20M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-07", variantes: ["20m • 10A (127V/220V)"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-07", variantes: ["20m • 10A (127V/220V)"] }
         },
         {
           id: "08",
@@ -1214,7 +1413,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 8, larguraCm: 12, comprimentoCm: 24, pesoKg: 0.35,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ELT-08", variantes: ["4 Tomadas • 1,5m"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ELT-08", variantes: ["4 Tomadas • 1,5m"] }
         }
       ]
     };
@@ -1235,7 +1434,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 4, larguraCm: 8, comprimentoCm: 18, pesoKg: 0.10,
           foto1: SVG_UTILIDADES_TESTE, foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-01", variantes: ["110V / 220V"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-01", variantes: ["110V / 220V"] }
         },
         {
           id: "02",
@@ -1245,7 +1444,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 4, larguraCm: 10, comprimentoCm: 22, pesoKg: 0.35,
           foto1: SVG_FERRAMENTA("ALICATE 8\""), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-02", variantes: ["8 polegadas"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-02", variantes: ["8 polegadas"] }
         },
         {
           id: "03",
@@ -1255,7 +1454,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 5, larguraCm: 14, comprimentoCm: 24, pesoKg: 0.45,
           foto1: SVG_FERRAMENTA("KIT CHAVES 6PÇ"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-03", variantes: ["Kit 6 Peças"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-03", variantes: ["Kit 6 Peças"] }
         },
         {
           id: "04",
@@ -1265,7 +1464,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 5, larguraCm: 9, comprimentoCm: 10, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("TRENA 5M"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-04", variantes: ["5 metros"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-04", variantes: ["5 metros"] }
         },
         {
           id: "05",
@@ -1275,7 +1474,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 3, larguraCm: 9, comprimentoCm: 9, pesoKg: 0.12,
           foto1: SVG_FERRAMENTA("FITA ISOLANTE"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-05", variantes: ["20 metros • Até 750V"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-05", variantes: ["20 metros • Até 750V"] }
         },
         {
           id: "06",
@@ -1285,7 +1484,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 3, larguraCm: 7, comprimentoCm: 18, pesoKg: 0.15,
           foto1: SVG_FERRAMENTA("ESTILETE 18MM"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-06", variantes: ["18mm"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-06", variantes: ["18mm"] }
         },
         {
           id: "07",
@@ -1295,7 +1494,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 4, larguraCm: 12, comprimentoCm: 22, pesoKg: 0.18,
           foto1: SVG_FERRAMENTA("ABRAÇADEIRAS"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-07", variantes: ["100 unidades"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-07", variantes: ["100 unidades"] }
         },
         {
           id: "08",
@@ -1305,7 +1504,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 4, larguraCm: 9, comprimentoCm: 18, pesoKg: 0.25,
           foto1: SVG_FERRAMENTA("CORTE 6\""), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-FER-08", variantes: ["6 polegadas"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-FER-08", variantes: ["6 polegadas"] }
         }
       ]
     };
@@ -1420,7 +1619,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("CARRO NOVO"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-01", variantes: ["100ml • Carro Novo"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ARO-01", variantes: ["100ml • Carro Novo"] }
         },
         {
           id: "02",
@@ -1430,7 +1629,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("LAVANDA"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-02", variantes: ["100ml • Lavanda Suave"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ARO-02", variantes: ["100ml • Lavanda Suave"] }
         },
         {
           id: "03",
@@ -1440,7 +1639,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-03", variantes: ["100ml • Tutti-Frutti"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ARO-03", variantes: ["100ml • Tutti-Frutti"] }
         },
         {
           id: "04",
@@ -1450,7 +1649,7 @@ Produto montado e testado antes do envio.`,
           alturaCm: 15, larguraCm: 5, comprimentoCm: 5, pesoKg: 0.15,
           foto1: SVG_AROMATIZANTE("MASCULINO"), foto2: "", foto3: "", foto4: "",
           exigeArte: false, videoId: "",
-          estoque: { status: "sob_consulta", quantidadeDisponivel: 0, sku: "N5-ARO-04", variantes: ["100ml • Masculino"] }
+          estoque: { status: "aguardando_lancamento", quantidadeDisponivel: 0, sku: "N5-ARO-04", variantes: ["100ml • Masculino"] }
         }
       ]
     };
@@ -1459,8 +1658,6 @@ Produto montado e testado antes do envio.`,
 
     /* =========================================================================
        [EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (20 PRODUTOS POR CATEGORIA)]
-       Cada produto abaixo é 100% individual! Edite nome, preco, foto e descricao
-       de qualquer um deles livremente. Enquanto preco estiver 0.00, fica travado.
        ========================================================================= */
     var CATALOGO_EXTRA_POR_CATEGORIA = {
       "Cama, Mesa & Banho": [
@@ -1610,7 +1807,7 @@ Produto montado e testado antes do envio.`,
             foto: (prod.foto && prod.foto.trim()) ? prod.foto.trim() : SVG_EXTRA(nomeCat.toUpperCase(), prod.rotuloSvg || prod.id),
             descricao: prod.descricao || ("Produto da linha " + nomeCat + " com excelente acabamento e envio para todo o Brasil."),
             estoque: prod.estoque || {
-              status: "sob_consulta",
+              status: "aguardando_lancamento",
               quantidadeDisponivel: 0,
               sku: "N5-EXT-" + prod.id,
               variantes: [nomeCat]
@@ -1682,7 +1879,6 @@ Produto montado e testado antes do envio.`,
     var ultimoElementoFocoAntesModal = null;
     var timestampsEnvioFormulario = {};
 
-    /* Registro centralizado de pedidos em memória para consulta de rastreio */
     var RegistroPedidosCentral = {
       lista: [],
       registrar: function(pedidoObj) {
@@ -1712,7 +1908,6 @@ Produto montado e testado antes do envio.`,
       }
     };
 
-    /* Guardião anti-spam (rate limiting / cooldown por canal de formulário) */
     function verificarCooldownFormulario(canal) {
       var cooldownMs = (Number(INFRA_CONFIG.cooldownFormulariosSegundos) || 15) * 1000;
       var agora = Date.now();
@@ -1828,11 +2023,14 @@ Produto montado e testado antes do envio.`,
       lista.forEach(function(item) {
         var precoNum = Number(item.preco) || 0;
         var itemZerado = precoNum <= 0 || comprasBloqueadasAtivas();
+        SeletorVariacoesInfra.registrarPadraoItem(item.id, item.estoque);
 
         var card = document.createElement("div");
         card.className = "card-extra";
 
         var abrirProdutoExtra = function() {
+          SeletorVariacoesInfra.selecionar(item.id, null, item.nome);
+          StatusDisponibilidadeInfra.inspecionarItem(item);
           if (itemZerado) return;
           adicionarAoCarrinho(item.nome, precoNum, false, {
             chaveProduto: item.id,
@@ -1926,6 +2124,7 @@ Produto montado e testado antes do envio.`,
       }
 
       var totalVisiveis = 0;
+      var totalCatalogo = 0;
 
       document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
         var idSecao = secaoEl.id;
@@ -1933,6 +2132,7 @@ Produto montado e testado antes do envio.`,
         var cardsVisiveisNaSecao = 0;
 
         secaoEl.querySelectorAll(".produto").forEach(function(cardEl) {
+          totalCatalogo++;
           var textoBuscaCard = cardEl.getAttribute("data-busca") || "";
           var passaTexto = !termo || textoBuscaCard.indexOf(termo) !== -1;
 
@@ -1952,6 +2152,8 @@ Produto montado e testado antes do envio.`,
       if (avisoVazio) {
         avisoVazio.style.display = totalVisiveis === 0 ? "block" : "none";
       }
+
+      ContadorResultadosInfra.atualizar(totalVisiveis, totalCatalogo, categoriaFiltroAtual, termo);
     }
 
     function renderizarVitrine() {
@@ -1984,6 +2186,8 @@ Produto montado e testado antes do envio.`,
           var vidId = (item.videoId || "").trim();
           var resumoRapido = (item.resumoRapido || secao.resumoRapidoPadrao || "").trim();
 
+          SeletorVariacoesInfra.registrarPadraoItem(chaveProduto, item.estoque);
+
           var caixaOculta = {
             alturaCm: lerNumeroMedida(item.alturaCm, 10),
             larguraCm: lerNumeroMedida(item.larguraCm, 15),
@@ -1992,6 +2196,8 @@ Produto montado e testado antes do envio.`,
           };
 
           var abrirDetalhe = function(fotoInicialEscolhida) {
+            SeletorVariacoesInfra.selecionar(chaveProduto, null, itemNomeStr);
+            StatusDisponibilidadeInfra.inspecionarItem(item);
             if (itemZerado) return;
             var imagensOrdenadas = listaFotos.slice();
             if (fotoInicialEscolhida && imagensOrdenadas.indexOf(fotoInicialEscolhida) > 0) {
@@ -2101,6 +2307,9 @@ Produto montado e testado antes do envio.`,
         blocoSecao.appendChild(grade);
         container.appendChild(blocoSecao);
       });
+
+      var totalCards = document.querySelectorAll(".secao-categoria .produto").length;
+      ContadorResultadosInfra.atualizar(totalCards, totalCards, categoriaFiltroAtual, "");
     }
 
     function aplicarConfiguracaoDoisSites() {
@@ -2143,6 +2352,7 @@ Produto montado e testado antes do envio.`,
 
     window.addEventListener("load", function() {
       abrirProdutoPorParametroUrl();
+      atualizarPainelBastidoresInfra();
     });
 
     function compartilharProdutoAtual() {
@@ -2387,7 +2597,7 @@ Produto montado e testado antes do envio.`,
         itens: dados.itens,
         total: dados.total,
         meioPagamento: meioPagamento,
-        status: "Pedido registrado (" + meioPagamento + ") — aguardando conferência",
+        status: "Recebido — aguardando conferência (" + meioPagamento + ")",
         detalhe: "Cliente: " + dados.nome + " • Itens: " + dados.itens + " • Total: " + formatarReal(dados.total)
       });
 
@@ -2612,6 +2822,14 @@ Produto montado e testado antes do envio.`,
       }, 100);
     }
 
+    function renderizarEtapasHtml(indiceAtual) {
+      var etapas = EtapasPedidoInfra.obterEtapasComEstado(indiceAtual);
+      return '<div style="margin-top:8px;font-size:12px;color:#334155;"><strong>Etapas:</strong> ' +
+        etapas.map(function(e) {
+          return (e.atual ? "▶ " : (e.concluida ? "✓ " : "○ ")) + e.nome;
+        }).join(" • ") + "</div>";
+    }
+
     function consultarRastreioPedido() {
       var inp = document.getElementById("input-codigo-rastreio");
       var resEl = document.getElementById("resultado-rastreio-pedido");
@@ -2621,7 +2839,7 @@ Produto montado e testado antes do envio.`,
       resEl.className = "box-status-rastreio visivel";
 
       if (!codigo) {
-        resEl.innerHTML = "<strong>Informe um código</strong><br>Digite o número do pedido (ex: <code>N5-12345</code>) ou o código dos Correios.";
+        resEl.innerHTML = "<strong>Informe um código</strong><br>Digite o número do pedido (ex: <code>N5-12345</code>) ou o código dos Correios." + renderizarEtapasHtml(0);
         return;
       }
 
@@ -2631,13 +2849,14 @@ Produto montado e testado antes do envio.`,
           '<span class="badge-status-pedido">Objeto Postado</span><br>' +
           '<strong>Código de Rastreio:</strong> ' + codigo + '<br>' +
           'Clique abaixo para abrir o rastreamento atualizado:<br><br>' +
-          '<a href="' + urlCorreios + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0033c6;color:#fff;padding:9px 14px;border-radius:6px;font-weight:bold;text-decoration:none;">Acompanhar Entrega Agora &#8599;</a>';
+          '<a href="' + urlCorreios + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0033c6;color:#fff;padding:9px 14px;border-radius:6px;font-weight:bold;text-decoration:none;">Acompanhar Entrega Agora &#8599;</a>' +
+          renderizarEtapasHtml(2);
         return;
       }
 
       var registro = RegistroPedidosCentral.buscar(codigo) || (pedidoAtual && pedidoAtual.numeroPedido === codigo ? {
         cliente: pedidoAtual.nome,
-        status: "Pedido recebido — aguardando confirmação",
+        status: "Recebido — aguardando confirmação",
         detalhe: "Recebemos seu pedido (" + pedidoAtual.itens + "). Assim que confirmado, iniciamos a separação/produção.",
         codigoCorreios: ""
       } : null);
@@ -2652,7 +2871,8 @@ Produto montado e testado antes do envio.`,
         resEl.innerHTML =
           '<span class="badge-status-pedido">' + registro.status + '</span><br>' +
           '<strong>Pedido:</strong> ' + codigo + '<br>' +
-          '<span>' + registro.detalhe + '</span>' + htmlExtraCorreios;
+          '<span>' + registro.detalhe + '</span>' + htmlExtraCorreios +
+          renderizarEtapasHtml(0);
         return;
       }
 
@@ -2660,7 +2880,8 @@ Produto montado e testado antes do envio.`,
       resEl.innerHTML =
         '<strong>Pedido ' + codigo + ' não localizado na lista automática</strong><br>' +
         'Se você acabou de fazer o pedido ou ainda não recebeu o código de envio, consulte direto no WhatsApp da loja:<br><br>' +
-        '<a href="https://wa.me/' + WHATSAPP_LOJA + '?text=' + msgWhats + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#16a34a;color:#fff;padding:9px 14px;border-radius:6px;font-weight:bold;text-decoration:none;">Consultar Pedido no WhatsApp</a>';
+        '<a href="https://wa.me/' + WHATSAPP_LOJA + '?text=' + msgWhats + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#16a34a;color:#fff;padding:9px 14px;border-radius:6px;font-weight:bold;text-decoration:none;">Consultar Pedido no WhatsApp</a>' +
+        renderizarEtapasHtml(0);
     }
 
     async function enviarDepoimentoCliente(event) {
@@ -2857,158 +3078,285 @@ Produto montado e testado antes do envio.`,
         "Enviar para <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong> (" + ultimoCepConsultado.cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
 
       var resultadoTopo = document.getElementById("resultado-cep-topo");
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Prazo estimado: " + prazoEstimadoTexto + ".";
+      if (resultadoTopo && resultadoTopo.style.display !== "none") {
+        resultadoTopo.innerHTML =
+          "Destino: <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong> (" + ultimoCepConsultado.cepFormatado + ") • " +
+          "Frete estimado: <strong>" + formatarReal(freteCalculado) + "</strong> • " +
+          "Prazo: <strong>" + prazoEstimadoTexto + "</strong>";
+      }
 
-      document.getElementById("status-cep").textContent =
-        "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
+      var statusCheckout = document.getElementById("status-cep");
+      var tipoEntrega = document.getElementById("tipo-entrega").value;
+      if (statusCheckout && tipoEntrega === "Entrega / Envio") {
+        statusCheckout.innerHTML =
+          "Destino: <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong> • " +
+          "Frete: <strong>" + formatarReal(freteCalculado) + "</strong> • " +
+          "Prazo: <strong>" + prazoEstimadoTexto + "</strong>";
+      }
 
-      atualizarResumoRapidoProduto();
+      ResumoEnvioRetiradaInfra.gerarResumo(ultimoCepConsultado, calculo);
     }
 
-    function aplicarDadosCep(cepFormatado, dados) {
-      ultimoCepConsultado = {
-        cepLimpo: cepFormatado.replace(/\D/g, ""),
-        cepFormatado: cepFormatado,
-        uf: dados.uf,
-        localidade: dados.localidade
-      };
-
-      var calculo = calcularFreteEPrazoPorCep(ultimoCepConsultado.cepLimpo, dados.uf, dados.localidade);
-      freteCalculado = calculo.valor;
-      prazoEstimadoTexto = calculo.prazo;
-
-      var enderecoCompleto =
-        (dados.logradouro || "") + ", Nº  - " + (dados.bairro || "") + ", " + dados.localidade + "/" + dados.uf;
-
-      document.getElementById("cep-topo-input").value = cepFormatado;
-      document.getElementById("texto-cep-topo").innerHTML =
-        "CEP <strong>" + cepFormatado + "</strong> (" + dados.localidade + "/" + dados.uf + ") — Frete estimado: <strong>" + formatarReal(freteCalculado) + "</strong>";
-
-      var resultadoTopo = document.getElementById("resultado-cep-topo");
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Prazo estimado: " + prazoEstimadoTexto + ".";
-
-      document.getElementById("cep-cliente").value = cepFormatado;
-      document.getElementById("endereco-cliente").value = enderecoCompleto;
-      limparErroCampo(document.getElementById("cep-cliente"));
-      limparErroCampo(document.getElementById("endereco-cliente"));
-      document.getElementById("status-cep").textContent =
-        "Frete: " + formatarReal(freteCalculado) + " | Prazo: " + prazoEstimadoTexto + ".";
-      atualizarResumoRapidoProduto();
-      atualizarResumo();
+    function formatarCampoCep(input) {
+      var digitos = input.value.replace(/\D/g, "").slice(0, 8);
+      if (digitos.length > 5) {
+        input.value = digitos.slice(0, 5) + "-" + digitos.slice(5);
+      } else {
+        input.value = digitos;
+      }
+      return digitos;
     }
 
     function aoDigitarCepTopo(input) {
-      if (!input) return;
-      var digitos = input.value.replace(/\D/g, "").slice(0, 8);
-      input.value = digitos.length > 5 ? (digitos.slice(0, 5) + "-" + digitos.slice(5)) : digitos;
-      if (digitos.length === 8 && (!ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== digitos)) {
-        consultarCepTopo();
-      }
+      formatarCampoCep(input);
     }
 
     function aoDigitarCepCheckout(input) {
       limparErroCampo(input);
-      if (!input) return;
-      var digitos = input.value.replace(/\D/g, "").slice(0, 8);
-      input.value = digitos.length > 5 ? (digitos.slice(0, 5) + "-" + digitos.slice(5)) : digitos;
-      if (digitos.length === 8 && (!ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== digitos)) {
-        var selectEntrega = document.getElementById("tipo-entrega");
-        if (selectEntrega && selectEntrega.value !== "Entrega / Envio") {
-          selectEntrega.value = "Entrega / Envio";
-          limparErroCampo(selectEntrega);
-        }
-        consultarCep();
-      }
+      formatarCampoCep(input);
     }
 
-    function consultarCepTopo() {
-      var inputTopo = document.getElementById("cep-topo-input");
-      var cep = inputTopo.value.replace(/\D/g, "");
-      var resultadoTopo = document.getElementById("resultado-cep-topo");
+    async function buscarDadosCepViaCep(cepLimpo) {
+      var resposta = await fetch("https://viacep.com.br/ws/" + cepLimpo + "/json/");
+      var dados = await resposta.json();
+      if (dados.erro) {
+        return null;
+      }
+      return dados;
+    }
 
-      if (cep.length !== 8) {
-        resultadoTopo.style.display = "block";
-        resultadoTopo.textContent = "Digite um CEP válido com 8 números (ex: 09900-000).";
+    async function consultarCepTopo() {
+      var inputTopo = document.getElementById("cep-topo-input");
+      var resultadoEl = document.getElementById("resultado-cep-topo");
+      var cepLimpo = inputTopo.value.replace(/\D/g, "");
+
+      if (cepLimpo.length !== 8) {
+        resultadoEl.style.display = "block";
+        resultadoEl.innerHTML = "Digite um CEP válido com 8 números (ex: 09900-000).";
         return;
       }
 
-      var cepFormatado = cep.slice(0, 5) + "-" + cep.slice(5);
-      resultadoTopo.style.display = "block";
-      resultadoTopo.textContent = "Calculando frete e prazo para " + cepFormatado + "...";
+      resultadoEl.style.display = "block";
+      resultadoEl.innerHTML = "Consultando CEP...";
 
-      fetch("https://viacep.com.br/ws/" + cep + "/json/")
-        .then(function(r) { return r.json(); })
-        .then(function(dados) {
-          if (dados.erro) {
-            resultadoTopo.textContent = "CEP não encontrado. Confira os números digitados.";
-          } else {
-            aplicarDadosCep(cepFormatado, dados);
-          }
-        })
-        .catch(function() {
-          resultadoTopo.textContent = "Não foi possível consultar agora. Você pode informar no carrinho.";
-        });
+      try {
+        var dados = await buscarDadosCepViaCep(cepLimpo);
+        if (!dados) {
+          resultadoEl.innerHTML = "CEP não encontrado. Verifique e tente novamente.";
+          return;
+        }
+
+        var cepFormatado = cepLimpo.slice(0, 5) + "-" + cepLimpo.slice(5);
+        var calculo = calcularFreteEPrazoPorCep(cepLimpo, dados.uf, dados.localidade);
+
+        ultimoCepConsultado = {
+          cepLimpo: cepLimpo,
+          cepFormatado: cepFormatado,
+          localidade: dados.localidade,
+          uf: dados.uf,
+          logradouro: dados.logradouro || "",
+          bairro: dados.bairro || ""
+        };
+        freteCalculado = calculo.valor;
+        prazoEstimadoTexto = calculo.prazo;
+
+        var resumoEnvio = ResumoEnvioRetiradaInfra.gerarResumo(ultimoCepConsultado, calculo);
+
+        document.getElementById("texto-cep-topo").innerHTML =
+          "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
+
+        resultadoEl.innerHTML =
+          "Destino: <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ") • " +
+          "Frete estimado: <strong>" + formatarReal(freteCalculado) + "</strong> • " +
+          "Prazo: <strong>" + prazoEstimadoTexto + "</strong> • " +
+          "<span style='color:#93c5fd;'>" + resumoEnvio.resumoTexto + "</span>";
+
+        var cepCheckout = document.getElementById("cep-cliente");
+        if (cepCheckout && !cepCheckout.disabled) {
+          cepCheckout.value = cepFormatado;
+        }
+        var endCheckout = document.getElementById("endereco-cliente");
+        if (endCheckout && !endCheckout.disabled && !endCheckout.value.trim()) {
+          var partesEnd = [];
+          if (dados.logradouro) partesEnd.push(dados.logradouro);
+          if (dados.bairro) partesEnd.push(dados.bairro);
+          partesEnd.push(dados.localidade + "/" + dados.uf);
+          endCheckout.value = partesEnd.join(" - ");
+        }
+
+        atualizarResumo();
+      } catch (e) {
+        resultadoEl.innerHTML = "Não foi possível consultar o CEP agora. Tente novamente.";
+      }
     }
 
     var carrinho = [];
-    var pedidoAtual = null;
     var cupomAtivo = null;
     var cupomEntregaEmMaosAtivo = null;
-    var PEDIDOS_RASTREIO = {};
+    var pedidoAtual = null;
 
-    function adicionarAoCarrinho(nome, preco, exigeArte, detalhes) {
-      if (comprasBloqueadasAtivas()) return;
+    var PEDIDOS_RASTREIO = {
+      "N5-10001": {
+        cliente: "Exemplo Cliente",
+        status: "Em preparação / Separação",
+        detalhe: "Pedido de demonstração — o código real do seu pedido aparece aqui após a confirmação.",
+        codigoCorreios: ""
+      }
+    };
+
+    function limparErroCampo(elemento) {
+      if (!elemento) return;
+      elemento.classList.remove("campo-erro");
+      var aviso = document.getElementById("aviso-validacao-checkout");
+      if (aviso) {
+        aviso.classList.remove("visivel");
+        aviso.textContent = "";
+      }
+    }
+
+    function marcarErroCampo(elemento, mensagem) {
+      if (elemento) {
+        elemento.classList.add("campo-erro");
+      }
+      var aviso = document.getElementById("aviso-validacao-checkout");
+      if (aviso) {
+        aviso.textContent = mensagem;
+        aviso.classList.add("visivel");
+      }
+    }
+
+    function limparTodosErrosCheckout() {
+      ["tipo-entrega", "cep-cliente", "endereco-cliente", "nome-cliente", "whats-cliente"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove("campo-erro");
+      });
+      var aviso = document.getElementById("aviso-validacao-checkout");
+      if (aviso) {
+        aviso.classList.remove("visivel");
+        aviso.textContent = "";
+      }
+    }
+
+    function aplicarCupomDesconto() {
+      var inputCupom = document.getElementById("input-cupom-desconto");
+      var statusCupom = document.getElementById("status-cupom-checkout");
+      if (!inputCupom || !statusCupom) return;
+
+      var codigo = inputCupom.value.trim().toUpperCase();
+      if (!codigo) {
+        cupomAtivo = null;
+        statusCupom.style.color = "#b91c1c";
+        statusCupom.textContent = "Digite um código de cupom para aplicar.";
+        atualizarResumo();
+        return;
+      }
+
+      if (Object.prototype.hasOwnProperty.call(CUPONS_DESCONTO, codigo)) {
+        var perc = Number(CUPONS_DESCONTO[codigo]) || 0;
+        cupomAtivo = { codigo: codigo, percentual: perc };
+        statusCupom.style.color = "#15803d";
+        statusCupom.textContent = "✓ Cupom " + codigo + " aplicado (" + perc + "% de desconto no subtotal)!";
+        atualizarResumo();
+        return;
+      }
+
+      cupomAtivo = null;
+      statusCupom.style.color = "#b91c1c";
+      statusCupom.textContent = "Cupom inválido ou não encontrado.";
+      atualizarResumo();
+    }
+
+    function atualizarEstadoEntregaEmMaos() {
+      var selectEntrega = document.getElementById("tipo-entrega");
+      var opcaoEspecial = document.getElementById("opcao-entrega-em-maos");
+      var inputCep = document.getElementById("cep-cliente");
+      var btnCep = document.getElementById("btn-calcular-cep-checkout");
+      var inputEnd = document.getElementById("endereco-cliente");
+      var statusCep = document.getElementById("status-cep");
+
+      if (!selectEntrega || !opcaoEspecial) return;
+
+      if (cupomEntregaEmMaosAtivo) {
+        opcaoEspecial.style.display = "block";
+        selectEntrega.value = "Entrega em Mãos (Cupom)";
+        selectEntrega.disabled = true;
+        if (inputCep) {
+          inputCep.value = "";
+          inputCep.disabled = true;
+          inputCep.classList.remove("campo-erro");
+        }
+        if (btnCep) btnCep.disabled = true;
+        if (inputEnd) {
+          inputEnd.value = "Entrega em Mãos — " + cupomEntregaEmMaosAtivo.label;
+          inputEnd.disabled = true;
+          inputEnd.classList.remove("campo-erro");
+        }
+        if (statusCep) {
+          statusCep.style.color = "#15803d";
+          statusCep.innerHTML = "✓ Entrega em Mãos liberada (Grátis) pelo código <strong>" + cupomEntregaEmMaosAtivo.codigo + "</strong>.";
+        }
+      } else {
+        opcaoEspecial.style.display = "none";
+        selectEntrega.disabled = false;
+        if (selectEntrega.value === "Entrega em Mãos (Cupom)") {
+          selectEntrega.value = "";
+        }
+        if (inputCep) inputCep.disabled = false;
+        if (btnCep) btnCep.disabled = false;
+        if (inputEnd) {
+          if (inputEnd.value.indexOf("Entrega em Mãos —") === 0) {
+            inputEnd.value = "";
+          }
+          inputEnd.disabled = false;
+        }
+      }
+    }
+
+    function adicionarAoCarrinho(nome, preco, exigeArte, infoDetalhe) {
+      if (comprasBloqueadasAtivas()) {
+        return;
+      }
       var precoNum = Number(preco) || 0;
-      if (precoNum <= 0) return;
+      if (precoNum <= 0) {
+        return;
+      }
 
-      detalhes = detalhes || {};
-      var chave = detalhes.chaveProduto || nome;
-      var existente = carrinho.find(function(item) { return item.chaveProduto === chave; });
+      if (infoDetalhe) {
+        produtoSelecionadoDetalhe = infoDetalhe;
+        ultimoVideoAtivo = (infoDetalhe.videoId && infoDetalhe.videoId.trim()) ? {
+          id: infoDetalhe.id || "",
+          nome: infoDetalhe.nome || nome,
+          descricao: infoDetalhe.descricao || "",
+          videoId: infoDetalhe.videoId.trim()
+        } : null;
+      } else {
+        produtoSelecionadoDetalhe = null;
+        ultimoVideoAtivo = null;
+      }
 
+      ultimoItemPermiteArte = exigeArte === true;
+
+      var chaveBusca = (infoDetalhe && infoDetalhe.chaveProduto) ? infoDetalhe.chaveProduto : nome;
+      var existente = carrinho.find(function(item) {
+        return (item.chaveProduto || item.nome) === chaveBusca;
+      });
       if (existente) {
         existente.qtd += 1;
+        if (exigeArte === true) existente.exigeArte = true;
+        if (infoDetalhe && infoDetalhe.caixa) existente.caixa = infoDetalhe.caixa;
       } else {
         carrinho.push({
-          chaveProduto: chave,
-          id: detalhes.id || "",
+          chaveProduto: chaveBusca,
           nome: nome,
           preco: precoNum,
           qtd: 1,
           exigeArte: exigeArte === true,
-          caixa: detalhes.caixa || { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 },
-          estoque: detalhes.estoque || null
+          caixa: (infoDetalhe && infoDetalhe.caixa) ? infoDetalhe.caixa : { alturaCm: 10, larguraCm: 15, comprimentoCm: 20, pesoKg: 0.5 }
         });
       }
 
-      produtoSelecionadoDetalhe = {
-        chaveProduto: chave,
-        id: detalhes.id || "",
-        nome: detalhes.nome || nome,
-        descricao: detalhes.descricao || "",
-        resumoRapido: detalhes.resumoRapido || "",
-        preco: precoNum,
-        imagem: detalhes.imagem || "",
-        imagens: Array.isArray(detalhes.imagens) ? detalhes.imagens : (detalhes.imagem ? [detalhes.imagem] : []),
-        videoId: detalhes.videoId || ""
-      };
-
-      ultimoItemPermiteArte = exigeArte === true;
-      ultimoVideoAtivo = {
-        id: detalhes.id || "",
-        nome: detalhes.nome || nome,
-        descricao: detalhes.descricao || "",
-        videoId: detalhes.videoId || ""
-      };
-
-      var boxRetorno = document.getElementById("box-retorno-pagamento");
-      if (boxRetorno) boxRetorno.style.display = "none";
-      var boxPix = document.getElementById("box-pix-pagamento");
-      if (boxPix) boxPix.classList.remove("ativo");
-
       recalcularFreteComCepSalvo();
-      atualizarResumo();
+      atualizarCarrinho();
       abrirCarrinho();
     }
 
@@ -3018,197 +3366,186 @@ Produto montado e testado antes do envio.`,
       if (carrinho[indice].qtd <= 0) {
         carrinho.splice(indice, 1);
       }
-      if (carrinho.length === 0) {
-        produtoSelecionadoDetalhe = null;
-        ultimoItemPermiteArte = false;
-        ultimoVideoAtivo = null;
-      }
       recalcularFreteComCepSalvo();
-      atualizarFichaDetalheProduto();
-      atualizarVisibilidadeAnexoEVideo();
-      atualizarResumo();
+      atualizarCarrinho();
     }
 
-    function aplicarCupomDesconto() {
-      var inputCupom = document.getElementById("input-cupom-desconto");
-      var statusEl = document.getElementById("status-cupom-checkout");
-      var selectEntrega = document.getElementById("tipo-entrega");
-      var optMaos = document.getElementById("opcao-entrega-em-maos");
-      var cepEl = document.getElementById("cep-cliente");
-      var btnCepEl = document.getElementById("btn-calcular-cep-checkout");
-      var endEl = document.getElementById("endereco-cliente");
-      var statusCepEl = document.getElementById("status-cep");
+    function atualizarCarrinho() {
+      var totalQtd = carrinho.reduce(function(soma, item) { return soma + item.qtd; }, 0);
+      document.getElementById("contador-carrinho").textContent = totalQtd;
 
-      if (!inputCupom || !statusEl) return;
-
-      var codigo = inputCupom.value.trim().toUpperCase();
-
-      cupomAtivo = null;
-      cupomEntregaEmMaosAtivo = null;
-      if (optMaos) optMaos.style.display = "none";
-      if (cepEl) cepEl.disabled = false;
-      if (btnCepEl) btnCepEl.disabled = false;
-      if (endEl) endEl.disabled = false;
-
-      if (!codigo) {
-        statusEl.textContent = "";
-        atualizarResumoRapidoProduto();
-        atualizarResumo();
-        return;
-      }
-
-      var regMaos = (typeof CUPONS_ENTREGA_EM_MAOS !== "undefined") ? CUPONS_ENTREGA_EM_MAOS[codigo] : null;
-      if (regMaos && regMaos.ativo === true) {
-        cupomEntregaEmMaosAtivo = {
-          codigo: codigo,
-          responsavel: regMaos.responsavel
-        };
-
-        if (optMaos) optMaos.style.display = "block";
-        if (selectEntrega) {
-          selectEntrega.value = "Entrega em Mãos (Cupom)";
-          limparErroCampo(selectEntrega);
-        }
-        if (cepEl) {
-          cepEl.value = "";
-          cepEl.disabled = true;
-          limparErroCampo(cepEl);
-        }
-        if (btnCepEl) btnCepEl.disabled = true;
-        if (endEl) {
-          endEl.value = "";
-          endEl.disabled = true;
-          limparErroCampo(endEl);
-        }
-        if (statusCepEl) {
-          statusCepEl.textContent = "Entrega em mãos liberada (CEP dispensado).";
-        }
-
-        statusEl.style.color = "#16a34a";
-        statusEl.textContent = "✓ Código " + codigo + " aplicado! Entrega em mãos liberada (Frete Grátis).";
-        atualizarResumoRapidoProduto();
-        atualizarResumo();
-        return;
-      }
-
-      var percentual = CUPONS_DESCONTO[codigo];
-      if (percentual && percentual > 0) {
-        cupomAtivo = { codigo: codigo, percentual: percentual };
-        statusEl.style.color = "#16a34a";
-        statusEl.textContent = "✓ Cupom " + codigo + " aplicado (" + percentual + "% de desconto nos produtos)!";
-      } else {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = "Código inválido ou desativado.";
-      }
-
-      atualizarResumoRapidoProduto();
-      atualizarResumo();
-    }
-
-    function consultarCep() {
-      if (cupomEntregaEmMaosAtivo) return;
-      var cep = document.getElementById("cep-cliente").value.replace(/\D/g, "");
-      var status = document.getElementById("status-cep");
-      if (cep.length !== 8) {
-        status.textContent = "Informe um CEP válido com 8 números.";
-        return;
-      }
-      var cepFormatado = cep.slice(0, 5) + "-" + cep.slice(5);
-      status.textContent = "Calculando frete e prazo...";
-      fetch("https://viacep.com.br/ws/" + cep + "/json/")
-        .then(function(r) { return r.json(); })
-        .then(function(dados) {
-          if (dados.erro) {
-            status.textContent = "CEP não encontrado.";
-          } else {
-            aplicarDadosCep(cepFormatado, dados);
-          }
-        })
-        .catch(function() {
-          status.textContent = "Preencha o endereço manualmente abaixo.";
-        });
-    }
-
-    function atualizarResumo() {
       var lista = document.getElementById("lista-itens-carrinho");
-      var contador = document.getElementById("contador-carrinho");
-      lista.innerHTML = "";
-      var totalItens = 0;
-      var subtotal = 0;
-
       if (carrinho.length === 0) {
-        lista.innerHTML = '<p style="color:#666; font-size:14px;">Seu carrinho está vazio.</p>';
+        lista.innerHTML = "<p>Seu pedido está vazio.</p>";
       } else {
-        carrinho.forEach(function(item, i) {
-          totalItens += item.qtd;
-          subtotal += item.preco * item.qtd;
+        lista.innerHTML = "";
+        carrinho.forEach(function(item, idx) {
           var div = document.createElement("div");
           div.className = "item-carrinho";
           div.innerHTML =
-            '<div class="item-info"><strong>' + item.nome + '</strong><span>' + formatarReal(item.preco) + ' cada</span></div>' +
+            '<div class="item-info">' +
+              '<strong>' + item.nome + '</strong>' +
+              '<span>' + formatarReal(item.preco) + ' cada</span>' +
+            '</div>' +
             '<div class="qtd-controles">' +
-              '<button type="button" onclick="alterarQtd(' + i + ', -1)">-</button>' +
+              '<button type="button" onclick="alterarQtd(' + idx + ', -1)">-</button>' +
               '<span>' + item.qtd + '</span>' +
-              '<button type="button" onclick="alterarQtd(' + i + ', 1)">+</button>' +
+              '<button type="button" onclick="alterarQtd(' + idx + ', 1)">+</button>' +
             '</div>';
           lista.appendChild(div);
         });
       }
 
+      atualizarFichaDetalheProduto();
+      atualizarVisibilidadeAnexoEVideo();
+      atualizarResumo();
+      atualizarPainelBastidoresInfra();
+    }
+
+    function atualizarResumo() {
+      atualizarEstadoEntregaEmMaos();
+
+      var subtotal = carrinho.reduce(function(soma, item) { return soma + (item.preco * item.qtd); }, 0);
       var tipoEntrega = document.getElementById("tipo-entrega").value;
-      var freteAtual = 0;
-      var valorFreteEl = document.getElementById("valor-frete");
 
-      if (cupomEntregaEmMaosAtivo || tipoEntrega === "Entrega em Mãos (Cupom)" || tipoEntrega === "Retirada no local") {
-        freteAtual = 0;
-        valorFreteEl.textContent = "Grátis";
-      } else if (!tipoEntrega) {
-        freteAtual = 0;
-        valorFreteEl.innerHTML = '<button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button>';
-      } else {
-        if (ultimoCepConsultado && carrinho.length > 0) {
-          freteAtual = freteCalculado;
-          valorFreteEl.textContent = formatarReal(freteAtual);
-        } else {
-          freteAtual = 0;
-          valorFreteEl.innerHTML = '<button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Digite o CEP acima</button>';
-        }
-      }
-
-      var descontoCupom = 0;
-      var linhaDescEl = document.getElementById("linha-desconto-cupom");
+      var descontoValor = 0;
+      var linhaDesconto = document.getElementById("linha-desconto-cupom");
       var nomeCupomEl = document.getElementById("nome-cupom-aplicado");
-      var valDescEl = document.getElementById("valor-desconto-cupom");
+      var valorDescontoEl = document.getElementById("valor-desconto-cupom");
 
       if (cupomAtivo && subtotal > 0) {
-        descontoCupom = Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2));
-        if (linhaDescEl) linhaDescEl.style.display = "flex";
-        if (nomeCupomEl) nomeCupomEl.textContent = cupomAtivo.codigo + " -" + cupomAtivo.percentual + "%";
-        if (valDescEl) valDescEl.textContent = "- " + formatarReal(descontoCupom);
-      } else if (linhaDescEl) {
-        linhaDescEl.style.display = "none";
+        descontoValor = subtotal * (cupomAtivo.percentual / 100);
+        if (linhaDesconto) linhaDesconto.style.display = "flex";
+        if (nomeCupomEl) nomeCupomEl.textContent = cupomAtivo.codigo;
+        if (valorDescontoEl) valorDescontoEl.textContent = "- " + formatarReal(descontoValor);
+      } else {
+        if (linhaDesconto) linhaDesconto.style.display = "none";
       }
 
-      var totalFinal = Math.max(0, subtotal - descontoCupom) + freteAtual;
+      var subtotalComDesconto = Math.max(0, subtotal - descontoValor);
+      var freteFinal = 0;
+      var freteHtml = formatarReal(0);
 
-      contador.textContent = totalItens;
+      if (carrinho.length === 0) {
+        freteFinal = 0;
+        freteHtml = formatarReal(0);
+      } else if (cupomEntregaEmMaosAtivo || tipoEntrega === "Retirada no local" || tipoEntrega === "Entrega em Mãos (Cupom)") {
+        freteFinal = 0;
+        freteHtml = "Grátis (" + formatarReal(0) + ")";
+      } else if (tipoEntrega === "Entrega / Envio") {
+        if (ultimoCepConsultado) {
+          freteFinal = freteCalculado;
+          freteHtml = formatarReal(freteFinal);
+        } else {
+          freteFinal = 0;
+          freteHtml = '<button type="button" class="btn-ir-cep-checkout" onclick="focarCampoCepCheckout()">Calcular pelo CEP</button>';
+        }
+      } else {
+        freteFinal = 0;
+        freteHtml = '<button type="button" class="btn-ir-cep-checkout" onclick="ativarCalculoFreteCheckout()">Ver valor do frete</button>';
+      }
+
+      var total = subtotalComDesconto + freteFinal;
+
       document.getElementById("valor-subtotal").textContent = formatarReal(subtotal);
-      document.getElementById("valor-total").textContent = formatarReal(totalFinal);
+      document.getElementById("valor-frete").innerHTML = freteHtml;
+      document.getElementById("valor-total").textContent = formatarReal(total);
+      atualizarResumoRapidoProduto();
+      atualizarPainelBastidoresInfra();
+    }
+
+    async function consultarCep() {
+      if (cupomEntregaEmMaosAtivo) return;
+
+      var inputCep = document.getElementById("cep-cliente");
+      var statusCep = document.getElementById("status-cep");
+      var selectEntrega = document.getElementById("tipo-entrega");
+      var cepLimpo = inputCep.value.replace(/\D/g, "");
+
+      if (cepLimpo.length !== 8) {
+        statusCep.style.color = "#b91c1c";
+        statusCep.textContent = "Digite um CEP válido com 8 números (ex: 09900-000).";
+        marcarErroCampo(inputCep, "Digite um CEP válido com 8 números para calcular o frete.");
+        return;
+      }
+
+      if (selectEntrega.value !== "Entrega / Envio") {
+        selectEntrega.value = "Entrega / Envio";
+        limparErroCampo(selectEntrega);
+      }
+
+      statusCep.style.color = "#555";
+      statusCep.textContent = "Consultando CEP e calculando frete...";
+
+      try {
+        var dados = await buscarDadosCepViaCep(cepLimpo);
+        if (!dados) {
+          statusCep.style.color = "#b91c1c";
+          statusCep.textContent = "CEP não encontrado. Verifique e tente novamente.";
+          marcarErroCampo(inputCep, "CEP não encontrado. Verifique e tente novamente.");
+          return;
+        }
+
+        var cepFormatado = cepLimpo.slice(0, 5) + "-" + cepLimpo.slice(5);
+        var calculo = calcularFreteEPrazoPorCep(cepLimpo, dados.uf, dados.localidade);
+
+        ultimoCepConsultado = {
+          cepLimpo: cepLimpo,
+          cepFormatado: cepFormatado,
+          localidade: dados.localidade,
+          uf: dados.uf,
+          logradouro: dados.logradouro || "",
+          bairro: dados.bairro || ""
+        };
+        freteCalculado = calculo.valor;
+        prazoEstimadoTexto = calculo.prazo;
+
+        var resumoEnvio = ResumoEnvioRetiradaInfra.gerarResumo(ultimoCepConsultado, calculo);
+
+        statusCep.style.color = "#15803d";
+        statusCep.innerHTML =
+          "Destino: <strong>" + dados.localidade + "/" + dados.uf + "</strong> • " +
+          "Frete: <strong>" + formatarReal(freteCalculado) + "</strong> • " +
+          "Prazo: <strong>" + prazoEstimadoTexto + "</strong><br>" +
+          "<span style='color:#1e293b;font-size:12px;'>" + resumoEnvio.resumoTexto + "</span>";
+
+        var campoEnd = document.getElementById("endereco-cliente");
+        if (campoEnd && !campoEnd.value.trim()) {
+          var partesEnd = [];
+          if (dados.logradouro) partesEnd.push(dados.logradouro);
+          if (dados.bairro) partesEnd.push(dados.bairro);
+          partesEnd.push(dados.localidade + "/" + dados.uf);
+          campoEnd.value = partesEnd.join(" - ");
+        }
+
+        document.getElementById("cep-topo-input").value = cepFormatado;
+        document.getElementById("texto-cep-topo").innerHTML =
+          "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ") — Frete: <strong>" + formatarReal(freteCalculado) + "</strong>";
+
+        atualizarResumo();
+      } catch (e) {
+        statusCep.style.color = "#b91c1c";
+        statusCep.textContent = "Erro ao consultar o CEP. Tente novamente em instantes.";
+      }
     }
 
     function abrirCarrinho() {
       if (comprasBloqueadasAtivas()) return;
-      if (carrinho.length === 0 && lojaTodaZerada()) {
-        return;
-      }
+      var subtotalAtual = carrinho.reduce(function(soma, item) { return soma + (item.preco * item.qtd); }, 0);
+      if (carrinho.length === 0 || subtotalAtual <= 0) return;
 
       if (!ultimoElementoFocoAntesModal && document.activeElement && document.activeElement !== document.body) {
         ultimoElementoFocoAntesModal = document.activeElement;
       }
 
-      atualizarFichaDetalheProduto();
-      atualizarVisibilidadeAnexoEVideo();
+      limparTodosErrosCheckout();
+      document.getElementById("box-pix-pagamento").classList.remove("ativo");
+      document.getElementById("box-retorno-pagamento").style.display = "none";
       document.getElementById("overlay-carrinho").classList.add("ativo");
+      atualizarVisibilidadeAnexoEVideo();
+      atualizarResumo();
+      atualizarPainelBastidoresInfra();
+
       var btnFechar = document.getElementById("btn-fechar-carrinho");
       if (btnFechar) {
         setTimeout(function() {
@@ -3218,255 +3555,196 @@ Produto montado e testado antes do envio.`,
     }
 
     function fecharCarrinho() {
+      resetarZoomFotoDetalhe();
       var playerVideo = document.getElementById("player-video-produto");
       if (playerVideo) playerVideo.src = "";
-      resetarZoomFotoDetalhe();
       document.getElementById("overlay-carrinho").classList.remove("ativo");
       restaurarFocoAnterior();
     }
 
-    function limparErroCampo(el) {
-      if (el) el.classList.remove("campo-erro");
-      var aviso = document.getElementById("aviso-validacao-checkout");
-      if (aviso) {
-        aviso.textContent = "";
-        aviso.classList.remove("visivel");
-      }
-    }
+    function obterDadosPedido() {
+      limparTodosErrosCheckout();
 
-    function exibirAvisoValidacao(mensagem, campoFoco) {
-      var aviso = document.getElementById("aviso-validacao-checkout");
-      if (aviso) {
-        aviso.textContent = mensagem;
-        aviso.classList.add("visivel");
-      }
-      if (campoFoco) {
-        campoFoco.classList.add("campo-erro");
-        campoFoco.focus();
-      }
-    }
+      var selectEntrega = document.getElementById("tipo-entrega");
+      var inputCep = document.getElementById("cep-cliente");
+      var inputEnd = document.getElementById("endereco-cliente");
+      var inputNome = document.getElementById("nome-cliente");
+      var inputWhats = document.getElementById("whats-cliente");
 
-    function validarPedidoAntesDePagar() {
-      limparErroCampo(document.getElementById("tipo-entrega"));
-      limparErroCampo(document.getElementById("cep-cliente"));
-      limparErroCampo(document.getElementById("endereco-cliente"));
-      limparErroCampo(document.getElementById("nome-cliente"));
-      limparErroCampo(document.getElementById("whats-cliente"));
+      var entrega = selectEntrega.value;
+      var cep = inputCep.value.trim();
+      var endereco = inputEnd.value.trim();
+      var nome = inputNome.value.trim();
+      var whats = inputWhats.value.trim();
+      var subtotal = carrinho.reduce(function(soma, item) { return soma + (item.preco * item.qtd); }, 0);
 
-      if (comprasBloqueadasAtivas()) {
-        exibirAvisoValidacao(INFRA_CONFIG.mensagemCompraBloqueada, null);
+      if (carrinho.length === 0 || subtotal <= 0) {
+        marcarErroCampo(null, "Adicione um produto válido antes de continuar.");
         return null;
       }
-
-      if (carrinho.length === 0) {
-        exibirAvisoValidacao("Adicione pelo menos um produto no carrinho antes de finalizar.", null);
-        return null;
-      }
-
-      var entregaEl = document.getElementById("tipo-entrega");
-      var entrega = entregaEl.value;
       if (!entrega) {
-        exibirAvisoValidacao("Obrigatório: selecione a forma de entrega (Retirada no local ou Entrega / Envio pelo CEP).", entregaEl);
+        marcarErroCampo(selectEntrega, "Selecione a forma de entrega (Retirada no local ou Entrega / Envio).");
+        selectEntrega.focus();
         return null;
       }
-
-      var cepEl = document.getElementById("cep-cliente");
-      var cep = cepEl.value.trim();
-      var cepLimpo = cep.replace(/\D/g, "");
-      var enderecoEl = document.getElementById("endereco-cliente");
-      var endereco = enderecoEl.value.trim();
-
-      if (!cupomEntregaEmMaosAtivo && entrega === "Entrega / Envio") {
-        if (cepLimpo.length !== 8) {
-          exibirAvisoValidacao("Obrigatório: informe um CEP válido com 8 números e clique em Calcular.", cepEl);
-          return null;
-        }
-        if (!ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== cepLimpo) {
-          exibirAvisoValidacao("Clique em 'Calcular' ao lado do CEP para calcular o frete antes de pagar.", cepEl);
+      if (entrega === "Entrega / Envio") {
+        var cepLimpo = cep.replace(/\D/g, "");
+        if (cepLimpo.length !== 8 || !ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== cepLimpo) {
+          marcarErroCampo(inputCep, "Digite um CEP válido e clique em Calcular para definir o frete.");
+          inputCep.focus();
           return null;
         }
         if (!endereco) {
-          exibirAvisoValidacao("Obrigatório: preencha a rua, número, bairro e cidade para entrega.", enderecoEl);
+          marcarErroCampo(inputEnd, "Preencha o endereço completo (rua, número, bairro e cidade).");
+          inputEnd.focus();
           return null;
         }
       }
-
-      var nomeEl = document.getElementById("nome-cliente");
-      var nome = nomeEl.value.trim();
       if (!nome) {
-        exibirAvisoValidacao("Obrigatório: digite seu nome completo para continuar.", nomeEl);
+        marcarErroCampo(inputNome, "Preencha seu nome completo.");
+        inputNome.focus();
+        return null;
+      }
+      if (!whats) {
+        marcarErroCampo(inputWhats, "Preencha seu WhatsApp com DDD.");
+        inputWhats.focus();
         return null;
       }
 
-      var whatsEl = document.getElementById("whats-cliente");
-      var whats = whatsEl.value.trim();
-      var whatsDigitos = whats.replace(/\D/g, "");
-      if (whatsDigitos.length < 10) {
-        exibirAvisoValidacao("Obrigatório: digite seu WhatsApp com DDD (ex: 11 99999-9999).", whatsEl);
-        return null;
-      }
+      var descontoValor = cupomAtivo ? (subtotal * (cupomAtivo.percentual / 100)) : 0;
+      var subtotalComDesconto = Math.max(0, subtotal - descontoValor);
+      var frete = (cupomEntregaEmMaosAtivo || entrega === "Retirada no local" || entrega === "Entrega em Mãos (Cupom)")
+        ? 0
+        : (ultimoCepConsultado ? freteCalculado : 0);
+      var total = subtotalComDesconto + frete;
+      var itensTexto = carrinho.map(function(i) { return i.qtd + "x " + i.nome; }).join(", ");
+      var numeroPedido = "N5-" + Math.floor(10000 + Math.random() * 90000);
 
-      var subtotal = carrinho.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
-      var descontoCupom = (cupomAtivo && subtotal > 0) ? Number((subtotal * (cupomAtivo.percentual / 100)).toFixed(2)) : 0;
-      var freteAtual = (cupomEntregaEmMaosAtivo || entrega === "Retirada no local" || entrega === "Entrega em Mãos (Cupom)") ? 0 : freteCalculado;
-      var total = Math.max(0, subtotal - descontoCupom) + freteAtual;
-
-      if (subtotal <= 0 || total <= 0) {
-        return null;
-      }
-
-      var infoCupomPedido = "";
-      if (cupomEntregaEmMaosAtivo) {
-        infoCupomPedido = cupomEntregaEmMaosAtivo.codigo + " (" + cupomEntregaEmMaosAtivo.responsavel + " — Entrega em Mãos)";
-      } else if (cupomAtivo) {
-        infoCupomPedido = cupomAtivo.codigo + " (-" + formatarReal(descontoCupom) + ")";
-      }
-
-      pedidoAtual = {
+      return {
+        numeroPedido: numeroPedido,
         nome: nome,
         whats: whats,
-        cep: cupomEntregaEmMaosAtivo ? "Dispensado (Entrega em Mãos)" : cep,
-        endereco: cupomEntregaEmMaosAtivo ? "Entrega em Mãos (" + cupomEntregaEmMaosAtivo.responsavel + ")" : endereco,
-        entrega: cupomEntregaEmMaosAtivo ? ("Entrega em Mãos — " + cupomEntregaEmMaosAtivo.responsavel) : entrega,
-        frete: freteAtual,
+        entrega: entrega,
+        cep: cep,
+        endereco: endereco,
+        itens: itensTexto,
         subtotal: subtotal,
-        desconto: descontoCupom,
-        cupom: infoCupomPedido,
-        total: total,
-        itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", "),
-        numeroPedido: "N5-" + String(Date.now()).slice(-5)
+        cupom: cupomAtivo ? cupomAtivo.codigo : (cupomEntregaEmMaosAtivo ? cupomEntregaEmMaosAtivo.codigo : ""),
+        desconto: descontoValor,
+        frete: frete,
+        total: total
       };
-
-      return pedidoAtual;
     }
 
     async function pagarComMercadoPago() {
-      var dados = validarPedidoAntesDePagar();
+      var guardiao = verificarCooldownFormulario("checkout_mp");
+      if (!guardiao.permitido) {
+        marcarErroCampo(null, guardiao.mensagem);
+        return;
+      }
+
+      var dados = obterDadosPedido();
       if (!dados) return;
 
+      marcarEnvioFormulario("checkout_mp");
+      pedidoAtual = dados;
       var btnMp = document.getElementById("btn-mp-checkout");
+      var boxRetorno = document.getElementById("box-retorno-pagamento");
+
       if (btnMp) btnMp.disabled = true;
-
       await enviarDadosEArteFormspree(dados, "Cartão / Mercado Pago");
-
       if (btnMp) btnMp.disabled = false;
 
-      var box = document.getElementById("box-retorno-pagamento");
-      box.textContent =
-        "Pedido " + dados.numeroPedido + " registrado! Abrindo Mercado Pago...\n" +
-        "Valor total a pagar: " + formatarReal(dados.total);
-      box.style.display = "block";
+      var msgResumo =
+        "Pedido #" + dados.numeroPedido + " registrado!\n" +
+        "Total: " + formatarReal(dados.total) + "\n" +
+        "Abrindo o Mercado Pago para pagamento com cartão...";
 
-      window.open(LINK_MERCADO_PAGO, "_blank");
+      boxRetorno.style.display = "block";
+      boxRetorno.textContent = msgResumo;
+
+      var urlMp = LINK_MERCADO_PAGO;
+      if (urlMp && urlMp.indexOf("http") === 0) {
+        window.open(urlMp, "_blank", "noopener,noreferrer");
+      }
     }
 
     function pagarComPix() {
-      var dados = validarPedidoAntesDePagar();
+      var dados = obterDadosPedido();
       if (!dados) return;
 
+      pedidoAtual = dados;
       var boxPix = document.getElementById("box-pix-pagamento");
-      document.getElementById("info-pix-valor").textContent =
-        "Pedido " + dados.numeroPedido + " — Valor: " + formatarReal(dados.total) + " (" + NOME_RECEBEDOR_PIX + ")";
-      document.getElementById("codigo-pix-copia-cola").textContent =
-        CHAVE_PIX_LOJA || "Chave Pix ainda não configurada";
+      var infoPix = document.getElementById("info-pix-valor");
+      var codigoPixEl = document.getElementById("codigo-pix-copia-cola");
+
+      infoPix.innerHTML =
+        "Pedido <strong>#" + dados.numeroPedido + "</strong> • Valor a pagar: <strong>" + formatarReal(dados.total) + "</strong><br>" +
+        "Favorecido: <strong>" + NOME_RECEBEDOR_PIX + "</strong> • Chave Pix: <strong>" + CHAVE_PIX_LOJA + "</strong>";
+      codigoPixEl.textContent = CHAVE_PIX_LOJA;
       boxPix.classList.add("ativo");
-      boxPix.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function copiarPix() {
       var codigo = document.getElementById("codigo-pix-copia-cola").textContent.trim();
-      var btnCopiar = document.querySelector(".btn-copiar-pix");
-      var confirmarCopia = function() {
-        if (btnCopiar) {
-          btnCopiar.textContent = "Chave / Código Pix Copiado!";
-          setTimeout(function() { btnCopiar.textContent = "Copiar Chave / Código Pix"; }, 2500);
-        }
-      };
       var tempInput = document.createElement("textarea");
       tempInput.value = codigo;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand("copy");
       document.body.removeChild(tempInput);
-      confirmarCopia();
+
+      var btnCopiar = document.querySelector(".btn-copiar-pix");
+      if (btnCopiar) {
+        var textoOriginal = btnCopiar.textContent;
+        btnCopiar.textContent = "✓ Chave Pix copiada!";
+        setTimeout(function() {
+          btnCopiar.textContent = textoOriginal;
+        }, 2000);
+      }
     }
 
     async function enviarPedidoPix() {
-      var dados = validarPedidoAntesDePagar();
-      if (!dados) return;
-
-      await enviarDadosEArteFormspree(dados, "Pix");
-
-      var resumo =
-        "Pedido: " + dados.numeroPedido +
-        "\nPagamento: Pix (aguardando conferência no banco)" +
-        "\nCliente: " + dados.nome +
-        (dados.whats ? "\nWhatsApp: " + dados.whats : "") +
-        "\nProdutos: " + dados.itens +
-        (arteCheckoutArquivo ? "\nImagem anexada: " + arteCheckoutArquivo.name : "") +
-        (dados.cupom ? "\nCupom: " + dados.cupom : "") +
-        "\nEntrega: " + dados.entrega + " (" + formatarReal(dados.frete) + ")" +
-        (dados.cep ? "\nCEP: " + dados.cep : "") +
-        (dados.endereco ? "\nEndereço: " + dados.endereco : "") +
-        "\nTotal: " + formatarReal(dados.total);
-
-      var box = document.getElementById("box-retorno-pagamento");
-      box.textContent = "Pedido enviado e registrado para conferência:\n" + resumo;
-      box.style.display = "block";
-    }
-
-    /* =========================================================================
-       [PAINEL RÁPIDO NO FINAL DO CÓDIGO — LIGAR/DESLIGAR SITE E CUPONS]
-       ========================================================================= */
-
-    // 1. LIGAR OU DESLIGAR O SITE INTEIRO:
-    //    false = SITE LIGADO (visível normalmente)
-    //    true  = SITE DESLIGADO (tela de "Site em Construção")
-    var SITE_EM_CONSTRUCAO = false;
-
-    // 2. CUPONS DE ENTREGA EM MÃOS (3 CÓDIGOS POR PESSOA: 2, 4 E 8 DÍGITOS):
-    //    true = código ativo | false = código desativado
-    var CUPONS_ENTREGA_EM_MAOS = {
-      // --- WESLEY ---
-      "W1":       { responsavel: "Wesley", ativo: true },
-      "W102":     { responsavel: "Wesley", ativo: true },
-      "W1029384": { responsavel: "Wesley", ativo: true },
-
-      // --- DALVILENE ---
-      "D1":       { responsavel: "Dalvilene", ativo: true },
-      "D204":     { responsavel: "Dalvilene", ativo: true },
-      "D2048192": { responsavel: "Dalvilene", ativo: true },
-
-      // --- THAIS ---
-      "T1":       { responsavel: "Thais", ativo: true },
-      "T308":     { responsavel: "Thais", ativo: true },
-      "T3084756": { responsavel: "Thais", ativo: true },
-
-      // --- RESERVA (Pronto montado — mude false para true e ajuste o nome/códigos quando precisar) ---
-      "R1":       { responsavel: "Reserva", ativo: false },
-      "R400":     { responsavel: "Reserva", ativo: false },
-      "R4009988": { responsavel: "Reserva", ativo: false }
-    };
-
-    function sincronizarEstadoInfraestrutura() {
-      var estaEmConstrucao = Boolean(SITE_EM_CONSTRUCAO || (INFRA_CONFIG && INFRA_CONFIG.manutencaoAtiva));
-      var telaBloqueio = document.getElementById("tela-site-construcao");
-      var msgEl = document.getElementById("mensagem-manutencao");
-
-      if (msgEl && INFRA_CONFIG && INFRA_CONFIG.mensagemManutencao) {
-        msgEl.textContent = INFRA_CONFIG.mensagemManutencao;
+      var guardiao = verificarCooldownFormulario("checkout_pix");
+      if (!guardiao.permitido) {
+        marcarErroCampo(null, guardiao.mensagem);
+        return;
       }
 
-      if (telaBloqueio) {
-        if (estaEmConstrucao) {
-          telaBloqueio.classList.add("ativo");
+      var dados = pedidoAtual || obterDadosPedido();
+      if (!dados) return;
+
+      marcarEnvioFormulario("checkout_pix");
+      await enviarDadosEArteFormspree(dados, "Pix");
+      var boxRetorno = document.getElementById("box-retorno-pagamento");
+      boxRetorno.style.display = "block";
+      boxRetorno.textContent =
+        "Pedido #" + dados.numeroPedido + " enviado para conferência do Pix!\n" +
+        "Valor: " + formatarReal(dados.total) + "\n" +
+        "Acompanhe pelo código #" + dados.numeroPedido + " em Rastrear Pedido.";
+    }
+
+    function aplicarEstadoManutencaoInicial() {
+      var telaManut = document.getElementById("tela-site-construcao");
+      var msgManut = document.getElementById("mensagem-manutencao");
+      var manutAtiva = INFRA_CONFIG.manutencaoAtiva === true;
+
+      if (msgManut && INFRA_CONFIG.mensagemManutencao) {
+        msgManut.textContent = INFRA_CONFIG.mensagemManutencao;
+      }
+
+      if (telaManut) {
+        if (manutAtiva) {
+          telaManut.classList.add("ativo");
         } else {
-          telaBloqueio.classList.remove("ativo");
+          telaManut.classList.remove("ativo");
         }
       }
     }
 
-    sincronizarEstadoInfraestrutura();
+    aplicarEstadoManutencaoInicial();
+    atualizarCarrinho();
+    atualizarPainelBastidoresInfra();
   </script>
 </body>
 </html>
