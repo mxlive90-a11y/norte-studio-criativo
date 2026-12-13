@@ -171,6 +171,9 @@
     .card-extra-preco { font-size: 16px; font-weight: 800; color: #111; margin-bottom: 8px; }
     .btn-comprar-extra { width: 100%; background: #111; color: #fff; border: none; border-radius: 6px; padding: 8px 10px; font-size: 13px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     .btn-comprar-extra:hover { background: #0033c6; }
+    .rodape-mais-produtos-acao { margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; text-align: center; }
+    .btn-voltar-mais-produto { background: #111; color: #fff; border: 1px solid #111; border-radius: 8px; padding: 11px 22px; font-size: 13.5px; font-weight: bold; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+    .btn-voltar-mais-produto:hover, .btn-voltar-mais-produto:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
 
     /* Ficha do produto e galeria no checkout */
     .detalhe-produto-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
@@ -509,6 +512,12 @@
 
         <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
         <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
+        <div class="rodape-mais-produtos-acao" id="rodape-mais-produtos-acao">
+          <button type="button" class="btn-voltar-mais-produto" id="btn-voltar-mais-produto" onclick="retornarDiretoParaMaisProduto()">
+            <span>&#8593;</span>
+            <span>Voltar para Mais Produto</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -3138,6 +3147,27 @@ Produto montado e testado antes do envio.`,
         if (bloco) {
           bloco.scrollIntoView({ behavior: "smooth", block: "start" });
         }
+      }
+    }
+
+    function retornarDiretoParaMaisProduto() {
+      var painel = document.getElementById("painel-mais-produtos");
+      var seta = document.getElementById("seta-mais-produto");
+      if (painel) {
+        painel.classList.remove("aberto");
+      }
+      if (seta) {
+        seta.innerHTML = "&#9662;";
+      }
+
+      var btnMais = document.getElementById("btn-mais-produto");
+      var bloco = document.getElementById("bloco-mais-produto");
+      if (btnMais) {
+        btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (bloco) {
+        bloco.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
