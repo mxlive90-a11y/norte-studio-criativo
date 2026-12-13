@@ -788,7 +788,7 @@
 <body>
 
 <!-- BLOQUEIO DE SITE EM CONSTRUÇÃO -->
-<div class="overlay-construcao" id="overlayConstrucao" aria-hidden="false;">
+<div class="overlay-construcao" id="overlayConstrucao" aria-hidden="true">
   <div class="construcao-card">
     <div class="construcao-badge">Em Construção</div>
     <h1 class="construcao-titulo">NORTCH5 SHOP</h1>
@@ -1017,7 +1017,7 @@
 
 <script>
   // TRAVA 1: SITE EM CONSTRUÇÃO (true = bloqueia acesso ao site | false = libera acesso)
-  const SITE_EM_CONSTRUCAO = true;
+  const SITE_EM_CONSTRUCAO = false;
 
   function aplicarTravaSiteEmConstrucao() {
     const overlay = document.getElementById("overlayConstrucao");
