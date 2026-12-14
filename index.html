@@ -146,11 +146,11 @@
     .btn-comprar:hover, .btn-comprar:active { background: #0033c6; }
 
     /* =========================================================================
-       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO — 6 CATEGORIAS + 20 PRODUTOS CADA)
+       SITE 2 / CATÁLOGO EXTRA (MAIS PRODUTO)
        ========================================================================= */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
-    .btn-mais-produto { background: #111; color: #fff; border: 1px solid #111; padding: 13px 28px; border-radius: 8px; font-weight: bold; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
-    .btn-mais-produto:hover, .btn-mais-produto:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
+    .btn-mais-produto { background: #facc15; color: #111; border: 2px solid #eab308; padding: 13px 28px; border-radius: 8px; font-weight: 800; font-size: 14.5px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 3px 10px rgba(234,179,8,0.35); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+    .btn-mais-produto:hover, .btn-mais-produto:active { background: #eab308; border-color: #ca8a04; transform: translateY(-1px); }
 
     .painel-mais-produtos { display: none; margin-top: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); text-align: left; }
     .painel-mais-produtos.aberto { display: block; }
@@ -491,7 +491,7 @@
     <div id="vitrine-produtos"></div>
 
     <!-- =====================================================================
-         [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (20 PRODUTOS POR CATEGORIA)
+         [SITE 2 / CATÁLOGO EXTRA]: BOTÃO MAIS PRODUTO (8 PRODUTOS POR CATEGORIA)
          ===================================================================== -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto" onclick="alternarMaisProdutos()">
@@ -501,7 +501,7 @@
 
       <div class="painel-mais-produtos" id="painel-mais-produtos">
         <div class="barra-categorias-horizontal" id="barra-categorias-extra">
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="todas" onclick="selecionarCategoriaExtra('todas', this)">Todos</button>
+          <button type="button" class="btn-cat-extra-horiz ativa" data-cat-extra="todas" onclick="selecionarCategoriaExtra('todas', this)">Todos</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho" onclick="selecionarCategoriaExtra('Cama, Mesa & Banho', this)">Cama, Mesa &amp; Banho</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decoração" onclick="selecionarCategoriaExtra('Decoração', this)">Decoração</button>
           <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cozinha" onclick="selecionarCategoriaExtra('Cozinha', this)">Cozinha</button>
@@ -802,7 +802,6 @@
                 <span>Escolha a forma de entrega e preencha seus dados na coluna ao lado para prosseguir.</span>
               </div>
               <p class="ml-condicao-pag">Pagamento seguro via Mercado Pago (até 4x no cartão) ou Pix</p>
-              <!-- Resumo Prático de Especificação e Frete/Prazo -->
               <div class="resumo-rapido-produto-box" id="box-resumo-rapido-produto">
                 <div class="rr-titulo">Resumo Rápido &amp; Entrega</div>
                 <div class="rr-spec" id="rr-spec-texto"></div>
@@ -910,7 +909,7 @@
                 <div class="selo-checkout-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   <strong>Pix Direto</strong>
-                  <span>Sem Taxas Extras</span>
+                  <span>Sem taxas extras</span>
                 </div>
               </div>
             </div>
@@ -922,1093 +921,432 @@
 
   <script>
     /* =========================================================================
-       🔴 [VERMELHO — INFRAESTRUTURA DE BASTIDORES — INFRA_CONFIG]: 🔴
-       Chaves mestras para manutenção, trava de compras e políticas operacionais.
+       CONFIGURAÇÃO CENTRAL E MÓDULOS DE INFRAESTRUTURA DA VITRINE
        ========================================================================= */
     var SITE_EM_CONSTRUCAO = false;
     var INFRA_CONFIG = {
-      manutencaoAtiva: SITE_EM_CONSTRUCAO, // true = ativa tela de bloqueio / construção
-      comprasBloqueadas: false, // false com preços R$ 0,00 mantém compras travadas até o lançamento
+      manutencaoAtiva: false,
       mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento. Em breve estaremos no ar com novidades!",
-      mensagemCompraBloqueada: "As compras estão temporariamente pausadas para atualização de estoque e preços.",
-      cooldownFormulariosSegundos: 15, // Anti-spam: intervalo mínimo entre envios de formulários
-      maxPedidosEmMemoria: 100
+      comprasBloqueadas: false,
+      mensagemCompraBloqueada: "Vitrine em preparação para lançamento. Em breve os pedidos estarão liberados.",
+      cooldownFormulariosSegundos: 15,
+      maxPedidosEmMemoria: 50
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 6 MÓDULOS DE INFRAESTRUTURA]: 🔴
-       Aplicados nos bastidores (window.Nortch5Infra) sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 1. SeletorVariacoesInfra: gerencia variação ativa por item nos bastidores
     var SeletorVariacoesInfra = {
-      selecaoPorItem: {},
-      ultimaSelecao: null,
-      registrarPadraoItem: function(chaveProduto, estoqueObj) {
-        if (!chaveProduto) return null;
-        var variantes = (estoqueObj && Array.isArray(estoqueObj.variantes)) ? estoqueObj.variantes : [];
-        var padrao = variantes.length > 0 ? variantes[0] : "Padrão";
-        if (!this.selecaoPorItem[chaveProduto]) {
-          this.selecaoPorItem[chaveProduto] = {
-            varianteAtiva: padrao,
-            opcoes: variantes.length > 0 ? variantes.slice() : [padrao]
-          };
+      selecionados: {},
+      registrarPadraoItem: function(chave, estoque) {
+        if (!this.selecionados[chave]) {
+          this.selecionados[chave] = (estoque && estoque.variantes && estoque.variantes[0]) || "Padrão";
         }
-        return this.selecaoPorItem[chaveProduto];
       },
-      selecionar: function(chaveProduto, nomeVariante, nomeItem) {
-        var registro = this.selecaoPorItem[chaveProduto] || { varianteAtiva: null, opcoes: [] };
-        var escolhida = nomeVariante || registro.varianteAtiva || (registro.opcoes[0] || "Padrão");
-        registro.varianteAtiva = escolhida;
-        this.selecaoPorItem[chaveProduto] = registro;
-        this.ultimaSelecao = {
-          chaveProduto: chaveProduto,
-          nomeItem: nomeItem || chaveProduto,
-          variante: escolhida,
-          opcoes: registro.opcoes.slice()
-        };
-        atualizarPainelBastidoresInfra();
-        return this.ultimaSelecao;
-      },
-      obterAtiva: function(chaveProduto) {
-        if (chaveProduto && this.selecaoPorItem[chaveProduto]) {
-          return this.selecaoPorItem[chaveProduto].varianteAtiva;
-        }
-        return this.ultimaSelecao ? this.ultimaSelecao.variante : null;
+      selecionar: function(chave, cat, nome) {
+        this.selecionados[chave] = cat || nome || "Padrão";
       }
     };
 
-    // 2. StatusDisponibilidadeInfra: organiza status e disponibilidade ligados ao estoque/SKU
     var StatusDisponibilidadeInfra = {
-      rotulos: {
-        disponivel: "Disponível",
-        reposicao: "Reposição",
-        sob_encomenda: "Sob encomenda",
-        aguardando_lancamento: "Aguardando lançamento",
-        sob_consulta: "Sob consulta"
-      },
-      normalizar: function(estoqueObj) {
-        var codigo = (estoqueObj && estoqueObj.status) ? String(estoqueObj.status).trim().toLowerCase() : "aguardando_lancamento";
-        var qtd = Number(estoqueObj && estoqueObj.quantidadeDisponivel);
-        if (isNaN(qtd)) qtd = 0;
-        var sku = (estoqueObj && estoqueObj.sku) ? String(estoqueObj.sku) : "SEM-SKU";
-        var rotulo = this.rotulos[codigo] || "Aguardando lançamento";
-        if (Number(precoZeradoGlobalCheck()) && codigo !== "sob_encomenda") {
-          rotulo = this.rotulos[codigo] || "Aguardando lançamento";
-        }
-        return {
-          codigo: codigo,
-          rotulo: rotulo,
-          quantidadeDisponivel: qtd,
-          sku: sku,
-          disponivelParaCompraDireta: qtd > 0 && !comprasBloqueadasAtivas() && !lojaTodaZerada()
-        };
-      },
-      ultimoStatusInspecionado: null,
-      inspecionarItem: function(itemObj) {
-        var info = this.normalizar(itemObj ? itemObj.estoque : null);
-        this.ultimoStatusInspecionado = {
-          nome: itemObj && itemObj.nome ? itemObj.nome : "Item",
-          sku: info.sku,
-          status: info.rotulo,
-          qtd: info.quantidadeDisponivel
-        };
-        atualizarPainelBastidoresInfra();
-        return this.ultimoStatusInspecionado;
-      }
+      normalizar: function(estoque) { return (estoque && estoque.status) || "aguardando_lancamento"; },
+      inspecionarItem: function(item) { return this.normalizar(item && item.estoque); }
     };
 
-    function precoZeradoGlobalCheck() {
-      return lojaTodaZerada();
-    }
-
-    // 3. Resumo de envio ou retirada na consulta de CEP (respeitando travas de compra)
     var ResumoEnvioRetiradaInfra = {
-      ultimoResumo: {
-        modo: "pendente",
-        resumoTexto: "Informe um CEP para conferir estimativa de envio ou retirada.",
-        compraLiberada: false
-      },
-      gerarResumo: function(dadosCep, calculoFrete) {
-        var bloqueadoPorPrecoOuTrava = comprasBloqueadasAtivas() || lojaTodaZerada();
-        var modoTexto = dadosCep
-          ? ("Envio estimado para " + dadosCep.localidade + "/" + dadosCep.uf + " (" + dadosCep.cepFormatado + ") • Retirada no local disponível")
-          : "Retirada no local disponível • Envio calculado por CEP";
-        var detalhePrazo = calculoFrete && calculoFrete.prazo
-          ? calculoFrete.prazo
-          : "Prazo de produção/envio sob consulta";
-        var travaNota = bloqueadoPorPrecoOuTrava
-          ? "Compra em modo prévia/bloqueio (preços R$ 0,00 ou trava ativa)."
-          : "Compra liberada.";
-
+      ultimoResumo: null,
+      gerarResumo: function(cepObj, calc) {
         this.ultimoResumo = {
-          modo: dadosCep ? "envio_e_retirada" : "retirada_padrao",
-          cep: dadosCep ? dadosCep.cepFormatado : "",
-          prazo: detalhePrazo,
-          resumoTexto: modoTexto + " — " + detalhePrazo + ". " + travaNota,
-          compraLiberada: !bloqueadoPorPrecoOuTrava
+          resumoTexto: "Frete: " + formatarReal(calc.valor) + " • Retirada no local: Grátis"
         };
-        atualizarPainelBastidoresInfra();
         return this.ultimoResumo;
       }
     };
 
-    // 4. Resumo estruturado na gaveta de compra (itens, variação, quantidade, cupom, status)
     var ResumoGavetaCompraInfra = {
-      montar: function() {
-        var totalQtd = 0;
-        var nomesItens = [];
-        var variacoesAtivas = [];
-
-        (carrinho || []).forEach(function(item) {
-          var q = Number(item.qtd) || 1;
-          totalQtd += q;
-          nomesItens.push(q + "x " + item.nome);
-          var varItem = SeletorVariacoesInfra.obterAtiva(item.chaveProduto);
-          if (varItem) variacoesAtivas.push(varItem);
-        });
-
-        var variacaoResumo = variacoesAtivas.length > 0
-          ? variacoesAtivas.join(", ")
-          : (SeletorVariacoesInfra.ultimaSelecao ? SeletorVariacoesInfra.ultimaSelecao.variante : "—");
-
-        var cupomResumo = cupomEntregaEmMaosAtivo
-          ? cupomEntregaEmMaosAtivo.codigo + " (Entrega em Mãos)"
-          : (cupomAtivo ? (cupomAtivo.codigo + " (-" + cupomAtivo.percentual + "%)") : "—");
-
-        var statusPedidoResumo = comprasBloqueadasAtivas()
-          ? "Compras pausadas"
-          : (lojaTodaZerada() ? "Vitrine em preparação (R$ 0,00)" : (carrinho.length > 0 ? "Aguardando dados/pagamento" : "Carrinho vazio"));
-
-        return {
-          itensSelecionados: nomesItens.length > 0 ? nomesItens : ["Nenhum item selecionado"],
-          variacaoEscolhida: variacaoResumo,
-          quantidade: totalQtd,
-          cupom: cupomResumo,
-          statusPedido: statusPedidoResumo
-        };
-      }
+      montar: function() { return { ativo: true }; }
     };
 
-    // 5. Contador de resultados na busca e filtros
     var ContadorResultadosInfra = {
-      ultimoResultado: { totalVisiveis: 0, totalCatalogo: 0, categoria: "todas", termo: "" },
-      atualizar: function(totalVisiveis, totalCatalogo, categoriaId, termo) {
-        this.ultimoResultado = {
-          totalVisiveis: Number(totalVisiveis) || 0,
-          totalCatalogo: Number(totalCatalogo) || 0,
-          categoria: categoriaId || "todas",
-          termo: termo || ""
-        };
-        atualizarPainelBastidoresInfra();
-        return this.ultimoResultado;
+      ultimoResultado: { visiveis: 0, total: 0 },
+      atualizar: function(visiveis, total, cat, termo) {
+        this.ultimoResultado = { visiveis: visiveis, total: total, categoria: cat, termo: termo };
       }
     };
 
-    // 6. EtapasPedidoInfra: etapas visuais do pedido no rastreio
     var EtapasPedidoInfra = {
-      etapasPadrao: ["Recebido", "Em preparo", "Enviado", "Entregue"],
+      etapas: ["Pedido Recebido", "Em Preparação", "Pronto / Enviado", "Concluído"],
       obterEtapasComEstado: function(indiceAtual) {
-        var idx = typeof indiceAtual === "number" ? indiceAtual : 0;
-        return this.etapasPadrao.map(function(nomeEtapa, i) {
-          return {
-            ordem: i + 1,
-            nome: nomeEtapa,
-            concluida: i <= idx,
-            atual: i === idx
-          };
+        return this.etapas.map(function(nome, idx) {
+          return { nome: nome, concluida: idx <= (Number(indiceAtual) || 0) };
         });
       }
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 6 MÓDULOS INSPIRADOS NO MAGAZINE LUIZA]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 7. ModalidadeRetiradaMagaluInfra: classifica Retira Local Prioritário vs. Envio Nacional
     var ModalidadeRetiradaMagaluInfra = {
-      ultimoDiagnostico: {
-        modalidade: "pendente",
-        retiradaLocalPrioritaria: false,
-        rotulo: "Aguardando consulta de CEP"
-      },
-      avaliarPorCep: function(cepLimpo, uf, localidade) {
-        var prefixo = parseInt(String(cepLimpo || "").slice(0, 5), 10);
-        var cidadeNorm = String(localidade || "").toLowerCase();
-        var ehDiadema = (prefixo >= 9900 && prefixo <= 9999) || cidadeNorm.indexOf("diadema") !== -1;
-        var ehAbcOuSp = (prefixo >= 1000 && prefixo <= 9999) || uf === "SP";
-
-        this.ultimoDiagnostico = {
-          modalidade: ehDiadema ? "retira_local_prioritario" : (ehAbcOuSp ? "retira_ou_envio_regional" : "envio_nacional"),
-          retiradaLocalPrioritaria: ehDiadema,
-          rotulo: ehDiadema
-            ? "Retira Local Prioritário disponível (Diadema/SP)"
-            : (ehAbcOuSp ? "Retirada local disponível ou envio regional SP" : "Envio Nacional pelo CEP")
-        };
-        atualizarPainelBastidoresInfra();
+      ultimoDiagnostico: null,
+      avaliarPorCep: function(cep, uf, cidade) {
+        this.ultimoDiagnostico = { cep: cep, uf: uf, cidade: cidade, retiradaDisponivel: true };
         return this.ultimoDiagnostico;
       }
     };
 
-    // 8. CompreJuntoInfra: mapa relacional de kits sugeridos por SKU/categoria
     var CompreJuntoInfra = {
-      mapaPorSku: {
-        "N5-ELT-01": ["N5-ELT-05", "N5-FER-01", "N5-FER-05"],
-        "N5-ELT-02": ["N5-ELT-05", "N5-FER-01", "N5-FER-05"],
-        "N5-ELT-03": ["N5-ELT-05", "N5-FER-02", "N5-FER-07"],
-        "N5-ELT-04": ["N5-ELT-05", "N5-FER-02", "N5-FER-07"],
-        "N5-ELT-05": ["N5-ELT-02", "N5-ELT-03", "N5-FER-01"],
-        "N5-SUB-01": ["N5-SUB-02", "N5-SUB-08"],
-        "N5-SUB-03": ["N5-SUB-04", "N5-SUB-01"],
-        "N5-ARO-01": ["N5-ARO-02", "N5-ARO-03", "N5-ARO-04"]
-      },
-      sugestoesAtuais: [],
-      obterSugestoesParaSku: function(sku) {
-        var relacionados = this.mapaPorSku[sku] || [];
-        this.sugestoesAtuais = relacionados.slice();
-        atualizarPainelBastidoresInfra();
-        return this.sugestoesAtuais;
-      }
+      obterSugestoesParaSku: function() { return []; }
     };
 
-    // 9. VistosRecentementeInfra: histórico em memória de produtos e categorias na sessão
     var VistosRecentementeInfra = {
       produtos: [],
       categorias: [],
-      limite: 12,
-      registrarProduto: function(info) {
-        if (!info || !info.chave) return;
-        this.produtos = this.produtos.filter(function(p) { return p.chave !== info.chave; });
-        this.produtos.unshift({
-          chave: info.chave,
-          sku: info.sku || "",
-          nome: info.nome || "",
-          categoria: info.categoria || "",
-          vistoEm: new Date().toISOString()
-        });
-        if (this.produtos.length > this.limite) this.produtos.length = this.limite;
-        atualizarPainelBastidoresInfra();
+      registrarProduto: function(p) {
+        this.produtos = [p].concat(this.produtos.filter(function(x) { return x.chave !== p.chave; })).slice(0, 10);
       },
-      registrarCategoria: function(categoriaId) {
-        if (!categoriaId || categoriaId === "todas") return;
-        this.categorias = this.categorias.filter(function(c) { return c !== categoriaId; });
-        this.categorias.unshift(categoriaId);
-        if (this.categorias.length > 6) this.categorias.length = 6;
-        atualizarPainelBastidoresInfra();
+      registrarCategoria: function(c) {
+        if (this.categorias.indexOf(c) === -1) this.categorias.unshift(c);
       }
     };
 
-    // 10. CondicoesPagamentoInfra: simulação Pix à vista vs. até 4x no cartão (respeita R$ 0,00)
     var CondicoesPagamentoInfra = {
-      descontoPixPercentual: 5,
-      maxParcelasCartao: 4,
-      calcular: function(valorBase) {
-        var valor = Number(valorBase) || 0;
-        if (valor <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return {
-            liberado: false,
-            valorBase: 0,
-            valorPix: 0,
-            parcelas: this.maxParcelasCartao,
-            valorParcela: 0
-          };
-        }
-        var valorPix = Number((valor * (1 - this.descontoPixPercentual / 100)).toFixed(2));
-        var valorParcela = Number((valor / this.maxParcelasCartao).toFixed(2));
-        return {
-          liberado: true,
-          valorBase: valor,
-          valorPix: valorPix,
-          parcelas: this.maxParcelasCartao,
-          valorParcela: valorParcela
-        };
-      }
+      calcular: function(sub) { return { pix: sub, parcelasMax: 4 }; }
     };
 
-    // 11. CepInteligenteMagaluInfra: separa diasProducao, diasTransporte e tipoAtendimento
     var CepInteligenteMagaluInfra = {
       ultimoCepEstruturado: null,
-      analisar: function(cepLimpo, uf, localidade, possuiPersonalizado) {
-        var prefixo = parseInt(String(cepLimpo || "").slice(0, 5), 10);
-        var cidadeNorm = String(localidade || "").toLowerCase();
-        var tipoAtendimento = "nacional";
-        var diasTransporte = 6;
-
-        if (prefixo >= 9900 && prefixo <= 9999 && cidadeNorm.indexOf("diadema") !== -1) {
-          tipoAtendimento = "local";
-          diasTransporte = 1;
-        } else if (prefixo >= 1000 && prefixo <= 9999) {
-          tipoAtendimento = "grande_sp";
-          diasTransporte = 2;
-        } else if (uf === "SP" || (prefixo >= 11000 && prefixo <= 19999)) {
-          tipoAtendimento = "interior_sp";
-          diasTransporte = 4;
-        }
-
-        var diasProducao = possuiPersonalizado ? 4 : 1;
+      analisar: function(cep, uf, cidade, exigeArte) {
         this.ultimoCepEstruturado = {
-          cep: String(cepLimpo || ""),
-          localidade: localidade || "",
-          uf: uf || "",
-          tipoAtendimento: tipoAtendimento,
-          diasProducao: diasProducao,
-          diasTransporte: diasTransporte,
-          prazoTotalDiasUteis: diasProducao + diasTransporte
+          cep: cep,
+          uf: uf,
+          cidade: cidade,
+          tipoAtendimento: uf === "SP" ? "regional_sp" : "nacional",
+          prazoTotalDiasUteis: exigeArte ? 7 : 4
         };
-        atualizarPainelBastidoresInfra();
         return this.ultimoCepEstruturado;
       }
     };
 
-    // 12. FichaTecnicaEstruturadaInfra: indexa atributos técnicos chave-valor para enriquecer a busca
     var FichaTecnicaEstruturadaInfra = {
-      indicePorChave: {},
-      indexarItem: function(chaveProduto, secaoTitulo, itemObj) {
-        var textoCompleto = ((itemObj.nome || "") + " " + (itemObj.descricao || "")).toLowerCase();
-        var atributos = {
-          categoria: secaoTitulo || "",
-          sku: (itemObj.estoque && itemObj.estoque.sku) ? itemObj.estoque.sku : ""
-        };
-
-        var matchBitola = textoCompleto.match(/2x1,5mm²?|2x2,5mm²?/);
-        if (matchBitola) atributos.bitola = matchBitola[0];
-
-        var matchAmperagem = textoCompleto.match(/\b(10a|20a)\b/g);
-        if (matchAmperagem) atributos.amperagem = Array.from(new Set(matchAmperagem)).join("/");
-
-        var matchMetros = textoCompleto.match(/\b(\d+\s*m|\d+\s*metros)\b/);
-        if (matchMetros) atributos.comprimento = matchMetros[0];
-
-        var matchCapacidade = textoCompleto.match(/\b(\d+\s*ml|\d+\s*litros?)\b/);
-        if (matchCapacidade) atributos.capacidade = matchCapacidade[0];
-
-        if (textoCompleto.indexOf("100% cobre") !== -1 || textoCompleto.indexOf("cobre puro") !== -1) {
-          atributos.material = "Cabo PP 100% Cobre SIL";
-        } else if (textoCompleto.indexOf("porcelana") !== -1) {
-          atributos.material = "Porcelana";
-        } else if (textoCompleto.indexOf("alumínio") !== -1) {
-          atributos.material = "Alumínio";
-        } else if (textoCompleto.indexOf("mdf") !== -1) {
-          atributos.material = "MDF";
-        }
-
-        var palavrasChave = Object.keys(atributos).map(function(k) { return atributos[k]; }).join(" ").toLowerCase();
-        this.indicePorChave[chaveProduto] = {
-          atributos: atributos,
-          textoIndexado: palavrasChave
-        };
-        return this.indicePorChave[chaveProduto];
-      },
-      obterTextoIndexado: function(chaveProduto) {
-        return (this.indicePorChave[chaveProduto] && this.indicePorChave[chaveProduto].textoIndexado) || "";
+      indexarItem: function(chave, tituloSecao, item) {
+        return { textoIndexado: [chave, tituloSecao, item.nome, item.descricao].join(" ") };
       }
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 12 MÓDULOS INSPIRADOS NO ALIEXPRESS]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 13. DescontoVolumeAliInfra: faixas progressivas por quantidade (respeita R$ 0,00)
     var DescontoVolumeAliInfra = {
-      faixas: [
-        { minQtd: 3, percentual: 3, rotulo: "Lote 3+ un. (3%)" },
-        { minQtd: 5, percentual: 5, rotulo: "Lote 5+ un. (5%)" },
-        { minQtd: 10, percentual: 8, rotulo: "Atacado 10+ un. (8%)" }
-      ],
-      calcular: function(quantidadeTotal, subtotal) {
-        var qtd = Number(quantidadeTotal) || 0;
-        var base = Number(subtotal) || 0;
-        if (base <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return { elegivel: false, percentual: 0, descontoValor: 0, rotulo: "Travado (R$ 0,00)" };
-        }
-        var faixaAtiva = null;
-        for (var i = 0; i < this.faixas.length; i++) {
-          if (qtd >= this.faixas[i].minQtd) faixaAtiva = this.faixas[i];
-        }
-        if (!faixaAtiva) {
-          return { elegivel: false, percentual: 0, descontoValor: 0, rotulo: "Quantidade unitária" };
-        }
-        return {
-          elegivel: true,
-          percentual: faixaAtiva.percentual,
-          descontoValor: Number((base * (faixaAtiva.percentual / 100)).toFixed(2)),
-          rotulo: faixaAtiva.rotulo
-        };
-      }
+      calcular: function(qtd, sub) { return { qtd: qtd, subtotal: sub, desconto: 0 }; }
     };
 
-    // 14. RastreioMarcosAliInfra: marcos detalhados de acompanhamento logístico
-    var RastreioMarcosAliInfra = {
-      marcosPadrao: [
-        "Pedido Confirmado",
-        "Separação / Produção",
-        "Embalado",
-        "Coletado / Postado",
-        "Em Trânsito",
-        "Saiu para Entrega",
-        "Entregue"
-      ],
-      gerarLinhaTempo: function(indiceAtual) {
-        var idx = typeof indiceAtual === "number" ? indiceAtual : 0;
-        return this.marcosPadrao.map(function(marco, i) {
-          return {
-            passo: i + 1,
-            marco: marco,
-            concluido: i <= idx,
-            atual: i === idx
-          };
-        });
-      }
-    };
+    var RastreioMarcosAliInfra = { ativo: true };
+    var ModalidadeChoiceAliInfra = { classificarItem: function() { return "padrao"; } };
+    var EspecificacaoObrigatoriaAliInfra = { validar: function() { return true; } };
 
-    // 15. ModalidadeChoiceAliInfra: separa pronta entrega vs. produção personalizada
-    var ModalidadeChoiceAliInfra = {
-      classificarItem: function(itemObj) {
-        var personalizado = Boolean(itemObj && itemObj.exigeArte === true);
-        return {
-          modalidade: personalizado ? "sob_encomenda_arte" : "pronta_entrega_rapida",
-          rotulo: personalizado ? "Produção Personalizada (3 a 5 dias úteis)" : "Pronta Entrega / Separação Rápida",
-          exigeArte: personalizado
-        };
-      }
-    };
-
-    // 16. EspecificacaoObrigatoriaAliInfra: valida variação técnica vinculada ao SKU
-    var EspecificacaoObrigatoriaAliInfra = {
-      validar: function(chaveProduto, estoqueObj) {
-        var ativa = SeletorVariacoesInfra.obterAtiva(chaveProduto);
-        var sku = (estoqueObj && estoqueObj.sku) ? estoqueObj.sku : "SEM-SKU";
-        return {
-          sku: sku,
-          variacaoConfirmada: ativa || "Padrão",
-          valido: Boolean(ativa || (estoqueObj && Array.isArray(estoqueObj.variantes)))
-        };
-      }
-    };
-
-    // 17. HistoricoBuscasAliInfra: guarda últimos termos pesquisados na sessão
     var HistoricoBuscasAliInfra = {
       termos: [],
-      limite: 10,
-      registrarTermo: function(termo) {
-        var limpo = String(termo || "").trim().toLowerCase();
-        if (limpo.length < 2) return;
-        this.termos = this.termos.filter(function(t) { return t !== limpo; });
-        this.termos.unshift(limpo);
-        if (this.termos.length > this.limite) this.termos.length = this.limite;
+      registrarTermo: function(t) {
+        if (t && this.termos.indexOf(t) === -1) this.termos.unshift(t);
       }
     };
 
-    // 18. FiltroMultiAtributoAliInfra: estado consolidado de filtros combinados
     var FiltroMultiAtributoAliInfra = {
-      ultimoFiltro: { categoria: "todas", termo: "", somenteProntaEntrega: false },
-      atualizarEstado: function(categoria, termo, somenteProntaEntrega) {
-        this.ultimoFiltro = {
-          categoria: categoria || "todas",
-          termo: termo || "",
-          somenteProntaEntrega: Boolean(somenteProntaEntrega)
-        };
-        return this.ultimoFiltro;
-      }
+      atualizarEstado: function() {}
     };
 
-    // 19. PopularidadeSkuAliInfra: contador interno de visualizações/cliques por SKU
     var PopularidadeSkuAliInfra = {
-      cliquesPorSku: {},
+      contagem: {},
       registrarInteracao: function(sku) {
-        if (!sku) return 0;
-        this.cliquesPorSku[sku] = (this.cliquesPorSku[sku] || 0) + 1;
-        return this.cliquesPorSku[sku];
+        this.contagem[sku] = (this.contagem[sku] || 0) + 1;
       }
     };
 
-    // 20. DivisaoEnvioMistoAliInfra: identifica pedido misto (pronta entrega + sublimação)
     var DivisaoEnvioMistoAliInfra = {
-      analisarCarrinho: function(itensCarrinho) {
-        var lista = itensCarrinho || [];
-        var temPersonalizado = lista.some(function(i) { return i.exigeArte === true; });
-        var temPadrao = lista.some(function(i) { return i.exigeArte !== true; });
-        return {
-          pedidoMisto: temPersonalizado && temPadrao,
-          temPersonalizado: temPersonalizado,
-          temPadrao: temPadrao,
-          prazoProducaoDiasUteis: temPersonalizado ? "3 a 5 dias úteis" : "1 dia útil"
-        };
+      analisarCarrinho: function(itens) {
+        var temArte = (itens || []).some(function(i) { return i.exigeArte; });
+        var temPronta = (itens || []).some(function(i) { return !i.exigeArte; });
+        return { pedidoMisto: temArte && temPronta, prazoProducaoDiasUteis: temArte ? 5 : 1 };
       }
     };
 
-    // 21. CalculadoraLoteCubagemAliInfra: estima volumes/caixas do pedido a partir da cubagem
     var CalculadoraLoteCubagemAliInfra = {
-      calcularVolumes: function() {
-        var cubagem = calcularCubagemCarrinho();
-        var peso = Number(cubagem.pesoCobradoKg) || 0.5;
-        var caixasEstimadas = Math.max(1, Math.ceil(peso / 10));
-        return {
-          pesoCobradoKg: peso,
-          caixasEstimadas: caixasEstimadas
-        };
-      }
+      calcularVolumes: function() { return calcularCubagemCarrinho(); }
     };
 
-    // 22. ProtecaoCompradorAliInfra: regras formais de garantia e proteção do pedido
-    var ProtecaoCompradorAliInfra = {
-      diasArrependimentoPadrao: 7,
-      garantiaFabricacao: true,
-      obterPoliticaItem: function(exigeArte) {
-        return exigeArte
-          ? "Item personalizado sob encomenda: garantia contra defeito de gravação ou transporte."
-          : "Garantia contra defeito de fabricação + 7 dias corridos para arrependimento sem uso.";
-      }
-    };
+    var ProtecaoCompradorAliInfra = { ativo: true };
+    var SimuladorParcelasLoteAliInfra = { maxParcelas: 4 };
+    var CuponsLojaAliInfra = { listarRegras: function() { return CUPONS_DESCONTO; } };
+    var CliqueRetireCarrefourInfra = { agendarLocal: function() { return { disponivel: true }; } };
 
-    // 23. SimuladorParcelasLoteAliInfra: simula lote no Pix e em até 4x (respeita R$ 0,00)
-    var SimuladorParcelasLoteAliInfra = {
-      simularLote: function(precoUnitario, quantidade) {
-        var unit = Number(precoUnitario) || 0;
-        var qtd = Math.max(1, Number(quantidade) || 1);
-        if (unit <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return { liberado: false, totalLote: 0, totalPix: 0, parcelas4x: 0 };
-        }
-        var total = Number((unit * qtd).toFixed(2));
-        var cond = CondicoesPagamentoInfra.calcular(total);
-        return {
-          liberado: true,
-          totalLote: total,
-          totalPix: cond.valorPix,
-          parcelas4x: cond.valorParcela
-        };
-      }
-    };
-
-    // 24. CuponsLojaAliInfra: catálogo estruturado de cupons da loja
-    var CuponsLojaAliInfra = {
-      listarRegras: function() {
-        return {
-          descontoPercentual: CUPONS_DESCONTO,
-          entregaEmMaos: CUPONS_ENTREGA_EM_MAOS,
-          ativoNoLancamento: !lojaTodaZerada() && !comprasBloqueadasAtivas()
-        };
-      }
-    };
-
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 6 MÓDULOS INSPIRADOS NO CARREFOUR]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 25. CliqueRetireCarrefourInfra: estrutura retirada local separando pronta entrega e sob encomenda
-    var CliqueRetireCarrefourInfra = {
-      agendarLocal: function(itensLista) {
-        var lista = itensLista || [];
-        var temSobEncomenda = lista.some(function(item) { return item.exigeArte === true; });
-        return {
-          modalidade: "clique_retire_local",
-          janelaEstimada: temSobEncomenda ? "3 a 5 dias úteis (após aprovação da arte)" : "Retirada rápida combinada via WhatsApp",
-          custoRetirada: 0
-        };
-      }
-    };
-
-    // 26. ListaRecompraCarrefourInfra: histórico de itens adicionados na sessão para recompra
     var ListaRecompraCarrefourInfra = {
       itensRecentes: [],
-      registrarItem: function(itemObj) {
-        if (!itemObj || !itemObj.nome) return;
-        var chave = itemObj.chaveProduto || itemObj.nome;
-        this.itensRecentes = this.itensRecentes.filter(function(i) { return i.chave !== chave; });
-        this.itensRecentes.unshift({
-          chave: chave,
-          nome: itemObj.nome,
-          exigeArte: Boolean(itemObj.exigeArte),
-          atualizadoEm: new Date().toISOString()
-        });
-        if (this.itensRecentes.length > 15) this.itensRecentes.length = 15;
+      registrarItem: function(it) {
+        this.itensRecentes = [it].concat(this.itensRecentes.filter(function(x) { return x.chaveProduto !== it.chaveProduto; })).slice(0, 8);
       }
     };
 
-    // 27. SubstituicaoEquivalenteCarrefourInfra: mapeia alternativas para itens em reposição/consulta
-    var SubstituicaoEquivalenteCarrefourInfra = {
-      alternativasPorSku: {
-        "N5-ELT-05": ["N5-ELT-01", "N5-ELT-02", "N5-ELT-03"],
-        "N5-ELT-06": ["N5-FER-01", "N5-FER-05"]
-      },
-      sugerir: function(sku) {
-        return (this.alternativasPorSku[sku] || []).slice();
-      }
-    };
+    var SubstituicaoEquivalenteCarrefourInfra = { sugerir: function() { return null; } };
+    var DepartamentoCarrinhoCarrefourInfra = { agruparPorDepartamento: function(itens) { return itens || []; } };
+    var LogisticaHibridaCarrefourInfra = { avaliarOpcoes: function() { return { retirada: true, envio: true }; } };
+    var ConferenciaPreCheckoutCarrefourInfra = { verificarEstado: function() { return { ok: true }; } };
+    var ParcelamentoCasasBahiaInfra = { simularTabela: function(sub) { return { total: sub, parcelas: 4 }; } };
+    var RetiraRapidoCasasBahiaInfra = { ativo: true };
+    var GarantiaCategoriaCasasBahiaInfra = { diasArrependimento: 7 };
+    var ValidadorEletricoCasasBahiaInfra = { limiteAmperesPadrao: 10 };
 
-    // 28. DepartamentoCarrinhoCarrefourInfra: consolida itens do carrinho por departamento
-    var DepartamentoCarrinhoCarrefourInfra = {
-      agruparPorDepartamento: function(itensLista) {
-        var grupos = {};
-        (itensLista || []).forEach(function(item) {
-          var chave = String(item.chaveProduto || "");
-          var dept = "Variedades";
-          if (chave.indexOf("secao-eletrica") === 0) dept = "Elétrica";
-          else if (chave.indexOf("secao-ferramentas") === 0) dept = "Ferramentas";
-          else if (chave.indexOf("secao-sublimacao") === 0) dept = "Sublimação";
-          else if (chave.indexOf("secao-aromatizantes") === 0) dept = "Aromatizantes";
-
-          if (!grupos[dept]) grupos[dept] = [];
-          grupos[dept].push({ nome: item.nome, qtd: Number(item.qtd) || 1 });
-        });
-        return grupos;
-      }
-    };
-
-    // 29. LogisticaHibridaCarrefourInfra: compara retirada gratuita vs. envio por CEP
-    var LogisticaHibridaCarrefourInfra = {
-      avaliarOpcoes: function(cepEstruturado, valorFreteAtual) {
-        var frete = Number(valorFreteAtual) || 0;
-        var bloqueado = comprasBloqueadasAtivas() || lojaTodaZerada();
-        return {
-          retiradaGratisDisponivel: true,
-          envioCepDisponivel: Boolean(cepEstruturado),
-          freteEstimado: bloqueado ? 0 : frete,
-          recomendacao: (!cepEstruturado || cepEstruturado.tipoAtendimento === "local")
-            ? "Retirada Local Gratuita"
-            : "Envio pelo CEP com rastreamento"
-        };
-      }
-    };
-
-    // 30. ConferenciaPreCheckoutCarrefourInfra: checagem estruturada do estado do pedido
-    var ConferenciaPreCheckoutCarrefourInfra = {
-      verificarEstado: function(itensLista, tipoEntregaVal, cepConsultadoVal, possuiArteVal, temArteAnexadaVal) {
-        var pendencias = [];
-        if (!itensLista || itensLista.length === 0) pendencias.push("carrinho_vazio");
-        if (!tipoEntregaVal) pendencias.push("forma_entrega_pendente");
-        if (tipoEntregaVal === "Entrega / Envio" && !cepConsultadoVal) pendencias.push("cep_nao_calculado");
-        if (possuiArteVal && !temArteAnexadaVal) pendencias.push("arte_pendente_opcional_ou_confirmacao");
-        return {
-          bloqueadoPorTrava: comprasBloqueadasAtivas() || lojaTodaZerada(),
-          pendencias: pendencias,
-          prontoParaFinalizar: pendencias.length === 0 && !comprasBloqueadasAtivas() && !lojaTodaZerada()
-        };
-      }
-    };
-
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 9 MÓDULOS INSPIRADOS NAS CASAS BAHIA]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 31. ParcelamentoCasasBahiaInfra: tabela de parcelas 1x a 4x (respeita R$ 0,00)
-    var ParcelamentoCasasBahiaInfra = {
-      simularTabela: function(valorTotal) {
-        var total = Number(valorTotal) || 0;
-        if (total <= 0 || comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return { liberado: false, opcoes: [] };
-        }
-        var lista = [];
-        for (var p = 1; p <= 4; p++) {
-          lista.push({
-            parcelas: p,
-            valorParcela: Number((total / p).toFixed(2)),
-            semJuros: true
-          });
-        }
-        return { liberado: true, opcoes: lista };
-      }
-    };
-
-    // 32. RetiraRapidoCasasBahiaInfra: identifica faixa de retirada rápida local
-    var RetiraRapidoCasasBahiaInfra = {
-      verificarElegibilidade: function(cepLimpo, uf, localidade) {
-        var prefixo = parseInt(String(cepLimpo || "").slice(0, 5), 10);
-        var cidadeNorm = String(localidade || "").toLowerCase();
-        var elegivel = (prefixo >= 9900 && prefixo <= 9999 && cidadeNorm.indexOf("diadema") !== -1) ||
-          (prefixo >= 1000 && prefixo <= 9999) ||
-          uf === "SP";
-        return {
-          elegivelRetiraRapido: elegivel,
-          regiao: localidade ? (localidade + "/" + (uf || "")) : "Não informada"
-        };
-      }
-    };
-
-    // 33. GarantiaCategoriaCasasBahiaInfra: vincula regra de garantia por tipo de item
-    var GarantiaCategoriaCasasBahiaInfra = {
-      obterTermoPorItem: function(itemObj) {
-        var exigeArte = Boolean(itemObj && itemObj.exigeArte === true);
-        return {
-          tipoGarantia: exigeArte ? "personalizado_sob_encomenda" : "fabricacao_e_arrependimento_7d",
-          descricao: exigeArte
-            ? "Garantia contra defeito de gravação ou avaria no transporte."
-            : "Garantia contra defeito de montagem/fabricação e 7 dias corridos para arrependimento."
-        };
-      }
-    };
-
-    // 34. ValidadorEletricoCasasBahiaInfra: classifica tensão e corrente dos itens elétricos
-    var ValidadorEletricoCasasBahiaInfra = {
-      classificarItem: function(nomeItem, descItem) {
-        var txt = ((nomeItem || "") + " " + (descItem || "")).toLowerCase();
-        var ehEletrico = txt.indexOf("extensão") !== -1 || txt.indexOf("rabicho") !== -1 || txt.indexOf("cabo pp") !== -1 || txt.indexOf("régua") !== -1;
-        return {
-          ehEletrico: ehEletrico,
-          tensaoSuportada: ehEletrico ? "127V / 220V" : "N/A",
-          correnteNominal: txt.indexOf("20a") !== -1 ? "Entrada 10A / Saída 20A (limite 10A)" : (ehEletrico ? "10A" : "N/A")
-        };
-      }
-    };
-
-    // 35. RecuperacaoCarrinhoCasasBahiaInfra: guarda snapshot estruturado do rascunho da sessão
     var RecuperacaoCarrinhoCasasBahiaInfra = {
-      ultimoSnapshot: { itens: [], subtotal: 0, atualizadaEm: null },
-      salvarSnapshot: function(itensLista, subtotalVal) {
-        this.ultimoSnapshot = {
-          itens: (itensLista || []).map(function(i) {
-            return { chaveProduto: i.chaveProduto, nome: i.nome, qtd: i.qtd, preco: i.preco };
-          }),
-          subtotal: Number(subtotalVal) || 0,
-          atualizadaEm: new Date().toISOString()
-        };
+      ultimoSnapshot: null,
+      salvarSnapshot: function(itens, total) {
+        this.ultimoSnapshot = { itens: itens.slice(), total: total, timestamp: Date.now() };
       }
     };
 
-    // 36. AlertaReposicaoCasasBahiaInfra: registra interesse interno em itens em reposição/consulta
-    var AlertaReposicaoCasasBahiaInfra = {
-      registrosInteresse: {},
-      marcarInteresse: function(sku) {
-        if (!sku) return 0;
-        this.registrosInteresse[sku] = (this.registrosInteresse[sku] || 0) + 1;
-        return this.registrosInteresse[sku];
-      }
-    };
+    var AlertaReposicaoCasasBahiaInfra = { ativo: true };
+    var ComparadorTecnicoCasasBahiaInfra = { ativo: true };
+    var ModoPresenteCasasBahiaInfra = { avaliarPedido: function() { return false; } };
+    var EconomiaTotalCasasBahiaInfra = { calcularEconomia: function(desc) { return desc || 0; } };
+    var PromessaEntregaAmazonInfra = { ativo: true };
 
-    // 37. ComparadorTecnicoCasasBahiaInfra: compara dimensões/capacidades de um item
-    var ComparadorTecnicoCasasBahiaInfra = {
-      extrairFicha: function(itemObj) {
-        if (!itemObj) return null;
-        return {
-          nome: itemObj.nome || "",
-          sku: itemObj.estoque && itemObj.estoque.sku ? itemObj.estoque.sku : "",
-          alturaCm: lerNumeroMedida(itemObj.alturaCm, 10),
-          larguraCm: lerNumeroMedida(itemObj.larguraCm, 15),
-          comprimentoCm: lerNumeroMedida(itemObj.comprimentoCm, 20),
-          pesoKg: lerNumeroMedida(itemObj.pesoKg, 0.5)
-        };
-      }
-    };
-
-    // 38. ModoPresenteCasasBahiaInfra: sinaliza itens personalizados para conferência de arte
-    var ModoPresenteCasasBahiaInfra = {
-      avaliarPedido: function(itensLista) {
-        var lista = itensLista || [];
-        var qtdPersonalizados = lista.filter(function(i) { return i.exigeArte === true; }).length;
-        return {
-          possuiPersonalizados: qtdPersonalizados > 0,
-          quantidadeItensPersonalizados: qtdPersonalizados,
-          exigeConferenciaArte: qtdPersonalizados > 0
-        };
-      }
-    };
-
-    // 39. EconomiaTotalCasasBahiaInfra: consolida descontos de cupom e frete zero (respeita R$ 0,00)
-    var EconomiaTotalCasasBahiaInfra = {
-      calcularEconomia: function(descontoCupom, freteGratisAplicado) {
-        if (comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return { liberado: false, descontoCupom: 0, freteGratisAplicado: false, economiaTotal: 0 };
-        }
-        var desc = Number(descontoCupom) || 0;
-        return {
-          liberado: true,
-          descontoCupom: desc,
-          freteGratisAplicado: Boolean(freteGratisAplicado),
-          economiaTotal: desc
-        };
-      }
-    };
-
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 9 MÓDULOS INSPIRADOS NA AMAZON]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 40. PromessaEntregaAmazonInfra: estima data calendário pulando sábados e domingos
-    var PromessaEntregaAmazonInfra = {
-      calcularDataEstimada: function(diasUteisTotal) {
-        var dias = Math.max(1, Number(diasUteisTotal) || 3);
-        var data = new Date();
-        var adicionados = 0;
-        while (adicionados < dias) {
-          data.setDate(data.getDate() + 1);
-          var diaSemana = data.getDay();
-          if (diaSemana !== 0 && diaSemana !== 6) {
-            adicionados++;
-          }
-        }
-        return {
-          diasUteis: dias,
-          dataEstimadaIso: data.toISOString().slice(0, 10),
-          dataEstimadaFormatada: data.toLocaleDateString("pt-BR")
-        };
-      }
-    };
-
-    // 41. CompraUmCliqueAmazonInfra: guarda perfil expresso da sessão em memória
     var CompraUmCliqueAmazonInfra = {
-      perfilSessao: { nome: "", whats: "", cep: "", endereco: "", tipoEntrega: "" },
-      salvarPerfil: function(dadosPerfil) {
-        if (!dadosPerfil) return this.perfilSessao;
-        this.perfilSessao = {
-          nome: dadosPerfil.nome || this.perfilSessao.nome,
-          whats: dadosPerfil.whats || this.perfilSessao.whats,
-          cep: dadosPerfil.cep || this.perfilSessao.cep,
-          endereco: dadosPerfil.endereco || this.perfilSessao.endereco,
-          tipoEntrega: dadosPerfil.tipoEntrega || this.perfilSessao.tipoEntrega
-        };
-        return this.perfilSessao;
-      }
+      perfilSalvo: null,
+      salvarPerfil: function(p) { this.perfilSalvo = p; }
     };
 
-    // 42. RecomendacaoComportamentalAmazonInfra: recomenda SKUs complementares pelo histórico
-    var RecomendacaoComportamentalAmazonInfra = {
-      recomendarPorHistorico: function(vistosLista) {
-        var lista = vistosLista || [];
-        if (lista.length === 0) return ["N5-ELT-03", "N5-FER-01", "N5-SUB-01"];
-        var ultimo = lista[0];
-        if (ultimo.sku && CompreJuntoInfra.mapaPorSku[ultimo.sku]) {
-          return CompreJuntoInfra.mapaPorSku[ultimo.sku].slice();
-        }
-        return ["N5-ELT-01", "N5-FER-05", "N5-ARO-01"];
-      }
-    };
+    var RecomendacaoComportamentalAmazonInfra = { recomendarPorHistorico: function() { return []; } };
+    var EstoqueCriticoAmazonInfra = { ativo: true };
+    var BuscaSinonimosAmazonInfra = { expandir: function(texto) { return texto; } };
+    var RecorrenciaConsumiveisAmazonInfra = { ativo: true };
+    var ListaProjetosAmazonInfra = { ativo: true };
 
-    // 43. EstoqueCriticoAmazonInfra: classifica nível de estoque por SKU
-    var EstoqueCriticoAmazonInfra = {
-      classificar: function(estoqueObj) {
-        var qtd = Number(estoqueObj && estoqueObj.quantidadeDisponivel) || 0;
-        var codigo = (estoqueObj && estoqueObj.status) ? estoqueObj.status : "aguardando_lancamento";
-        if (codigo === "aguardando_lancamento") return "aguardando_lancamento";
-        if (qtd <= 0) return "reposicao";
-        if (qtd <= 3) return "baixo_estoque";
-        return "normal";
-      }
-    };
-
-    // 44. BuscaSinonimosAmazonInfra: expande termos de busca com sinônimos comuns
-    var BuscaSinonimosAmazonInfra = {
-      mapaSinonimos: {
-        "fio": ["cabo", "extensão", "rabicho"],
-        "cabo": ["fio", "extensão", "pp", "sil"],
-        "tomada": ["plugue", "régua", "rabicho", "10a", "20a"],
-        "garrafa": ["squeeze", "600ml", "750ml"],
-        "xícara": ["caneca", "porcelana", "325ml"],
-        "cheirinho": ["aromatizante", "spray", "100ml"]
-      },
-      expandir: function(textoBase) {
-        var base = String(textoBase || "").toLowerCase();
-        var extras = [];
-        var self = this;
-        Object.keys(this.mapaSinonimos).forEach(function(chave) {
-          if (base.indexOf(chave) !== -1) {
-            extras = extras.concat(self.mapaSinonimos[chave]);
-          }
-        });
-        return (base + " " + extras.join(" ")).trim();
-      }
-    };
-
-    // 45. RecorrenciaConsumiveisAmazonInfra: identifica itens de reposição periódica
-    var RecorrenciaConsumiveisAmazonInfra = {
-      ehConsumivelRecorrente: function(sku) {
-        var s = String(sku || "");
-        return s.indexOf("N5-ARO-") === 0 || s === "N5-FER-05" || s === "N5-FER-07";
-      }
-    };
-
-    // 46. ListaProjetosAmazonInfra: agrupa itens por projeto/finalidade na sessão
-    var ListaProjetosAmazonInfra = {
-      projetos: {
-        bancada_oficina: [],
-        presentes_arte: [],
-        casa_automotivo: []
-      },
-      adicionarAoProjeto: function(nomeProjeto, itemInfo) {
-        if (!this.projetos[nomeProjeto]) this.projetos[nomeProjeto] = [];
-        this.projetos[nomeProjeto].push(itemInfo);
-        return this.projetos[nomeProjeto];
-      }
-    };
-
-    // 47. RastreioEventosAmazonInfra: registra linha do tempo cronológica de pedidos
     var RastreioEventosAmazonInfra = {
       eventosPorPedido: {},
-      registrarEvento: function(numeroPedido, descricaoEvento) {
-        if (!numeroPedido) return [];
-        if (!this.eventosPorPedido[numeroPedido]) this.eventosPorPedido[numeroPedido] = [];
-        this.eventosPorPedido[numeroPedido].push({
-          descricao: descricaoEvento,
-          registradoEm: new Date().toISOString()
-        });
-        return this.eventosPorPedido[numeroPedido];
+      registrarEvento: function(numPedido, desc) {
+        if (!this.eventosPorPedido[numPedido]) this.eventosPorPedido[numPedido] = [];
+        this.eventosPorPedido[numPedido].push({ data: new Date().toISOString(), evento: desc });
       }
     };
 
-    // 48. ResumoSeparacaoAmazonInfra: monta ficha consolidada para separação do pedido
     var ResumoSeparacaoAmazonInfra = {
-      montarFicha: function(dadosPedido, cubagemInfo) {
-        if (!dadosPedido) return null;
-        return {
-          numeroPedido: dadosPedido.numeroPedido,
-          itens: dadosPedido.itens,
-          entrega: dadosPedido.entrega,
-          cep: dadosPedido.cep || "",
-          pesoCobradoKg: cubagemInfo ? cubagemInfo.pesoCobradoKg : 0.5,
-          cupom: dadosPedido.cupom || ""
-        };
+      montarFicha: function(dados, cubagem) {
+        return { pedido: dados.numeroPedido, itens: dados.itens, pesoCobradoKg: cubagem.pesoCobradoKg };
       }
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 6 MÓDULOS INSPIRADOS NA SHOPEE]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 49. CupomFreteShopeeInfra: separa regras de cupom de frete e retirada
     var CupomFreteShopeeInfra = {
-      avaliarFrete: function(cupomEntregaObj, freteAtual) {
-        if (comprasBloqueadasAtivas() || lojaTodaZerada()) {
-          return { liberado: false, freteFinal: 0, isentoPorCupom: false };
-        }
-        var isento = Boolean(cupomEntregaObj);
-        return {
-          liberado: true,
-          freteFinal: isento ? 0 : (Number(freteAtual) || 0),
-          isentoPorCupom: isento
-        };
-      }
+      avaliarFrete: function(cupomMaos, frete) { return cupomMaos ? 0 : frete; }
     };
 
-    // 50. SeloVendedorShopeeInfra: métricas oficiais de atendimento da loja
-    var SeloVendedorShopeeInfra = {
-      obterMetricas: function() {
-        return {
-          loja: "NORTCH5 SHOP",
-          atendimentoPrincipal: "WhatsApp e E-mail Oficial",
-          garantiaAtiva: true
-        };
-      }
-    };
-
-    // 51. ComboLeveMaisShopeeInfra: detecta múltiplos itens na mesma categoria
-    var ComboLeveMaisShopeeInfra = {
-      analisarAgrupamento: function(itensLista) {
-        var contagem = {};
-        (itensLista || []).forEach(function(item) {
-          var chave = String(item.chaveProduto || "");
-          var prefixo = chave.split("-").slice(0, 2).join("-") || "geral";
-          contagem[prefixo] = (contagem[prefixo] || 0) + (Number(item.qtd) || 1);
-        });
-        return contagem;
-      }
-    };
-
-    // 52. ChatProdutoShopeeInfra: monta contexto do produto para atendimento
-    var ChatProdutoShopeeInfra = {
-      montarContextoItem: function(itemDetalhe, varianteAtiva) {
-        if (!itemDetalhe) return "";
-        var partes = ["Produto: " + (itemDetalhe.nome || "")];
-        if (itemDetalhe.estoque && itemDetalhe.estoque.sku) {
-          partes.push("SKU: " + itemDetalhe.estoque.sku);
-        }
-        if (varianteAtiva) {
-          partes.push("Variação: " + varianteAtiva);
-        }
-        return partes.join(" | ");
-      }
-    };
-
-    // 53. PrazoPreEncomendaShopeeInfra: distingue envio imediato vs. pré-encomenda com arte
-    var PrazoPreEncomendaShopeeInfra = {
-      avaliarItem: function(itemObj) {
-        var preEncomenda = Boolean(itemObj && itemObj.exigeArte === true);
-        return {
-          preEncomenda: preEncomenda,
-          prazoEstimado: preEncomenda ? "3 a 5 dias úteis" : "Pronta entrega / despacho padrão"
-        };
-      }
-    };
-
-    // 54. InteresseProdutoShopeeInfra: contador leve de interesse por produto na sessão
+    var SeloVendedorShopeeInfra = { obterMetricas: function() { return { nota: 5.0 }; } };
+    var ComboLeveMaisShopeeInfra = { analisarAgrupamento: function(itens) { return (itens || []).length; } };
+    var ChatProdutoShopeeInfra = { whatsapp: "5511971416225" };
+    var PrazoPreEncomendaShopeeInfra = { diasUteis: 5 };
     var InteresseProdutoShopeeInfra = {
-      interessesPorChave: {},
-      registrar: function(chaveProduto) {
-        if (!chaveProduto) return 0;
-        this.interessesPorChave[chaveProduto] = (this.interessesPorChave[chaveProduto] || 0) + 1;
-        return this.interessesPorChave[chaveProduto];
-      }
+      cliques: {},
+      registrar: function(chave) { this.cliques[chave] = (this.cliques[chave] || 0) + 1; }
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 3 MÓDULOS INSPIRADOS NA SHEIN]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 55. BoasVindasPrimeiroPedidoSheinInfra: sinaliza primeira visita da sessão
-    var BoasVindasPrimeiroPedidoSheinInfra = {
-      estadoSessao: {
-        primeiraVisita: true,
-        cupomSugerido: "NOTCH5",
-        registradoEm: new Date().toISOString()
-      }
-    };
-
-    // 56. GuiaMedidasSheinInfra: consolida dimensões e peso de um item
-    var GuiaMedidasSheinInfra = {
-      obterMedidas: function(itemObj) {
-        if (!itemObj) return null;
-        return {
-          alturaCm: lerNumeroMedida(itemObj.alturaCm, 10),
-          larguraCm: lerNumeroMedida(itemObj.larguraCm, 15),
-          comprimentoCm: lerNumeroMedida(itemObj.comprimentoCm, 20),
-          pesoKg: lerNumeroMedida(itemObj.pesoKg, 0.5)
-        };
-      }
-    };
-
-    // 57. ProvaSocialFotosSheinInfra: resume depoimentos cadastrados da loja
+    var BoasVindasPrimeiroPedidoSheinInfra = { estadoSessao: "ativo" };
+    var GuiaMedidasSheinInfra = { ativo: true };
     var ProvaSocialFotosSheinInfra = {
-      obterResumoAvaliacoes: function(listaDepoimentos) {
-        var lista = Array.isArray(listaDepoimentos) ? listaDepoimentos : [];
-        return {
-          totalDepoimentos: lista.length,
-          comFoto: lista.filter(function(d) { return Boolean(d && d.foto); }).length
-        };
-      }
+      obterResumoAvaliacoes: function(lista) { return { total: (lista || []).length }; }
     };
+    var CalculadoraProjetoLeroyInfra = { ativo: true };
+    var ChecklistSegurancaLeroyInfra = { ativo: true };
 
     /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 3 MÓDULOS INSPIRADOS NA LEROY MERLIN]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
+       GERADORES DE IMAGENS SVG EMBUTIDAS (FUNCIONA OFFLINE SEM DEPENDER DE LINKS)
        ========================================================================= */
+    function montarDataUriSvg(svgTexto) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgTexto);
+    }
 
-    // 58. CalculadoraProjetoLeroyInfra: sugere metragem de extensão conforme distância
-    var CalculadoraProjetoLeroyInfra = {
-      sugerirExtensaoPorDistancia: function(metrosEstimados) {
-        var m = Math.max(1, Number(metrosEstimados) || 3);
-        if (m <= 3) return "Extensão 3m (Cabo PP 2x1,5mm² SIL)";
-        if (m <= 5) return "Extensão 5m (Cabo PP 2x1,5mm² SIL)";
-        if (m <= 10) return "Extensão 10m (Cabo PP 2x1,5mm² SIL)";
-        if (m <= 15) return "Extensão 15m (Cabo PP 2x1,5mm² SIL)";
-        return "Extensão 20m (Cabo PP 2x1,5mm² SIL)";
-      }
+    function SVG_EXTENSAO(rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f8fafc"/>' +
+        '<rect x="18" y="18" width="284" height="184" rx="14" fill="#111"/>' +
+        '<circle cx="160" cy="96" r="46" fill="none" stroke="#60a5fa" stroke-width="10"/>' +
+        '<circle cx="160" cy="96" r="30" fill="none" stroke="#93c5fd" stroke-width="6"/>' +
+        '<rect x="74" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
+        '<rect x="214" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
+        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">EXTENSÃO PP SIL • ' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    var SVG_RABICHO_10_20 = montarDataUriSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+      '<rect width="320" height="220" fill="#f8fafc"/>' +
+      '<rect x="18" y="18" width="284" height="184" rx="14" fill="#111"/>' +
+      '<path d="M85 105 C135 60, 185 150, 235 105" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round"/>' +
+      '<rect x="52" y="92" width="38" height="26" rx="5" fill="#fff"/>' +
+      '<rect x="230" y="90" width="42" height="30" rx="5" fill="#3b82f6"/>' +
+      '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">RABICHO 10A PARA 20A</text>' +
+      '</svg>'
+    );
+
+    var SVG_UTILIDADES_TESTE = montarDataUriSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+      '<rect width="320" height="220" fill="#f8fafc"/>' +
+      '<rect x="18" y="18" width="284" height="184" rx="14" fill="#111"/>' +
+      '<rect x="110" y="65" width="100" height="44" rx="8" fill="#facc15"/>' +
+      '<rect x="210" y="81" width="38" height="12" rx="2" fill="#cbd5e1"/>' +
+      '<text x="160" y="93" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">110V / 220V</text>' +
+      '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">UTILIDADES ELÉTRICAS</text>' +
+      '</svg>'
+    );
+
+    function SVG_FERRAMENTA(rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f8fafc"/>' +
+        '<rect x="18" y="18" width="284" height="184" rx="14" fill="#1e293b"/>' +
+        '<rect x="90" y="84" width="140" height="24" rx="8" fill="#60a5fa"/>' +
+        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function SVG_CANECA(corCaneca, rotulo) {
+      var corTexto = corCaneca === "#111" ? "#fff" : "#111";
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f1f5f9"/>' +
+        '<rect x="108" y="48" width="92" height="106" rx="10" fill="' + corCaneca + '" stroke="#111" stroke-width="4"/>' +
+        '<path d="M200 68 C226 68, 226 132, 200 132" fill="none" stroke="#111" stroke-width="8"/>' +
+        '<text x="154" y="106" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="' + corTexto + '" text-anchor="middle">' + rotulo + '</text>' +
+        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SUBLIMAÇÃO • ' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function SVG_SQUEEZE(rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f1f5f9"/>' +
+        '<rect x="132" y="48" width="56" height="110" rx="14" fill="#fff" stroke="#111" stroke-width="4"/>' +
+        '<rect x="142" y="34" width="36" height="16" rx="4" fill="#111"/>' +
+        '<text x="160" y="110" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>' +
+        '<text x="160" y="188" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SQUEEZE ALUMÍNIO ' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function SVG_PLACA(rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f1f5f9"/>' +
+        '<rect x="86" y="36" width="148" height="118" rx="8" fill="#fff" stroke="#111" stroke-width="5"/>' +
+        '<text x="160" y="100" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>' +
+        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">PLACA PERSONALIZADA</text>' +
+        '</svg>'
+      );
+    }
+
+    function SVG_AROMATIZANTE(rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f8fafc"/>' +
+        '<rect x="134" y="54" width="52" height="102" rx="10" fill="#111"/>' +
+        '<rect x="148" y="36" width="24" height="20" rx="3" fill="#60a5fa"/>' +
+        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SPRAY 100ML • ' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function SVG_EXTRA(categoria, rotulo) {
+      return montarDataUriSvg(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<rect width="320" height="220" fill="#f8fafc"/>' +
+        '<rect x="18" y="18" width="284" height="184" rx="12" fill="#111"/>' +
+        '<text x="160" y="88" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">' + categoria + '</text>' +
+        '<text x="160" y="122" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>' +
+        '</svg>'
+      );
+    }
+
+    var LINKS_OFICIAIS_LOJA = {
+      whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
+      instagram: "https://www.instagram.com/notch5_oficial/",
+      tiktok: "https://www.tiktok.com/@notch5_oficial",
+      youtube: "https://www.youtube.com/@notch5_oficial",
+      facebook: "https://www.facebook.com/profile.php?id=61597199259120",
+      google: ""
     };
 
-    // 59. ChecklistSegurancaLeroyInfra: orientações técnicas de segurança elétrica
-    var ChecklistSegurancaLeroyInfra = {
-      itensSeguranca: [
-        "Desenrolar totalmente o cabo antes de conectar equipamentos de maior carga",
-        "Conferir tensão (127V/220V) e corrente nominal (10A / 20A) antes de ligar",
-        "Utilizar chave teste e equipamentos isolados em manutenções"
+    function abrirLinkOficial(chaveRede) {
+      var url = LINKS_OFICIAIS_LOJA[chaveRede] || "";
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      var tituloEl = document.getElementById("titulo-aviso-rede");
+      var textoEl = document.getElementById("texto-aviso-rede");
+      if (tituloEl) tituloEl.textContent = "Avaliação Oficial NORTCH5 SHOP";
+      if (textoEl) {
+        textoEl.textContent = "Em breve o link direto de avaliação estará disponível aqui. Enquanto isso, envie sua foto e depoimento pelo botão 'Contatos & Depoimentos' ou fale conosco pelo WhatsApp!";
+      }
+      abrirModalCliente("modal-aviso-rede");
+    }
+
+    /* =========================================================================
+       🔴 [VERMELHO — EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (8 PRODUTOS POR CATEGORIA)] 🔴
+       ========================================================================= */
+    var CATALOGO_EXTRA_POR_CATEGORIA = {
+      "Cama, Mesa & Banho": [
+        { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra 01", preco: 0.00, foto: "", rotuloSvg: "JOGO CASAL 01", descricao: `Jogo de cama casal em microfibra macia (item 01). [EDITAR AQUI]: preencha medidas exatas das peças, composição do tecido, cores disponíveis e instruções de lavagem.` },
+        { id: "CMB-02", nome: "Manta Soft Solteiro 02", preco: 0.00, foto: "", rotuloSvg: "MANTA 02", descricao: `Manta soft tamanho solteiro com toque aconchegante (item 02). [EDITAR AQUI]: informe dimensões (largura x comprimento), gramatura/toque do tecido e cores.` },
+        { id: "CMB-03", nome: "Kit Toalha de Banho e Rosto 03", preco: 0.00, foto: "", rotuloSvg: "TOALHAS 03", descricao: `Kit de toalhas de banho e rosto para uso diário (item 03). [EDITAR AQUI]: detalhe quantidade de peças, medidas de cada toalha e material/absorção.` },
+        { id: "CMB-04", nome: "Capa de Travesseiro Estampada 04", preco: 0.00, foto: "", rotuloSvg: "TRAVESSEIRO 04", descricao: `Capa protetora estampada para travesseiro (item 04). [EDITAR AQUI]: especifique tamanho compatível, tipo de fechamento e tecido.` },
+        { id: "CMB-05", nome: "Toalha de Mesa Retangular 05", preco: 0.00, foto: "", rotuloSvg: "TOALHA MESA 05", descricao: `Toalha de mesa retangular para sala de jantar ou cozinha (item 05). [EDITAR AQUI]: indique medidas da toalha, lugares e material.` },
+        { id: "CMB-06", nome: "Lençol Avulso com Elástico 06", preco: 0.00, foto: "", rotuloSvg: "LENÇOL 06", descricao: `Lençol avulso com elástico em toda a volta (item 06). [EDITAR AQUI]: informe o tamanho do colchão atendido e altura máxima.` },
+        { id: "CMB-07", nome: "Tapete de Banheiro Antiderrapante 07", preco: 0.00, foto: "", rotuloSvg: "TAPETE 07", descricao: `Tapete de banheiro com base antiderrapante (item 07). [EDITAR AQUI]: preencha dimensões e material da superfície e base.` },
+        { id: "CMB-08", nome: "Caminho de Mesa Decorativo 08", preco: 0.00, foto: "", rotuloSvg: "CAMINHO 08", descricao: `Caminho/trilho de mesa decorativo (item 08). [EDITAR AQUI]: informe comprimento e largura, acabamento e tecido.` }
+      ],
+      "Decoração": [
+        { id: "DEC-01", nome: "Vaso Decorativo Minimalista 01", preco: 0.00, foto: "", rotuloSvg: "VASO 01", descricao: `Vaso decorativo de design minimalista (item 01). [EDITAR AQUI]: informe altura, diâmetro, material e cores.` },
+        { id: "DEC-02", nome: "Quadro Moldura Moderna 02", preco: 0.00, foto: "", rotuloSvg: "QUADRO 02", descricao: `Quadro decorativo com moldura moderna (item 02). [EDITAR AQUI]: detalhe dimensões e material da moldura.` },
+        { id: "DEC-03", nome: "Luminária de Mesa LED 03", preco: 0.00, foto: "", rotuloSvg: "LUMINÁRIA 03", descricao: `Luminária de mesa com iluminação LED suave (item 03). [EDITAR AQUI]: informe alimentação (USB ou tomada) e dimensões.` },
+        { id: "DEC-04", nome: "Porta-Retrato 15x20cm 04", preco: 0.00, foto: "", rotuloSvg: "RETRATO 04", descricao: `Porta-retrato para fotos 15x20cm (item 04). [EDITAR AQUI]: especifique material, cor e suporte.` },
+        { id: "DEC-05", nome: "Relógio de Parede Silencioso 05", preco: 0.00, foto: "", rotuloSvg: "RELÓGIO 05", descricao: `Relógio de parede com mecanismo contínuo silencioso (item 05). [EDITAR AQUI]: informe diâmetro e pilha utilizada.` },
+        { id: "DEC-06", nome: "Escultura Geométrica Mesa 06", preco: 0.00, foto: "", rotuloSvg: "ESCULTURA 06", descricao: `Escultura geométrica decorativa para estantes e aparadores (item 06). [EDITAR AQUI]: detalhe altura, largura e material.` },
+        { id: "DEC-07", nome: "Planta Artificial Vaso Cerâmica 07", preco: 0.00, foto: "", rotuloSvg: "PLANTA 07", descricao: `Arranjo de planta artificial em vaso cerâmico (item 07). [EDITAR AQUI]: preencha altura total e diâmetro do vaso.` },
+        { id: "DEC-08", nome: "Espelho Redondo com Alça 08", preco: 0.00, foto: "", rotuloSvg: "ESPELHO 08", descricao: `Espelho redondo decorativo com alça de pendurar (item 08). [EDITAR AQUI]: informe diâmetro e material da moldura.` }
+      ],
+      "Cozinha": [
+        { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças 01", preco: 0.00, foto: "", rotuloSvg: "POTES 01", descricao: `Kit com 5 potes herméticos para mantimentos (item 01). [EDITAR AQUI]: informe capacidades em ml/litros e material.` },
+        { id: "COZ-02", nome: "Tábua de Corte Bambu 02", preco: 0.00, foto: "", rotuloSvg: "TÁBUA 02", descricao: `Tábua de corte em bambu natural com canaleta (item 02). [EDITAR AQUI]: detalhe dimensões e espessura.` },
+        { id: "COZ-03", nome: "Conjunto Utensílios Silicone 03", preco: 0.00, foto: "", rotuloSvg: "UTENSÍLIOS 03", descricao: `Conjunto de utensílios de cozinha em silicone resistente ao calor (item 03). [EDITAR AQUI]: informe peças incluídas.` },
+        { id: "COZ-04", nome: "Garrafa Térmica Inox 1 Litro 04", preco: 0.00, foto: "", rotuloSvg: "TÉRMICA 04", descricao: `Garrafa térmica em aço inox com capacidade de 1 litro (item 04). [EDITAR AQUI]: detalhe tempo de conservação térmica.` },
+        { id: "COZ-05", nome: "Escorredor de Louças Compacto 05", preco: 0.00, foto: "", rotuloSvg: "ESCORREDOR 05", descricao: `Escorredor de louças compacto para bancada (item 05). [EDITAR AQUI]: preencha dimensões e capacidade.` },
+        { id: "COZ-06", nome: "Porta-Temperos Giratório 12 Potes 06", preco: 0.00, foto: "", rotuloSvg: "TEMPEROS 06", descricao: `Porta-temperos giratório com 12 frascos de vidro (item 06). [EDITAR AQUI]: informe altura, diâmetro e material.` },
+        { id: "COZ-07", nome: "Frigideira Antiaderente 24cm 07", preco: 0.00, foto: "", rotuloSvg: "FRIGIDEIRA 07", descricao: `Frigideira com revestimento antiaderente de 24cm (item 07). [EDITAR AQUI]: detalhe compatibilidade de fogão.` },
+        { id: "COZ-08", nome: "Jarra de Vidro com Tampa 1,5L 08", preco: 0.00, foto: "", rotuloSvg: "JARRA 08", descricao: `Jarra de vidro resistente com tampa de 1,5 litro (item 08). [EDITAR AQUI]: informe altura e material da tampa.` }
+      ],
+      "Organização": [
+        { id: "ORG-01", nome: "Caixa Organizadora com Tampa 20L 01", preco: 0.00, foto: "", rotuloSvg: "CAIXA 20L 01", descricao: `Caixa organizadora empilhável com tampa de 20 litros (item 01). [EDITAR AQUI]: informe dimensões e cor.` },
+        { id: "ORG-02", nome: "Kit 6 Cabides Veludo Antideslizante 02", preco: 0.00, foto: "", rotuloSvg: "CABIDES 02", descricao: `Kit com 6 cabides revestidos em veludo antideslizante (item 02). [EDITAR AQUI]: detalhe cor e espessura.` },
+        { id: "ORG-03", nome: "Organizador de Gavetas Colmeia 03", preco: 0.00, foto: "", rotuloSvg: "COLMEIA 03", descricao: `Organizador tipo colmeia flexível para gavetas (item 03). [EDITAR AQUI]: informe quantidade de nichos e medidas.` },
+        { id: "ORG-04", nome: "Cesto de Roupa Dobrável Tela 04", preco: 0.00, foto: "", rotuloSvg: "CESTO 04", descricao: `Cesto organizador de roupas dobrável e ventilado (item 04). [EDITAR AQUI]: preencha capacidade e medidas.` },
+        { id: "ORG-05", nome: "Sapateira Vertical 4 Andares 05", preco: 0.00, foto: "", rotuloSvg: "SAPATEIRA 05", descricao: `Sapateira vertical compacta de 4 andares (item 05). [EDITAR AQUI]: detalhe capacidade de pares e medidas.` },
+        { id: "ORG-06", nome: "Porta-Documentos e Cabos Viagem 06", preco: 0.00, foto: "", rotuloSvg: "ESTOJO 06", descricao: `Necessaire organizadora para cabos, carregadores e documentos (item 06). [EDITAR AQUI]: informe dimensões e divisórias.` },
+        { id: "ORG-07", nome: "Suporte Adesivo Parede Multiuso 07", preco: 0.00, foto: "", rotuloSvg: "SUPORTE 07", descricao: `Suporte organizador adesivo sem furos para parede (item 07). [EDITAR AQUI]: detalhe peso máximo suportado.` },
+        { id: "ORG-08", nome: "Organizador de Maquiagem Acrílico 08", preco: 0.00, foto: "", rotuloSvg: "ACRÍLICO 08", descricao: `Organizador transparente em acrílico com divisórias (item 08). [EDITAR AQUI]: preencha dimensões e compartimentos.` }
+      ],
+      "Bijuterias": [
+        { id: "BIJ-01", nome: "Colar Corrente Dourada Delicada 01", preco: 0.00, foto: "", rotuloSvg: "COLAR 01", descricao: `Colar feminino corrente delicada acabamento dourado (item 01). [EDITAR AQUI]: informe comprimento da corrente, pingente e cuidados.` },
+        { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos 02", preco: 0.00, foto: "", rotuloSvg: "ARGOLAS 02", descricao: `Kit com 3 pares de brincos de argola em tamanhos variados (item 02). [EDITAR AQUI]: detalhe diâmetros e material.` },
+        { id: "BIJ-03", nome: "Pulseira Elo Português Clássica 03", preco: 0.00, foto: "", rotuloSvg: "PULSEIRA 03", descricao: `Pulseira estilo elo português com fecho lagosta (item 03). [EDITAR AQUI]: informe comprimento e extensor.` },
+        { id: "BIJ-04", nome: "Anel Regulável Design Minimalista 04", preco: 0.00, foto: "", rotuloSvg: "ANEL 04", descricao: `Anel de aro regulável com design minimalista (item 04). [EDITAR AQUI]: preencha acabamento e detalhes.` },
+        { id: "BIJ-05", nome: "Conjunto Colar e Brinco Ponto de Luz 05", preco: 0.00, foto: "", rotuloSvg: "CONJUNTO 05", descricao: `Conjunto de colar e par de brincos ponto de luz (item 05). [EDITAR AQUI]: detalhe tamanho da pedra e corrente.` },
+        { id: "BIJ-06", nome: "Tornozeleira Delicada Pingentes 06", preco: 0.00, foto: "", rotuloSvg: "TORNOZELEIRA 06", descricao: `Tornozeleira feminina delicada com mini pingentes (item 06). [EDITAR AQUI]: informe comprimento total.` },
+        { id: "BIJ-07", nome: "Brinco Ear Cuff Moderno 07", preco: 0.00, foto: "", rotuloSvg: "EAR CUFF 07", descricao: `Par de brincos modelo ear cuff moderno (item 07). [EDITAR AQUI]: detalhe tamanho e tarraxa.` },
+        { id: "BIJ-08", nome: "Choker Fita Laminada Dourada 08", preco: 0.00, foto: "", rotuloSvg: "CHOKER 08", descricao: `Colar choker fita laminada flexível (item 08). [EDITAR AQUI]: preencha comprimento e extensor.` }
+      ],
+      "Kids": [
+        { id: "KID-01", nome: "Kit Massinha de Modelar 12 Cores 01", preco: 0.00, foto: "", rotuloSvg: "MASSINHA 01", descricao: `Kit de massinha de modelar atóxica com 12 cores (item 01). [EDITAR AQUI]: informe faixa etária indicada e peso total.` },
+        { id: "KID-02", nome: "Jogo da Memória Educativo Madeira 02", preco: 0.00, foto: "", rotuloSvg: "MEMÓRIA 02", descricao: `Jogo da memória educativo com peças resistentes (item 02). [EDITAR AQUI]: detalhe quantidade de peças e tema.` },
+        { id: "KID-03", nome: "Garrafinha Infantil com Canudo 400ml 03", preco: 0.00, foto: "", rotuloSvg: "GARRAFINHA 03", descricao: `Garrafinha infantil livre de BPA com canudo retrátil de 400ml (item 03). [EDITAR AQUI]: informe estampas disponíveis.` },
+        { id: "KID-04", nome: "Livro de Colorir + Giz de Cera 04", preco: 0.00, foto: "", rotuloSvg: "COLORIR 04", descricao: `Kit criativo com livro de colorir e caixa de giz de cera (item 04). [EDITAR AQUI]: detalhe páginas e tema.` },
+        { id: "KID-05", nome: "Quebra-Cabeça Infantil 60 Peças 05", preco: 0.00, foto: "", rotuloSvg: "QUEBRA-CABEÇA 05", descricao: `Quebra-cabeça infantil colorido de 60 peças (item 05). [EDITAR AQUI]: informe tamanho montado e idade recomendada.` },
+        { id: "KID-06", nome: "Mochila Infantil Passeio Bichinhos 06", preco: 0.00, foto: "", rotuloSvg: "MOCHILA 06", descricao: `Mochila infantil leve para passeio e creche (item 06). [EDITAR AQUI]: preencha altura, largura e profundidade.` },
+        { id: "KID-07", nome: "Blocos de Montar Criativos 100 Peças 07", preco: 0.00, foto: "", rotuloSvg: "BLOCOS 07", descricao: `Balde/pacote com 100 blocos de montar coloridos (item 07). [EDITAR AQUI]: detalhe faixa etária indicada.` },
+        { id: "KID-08", nome: "Kit Talheres Infantis Inox Divertidos 08", preco: 0.00, foto: "", rotuloSvg: "TALHERES 08", descricao: `Kit de colher e garfo infantil com cabo anatômico (item 08). [EDITAR AQUI]: informe material e idade.` }
       ]
     };
 
-    // 60. AmbientesCasaLeroyInfra: mapeia seções e categorias extras por ambiente
     var AmbientesCasaLeroyInfra = {
       mapaAmbientes: {
         "secao-eletrica": "Oficina / Casa / Eventos",
@@ -2024,77 +1362,45 @@
       }
     };
 
-    /* =========================================================================
-       🔴 [VERMELHO — MELHORIAS DE BASTIDORES — 12 MÓDULOS INSPIRADOS NO WALMART.COM]: 🔴
-       Integrados em window.Nortch5Infra sem alterar o visual da tela.
-       ========================================================================= */
-
-    // 61. CurbsidePickupWalmartInfra: estrutura retirada local vs. envio
     var CurbsidePickupWalmartInfra = {
       avaliar: function(tipoEntregaSelecionado) {
         var ehRetirada = tipoEntregaSelecionado === "Retirada no local" || tipoEntregaSelecionado === "Entrega em Mãos (Cupom)";
-        return {
-          modo: ehRetirada ? "pickup_local" : "shipping_cep",
-          rotulo: ehRetirada ? "Retirada Local / Combinada" : "Envio pelo CEP"
-        };
+        return { modo: ehRetirada ? "pickup_local" : "shipping_cep", rotulo: ehRetirada ? "Retirada Local / Combinada" : "Envio pelo CEP" };
       }
     };
 
-    // 62. EstabilidadePrecoWalmartInfra: verifica estado de preços da loja (R$ 0,00)
     var EstabilidadePrecoWalmartInfra = {
       obterEstadoPrecos: function() {
-        return {
-          lojaZerada: lojaTodaZerada(),
-          comprasBloqueadas: comprasBloqueadasAtivas(),
-          modo: (lojaTodaZerada() || comprasBloqueadasAtivas()) ? "bloqueado_lancamento" : "ativo"
-        };
+        return { lojaZerada: lojaTodaZerada(), comprasBloqueadas: comprasBloqueadasAtivas(), modo: (lojaTodaZerada() || comprasBloqueadasAtivas()) ? "bloqueado_lancamento" : "ativo" };
       }
     };
 
-    // 63. ReorderFacilWalmartInfra: consolida histórico de reabastecimento
     var ReorderFacilWalmartInfra = {
-      obterItensRecompra: function() {
-        return ListaRecompraCarrefourInfra.itensRecentes.slice();
-      }
+      obterItensRecompra: function() { return ListaRecompraCarrefourInfra.itensRecentes.slice(); }
     };
 
-    // 64. SplitFulfillmentWalmartInfra: analisa divisão de atendimento por tipo de item
     var SplitFulfillmentWalmartInfra = {
       avaliarCarrinho: function(itensLista) {
         var divisao = DivisaoEnvioMistoAliInfra.analisarCarrinho(itensLista);
-        return {
-          exigeDivisaoPrazo: divisao.pedidoMisto,
-          prazoEstimado: divisao.prazoProducaoDiasUteis
-        };
+        return { exigeDivisaoPrazo: divisao.pedidoMisto, prazoEstimado: divisao.prazoProducaoDiasUteis };
       }
     };
 
-    // 65. LimitePacoteWalmartInfra: alerta cubagem/peso do pacote
     var LimitePacoteWalmartInfra = {
       avaliarPeso: function(pesoCobradoKg) {
         var peso = Number(pesoCobradoKg) || 0;
-        return {
-          pesoCobradoKg: peso,
-          excedePacoteUnico: peso > 15
-        };
+        return { pesoCobradoKg: peso, excedePacoteUnico: peso > 15 };
       }
     };
 
-    // 66. SubstituicaoInteligenteWalmartInfra: busca alternativa por SKU indisponível
     var SubstituicaoInteligenteWalmartInfra = {
-      buscarAlternativa: function(sku) {
-        return SubstituicaoEquivalenteCarrefourInfra.sugerir(sku);
-      }
+      buscarAlternativa: function(sku) { return SubstituicaoEquivalenteCarrefourInfra.sugerir(sku); }
     };
 
-    // 67. BuscaInteligenteWalmartInfra: combina termo e sinônimos para busca
     var BuscaInteligenteWalmartInfra = {
-      prepararTermo: function(termoDigitado) {
-        return BuscaSinonimosAmazonInfra.expandir(termoDigitado);
-      }
+      prepararTermo: function(termoDigitado) { return BuscaSinonimosAmazonInfra.expandir(termoDigitado); }
     };
 
-    // 68. ListaOrcamentoWalmartInfra: consolida resumo de orçamento da sessão
     var ListaOrcamentoWalmartInfra = {
       gerarResumo: function(itensLista, subtotalVal, freteVal) {
         var bloqueado = comprasBloqueadasAtivas() || lojaTodaZerada();
@@ -2107,33 +1413,21 @@
       }
     };
 
-    // 69. DisponibilidadeRegionalWalmartInfra: cruza região do CEP com disponibilidade
     var DisponibilidadeRegionalWalmartInfra = {
       consultar: function(cepEstruturado) {
         if (!cepEstruturado) return { disponivel: false, regiao: "pendente" };
-        return {
-          disponivel: true,
-          regiao: cepEstruturado.tipoAtendimento,
-          prazoTotalDiasUteis: cepEstruturado.prazoTotalDiasUteis
-        };
+        return { disponivel: true, regiao: cepEstruturado.tipoAtendimento, prazoTotalDiasUteis: cepEstruturado.prazoTotalDiasUteis };
       }
     };
 
-    // 70. TrackingTempoRealWalmartInfra: consulta eventos de um pedido
     var TrackingTempoRealWalmartInfra = {
-      obterEventos: function(numeroPedido) {
-        return (RastreioEventosAmazonInfra.eventosPorPedido[numeroPedido] || []).slice();
-      }
+      obterEventos: function(numeroPedido) { return (RastreioEventosAmazonInfra.eventosPorPedido[numeroPedido] || []).slice(); }
     };
 
-    // 71. EconomiaPacoteWalmartInfra: resume economia por volume/cupom (respeita R$ 0,00)
     var EconomiaPacoteWalmartInfra = {
-      calcular: function(qtdTotal, subtotalVal) {
-        return DescontoVolumeAliInfra.calcular(qtdTotal, subtotalVal);
-      }
+      calcular: function(qtdTotal, subtotalVal) { return DescontoVolumeAliInfra.calcular(qtdTotal, subtotalVal); }
     };
 
-    // 72. AuditoriaCatalogoWalmartInfra: audita presença de SKU e medidas nas vitrines
     var AuditoriaCatalogoWalmartInfra = {
       executarAuditoria: function(vitrinesLista, extrasLista) {
         var totalPrincipais = 0;
@@ -2145,12 +1439,7 @@
           });
         });
         var totalExtras = Array.isArray(extrasLista) ? extrasLista.length : 0;
-        return {
-          totalPrincipais: totalPrincipais,
-          comSkuPrincipal: comSkuPrincipal,
-          totalExtras: totalExtras,
-          catalogoIntegro: totalPrincipais === comSkuPrincipal
-        };
+        return { totalPrincipais: totalPrincipais, comSkuPrincipal: comSkuPrincipal, totalExtras: totalExtras, catalogoIntegro: totalPrincipais === comSkuPrincipal };
       }
     };
 
@@ -2175,10 +1464,7 @@
         etapasPedido: EtapasPedidoInfra,
         modalidadeRetiradaMagalu: ModalidadeRetiradaMagaluInfra.ultimoDiagnostico,
         compreJunto: CompreJuntoInfra,
-        vistosRecentemente: {
-          produtos: VistosRecentementeInfra.produtos,
-          categorias: VistosRecentementeInfra.categorias
-        },
+        vistosRecentemente: { produtos: VistosRecentementeInfra.produtos, categorias: VistosRecentementeInfra.categorias },
         condicoesPagamento: CondicoesPagamentoInfra.calcular(subtotalAtual),
         cepInteligenteMagalu: CepInteligenteMagaluInfra.ultimoCepEstruturado,
         fichaTecnicaEstruturada: FichaTecnicaEstruturadaInfra,
@@ -2200,11 +1486,7 @@
         departamentoCarrinhoCarrefour: DepartamentoCarrinhoCarrefourInfra.agruparPorDepartamento(carrinho),
         logisticaHibridaCarrefour: LogisticaHibridaCarrefourInfra.avaliarOpcoes(CepInteligenteMagaluInfra.ultimoCepEstruturado, freteCalculado),
         conferenciaPreCheckoutCarrefour: ConferenciaPreCheckoutCarrefourInfra.verificarEstado(
-          carrinho,
-          tipoEntregaAtual,
-          ultimoCepConsultado,
-          ultimoItemPermiteArte,
-          Boolean(arteCheckoutArquivo)
+          carrinho, tipoEntregaAtual, ultimoCepConsultado, ultimoItemPermiteArte, Boolean(arteCheckoutArquivo)
         ),
         parcelamentoCasasBahia: ParcelamentoCasasBahiaInfra.simularTabela(subtotalAtual),
         retiraRapidoCasasBahia: RetiraRapidoCasasBahiaInfra,
@@ -2257,160 +1539,6 @@
     var ATIVAR_SITE_1_PRINCIPAL = true;       // true = mostra vitrine NOTCH5 | false = esconde
     var ATIVAR_SITE_2_CATALOGO_EXTRA = true;  // true = mostra botão MAIS PRODUTO | false = esconde
     var ABRIR_SITE_2_DIRETO_NA_TELA = false;  // true = abre os produtos extras já abertos sem precisar clicar
-
-    /* =========================================================================
-       🔴 [VERMELHO — EDITAR AQUI: LINKS OFICIAIS E REDES SOCIAIS] 🔴
-       ========================================================================= */
-    var LINKS_OFICIAIS_LOJA = {
-      whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
-      instagram: "https://www.instagram.com/notch5_oficial/",
-      tiktok: "https://www.tiktok.com/@notch5_oficial",
-      youtube: "https://www.youtube.com/@notch5_oficial",
-      facebook: "https://www.facebook.com/profile.php?id=61597199259120",
-      google: ""
-    };
-
-    var NOMES_REDES_OFICIAIS = {
-      whatsapp: "WhatsApp Oficial",
-      instagram: "Instagram",
-      tiktok: "TikTok",
-      youtube: "YouTube",
-      facebook: "Facebook",
-      google: "Avaliação no Google"
-    };
-
-    function abrirLinkOficial(chaveRede) {
-      var url = (LINKS_OFICIAIS_LOJA[chaveRede] || "").trim();
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-        return;
-      }
-      var nomeRede = NOMES_REDES_OFICIAIS[chaveRede] || "Canal Oficial";
-      var tituloEl = document.getElementById("titulo-aviso-rede");
-      var textoEl = document.getElementById("texto-aviso-rede");
-      if (tituloEl) tituloEl.textContent = nomeRede + " — NORTCH5 SHOP";
-      if (textoEl) {
-        textoEl.textContent = "Nosso perfil oficial no " + nomeRede + " está sendo finalizado! Enquanto isso, você pode falar direto com a gente pelo WhatsApp abaixo.";
-      }
-      abrirModalCliente("modal-aviso-rede");
-    }
-
-    /* =========================================================================
-       [NÃO MEXER]: GERADOR DE ILUSTRAÇÕES SVG PADRÃO
-       ========================================================================= */
-    function svgDataUri(svgContent) {
-      return "data:image/svg+xml;utf8," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">' +
-        '<rect width="240" height="180" fill="#f8fafc"/>' +
-        svgContent +
-        '</svg>'
-      );
-    }
-
-    function escaparXmlSvg(texto) {
-      return String(texto || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    var SVG_EXTENSAO = function(metros) {
-      return svgDataUri(
-        '<ellipse cx="120" cy="92" rx="66" ry="38" fill="none" stroke="#111" stroke-width="11"/>' +
-        '<ellipse cx="120" cy="92" rx="51" ry="27" fill="none" stroke="#262626" stroke-width="7"/>' +
-        '<rect x="40" y="60" width="24" height="15" rx="3" fill="#111"/>' +
-        '<rect x="64" y="63" width="8" height="9" rx="1" fill="#475569"/>' +
-        '<rect x="176" y="102" width="24" height="15" rx="3" fill="#0033c6"/>' +
-        '<rect x="74" y="122" width="92" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
-        '<text x="120" y="138" font-family="Arial" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">PP 2x1,5mm² • ' + escaparXmlSvg(metros) + '</text>'
-      );
-    };
-
-    var SVG_RABICHO_10_20 = svgDataUri(
-      '<rect x="24" y="72" width="32" height="26" rx="5" fill="#111"/>' +
-      '<rect x="56" y="78" width="9" height="14" rx="2" fill="#64748b"/>' +
-      '<line x1="20" y1="79" x2="24" y2="79" stroke="#111" stroke-width="3"/>' +
-      '<line x1="20" y1="91" x2="24" y2="91" stroke="#111" stroke-width="3"/>' +
-      '<path d="M65 85 C100 85, 110 116, 152 116" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>' +
-      '<rect x="150" y="96" width="54" height="40" rx="7" fill="#0033c6" stroke="#111" stroke-width="2.5"/>' +
-      '<rect x="160" y="103" width="34" height="26" rx="4" fill="#111"/>' +
-      '<circle cx="170" cy="116" r="4.5" fill="#fff"/>' +
-      '<circle cx="184" cy="116" r="4.5" fill="#fff"/>' +
-      '<rect x="66" y="34" width="108" height="24" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
-      '<text x="120" y="50" font-family="Arial" font-size="10.5" font-weight="bold" fill="#111" text-anchor="middle">ENTRADA 10A → SAÍDA 20A</text>'
-    );
-
-    var SVG_UTILIDADES_TESTE = svgDataUri(
-      '<rect x="34" y="74" width="118" height="22" rx="10" fill="#111"/>' +
-      '<rect x="54" y="80" width="44" height="10" rx="2" fill="#e0f2fe"/>' +
-      '<text x="76" y="88" font-family="Arial" font-size="7.5" font-weight="bold" fill="#0033c6" text-anchor="middle">110V/220V</text>' +
-      '<polygon points="152,81 188,85 152,89" fill="#94a3b8" stroke="#111" stroke-width="1.5"/>' +
-      '<line x1="188" y1="85" x2="208" y2="85" stroke="#111" stroke-width="2.5"/>' +
-      '<rect x="42" y="114" width="32" height="34" rx="5" fill="#fff" stroke="#111" stroke-width="2"/>' +
-      '<circle cx="58" cy="126" r="3" fill="#0033c6"/>' +
-      '<circle cx="58" cy="138" r="3" fill="#0033c6"/>' +
-      '<rect x="86" y="114" width="32" height="34" rx="5" fill="#fff" stroke="#111" stroke-width="2"/>' +
-      '<circle cx="102" cy="126" r="3" fill="#111"/>' +
-      '<circle cx="102" cy="138" r="3" fill="#111"/>' +
-      '<rect x="130" y="114" width="68" height="34" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>' +
-      '<text x="164" y="128" font-family="Arial" font-size="9" font-weight="bold" fill="#111" text-anchor="middle">TESTE REDE</text>' +
-      '<text x="164" y="140" font-family="Arial" font-size="9" font-weight="bold" fill="#0033c6" text-anchor="middle">&amp; PLUGUES</text>'
-    );
-
-    var SVG_FERRAMENTA = function(rotulo) {
-      return svgDataUri(
-        '<rect x="34" y="32" width="172" height="116" rx="12" fill="#f1f5f9" stroke="#111" stroke-width="2"/>' +
-        '<path d="M75 72 l20 -20 l14 14 l-20 20 z" fill="#0033c6" stroke="#111" stroke-width="2"/>' +
-        '<line x1="98" y1="75" x2="148" y2="125" stroke="#111" stroke-width="8" stroke-linecap="round"/>' +
-        '<rect x="52" y="116" width="136" height="22" rx="5" fill="#111"/>' +
-        '<text x="120" y="131" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
-
-    var SVG_CANECA = function(cor, rotulo) {
-      return svgDataUri(
-        '<path d="M150 62 h16 a15 18 0 0 1 0 38 h-16" fill="none" stroke="' + cor + '" stroke-width="8"/>' +
-        '<rect x="74" y="44" width="78" height="88" rx="9" fill="' + cor + '" stroke="#111" stroke-width="2.5"/>' +
-        '<text x="113" y="92" font-family="Arial" font-size="11" font-weight="bold" fill="' + (cor === "#111" ? "#fff" : "#111") + '" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
-
-    var SVG_SQUEEZE = function(rotulo) {
-      return svgDataUri(
-        '<rect x="104" y="22" width="32" height="14" rx="4" fill="#111"/>' +
-        '<rect x="93" y="36" width="54" height="116" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
-        '<text x="120" y="98" font-family="Arial" font-size="11" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
-
-    var SVG_PLACA = function(rotulo) {
-      return svgDataUri(
-        '<rect x="64" y="26" width="112" height="128" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>' +
-        '<rect x="73" y="35" width="94" height="110" rx="4" fill="#eff6ff"/>' +
-        '<text x="120" y="94" font-family="Arial" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
-
-    var SVG_AROMATIZANTE = function(rotulo) {
-      return svgDataUri(
-        '<rect x="108" y="20" width="24" height="12" rx="3" fill="#111"/>' +
-        '<path d="M104 32 h32 l4 12 h-40 z" fill="#0033c6"/>' +
-        '<rect x="95" y="44" width="50" height="108" rx="12" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
-        '<rect x="101" y="72" width="38" height="48" rx="4" fill="#eff6ff" stroke="#0033c6" stroke-width="1.5"/>' +
-        '<text x="120" y="94" font-family="Arial" font-size="9.5" font-weight="bold" fill="#111" text-anchor="middle">AROMA</text>' +
-        '<text x="120" y="108" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
-
-    var SVG_EXTRA = function(categoria, rotulo) {
-      return svgDataUri(
-        '<rect x="34" y="32" width="172" height="116" rx="12" fill="#eff6ff" stroke="#111" stroke-width="2"/>' +
-        '<rect x="52" y="48" width="136" height="24" rx="6" fill="#111"/>' +
-        '<text x="120" y="64" font-family="Arial" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">' + escaparXmlSvg(categoria) + '</text>' +
-        '<text x="120" y="105" font-family="Arial" font-size="11.5" font-weight="bold" fill="#0033c6" text-anchor="middle">' + escaparXmlSvg(rotulo) + '</text>'
-      );
-    };
 
     /* =========================================================================
        🔴 [VERMELHO — EDITAR AQUI: VITRINE 1 - ELÉTRICA] 🔴
@@ -2787,156 +1915,18 @@ Produto montado e testado antes do envio.`,
 
     var vitrinesNotch5 = [VITRINE_1, VITRINE_FERRAMENTAS, VITRINE_2, VITRINE_3];
 
-    /* =========================================================================
-       🔴 [VERMELHO — EDITAR AQUI: CATÁLOGO EXTRA - MAIS PRODUTO (20 PRODUTOS POR CATEGORIA)] 🔴
-       ========================================================================= */
-    var CATALOGO_EXTRA_POR_CATEGORIA = {
-      "Cama, Mesa & Banho": [
-        { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra 01", preco: 0.00, foto: "", rotuloSvg: "JOGO CASAL 01", descricao: `Jogo de cama casal em microfibra macia (item 01). [EDITAR AQUI]: preencha medidas exatas das peças, composição do tecido, cores disponíveis e instruções de lavagem para orientar o cliente e facilitar a edição futura.` },
-        { id: "CMB-02", nome: "Manta Soft Solteiro 02", preco: 0.00, foto: "", rotuloSvg: "MANTA 02", descricao: `Manta soft tamanho solteiro com toque aconchegante (item 02). [EDITAR AQUI]: informe dimensões (largura x comprimento), gramatura/toque do tecido, variações de cor e cuidados de conservação.` },
-        { id: "CMB-03", nome: "Kit Toalha de Banho e Rosto 03", preco: 0.00, foto: "", rotuloSvg: "TOALHAS 03", descricao: `Kit de toalhas de banho e rosto para uso diário (item 03). [EDITAR AQUI]: detalhe quantidade de peças, medidas de cada toalha, material/absorção e opções de cor.` },
-        { id: "CMB-04", nome: "Capa de Travesseiro Estampada 04", preco: 0.00, foto: "", rotuloSvg: "TRAVESSEIRO 04", descricao: `Capa protetora estampada para travesseiro (item 04). [EDITAR AQUI]: especifique tamanho compatível, tipo de fechamento (zíper ou envelope), tecido e estampa.` },
-        { id: "CMB-05", nome: "Toalha de Mesa Retangular 05", preco: 0.00, foto: "", rotuloSvg: "TOALHA MESA 05", descricao: `Toalha de mesa retangular para sala de jantar ou cozinha (item 05). [EDITAR AQUI]: indique medidas da toalha, para quantos lugares ela serve, material e facilidade de limpeza.` },
-        { id: "CMB-06", nome: "Lençol Avulso com Elástico 06", preco: 0.00, foto: "", rotuloSvg: "LENÇOL 06", descricao: `Lençol avulso com elástico em toda a volta para melhor ajuste ao colchão (item 06). [EDITAR AQUI]: informe o tamanho do colchão atendido, altura máxima permitida e composição do tecido.` },
-        { id: "CMB-07", nome: "Tapete de Banheiro Antiderrapante 07", preco: 0.00, foto: "", rotuloSvg: "TAPETE 07", descricao: `Tapete de banheiro com base antiderrapante para mais segurança no piso molhado (item 07). [EDITAR AQUI]: preencha dimensões, material da superfície e da base, e recomendações de lavagem.` },
-        { id: "CMB-08", nome: "Caminho de Mesa Decorativo 08", preco: 0.00, foto: "", rotuloSvg: "CAMINHO 08", descricao: `Caminho/trilho de mesa decorativo para compor a decoração (item 08). [EDITAR AQUI]: informe comprimento e largura, acabamento das bordas, tecido/estampa e uso indicado.` },
-        { id: "CMB-09", nome: "Kit Pano de Prato Estampado 09", preco: 0.00, foto: "", rotuloSvg: "PANO PRATO 09", descricao: `Kit de panos de prato estampados para o dia a dia na cozinha (item 09). [EDITAR AQUI]: especifique quantas unidades vêm no kit, medidas aproximadas, tecido e acabamento.` },
-        { id: "CMB-10", nome: "Cobre-Leito Casal Dupla Face 10", preco: 0.00, foto: "", rotuloSvg: "COBRE-LEITO 10", descricao: `Cobre-leito casal dupla face para variar o visual da cama (item 10). [EDITAR AQUI]: detalhe medidas do cobre-leito e porta-travesseiros (se houver), cores de cada face e material.` },
-        { id: "CMB-11", nome: "Toalha de Rosto Algodão 11", preco: 0.00, foto: "", rotuloSvg: "ROSTO 11", descricao: `Toalha de rosto para banheiro ou lavabo (item 11). [EDITAR AQUI]: preencha medidas, composição/toque do tecido, opções de cor e detalhes do acabamento.` },
-        { id: "CMB-12", nome: "Fronha Avulsa Microfibra 12", preco: 0.00, foto: "", rotuloSvg: "FRONHA 12", descricao: `Fronha avulsa em microfibra leve e prática (item 12). [EDITAR AQUI]: informe medidas da fronha, modelo (com ou sem aba/zíper) e cores disponíveis.` },
-        { id: "CMB-13", nome: "Jogo Americano Kit 4 Peças 13", preco: 0.00, foto: "", rotuloSvg: "AMERICANO 13", descricao: `Jogo americano com 4 peças para organizar refeições à mesa (item 13). [EDITAR AQUI]: indique tamanho de cada peça, material, resistência a respingos e forma de limpeza.` },
-        { id: "CMB-14", nome: "Manta Casal Microfibra 14", preco: 0.00, foto: "", rotuloSvg: "MANTA CASAL 14", descricao: `Manta casal em microfibra para noites mais frescas (item 14). [EDITAR AQUI]: preencha dimensões aproximadas, espessura/toque, cores e cuidados de lavagem.` },
-        { id: "CMB-15", nome: "Toalha de Banho Gigante 15", preco: 0.00, foto: "", rotuloSvg: "BANHÃO 15", descricao: `Toalha de banho de tamanho ampliado para maior conforto (item 15). [EDITAR AQUI]: informe largura e comprimento, gramatura/material e cores disponíveis.` },
-        { id: "CMB-16", nome: "Protetor de Colchão Impermeável 16", preco: 0.00, foto: "", rotuloSvg: "PROTETOR 16", descricao: `Protetor de colchão com proteção contra líquidos e respingos (item 16). [EDITAR AQUI]: especifique o tamanho do colchão, tipo de fixação (elástico/capa) e composição.` },
-        { id: "CMB-17", nome: "Toalha de Mesa Redonda 17", preco: 0.00, foto: "", rotuloSvg: "REDONDA 17", descricao: `Toalha de mesa redonda para mesas circulares (item 17). [EDITAR AQUI]: informe o diâmetro da toalha, diâmetro recomendado da mesa e material.` },
-        { id: "CMB-18", nome: "Kit Lavabo Toalha e Saboneteira 18", preco: 0.00, foto: "", rotuloSvg: "LAVABO 18", descricao: `Kit para lavabo composto por toalha e acessório de bancada (item 18). [EDITAR AQUI]: liste exatamente o que acompanha o kit, medidas, materiais e cores.` },
-        { id: "CMB-19", nome: "Edredom Solteiro Macio 19", preco: 0.00, foto: "", rotuloSvg: "EDREDOM 19", descricao: `Edredom solteiro com enchimento macio para o dia a dia (item 19). [EDITAR AQUI]: preencha medidas, tipo de enchimento e tecido externo, além das cores.` },
-        { id: "CMB-20", nome: "Jogo de Cama Queen 4 Peças 20", preco: 0.00, foto: "", rotuloSvg: "JOGO QUEEN 20", descricao: `Jogo de cama tamanho Queen com 4 peças (item 20). [EDITAR AQUI]: detalhe cada peça incluída, medidas compatíveis com cama Queen e composição do tecido.` }
-      ],
-      "Decoração": [
-        { id: "DEC-01", nome: "Enfeite Decorativo para Sala 01", preco: 0.00, foto: "", rotuloSvg: "ENFEITE 01", descricao: `Peça decorativa para compor salas, estantes ou aparadores (item 01). [EDITAR AQUI]: informe altura, largura e profundidade, material de fabricação, cor e cuidados.` },
-        { id: "DEC-02", nome: "Vaso Decorativo Minimalista 02", preco: 0.00, foto: "", rotuloSvg: "VASO 02", descricao: `Vaso decorativo de estilo minimalista para ambientes internos (item 02). [EDITAR AQUI]: especifique dimensões, material (cerâmica, plástico, vidro etc.) e se é indicado para flores secas/artificiais.` },
-        { id: "DEC-03", nome: "Quadro Decorativo Temático 03", preco: 0.00, foto: "", rotuloSvg: "QUADRO 03", descricao: `Quadro decorativo temático para parede ou apoio em bancada (item 03). [EDITAR AQUI]: preencha tamanho, material (MDF, tela, vidro/acetato) e forma de fixação.` },
-        { id: "DEC-04", nome: "Porta-Retrato Moderno 15x20cm 04", preco: 0.00, foto: "", rotuloSvg: "RETRATO 04", descricao: `Porta-retrato moderno para foto 15x20cm (item 04). [EDITAR AQUI]: detalhe dimensões externas, material, orientação (horizontal/vertical) e se usa vidro ou acrílico.` },
-        { id: "DEC-05", nome: "Luminária Decorativa de Mesa 05", preco: 0.00, foto: "", rotuloSvg: "LUMINÁRIA 05", descricao: `Luminária decorativa de mesa para iluminação suave e aconchegante (item 05). [EDITAR AQUI]: informe alimentação (pilha, USB, tomada/tensão), dimensões e itens inclusos.` },
-        { id: "DEC-06", nome: "Planta Artificial Decorativa 06", preco: 0.00, foto: "", rotuloSvg: "PLANTA 06", descricao: `Planta artificial decorativa que dispensa rega e poda (item 06). [EDITAR AQUI]: preencha altura aproximada, espécie/modelo e se acompanha vaso ou apenas a planta.` },
-        { id: "DEC-07", nome: "Relógio de Parede Moderno 07", preco: 0.00, foto: "", rotuloSvg: "RELÓGIO 07", descricao: `Relógio de parede moderno para sala, cozinha ou escritório (item 07). [EDITAR AQUI]: informe diâmetro, material, tipo de pilha utilizada e se o mecanismo é silencioso.` },
-        { id: "DEC-08", nome: "Escultura Decorativa Abstrata 08", preco: 0.00, foto: "", rotuloSvg: "ESCULTURA 08", descricao: `Escultura decorativa abstrata para dar destaque em mesas e nichos (item 08). [EDITAR AQUI]: especifique medidas, material, peso aproximado e acabamento.` },
-        { id: "DEC-09", nome: "Capa de Almofada Decorativa 09", preco: 0.00, foto: "", rotuloSvg: "ALMOFADA 09", descricao: `Capa de almofada decorativa para sofá, poltrona ou cama (item 09). [EDITAR AQUI]: informe medidas (ex: 45x45cm), tipo de fechamento, tecido e se acompanha enchimento.` },
-        { id: "DEC-10", nome: "Espelho Decorativo Redondo 10", preco: 0.00, foto: "", rotuloSvg: "ESPELHO 10", descricao: `Espelho decorativo redondo para ampliar e valorizar o ambiente (item 10). [EDITAR AQUI]: detalhe diâmetro, material da moldura/alça e modo de instalação na parede.` },
-        { id: "DEC-11", nome: "Bandeja Decorativa Espelhada 11", preco: 0.00, foto: "", rotuloSvg: "BANDEJA 11", descricao: `Bandeja decorativa com fundo espelhado para perfumes, taças ou enfeites (item 11). [EDITAR AQUI]: preencha dimensões, material das laterais/alças e cuidados de limpeza.` },
-        { id: "DEC-12", nome: "Difusor de Varetas Decorativo 12", preco: 0.00, foto: "", rotuloSvg: "DIFUSOR 12", descricao: `Difusor de varetas decorativo para perfumar e decorar ambientes (item 12). [EDITAR AQUI]: informe volume (ml), fragrância, quantidade de varetas e tempo médio de duração.` },
-        { id: "DEC-13", nome: "Placa Decorativa Frase Motivacional 13", preco: 0.00, foto: "", rotuloSvg: "PLACA 13", descricao: `Placa decorativa com frase motivacional para paredes ou mesas (item 13). [EDITAR AQUI]: especifique dimensões, material, estampa/frase e forma de fixação.` },
-        { id: "DEC-14", nome: "Cachepô Decorativo de Mesa 14", preco: 0.00, foto: "", rotuloSvg: "CACHEPÔ 14", descricao: `Cachepô decorativo de mesa para vasos e arranjos (item 14). [EDITAR AQUI]: detalhe altura e diâmetro, material e uso recomendado.` },
-        { id: "DEC-15", nome: "Castiçal / Porta-Vela Decorativo 15", preco: 0.00, foto: "", rotuloSvg: "CASTIÇAL 15", descricao: `Castiçal ou porta-vela decorativo para composições de mesa (item 15). [EDITAR AQUI]: informe medidas, compatibilidade com tipo/diâmetro de vela e material.` },
-        { id: "DEC-16", nome: "Kit 3 Quadros Decorativos 16", preco: 0.00, foto: "", rotuloSvg: "KIT QUADROS 16", descricao: `Kit com 3 quadros decorativos coordenados para parede (item 16). [EDITAR AQUI]: preencha o tamanho de cada quadro, tema/arte, material e itens inclusos.` },
-        { id: "DEC-17", nome: "Nicho Decorativo de Parede 17", preco: 0.00, foto: "", rotuloSvg: "NICHO 17", descricao: `Nicho decorativo de parede para organizar e expor objetos (item 17). [EDITAR AQUI]: informe medidas (altura, largura, profundidade), material, cor e suporte/fixação.` },
-        { id: "DEC-18", nome: "Letreiro Decorativo LED 18", preco: 0.00, foto: "", rotuloSvg: "LETREIRO 18", descricao: `Letreiro decorativo com iluminação LED para ambientes ou eventos (item 18). [EDITAR AQUI]: detalhe formato/mensagem, alimentação (USB/pilha/tomada) e dimensões.` },
-        { id: "DEC-19", nome: "Tapete Decorativo Sala 19", preco: 0.00, foto: "", rotuloSvg: "TAPETE SALA 19", descricao: `Tapete decorativo para sala ou quarto (item 19). [EDITAR AQUI]: preencha largura e comprimento, material, espessura e se possui base antiderrapante.` },
-        { id: "DEC-20", nome: "Arranjo Floral Artificial 20", preco: 0.00, foto: "", rotuloSvg: "ARRANJO 20", descricao: `Arranjo floral artificial pronto para decorar mesas e bancadas (item 20). [EDITAR AQUI]: informe altura e largura aproximadas, cores das flores e se já vem com vaso.` }
-      ],
-      "Cozinha": [
-        { id: "COZ-01", nome: "Kit Potes Herméticos Organizadores 01", preco: 0.00, foto: "", rotuloSvg: "POTES 01", descricao: `Kit de potes herméticos organizadores para mantimentos e alimentos (item 01). [EDITAR AQUI]: informe quantos potes vêm no kit, capacidades (ml/litros), material livre de BPA e vedação.` },
-        { id: "COZ-02", nome: "Conjunto Utensílios de Silicone 02", preco: 0.00, foto: "", rotuloSvg: "UTENSÍLIOS 02", descricao: `Conjunto de utensílios de silicone para o preparo diário (item 02). [EDITAR AQUI]: liste as peças inclusas, resistência térmica aproximada e cuidados para não riscar panelas.` },
-        { id: "COZ-03", nome: "Garrafa Térmica / Jarra 1 Litro 03", preco: 0.00, foto: "", rotuloSvg: "GARRAFA 03", descricao: `Garrafa térmica ou jarra com capacidade de 1 litro (item 03). [EDITAR AQUI]: detalhe capacidade exata, conservação térmica estimada (quente/frio), material e sistema de tampa.` },
-        { id: "COZ-04", nome: "Escorredor de Louças Compacto 04", preco: 0.00, foto: "", rotuloSvg: "ESCORREDOR 04", descricao: `Escorredor de louças compacto para otimizar o espaço na pia (item 04). [EDITAR AQUI]: preencha dimensões, material, capacidade de pratos/copos e se possui bandeja coletora.` },
-        { id: "COZ-05", nome: "Porta-Temperos Giratório 05", preco: 0.00, foto: "", rotuloSvg: "TEMPEROS 05", descricao: `Porta-temperos giratório para manter condimentos sempre à mão (item 05). [EDITAR AQUI]: informe quantidade de potes/espaços, dimensões da base e material.` },
-        { id: "COZ-06", nome: "Tábua de Corte Antiderrapante 06", preco: 0.00, foto: "", rotuloSvg: "TÁBUA 06", descricao: `Tábua de corte para preparo de alimentos com estabilidade na bancada (item 06). [EDITAR AQUI]: especifique medidas e espessura, material (polipropileno, bambu, vidro etc.) e canaleta.` },
-        { id: "COZ-07", nome: "Jogo de Facas Cozinha Inox 07", preco: 0.00, foto: "", rotuloSvg: "FACAS 07", descricao: `Jogo de facas de cozinha com lâmina em aço inox (item 07). [EDITAR AQUI]: detalhe quantidade de peças, tipos/tamanhos das lâminas e material dos cabos.` },
-        { id: "COZ-08", nome: "Jarra de Suco Acrílico 2 Litros 08", preco: 0.00, foto: "", rotuloSvg: "JARRA 08", descricao: `Jarra para sucos e bebidas com capacidade de 2 litros (item 08). [EDITAR AQUI]: informe capacidade, material, se possui tampa/peneira e restrições de temperatura.` },
-        { id: "COZ-09", nome: "Dispenser Detergente e Esponja 09", preco: 0.00, foto: "", rotuloSvg: "DISPENSER 09", descricao: `Dispenser de bancada para detergente com espaço para esponja (item 09). [EDITAR AQUI]: preencha capacidade do reservatório, dimensões, material e se acompanha esponja.` },
-        { id: "COZ-10", nome: "Kit Tigelas Bowl Inox / Plástico 10", preco: 0.00, foto: "", rotuloSvg: "TIGELAS 10", descricao: `Kit de tigelas/bowls para misturar, servir ou armazenar porções (item 10). [EDITAR AQUI]: informe quantas tigelas vêm no conjunto, tamanhos/capacidades e material.` },
-        { id: "COZ-11", nome: "Forma de Silicone Airfryer 11", preco: 0.00, foto: "", rotuloSvg: "AIRFRYER 11", descricao: `Forma reutilizável de silicone para fritadeira elétrica sem óleo (item 11). [EDITAR AQUI]: especifique diâmetro/medidas, compatibilidade com capacidade da airfryer e resistência térmica.` },
-        { id: "COZ-12", nome: "Afiador de Facas Manual 12", preco: 0.00, foto: "", rotuloSvg: "AFIADOR 12", descricao: `Afiador manual compacto para manutenção do fio de facas de cozinha (item 12). [EDITAR AQUI]: detalhe estágios/fendas de afiação, material, base antiderrapante e modo de uso.` },
-        { id: "COZ-13", nome: "Balança Digital de Cozinha 13", preco: 0.00, foto: "", rotuloSvg: "BALANÇA 13", descricao: `Balança digital de cozinha para pesar ingredientes em receitas (item 13). [EDITAR AQUI]: informe capacidade máxima (ex: 5kg ou 10kg), graduação (1g), função tara e alimentação (pilha/USB).` },
-        { id: "COZ-14", nome: "Mini Processador Manual de Alimentos 14", preco: 0.00, foto: "", rotuloSvg: "PROCESSADOR 14", descricao: `Mini processador manual por acionamento para picar temperos e vegetais (item 14). [EDITAR AQUI]: preencha capacidade em ml, quantidade de lâminas e material do copo.` },
-        { id: "COZ-15", nome: "Porta-Mantimentos Kit 4 Potes 15", preco: 0.00, foto: "", rotuloSvg: "MANTIMENTOS 15", descricao: `Conjunto com 4 potes para armazenar grãos, café, açúcar e massas (item 15). [EDITAR AQUI]: detalhe volume de cada pote, material, tipo de tampa e medidas.` },
-        { id: "COZ-16", nome: "Ralador Multifuncional Inox 16", preco: 0.00, foto: "", rotuloSvg: "RALADOR 16", descricao: `Ralador multifuncional com lâminas em aço inox (item 16). [EDITAR AQUI]: especifique formato do ralador, tipos de corte/ralo, dimensões e cuidados na lavagem.` },
-        { id: "COZ-17", nome: "Lixeira de Pia Cozinha 5 Litros 17", preco: 0.00, foto: "", rotuloSvg: "LIXEIRA 17", descricao: `Lixeira compacta de 5 litros para pia ou bancada de cozinha (item 17). [EDITAR AQUI]: informe capacidade, dimensões, tipo de tampa (basculante, pedal, click) e material.` },
-        { id: "COZ-18", nome: "Tapete Escorredor de Pia 18", preco: 0.00, foto: "", rotuloSvg: "TAPETE PIA 18", descricao: `Tapete absorvente ou de silicone para escorrer louças sobre a bancada (item 18). [EDITAR AQUI]: preencha medidas, material, facilidade de secagem/limpeza e se é dobrável.` },
-        { id: "COZ-19", nome: "Kit Medidores Culinários 19", preco: 0.00, foto: "", rotuloSvg: "MEDIDORES 19", descricao: `Kit de colheres ou xícaras medidoras para receitas culinárias (item 19). [EDITAR AQUI]: liste quantas medidas vêm no kit, escalas (ml, xícara, colher) e material.` },
-        { id: "COZ-20", nome: "Marmita Térmica com Divisórias 20", preco: 0.00, foto: "", rotuloSvg: "MARMITA 20", descricao: `Marmita com divisórias internas para separar refeições do dia a dia (item 20). [EDITAR AQUI]: informe capacidade total, número de divisórias, material e se pode ir ao micro-ondas (sem tampa).` }
-      ],
-      "Organização": [
-        { id: "ORG-01", nome: "Organizador de Geladeira Transparente 01", preco: 0.00, foto: "", rotuloSvg: "GELADEIRA 01", descricao: `Organizador transparente para geladeira facilitando a visualização dos itens (item 01). [EDITAR AQUI]: informe medidas (comprimento, largura, altura), material e se possui tampa ou alça.` },
-        { id: "ORG-02", nome: "Caixa Organizadora Dobrável com Tampa 02", preco: 0.00, foto: "", rotuloSvg: "CAIXA 02", descricao: `Caixa organizadora dobrável com tampa para guardar objetos e roupas (item 02). [EDITAR AQUI]: detalhe dimensões montada e dobrada, material e capacidade/uso indicado.` },
-        { id: "ORG-03", nome: "Organizador Multiuso de Gaveta 03", preco: 0.00, foto: "", rotuloSvg: "GAVETA 03", descricao: `Organizador multiuso com divisórias para gavetas de escritório, quarto ou cozinha (item 03). [EDITAR AQUI]: preencha medidas, quantidade de divisórias e material.` },
-        { id: "ORG-04", nome: "Organizador de Cabos e Fios 04", preco: 0.00, foto: "", rotuloSvg: "CABOS 04", descricao: `Organizador para manter cabos, carregadores e fios ordenados sem embaraço (item 04). [EDITAR AQUI]: especifique tipo (caixa passa-fio, organizador de mesa, abraçadeira), medidas e material.` },
-        { id: "ORG-05", nome: "Cesto Organizador Telado 05", preco: 0.00, foto: "", rotuloSvg: "CESTO 05", descricao: `Cesto organizador telado com ventilação para itens diversos (item 05). [EDITAR AQUI]: informe dimensões, material, cor e onde costuma ser utilizado.` },
-        { id: "ORG-06", nome: "Organizador de Maquiagem Acrílico 06", preco: 0.00, foto: "", rotuloSvg: "MAQUIAGEM 06", descricao: `Organizador para maquiagem, pincéis e itens de cuidados pessoais (item 06). [EDITAR AQUI]: detalhe medidas, disposição de compartimentos/gavetas e material.` },
-        { id: "ORG-07", nome: "Sapateira Organizadora Empilhável 07", preco: 0.00, foto: "", rotuloSvg: "SAPATEIRA 07", descricao: `Sapateira organizadora para otimizar espaço no armário ou entrada (item 07). [EDITAR AQUI]: preencha dimensões, capacidade aproximada de pares, material e montagem.` },
-        { id: "ORG-08", nome: "Saco Organizador a Vácuo 08", preco: 0.00, foto: "", rotuloSvg: "SACO VÁCUO 08", descricao: `Saco organizador a vácuo para reduzir o volume de roupas e cobertores (item 08). [EDITAR AQUI]: informe tamanho do saco, quantidade na embalagem e como é feita a retirada do ar.` },
-        { id: "ORG-09", nome: "Porta-Objetos de Mesa / Escritório 09", preco: 0.00, foto: "", rotuloSvg: "ESCRITÓRIO 09", descricao: `Porta-objetos de mesa para canetas, blocos, clipes e acessórios de escritório (item 09). [EDITAR AQUI]: detalhe dimensões, quantidade de divisórias e material.` },
-        { id: "ORG-10", nome: "Organizador de Guarda-Roupa Colmeia 10", preco: 0.00, foto: "", rotuloSvg: "COLMEIA 10", descricao: `Organizador tipo colmeia para camisetas, meias, roupas íntimas ou infantis (item 10). [EDITAR AQUI]: informe medidas, número de nichos/divisórias e material.` },
-        { id: "ORG-11", nome: "Suporte Adesivo Multiuso Parede 11", preco: 0.00, foto: "", rotuloSvg: "SUPORTE 11", descricao: `Suporte multiuso com fixação adesiva sem necessidade de furos na parede (item 11). [EDITAR AQUI]: especifique medidas, superfícies indicadas e recomendação de peso máximo.` },
-        { id: "ORG-12", nome: "Caixa Organizadora Plástica 20L 12", preco: 0.00, foto: "", rotuloSvg: "CAIXA 20L 12", descricao: `Caixa organizadora plástica com capacidade aproximada de 20 litros (item 12). [EDITAR AQUI]: preencha dimensões externas, se acompanha tampa com travas e material.` },
-        { id: "ORG-13", nome: "Organizador de Banheiro Bancada 13", preco: 0.00, foto: "", rotuloSvg: "BANHEIRO 13", descricao: `Organizador de bancada para itens de higiene e banheiro (item 13). [EDITAR AQUI]: informe medidas, resistência à umidade, material e compartimentos.` },
-        { id: "ORG-14", nome: "Cabide Veludo Antideslizante Kit 14", preco: 0.00, foto: "", rotuloSvg: "CABIDES 14", descricao: `Kit de cabides com revestimento que ajuda a evitar que roupas escorreguem (item 14). [EDITAR AQUI]: detalhe quantidade no kit, largura aproximada e tipo de gancho.` },
-        { id: "ORG-15", nome: "Organizador de Ferramentas Maleta 15", preco: 0.00, foto: "", rotuloSvg: "MALETA 15", descricao: `Maleta organizadora para armazenar ferramentas e peças pequenas (item 15). [EDITAR AQUI]: informe medidas, divisórias internas/organizadores na tampa e material.` },
-        { id: "ORG-16", nome: "Porta-Chaves Organizador de Parede 16", preco: 0.00, foto: "", rotuloSvg: "PORTA-CHAVES 16", descricao: `Porta-chaves de parede para manter chaves organizadas na entrada de casa (item 16). [EDITAR AQUI]: preencha medidas, quantidade de ganchos e forma de fixação.` },
-        { id: "ORG-17", nome: "Organizador de Lavanderia Cesto 17", preco: 0.00, foto: "", rotuloSvg: "LAVANDERIA 17", descricao: `Cesto organizador para lavanderia ou roupas para lavar (item 17). [EDITAR AQUI]: informe capacidade/dimensões, material, alças de transporte e se é dobrável.` },
-        { id: "ORG-18", nome: "Necessaire Organizadora de Viagem 18", preco: 0.00, foto: "", rotuloSvg: "NECESSAIRE 18", descricao: `Necessaire compacta para levar itens pessoais e de higiene em viagens (item 18). [EDITAR AQUI]: detalhe dimensões, divisórias/bolsos, zíper e material.` },
-        { id: "ORG-19", nome: "Organizador Giratório Multiuso 19", preco: 0.00, foto: "", rotuloSvg: "GIRATÓRIO 19", descricao: `Organizador giratório 360° para facilitar o acesso aos itens no fundo do armário ou bancada (item 19). [EDITAR AQUI]: preencha diâmetro e altura, material e base antiderrapante.` },
-        { id: "ORG-20", nome: "Divisória Ajustável para Gaveta 20", preco: 0.00, foto: "", rotuloSvg: "DIVISÓRIA 20", descricao: `Divisória ajustável para organizar gavetas conforme o tamanho dos objetos (item 20). [EDITAR AQUI]: informe faixa de regulagem de tamanho, altura, material e quantidade na embalagem.` }
-      ],
-      "Bijuterias": [
-        { id: "BIJ-01", nome: "Conjunto Brinco e Colar Delicado 01", preco: 0.00, foto: "", rotuloSvg: "CONJUNTO 01", descricao: `Conjunto de brinco e colar delicado para compor looks do dia a dia ou presentes (item 01). [EDITAR AQUI]: informe comprimento da corrente, banho/cor, material e cuidados de conservação.` },
-        { id: "BIJ-02", nome: "Pulseira Feminina Ajustável 02", preco: 0.00, foto: "", rotuloSvg: "PULSEIRA 02", descricao: `Pulseira feminina com regulagem de ajuste no pulso (item 02). [EDITAR AQUI]: detalhe circunferência/regulagem, material, cor e recomendações de uso.` },
-        { id: "BIJ-03", nome: "Kit Brincos Variados Dia a Dia 03", preco: 0.00, foto: "", rotuloSvg: "BRINCOS 03", descricao: `Kit com pares de brincos variados para diferentes ocasiões (item 03). [EDITAR AQUI]: especifique quantos pares vêm no kit, modelos/tamanhos e material.` },
-        { id: "BIJ-04", nome: "Colar Corrente Fina com Pingente 04", preco: 0.00, foto: "", rotuloSvg: "COLAR 04", descricao: `Colar de corrente fina com pingente delicado (item 04). [EDITAR AQUI]: informe comprimento da corrente, tamanho do pingente, banho/cor e tipo de fecho.` },
-        { id: "BIJ-05", nome: "Brinco Argola Dourada Média 05", preco: 0.00, foto: "", rotuloSvg: "ARGOLA 05", descricao: `Brinco argola de tamanho médio com acabamento dourado (item 05). [EDITAR AQUI]: preencha diâmetro da argola, espessura, material e tipo de encaixe/fecho.` },
-        { id: "BIJ-06", nome: "Anel Ajustável Estilo Moderno 06", preco: 0.00, foto: "", rotuloSvg: "ANEL 06", descricao: `Anel de aro ajustável com design moderno (item 06). [EDITAR AQUI]: detalhe faixa de numeração/ajuste, largura do detalhe e cuidados para evitar oxidação.` },
-        { id: "BIJ-07", nome: "Tornozeleira Delicada Feminina 07", preco: 0.00, foto: "", rotuloSvg: "TORNOZELEIRA 07", descricao: `Tornozeleira delicada para uso no tornozelo (item 07). [EDITAR AQUI]: informe comprimento total e extensor, material, cor e tipo de fecho.` },
-        { id: "BIJ-08", nome: "Kit Pulseiras Combinadas 08", preco: 0.00, foto: "", rotuloSvg: "KIT PULSEIRA 08", descricao: `Kit com pulseiras pensadas para usar juntas ou separadas (item 08). [EDITAR AQUI]: especifique quantas pulseiras vêm no kit, ajuste/tamanho e materiais.` },
-        { id: "BIJ-09", nome: "Brinco Ponto de Luz Clássico 09", preco: 0.00, foto: "", rotuloSvg: "PONTO LUZ 09", descricao: `Brinco ponto de luz discreto e versátil para qualquer ocasião (item 09). [EDITAR AQUI]: informe tamanho aproximado da pedra/detalhe, cor, material e tipo de tarraxa.` },
-        { id: "BIJ-10", nome: "Choker Gargantilha Moderna 10", preco: 0.00, foto: "", rotuloSvg: "CHOKER 10", descricao: `Gargantilha choker ajustada ao colo com estilo moderno (item 10). [EDITAR AQUI]: detalhe comprimento e extensor, material e acabamento.` },
-        { id: "BIJ-11", nome: "Porta-Joias Compacto de Bolsa 11", preco: 0.00, foto: "", rotuloSvg: "PORTA-JOIAS 11", descricao: `Porta-joias compacto ideal para bolsa ou viagem, protegendo peças pequenas (item 11). [EDITAR AQUI]: preencha medidas fechado, divisórias internas e material externo/interno.` },
-        { id: "BIJ-12", nome: "Brinco Ear Cuff Moderno 12", preco: 0.00, foto: "", rotuloSvg: "EAR CUFF 12", descricao: `Brinco ear cuff que acompanha o contorno da orelha (item 12). [EDITAR AQUI]: informe se é unidade ou par, tamanho aproximado, encaixe e material.` },
-        { id: "BIJ-13", nome: "Colar Duplo Camadas Delicado 13", preco: 0.00, foto: "", rotuloSvg: "COLAR DUPLO 13", descricao: `Colar de dupla camada para visual em camadas sem precisar combinar dois colares (item 13). [EDITAR AQUI]: detalhe comprimentos de cada camada, pingentes (se houver) e material.` },
-        { id: "BIJ-14", nome: "Presilha / Piranha de Cabelo Elegante 14", preco: 0.00, foto: "", rotuloSvg: "PRESILHA 14", descricao: `Presilha ou piranha de cabelo prática e elegante para o dia a dia (item 14). [EDITAR AQUI]: informe tamanho aproximado, cor/estampa, material e firmeza da mola/garra.` },
-        { id: "BIJ-15", nome: "Kit 3 Pares de Argolas 15", preco: 0.00, foto: "", rotuloSvg: "KIT ARGOLAS 15", descricao: `Kit com 3 pares de argolas em tamanhos variados ou combinados (item 15). [EDITAR AQUI]: especifique os tamanhos dos 3 pares, cor/banho e material.` },
-        { id: "BIJ-16", nome: "Pulseira Elo Português 16", preco: 0.00, foto: "", rotuloSvg: "ELO 16", descricao: `Pulseira em malha/elo português clássica e fácil de combinar (item 16). [EDITAR AQUI]: preencha comprimento e extensor, espessura do elo, material e fecho.` },
-        { id: "BIJ-17", nome: "Brinco Pérola Clássica 17", preco: 0.00, foto: "", rotuloSvg: "PÉROLA 17", descricao: `Brinco com detalhe perolado clássico para ocasiões formais ou casuais (item 17). [EDITAR AQUI]: informe tamanho aproximado, material, cor e tipo de tarraxa.` },
-        { id: "BIJ-18", nome: "Colar Coração Vazado 18", preco: 0.00, foto: "", rotuloSvg: "CORAÇÃO 18", descricao: `Colar com pingente de coração vazado, ótima opção para presente (item 18). [EDITAR AQUI]: detalhe comprimento da corrente, tamanho do pingente e material.` },
-        { id: "BIJ-19", nome: "Kit Anéis Falange Variados 19", preco: 0.00, foto: "", rotuloSvg: "KIT ANÉIS 19", descricao: `Kit com anéis variados para compor diferentes dedos e combinações (item 19). [EDITAR AQUI]: informe quantos anéis vêm no kit, tamanhos/ajustes e material.` },
-        { id: "BIJ-20", nome: "Conjunto Festa Brilho 20", preco: 0.00, foto: "", rotuloSvg: "FESTA 20", descricao: `Conjunto com brilho para festas, formaturas e eventos especiais (item 20). [EDITAR AQUI]: especifique as peças inclusas, tamanhos/ajustes, material e cuidados.` }
-      ],
-      "Kids": [
-        { id: "KID-01", nome: "Kit Brinquedo Educativo Infantil 01", preco: 0.00, foto: "", rotuloSvg: "EDUCATIVO 01", descricao: `Kit de brinquedo educativo infantil para estimular coordenação e aprendizado (item 01). [EDITAR AQUI]: informe faixa etária indicada, peças inclusas, material e selo/observação de segurança.` },
-        { id: "KID-02", nome: "Garrafinha Infantil com Alça e Canudo 02", preco: 0.00, foto: "", rotuloSvg: "GARRAFINHA 02", descricao: `Garrafinha infantil com alça e canudo para escola ou passeios (item 02). [EDITAR AQUI]: detalhe capacidade em ml, material livre de BPA, tipo de tampa/canudo e idade indicada.` },
-        { id: "KID-03", nome: "Jogo de Montar Blocos Criativos 03", preco: 0.00, foto: "", rotuloSvg: "BLOCOS 03", descricao: `Jogo de blocos de montar para criar formas e estimular a imaginação infantil (item 03). [EDITAR AQUI]: preencha quantidade aproximada de peças, faixa etária recomendada e material.` },
-        { id: "KID-04", nome: "Kit Lancheira e Potinho Infantil 04", preco: 0.00, foto: "", rotuloSvg: "LANCHEIRA 04", descricao: `Kit infantil com lancheira e potinho para levar lanches na escola (item 04). [EDITAR AQUI]: liste os itens inclusos, capacidades/medidas e material.` },
-        { id: "KID-05", nome: "Jogo da Memória Educativo 05", preco: 0.00, foto: "", rotuloSvg: "MEMÓRIA 05", descricao: `Jogo da memória educativo infantil para atenção e raciocínio (item 05). [EDITAR AQUI]: informe quantidade de peças/cartas, tema ilustrado, material e idade recomendada.` },
-        { id: "KID-06", nome: "Kit Desenho e Pintura Infantil 06", preco: 0.00, foto: "", rotuloSvg: "PINTURA 06", descricao: `Kit de desenho e pintura infantil para atividades criativas (item 06). [EDITAR AQUI]: especifique o que vem no kit (lápis, giz, tintas, folhas etc.), idade indicada e material.` },
-        { id: "KID-07", nome: "Copo Infantil Antivazamento 07", preco: 0.00, foto: "", rotuloSvg: "COPO KIDS 07", descricao: `Copo infantil projetado para reduzir respingos e vazamentos no dia a dia (item 07). [EDITAR AQUI]: detalhe capacidade em ml, sistema da tampa, material e faixa etária.` },
-        { id: "KID-08", nome: "Carrinho / Miniatura Colecionável 08", preco: 0.00, foto: "", rotuloSvg: "CARRINHO 08", descricao: `Carrinho ou miniatura infantil para brincar ou colecionar (item 08). [EDITAR AQUI]: informe dimensões/escala, material (metal, plástico etc.), tipo de roda e idade indicada.` },
-        { id: "KID-09", nome: "Quebra-Cabeça Infantil Ilustrado 09", preco: 0.00, foto: "", rotuloSvg: "QUEBRA-CABEÇA 09", descricao: `Quebra-cabeça infantil ilustrado para montar sozinho ou em família (item 09). [EDITAR AQUI]: preencha quantidade de peças, tamanho montado, material e faixa etária.` },
-        { id: "KID-10", nome: "Mochilinha Infantil Passeio 10", preco: 0.00, foto: "", rotuloSvg: "MOCHILA 10", descricao: `Mochilinha infantil leve para passeios, creche ou dia a dia (item 10). [EDITAR AQUI]: detalhe altura, largura e profundidade, alças ajustáveis, material e idade indicada.` },
-        { id: "KID-11", nome: "Kit Talheres Infantis Divertidos 11", preco: 0.00, foto: "", rotuloSvg: "TALHERES 11", descricao: `Kit de talheres infantis com formato anatômico para refeições (item 11). [EDITAR AQUI]: informe peças inclusas (garfo, colher, faca sem ponta), material e idade recomendada.` },
-        { id: "KID-12", nome: "Massinha de Modelar Kit Criativo 12", preco: 0.00, foto: "", rotuloSvg: "MASSINHA 12", descricao: `Kit criativo de massinha de modelar com acessórios para brincar (item 12). [EDITAR AQUI]: especifique quantidade de potes/cores, moldes inclusos e faixa etária.` },
-        { id: "KID-13", nome: "Luminária Infantil Noturna 13", preco: 0.00, foto: "", rotuloSvg: "LUMINÁRIA 13", descricao: `Luminária noturna infantil para acompanhar a hora de dormir com luz suave (item 13). [EDITAR AQUI]: informe alimentação (pilha, USB, tomada), dimensões, cor da luz e idade indicada.` },
-        { id: "KID-14", nome: "Estojo Escolar Infantil Duplo 14", preco: 0.00, foto: "", rotuloSvg: "ESTOJO 14", descricao: `Estojo escolar infantil com divisórias duplas para lápis, canetas e borrachas (item 14). [EDITAR AQUI]: preencha medidas, quantidade de compartimentos/zíperes e material.` },
-        { id: "KID-15", nome: "Bola Infantil Leve Colorida 15", preco: 0.00, foto: "", rotuloSvg: "BOLA 15", descricao: `Bola infantil leve e colorida para brincadeiras ao ar livre ou em casa (item 15). [EDITAR AQUI]: detalhe diâmetro/tamanho, material, cores e faixa etária recomendada.` },
-        { id: "KID-16", nome: "Pratinho Infantil com Divisórias 16", preco: 0.00, foto: "", rotuloSvg: "PRATINHO 16", descricao: `Pratinho infantil com divisórias para separar os alimentos nas refeições (item 16). [EDITAR AQUI]: informe dimensões, número de divisórias, material e idade indicada.` },
-        { id: "KID-17", nome: "Kit Acessórios de Cabelo Infantil 17", preco: 0.00, foto: "", rotuloSvg: "ACESSÓRIOS 17", descricao: `Kit de acessórios de cabelo infantil para penteados do dia a dia (item 17). [EDITAR AQUI]: liste quantas peças vêm no kit, tipos (laços, xuxinhas, presilhas) e cores.` },
-        { id: "KID-18", nome: "Jogo Dominó Infantil Temático 18", preco: 0.00, foto: "", rotuloSvg: "DOMINÓ 18", descricao: `Jogo de dominó infantil temático para divertir e exercitar a observação (item 18). [EDITAR AQUI]: preencha quantidade de peças, tema das ilustrações, material e faixa etária.` },
-        { id: "KID-19", nome: "Toalha Infantil com Capuz 19", preco: 0.00, foto: "", rotuloSvg: "TOALHA KIDS 19", descricao: `Toalha infantil com capuz para pós-banho mais quentinho e prático (item 19). [EDITAR AQUI]: informe medidas aproximadas, tecido, cor/estampa e faixa etária.` },
-        { id: "KID-20", nome: "Kit Presente Criativo Kids 20", preco: 0.00, foto: "", rotuloSvg: "PRESENTE 20", descricao: `Kit presente infantil pronto para surpreender em aniversários ou datas especiais (item 20). [EDITAR AQUI]: detalhe todos os itens que compõem o kit, faixa etária e embalagem.` }
-      ]
-    };
-
     function montarListaProdutosExtra() {
       var listaCompleta = [];
       Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(nomeCat) {
         var listaCat = CATALOGO_EXTRA_POR_CATEGORIA[nomeCat] || [];
-        listaCat.forEach(function(prod) {
+        listaCat.slice(0, 8).forEach(function(prod) {
           listaCompleta.push({
             id: prod.id,
             categoria: nomeCat,
             nome: prod.nome,
             preco: prod.preco,
             foto: (prod.foto && prod.foto.trim()) ? prod.foto.trim() : SVG_EXTRA(nomeCat.toUpperCase(), prod.rotuloSvg || prod.id),
-            descricao: prod.descricao || (`Produto da linha ${nomeCat}. [EDITAR AQUI]: adicione a descrição detalhada do produto, medidas, material e observações para o cliente.`),
+            descricao: prod.descricao || "Produto da linha " + nomeCat + ".",
             estoque: prod.estoque || {
               status: "aguardando_lancamento",
               quantidadeDisponivel: 0,
@@ -2951,9 +1941,6 @@ Produto montado e testado antes do envio.`,
 
     var PRODUTOS_MAIS_ITENS = montarListaProdutosExtra();
 
-    /* =========================================================================
-       🔴 [EDITAR AQUI — VERMELHO: DEPOIMENTOS APROVADOS DOS CLIENTES] 🔴
-       ========================================================================= */
     var DEPOIMENTOS_CLIENTES = [
       {
         nome: "Marcos Vinícius",
@@ -2978,9 +1965,6 @@ Produto montado e testado antes do envio.`,
       }
     ];
 
-    /* =========================================================================
-       🔴 [VERMELHO — EDITAR AQUI: CONTATOS, CHAVE PIX E LINKS DE PAGAMENTO] 🔴
-       ========================================================================= */
     var LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/andersonalvesdarocha";
     var FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpqgbyy";
     var EMAIL_LOJA = "notch5studiocriativo@gmail.com";
@@ -2989,9 +1973,6 @@ Produto montado e testado antes do envio.`,
     var WHATSAPP_LOJA = "5511971416225";
     var DURACAO_ROLAGEM_MS = 1100;
 
-    /* =========================================================================
-       🔴 [VERMELHO — EDITAR AQUI: CUPONS DE DESCONTO PERCENTUAL DA LOJA] 🔴
-       ========================================================================= */
     var CUPONS_DESCONTO = {
       "WESLEY": 10,
       "THAIS": 10,
@@ -3003,33 +1984,16 @@ Produto montado e testado antes do envio.`,
       "MAOSWESLEY": "Entrega em Mãos Combinada — Wesley",
       "MAOSTHAIS": "Entrega em Mãos Combinada — Thaís",
       "MAOSDALVILENE": "Entrega em Mãos Combinada — Dalvilene",
-      "MAOSEXEMPLO": "Entrega em Mãos Combinada — Exemplo"
-    };
-
-    var CUPONS_ENTREGA_EM_MAOS = {
+      "MAOSEXEMPLO": "Entrega em Mãos Combinada — Exemplo",
       "MAOSN5": "Entrega em Mãos Combinada"
     };
 
     var timestampsEnvioFormulario = {};
     var categoriaFiltroAtual = "todas";
     var categoriaExtraAtual = "todas";
-    var ORDEM_CATEGORIAS_EXTRA = [
-      "todas",
-      "Cama, Mesa & Banho",
-      "Decoração",
-      "Cozinha",
-      "Organização",
-      "Bijuterias",
-      "Kids"
-    ];
+    var ORDEM_CATEGORIAS_EXTRA = ["todas", "Cama, Mesa & Banho", "Decoração", "Cozinha", "Organização", "Bijuterias", "Kids"];
     var indiceCategoriaExtraAtual = 0;
-    var ORDEM_NAVEGACAO_TOPO = [
-      "todas",
-      "secao-eletrica",
-      "secao-ferramentas",
-      "secao-sublimacao",
-      "secao-aromatizantes"
-    ];
+    var ORDEM_NAVEGACAO_TOPO = ["todas", "secao-eletrica", "secao-ferramentas", "secao-sublimacao", "secao-aromatizantes"];
     var indiceNavegacaoAtual = 0;
     var ultimoCepConsultado = null;
     var produtoSelecionadoDetalhe = null;
@@ -3042,13 +2006,9 @@ Produto montado e testado antes do envio.`,
       lista: [],
       registrar: function(entrada) {
         if (!entrada || !entrada.numeroPedido) return;
-        this.lista = this.lista.filter(function(item) {
-          return item.numeroPedido !== entrada.numeroPedido;
-        });
+        this.lista = this.lista.filter(function(item) { return item.numeroPedido !== entrada.numeroPedido; });
         this.lista.unshift(entrada);
-        if (this.lista.length > INFRA_CONFIG.maxPedidosEmMemoria) {
-          this.lista.length = INFRA_CONFIG.maxPedidosEmMemoria;
-        }
+        if (this.lista.length > INFRA_CONFIG.maxPedidosEmMemoria) this.lista.length = INFRA_CONFIG.maxPedidosEmMemoria;
         PEDIDOS_RASTREIO[entrada.numeroPedido] = entrada;
       },
       buscar: function(codigo) {
@@ -3065,11 +2025,7 @@ Produto montado e testado antes do envio.`,
       var restanteMs = cooldownMs - (agora - ultimoEnvio);
       if (restanteMs > 0) {
         var segRestantes = Math.ceil(restanteMs / 1000);
-        return {
-          permitido: false,
-          segundosRestantes: segRestantes,
-          mensagem: "Aguarde " + segRestantes + "s antes de enviar novamente para evitar envios duplicados."
-        };
+        return { permitido: false, segundosRestantes: segRestantes, mensagem: "Aguarde " + segRestantes + "s antes de enviar novamente para evitar envios duplicados." };
       }
       return { permitido: true, segundosRestantes: 0, mensagem: "" };
     }
@@ -3102,9 +2058,7 @@ Produto montado e testado antes do envio.`,
       var temPrecoPrincipal = vitrinesNotch5.some(function(sec) {
         return (sec.itens || []).some(function(it) { return Number(it.preco) > 0; });
       });
-      var temPrecoExtra = PRODUTOS_MAIS_ITENS.some(function(it) {
-        return Number(it.preco) > 0;
-      });
+      var temPrecoExtra = PRODUTOS_MAIS_ITENS.some(function(it) { return Number(it.preco) > 0; });
       return !temPrecoPrincipal && !temPrecoExtra;
     }
 
@@ -3118,9 +2072,7 @@ Produto montado e testado antes do envio.`,
       if (!painel) return;
       var aberto = painel.classList.toggle("aberto");
       if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
-      if (aberto) {
-        renderizarMaisProdutos();
-      }
+      if (aberto) renderizarMaisProdutos();
     }
 
     function irParaMaisProdutos() {
@@ -3140,76 +2092,24 @@ Produto montado e testado antes do envio.`,
         renderizarMaisProdutos();
       }
 
-      if (btnMais) {
-        btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        var bloco = document.getElementById("bloco-mais-produto");
-        if (bloco) {
-          bloco.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
+      if (btnMais) btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function retornarDiretoParaMaisProduto() {
       var painel = document.getElementById("painel-mais-produtos");
       var seta = document.getElementById("seta-mais-produto");
-      if (painel) {
-        painel.classList.remove("aberto");
-      }
-      if (seta) {
-        seta.innerHTML = "&#9662;";
-      }
+      if (painel) painel.classList.remove("aberto");
+      if (seta) seta.innerHTML = "&#9662;";
 
       var btnMais = document.getElementById("btn-mais-produto");
-      var bloco = document.getElementById("bloco-mais-produto");
-      if (btnMais) {
-        btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-      if (bloco) {
-        bloco.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (btnMais) btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function selecionarCategoriaExtra(nomeCat, botaoClicado) {
-      document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) {
-        btn.classList.remove("ativa");
-      });
-
-      var destinoExtra = nomeCat || "todas";
-      var idxNovoExtra = ORDEM_CATEGORIAS_EXTRA.indexOf(destinoExtra);
-      var subindoNaOrdemExtra = (idxNovoExtra !== -1 && idxNovoExtra < indiceCategoriaExtraAtual);
-
-      if (idxNovoExtra !== -1) {
-        indiceCategoriaExtraAtual = idxNovoExtra;
-      }
-
-      categoriaExtraAtual = destinoExtra;
-      if (botaoClicado) {
-        botaoClicado.classList.add("ativa");
-      }
-
+      document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) { btn.classList.remove("ativa"); });
+      categoriaExtraAtual = nomeCat || "todas";
+      if (botaoClicado) botaoClicado.classList.add("ativa");
       renderizarMaisProdutos();
-
-      if (subindoNaOrdemExtra) {
-        if (destinoExtra === "todas") {
-          var blocoMais = document.getElementById("bloco-mais-produto");
-          if (blocoMais) {
-            blocoMais.scrollIntoView({ behavior: "smooth", block: "start" });
-            return;
-          }
-        }
-        var painelExtra = document.getElementById("painel-mais-produtos");
-        if (painelExtra) {
-          painelExtra.scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-      }
-
-      var tituloExtra = document.getElementById("titulo-categoria-extra");
-      if (tituloExtra) {
-        tituloExtra.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     }
 
     function renderizarMaisProdutos() {
@@ -3223,9 +2123,7 @@ Produto montado e testado antes do envio.`,
         : listaBase;
 
       if (tituloEl) {
-        tituloEl.textContent = (categoriaExtraAtual && categoriaExtraAtual !== "todas")
-          ? categoriaExtraAtual
-          : "Variedades & Utilidades";
+        tituloEl.textContent = (categoriaExtraAtual && categoriaExtraAtual !== "todas") ? categoriaExtraAtual : "Variedades & Utilidades";
       }
 
       gridEl.innerHTML = "";
@@ -3237,16 +2135,14 @@ Produto montado e testado antes do envio.`,
         var abrirExtra = function() {
           SeletorVariacoesInfra.selecionar(chaveExtra, item.categoria, item.nome);
           StatusDisponibilidadeInfra.inspecionarItem(item);
-          if (item.estoque && item.estoque.sku) {
-            PopularidadeSkuAliInfra.registrarInteracao(item.estoque.sku);
-          }
+          if (item.estoque && item.estoque.sku) PopularidadeSkuAliInfra.registrarInteracao(item.estoque.sku);
           if (itemZerado) return;
           adicionarAoCarrinho(item.nome, precoNum, false, {
             chaveProduto: chaveExtra,
             id: item.id,
             nome: item.nome,
             descricao: item.descricao || "",
-            resumoRapido: "Categoria: " + (item.categoria || "Variedades") + " • Envio para todo o Brasil",
+            resumoRapido: "Categoria: " + (item.categoria || "GDC 20") + " • Envio para todo o Brasil",
             imagem: item.foto || "",
             imagens: item.foto ? [item.foto] : [],
             videoId: "",
@@ -3273,7 +2169,7 @@ Produto montado e testado antes do envio.`,
 
         var catTag = document.createElement("div");
         catTag.className = "card-extra-cat";
-        catTag.textContent = item.categoria || "Variedades";
+        catTag.textContent = item.categoria || "GDC 20";
 
         var tituloCard = document.createElement("h4");
         tituloCard.className = "card-extra-titulo";
@@ -3311,53 +2207,26 @@ Produto montado e testado antes do envio.`,
     }
 
     function selecionarFiltroCategoria(catId, botaoClicado) {
-      document.querySelectorAll("#filtros-categoria-grupo .btn-filtro-cat").forEach(function(btn) {
-        btn.classList.remove("ativo");
-      });
-
+      document.querySelectorAll("#filtros-categoria-grupo .btn-filtro-cat").forEach(function(btn) { btn.classList.remove("ativo"); });
       var destino = catId || "todas";
 
       if (destino === "mais-produto") {
-        if (botaoClicado) {
-          botaoClicado.classList.add("ativo");
-        }
+        if (botaoClicado) botaoClicado.classList.add("ativo");
         irParaMaisProdutos();
         return;
       }
 
-      var idxNovo = ORDEM_NAVEGACAO_TOPO.indexOf(destino);
-      var indoParaCimaNaOrdem = (idxNovo !== -1 && idxNovo < indiceNavegacaoAtual);
-
-      if (idxNovo !== -1) {
-        indiceNavegacaoAtual = idxNovo;
-      }
-
       categoriaFiltroAtual = "todas";
-      if (botaoClicado) {
-        botaoClicado.classList.add("ativo");
-      }
-
-      if (destino !== "todas") {
-        VistosRecentementeInfra.registrarCategoria(destino);
-      }
-
+      if (botaoClicado) botaoClicado.classList.add("ativo");
+      if (destino !== "todas") VistosRecentementeInfra.registrarCategoria(destino);
       filtrarVitrine();
-
-      if (destino === "todas" && indoParaCimaNaOrdem) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
 
       if (destino === "todas") {
         var blocoBusca = document.getElementById("bloco-busca-vitrine");
-        if (blocoBusca) {
-          blocoBusca.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (blocoBusca) blocoBusca.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         var alvoSecao = document.getElementById(destino);
-        if (alvoSecao) {
-          alvoSecao.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (alvoSecao) alvoSecao.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -3366,9 +2235,7 @@ Produto montado e testado antes do envio.`,
       var btnLimpar = document.getElementById("btn-limpar-busca");
       var termo = inputBusca ? inputBusca.value.trim().toLowerCase() : "";
 
-      if (btnLimpar) {
-        btnLimpar.style.display = termo.length > 0 ? "inline-block" : "none";
-      }
+      if (btnLimpar) btnLimpar.style.display = termo.length > 0 ? "inline-block" : "none";
 
       var totalVisiveis = 0;
       var totalCatalogo = 0;
@@ -3396,9 +2263,7 @@ Produto montado e testado antes do envio.`,
       });
 
       var avisoVazio = document.getElementById("aviso-sem-resultados");
-      if (avisoVazio) {
-        avisoVazio.style.display = totalVisiveis === 0 ? "block" : "none";
-      }
+      if (avisoVazio) avisoVazio.style.display = totalVisiveis === 0 ? "block" : "none";
 
       HistoricoBuscasAliInfra.registrarTermo(termo);
       FiltroMultiAtributoAliInfra.atualizarEstado(categoriaFiltroAtual, termo, false);
@@ -3519,9 +2384,7 @@ Produto montado e testado antes do envio.`,
                 ev.stopPropagation();
                 var imgPrincipalCard = imgBox.querySelector("img");
                 if (imgPrincipalCard) imgPrincipalCard.src = fotoUrl;
-                miniaturasWrap.querySelectorAll(".produto-miniatura-item").forEach(function(t) {
-                  t.classList.remove("ativa");
-                });
+                miniaturasWrap.querySelectorAll(".produto-miniatura-item").forEach(function(t) { t.classList.remove("ativa"); });
                 thumb.classList.add("ativa");
               };
               miniaturasWrap.appendChild(thumb);
@@ -3574,17 +2437,12 @@ Produto montado e testado antes do envio.`,
     var pedidoAtual = null;
     var PEDIDOS_RASTREIO = {};
 
-    /* =========================================================================
-       [SLIDER TOPO]: Navegação automática e manual dos banners
-       ========================================================================= */
     var slideAtualIndex = 0;
     var totalSlidesTopo = 4;
 
     function atualizarPosicaoSlider() {
       var trilho = document.getElementById("slider-trilho");
-      if (trilho) {
-        trilho.style.transform = "translateX(-" + (slideAtualIndex * 100) + "%)";
-      }
+      if (trilho) trilho.style.transform = "translateX(-" + (slideAtualIndex * 100) + "%)";
       document.querySelectorAll("#slider-pontos .ponto").forEach(function(ponto, idx) {
         if (idx === slideAtualIndex) ponto.classList.add("ativo");
         else ponto.classList.remove("ativo");
@@ -3601,13 +2459,8 @@ Produto montado e testado antes do envio.`,
       atualizarPosicaoSlider();
     }
 
-    setInterval(function() {
-      mudarSlide(1);
-    }, 6000);
+    setInterval(function() { mudarSlide(1); }, 6000);
 
-    /* =========================================================================
-       [CUPONS, ENTREGA EM MÃOS, VALIDAÇÃO DE CHECKOUT E CONTROLES DE UI]
-       ========================================================================= */
     function atualizarEstadoEntregaEmMaos() {
       var optMaos = document.getElementById("opcao-entrega-em-maos");
       var selectEntrega = document.getElementById("tipo-entrega");
@@ -3621,9 +2474,7 @@ Produto montado e testado antes do envio.`,
         if (btnCep) btnCep.disabled = true;
       } else {
         if (optMaos) optMaos.style.display = "none";
-        if (selectEntrega && selectEntrega.value === "Entrega em Mãos (Cupom)") {
-          selectEntrega.value = "";
-        }
+        if (selectEntrega && selectEntrega.value === "Entrega em Mãos (Cupom)") selectEntrega.value = "";
         if (inputCep) inputCep.disabled = false;
         if (btnCep) btnCep.disabled = false;
       }
@@ -3667,9 +2518,7 @@ Produto montado e testado antes do envio.`,
     }
 
     function marcarErroCampo(campoEl, mensagem) {
-      if (campoEl && campoEl.classList) {
-        campoEl.classList.add("campo-erro");
-      }
+      if (campoEl && campoEl.classList) campoEl.classList.add("campo-erro");
       var aviso = document.getElementById("aviso-validacao-checkout");
       if (aviso && mensagem) {
         aviso.textContent = mensagem;
@@ -3678,15 +2527,11 @@ Produto montado e testado antes do envio.`,
     }
 
     function limparErroCampo(campoEl) {
-      if (campoEl && campoEl.classList) {
-        campoEl.classList.remove("campo-erro");
-      }
+      if (campoEl && campoEl.classList) campoEl.classList.remove("campo-erro");
     }
 
     function limparTodosErrosCheckout() {
-      document.querySelectorAll(".campo-erro").forEach(function(el) {
-        el.classList.remove("campo-erro");
-      });
+      document.querySelectorAll(".campo-erro").forEach(function(el) { el.classList.remove("campo-erro"); });
       var aviso = document.getElementById("aviso-validacao-checkout");
       if (aviso) {
         aviso.textContent = "";
@@ -3714,9 +2559,7 @@ Produto montado e testado antes do envio.`,
       var dica = document.getElementById("detalhe-zoom-dica");
       if (!foto) return;
       var ampliada = foto.classList.toggle("ampliada");
-      if (dica) {
-        dica.textContent = ampliada ? "Toque na foto para reduzir" : "Toque na foto para ampliar";
-      }
+      if (dica) dica.textContent = ampliada ? "Toque na foto para reduzir" : "Toque na foto para ampliar";
     }
 
     function resetarZoomFotoDetalhe() {
@@ -3767,17 +2610,12 @@ Produto montado e testado antes do envio.`,
       }
     }
 
-    /* =========================================================================
-       [SANFONA INFORMATIVA & MODAIS DA ÁREA DO CLIENTE]
-       ========================================================================= */
     function alternarMaisInformacoes() {
       var conteudo = document.getElementById("conteudo-mais-info");
       var btn = document.getElementById("btn-mais-info");
       if (!conteudo) return;
       var aberto = conteudo.classList.toggle("aberto");
-      if (btn) {
-        btn.innerHTML = aberto ? "MENOS INFORMAÇÕES &#708;" : "MAIS INFORMAÇÕES &#709;";
-      }
+      if (btn) btn.innerHTML = aberto ? "MENOS INFORMAÇÕES &#708;" : "MAIS INFORMAÇÕES &#709;";
     }
 
     function alternarLeituraQuemSomos() {
@@ -3913,9 +2751,7 @@ Produto montado e testado antes do envio.`,
 
       var encontrado = RegistroPedidosCentral.buscar(codigo);
       var etapas = EtapasPedidoInfra.obterEtapasComEstado(encontrado ? (encontrado.etapaIndice || 0) : 0);
-      var htmlEtapas = etapas.map(function(et) {
-        return (et.concluida ? "● " : "○ ") + et.nome;
-      }).join(" &rarr; ");
+      var htmlEtapas = etapas.map(function(et) { return (et.concluida ? "● " : "○ ") + et.nome; }).join(" &rarr; ");
 
       box.classList.add("visivel");
       if (encontrado) {
@@ -3966,9 +2802,7 @@ Produto montado e testado antes do envio.`,
         fd.append("itens", dados.itens);
         fd.append("total", formatarReal(dados.total));
         fd.append("forma_pagamento", formaPagamento);
-        if (arteCheckoutArquivo) {
-          fd.append("arte_anexada", arteCheckoutArquivo);
-        }
+        if (arteCheckoutArquivo) fd.append("arte_anexada", arteCheckoutArquivo);
         await fetch(FORMSPREE_ENDPOINT, {
           method: "POST",
           body: fd,
@@ -4060,9 +2894,7 @@ Produto montado e testado antes do envio.`,
 
       var adicionalPeso = Math.max(0, Math.ceil(cubagem.pesoCobradoKg - 1)) * 4.50;
       var valorFinal = Number((baseValor + adicionalPeso).toFixed(2));
-      if (ultimoItemPermiteArte) {
-        prazoTexto += " + 3 a 5 dias úteis de produção";
-      }
+      if (ultimoItemPermiteArte) prazoTexto += " + 3 a 5 dias úteis de produção";
       return { valor: valorFinal, prazo: prazoTexto };
     }
 
@@ -4138,9 +2970,7 @@ Produto montado e testado antes do envio.`,
         ModalidadeRetiradaMagaluInfra.avaliarPorCep(cepLimpo, dados.uf, dados.localidade);
         CepInteligenteMagaluInfra.analisar(cepLimpo, dados.uf, dados.localidade, ultimoItemPermiteArte);
 
-        if (textoTopo) {
-          textoTopo.innerHTML = "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ")";
-        }
+        if (textoTopo) textoTopo.innerHTML = "Enviar para <strong>" + dados.localidade + "/" + dados.uf + "</strong> (" + cepFormatado + ")";
         if (resEl) {
           resEl.style.display = "block";
           resEl.style.color = "#86efac";
@@ -4175,9 +3005,7 @@ Produto montado e testado antes do envio.`,
         });
       }
 
-      if (detalheObj) {
-        produtoSelecionadoDetalhe = detalheObj;
-      }
+      if (detalheObj) produtoSelecionadoDetalhe = detalheObj;
       ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
       ultimoVideoAtivo = (detalheObj && detalheObj.videoId) ? detalheObj : null;
 
@@ -4188,9 +3016,7 @@ Produto montado e testado antes do envio.`,
     function alterarQuantidadeCarrinho(index, delta) {
       if (!carrinho[index]) return;
       carrinho[index].qtd += delta;
-      if (carrinho[index].qtd <= 0) {
-        carrinho.splice(index, 1);
-      }
+      if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
       ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
       atualizarCarrinho();
     }
@@ -4258,7 +3084,7 @@ Produto montado e testado antes do envio.`,
       if (freteEl) {
         freteEl.innerHTML = ultimoCepConsultado
           ? ("Entrega para <strong>" + ultimoCepConsultado.localidade + "/" + ultimoCepConsultado.uf + "</strong>: " + (prazoEstimadoTexto || "consultado"))
-          : 'Informe seu CEP acima para consultar prazo e entrega.';
+          : "Informe seu CEP acima para consultar prazo e entrega.";
       }
     }
 
@@ -4514,105 +3340,145 @@ Produto montado e testado antes do envio.`,
       var endereco = inputEnd.value.trim();
       var nome = inputNome.value.trim();
       var whats = inputWhats.value.trim();
-      var subtotal = carrinho.reduce(function(soma, item) { return soma + (item.preco * item.qtd); }, 0);
 
-      if (carrinho.length === 0 || subtotal <= 0) {
-        marcarErroCampo(null, "Adicione um produto válido antes de continuar.");
+      if (comprasBloqueadasAtivas()) {
+        marcarErroCampo(null, INFRA_CONFIG.mensagemCompraBloqueada);
         return null;
       }
+
+      if (carrinho.length === 0) {
+        marcarErroCampo(null, "Seu carrinho está vazio. Escolha um produto primeiro.");
+        return null;
+      }
+
       if (!entrega) {
-        marcarErroCampo(selectEntrega, "Selecione a forma de entrega (Retirada no local ou Entrega / Envio).");
+        marcarErroCampo(selectEntrega, "Selecione como deseja receber o pedido: Retirada no local ou Entrega / Envio.");
         selectEntrega.focus();
         return null;
       }
+
       if (entrega === "Entrega / Envio") {
-        var cepLimpo = cep.replace(/\D/g, "");
-        if (cepLimpo.length !== 8 || !ultimoCepConsultado || ultimoCepConsultado.cepLimpo !== cepLimpo) {
-          marcarErroCampo(inputCep, "Digite um CEP válido e clique em Calcular para definir o frete.");
+        if (!ultimoCepConsultado) {
+          marcarErroCampo(inputCep, "Digite o CEP e clique em Calcular antes de finalizar a entrega.");
           inputCep.focus();
           return null;
         }
         if (!endereco) {
-          marcarErroCampo(inputEnd, "Preencha o endereço completo (rua, número, bairro e cidade).");
+          marcarErroCampo(inputEnd, "Preencha o endereço de entrega (rua, número, bairro e cidade).");
           inputEnd.focus();
           return null;
         }
       }
+
       if (!nome) {
-        marcarErroCampo(inputNome, "Preencha seu nome completo.");
+        marcarErroCampo(inputNome, "Preencha seu nome completo para continuar.");
         inputNome.focus();
         return null;
       }
-      if (!whats) {
-        marcarErroCampo(inputWhats, "Preencha seu WhatsApp com DDD.");
+
+      if (!whats || whats.replace(/\D/g, "").length < 10) {
+        marcarErroCampo(inputWhats, "Preencha seu WhatsApp com DDD válido para continuar.");
         inputWhats.focus();
         return null;
       }
 
+      var subtotal = carrinho.reduce(function(soma, item) { return soma + (item.preco * item.qtd); }, 0);
       var descontoValor = cupomAtivo ? (subtotal * (cupomAtivo.percentual / 100)) : 0;
       var subtotalComDesconto = Math.max(0, subtotal - descontoValor);
       var frete = (cupomEntregaEmMaosAtivo || entrega === "Retirada no local" || entrega === "Entrega em Mãos (Cupom)")
         ? 0
         : (ultimoCepConsultado ? freteCalculado : 0);
       var total = subtotalComDesconto + frete;
-      var itensTexto = carrinho.map(function(i) { return i.qtd + "x " + i.nome; }).join(", ");
-      var numeroPedido = "N5-" + Math.floor(10000 + Math.random() * 90000);
+      var itensTexto = carrinho.map(function(i) { return i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")"; }).join(", ");
+      var numeroPedido = pedidoAtual ? pedidoAtual.numeroPedido : ("N5-" + Math.floor(10000 + Math.random() * 90000));
+
+      var entregaDescricao = entrega;
+      if (cupomEntregaEmMaosAtivo) entregaDescricao = cupomEntregaEmMaosAtivo.descricao + " (Cupom " + cupomEntregaEmMaosAtivo.codigo + ")";
+      else if (cupomAtivo) entregaDescricao = entrega + " (Cupom " + cupomAtivo.codigo + " -" + cupomAtivo.percentual + "%)";
+
+      CompraUmCliqueAmazonInfra.salvarPerfil({
+        nome: nome,
+        whats: whats,
+        cep: cep,
+        endereco: endereco,
+        tipoEntrega: entrega
+      });
 
       return {
         numeroPedido: numeroPedido,
         nome: nome,
         whats: whats,
-        entrega: entrega,
+        entrega: entregaDescricao,
         cep: cep,
         endereco: endereco,
-        itens: itensTexto,
         subtotal: subtotal,
-        cupom: cupomAtivo ? cupomAtivo.codigo : (cupomEntregaEmMaosAtivo ? cupomEntregaEmMaosAtivo.codigo : ""),
-        desconto: descontoValor,
+        descontoValor: descontoValor,
         frete: frete,
-        total: total
+        total: total,
+        itens: itensTexto
       };
     }
 
+    function mostrarRetorno(texto) {
+      var box = document.getElementById("box-retorno-pagamento");
+      box.style.display = "block";
+      box.textContent = texto;
+    }
+
+    function montarMensagemWhatsAppPedido(dados, formaPagamento) {
+      var linhas = [
+        "Olá! Segue meu pedido na *NORTCH5 SHOP*:",
+        "*Pedido:* " + dados.numeroPedido,
+        "*Nome:* " + dados.nome,
+        "*WhatsApp:* " + dados.whats,
+        "*Entrega:* " + dados.entrega
+      ];
+      if (dados.cep) linhas.push("*CEP:* " + dados.cep);
+      if (dados.endereco) linhas.push("*Endereço:* " + dados.endereco);
+      linhas.push("*Itens:* " + dados.itens);
+      if (dados.descontoValor > 0) linhas.push("*Desconto:* - " + formatarReal(dados.descontoValor));
+      linhas.push("*Frete:* " + formatarReal(dados.frete));
+      linhas.push("*Total:* " + formatarReal(dados.total));
+      linhas.push("*Forma de Pagamento:* " + formaPagamento);
+      return linhas.join("\n");
+    }
+
     async function pagarComMercadoPago() {
-      var guardiao = verificarCooldownFormulario("checkout_mp");
+      var guardiao = verificarCooldownFormulario("pagamento-mp");
       if (!guardiao.permitido) {
-        marcarErroCampo(null, guardiao.mensagem);
+        mostrarRetorno(guardiao.mensagem);
         return;
       }
 
       var dados = obterDadosPedido();
       if (!dados) return;
 
-      marcarEnvioFormulario("checkout_mp");
+      marcarEnvioFormulario("pagamento-mp");
       pedidoAtual = dados;
+      RastreioEventosAmazonInfra.registrarEvento(dados.numeroPedido, "Iniciado checkout via Mercado Pago");
+      document.getElementById("box-pix-pagamento").classList.remove("ativo");
+
       var btnMp = document.getElementById("btn-mp-checkout");
-      var boxRetorno = document.getElementById("box-retorno-pagamento");
-
-      if (btnMp) btnMp.disabled = true;
-      await enviarDadosEArteFormspree(dados, "Cartão / Mercado Pago");
-      RastreioEventosAmazonInfra.registrarEvento(dados.numeroPedido, "Pedido registrado — pagamento via Cartão / Mercado Pago");
-      CompraUmCliqueAmazonInfra.salvarPerfil({
-        nome: dados.nome,
-        whats: dados.whats,
-        cep: dados.cep,
-        endereco: dados.endereco,
-        tipoEntrega: dados.entrega
-      });
-      if (btnMp) btnMp.disabled = false;
-
-      var msgResumo =
-        "Pedido #" + dados.numeroPedido + " registrado!\n" +
-        "Total: " + formatarReal(dados.total) + "\n" +
-        "Abrindo o Mercado Pago para pagamento com cartão...";
-
-      boxRetorno.style.display = "block";
-      boxRetorno.textContent = msgResumo;
-
-      var urlMp = LINK_MERCADO_PAGO;
-      if (urlMp && urlMp.indexOf("http") === 0) {
-        window.open(urlMp, "_blank", "noopener,noreferrer");
+      if (btnMp) {
+        btnMp.disabled = true;
+        btnMp.textContent = "Registrando pedido e abrindo Mercado Pago...";
       }
+
+      await enviarDadosEArteFormspree(dados, "Cartão de Crédito ou Débito (Mercado Pago)");
+
+      mostrarRetorno(
+        "Pedido " + dados.numeroPedido + " registrado!\n" +
+        "Total: " + formatarReal(dados.total) + "\n" +
+        "Abrindo o Mercado Pago para pagamento com cartão..."
+      );
+
+      setTimeout(function() {
+        window.open(LINK_MERCADO_PAGO, "_blank", "noopener,noreferrer");
+        if (btnMp) {
+          btnMp.disabled = false;
+          btnMp.textContent = "Pagar com Cartão de Crédito ou Débito";
+        }
+      }, 300);
     }
 
     function pagarComPix() {
@@ -4620,94 +3486,152 @@ Produto montado e testado antes do envio.`,
       if (!dados) return;
 
       pedidoAtual = dados;
-      var boxPix = document.getElementById("box-pix-pagamento");
-      var infoPix = document.getElementById("info-pix-valor");
-      var codigoPixEl = document.getElementById("codigo-pix-copia-cola");
-
-      infoPix.innerHTML =
-        "Pedido <strong>#" + dados.numeroPedido + "</strong> • Valor a pagar: <strong>" + formatarReal(dados.total) + "</strong><br>" +
-        "Favorecido: <strong>" + NOME_RECEBEDOR_PIX + "</strong> • Chave Pix: <strong>" + CHAVE_PIX_LOJA + "</strong>";
-      codigoPixEl.textContent = CHAVE_PIX_LOJA;
-      boxPix.classList.add("ativo");
+      RastreioEventosAmazonInfra.registrarEvento(dados.numeroPedido, "Gerada instrução de pagamento Pix");
+      document.getElementById("info-pix-valor").innerHTML =
+        "Pedido <strong>" + dados.numeroPedido + "</strong> — Valor total: <strong>" + formatarReal(dados.total) + "</strong><br>" +
+        "Recebedor: <strong>" + NOME_RECEBEDOR_PIX + "</strong>";
+      document.getElementById("codigo-pix-copia-cola").textContent = CHAVE_PIX_LOJA;
+      document.getElementById("box-pix-pagamento").classList.add("ativo");
+      mostrarRetorno(
+        "Chave Pix gerada para o pedido " + dados.numeroPedido + " (" + formatarReal(dados.total) + ").\n" +
+        "Após transferir no seu banco, clique em 'Já fiz o Pix — Enviar Pedido'."
+      );
     }
 
     function copiarPix() {
-      var codigo = document.getElementById("codigo-pix-copia-cola").textContent.trim();
-      var tempInput = document.createElement("textarea");
-      tempInput.value = codigo;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+      var codigo = document.getElementById("codigo-pix-copia-cola").textContent;
+      var temp = document.createElement("textarea");
+      temp.value = codigo;
+      document.body.appendChild(temp);
+      temp.select();
       document.execCommand("copy");
-      document.body.removeChild(tempInput);
-
-      var btnCopiar = document.querySelector(".btn-copiar-pix");
-      if (btnCopiar) {
-        var textoOriginal = btnCopiar.textContent;
-        btnCopiar.textContent = "✓ Chave Pix copiada!";
-        setTimeout(function() {
-          btnCopiar.textContent = textoOriginal;
-        }, 2000);
-      }
+      document.body.removeChild(temp);
+      mostrarRetorno("Chave Pix (" + codigo + ") copiada para a área de transferência.");
     }
 
     async function enviarPedidoPix() {
-      var guardiao = verificarCooldownFormulario("checkout_pix");
+      var guardiao = verificarCooldownFormulario("pagamento-pix");
       if (!guardiao.permitido) {
-        marcarErroCampo(null, guardiao.mensagem);
+        mostrarRetorno(guardiao.mensagem);
         return;
       }
 
       var dados = pedidoAtual || obterDadosPedido();
       if (!dados) return;
 
-      marcarEnvioFormulario("checkout_pix");
-      await enviarDadosEArteFormspree(dados, "Pix");
-      RastreioEventosAmazonInfra.registrarEvento(dados.numeroPedido, "Pedido enviado para conferência do Pix");
-      CompraUmCliqueAmazonInfra.salvarPerfil({
-        nome: dados.nome,
-        whats: dados.whats,
-        cep: dados.cep,
-        endereco: dados.endereco,
-        tipoEntrega: dados.entrega
-      });
-      var boxRetorno = document.getElementById("box-retorno-pagamento");
-      boxRetorno.style.display = "block";
-      boxRetorno.textContent =
-        "Pedido #" + dados.numeroPedido + " enviado para conferência do Pix!\n" +
-        "Valor: " + formatarReal(dados.total) + "\n" +
-        "Acompanhe pelo código #" + dados.numeroPedido + " em Rastrear Pedido.";
+      marcarEnvioFormulario("pagamento-pix");
+      RastreioEventosAmazonInfra.registrarEvento(dados.numeroPedido, "Cliente informou pagamento Pix realizado");
+      await enviarDadosEArteFormspree(dados, "Pix (Informado pelo cliente)");
+
+      var textoZap = montarMensagemWhatsAppPedido(dados, "Pix (Já transferido)");
+      var urlZap = "https://wa.me/" + WHATSAPP_LOJA + "?text=" + encodeURIComponent(textoZap);
+
+      mostrarRetorno(
+        "Pedido " + dados.numeroPedido + " enviado para conferência do Pix!\n" +
+        "Abrindo WhatsApp para você enviar o comprovante se desejar..."
+      );
+
+      setTimeout(function() {
+        window.open(urlZap, "_blank", "noopener,noreferrer");
+      }, 300);
     }
 
-    function aplicarEstadoManutencaoInicial() {
-      var telaManut = document.getElementById("tela-site-construcao");
-      var msgManut = document.getElementById("mensagem-manutencao");
-      var manutAtiva = INFRA_CONFIG.manutencaoAtiva === true;
-
-      if (msgManut && INFRA_CONFIG.mensagemManutencao) {
-        msgManut.textContent = INFRA_CONFIG.mensagemManutencao;
-      }
-
-      if (telaManut) {
-        if (manutAtiva) {
-          telaManut.classList.add("ativo");
-        } else {
-          telaManut.classList.remove("ativo");
+    document.addEventListener("keydown", function(ev) {
+      if (ev.key === "Escape") {
+        var modaisAbertos = document.querySelectorAll(".modal-cliente-overlay.ativo");
+        if (modaisAbertos.length > 0) {
+          modaisAbertos.forEach(function(m) { m.classList.remove("ativo"); });
+          restaurarFocoAnterior();
+          return;
+        }
+        var overlayCarrinho = document.getElementById("overlay-carrinho");
+        if (overlayCarrinho && overlayCarrinho.classList.contains("ativo")) {
+          fecharCarrinho();
         }
       }
+    });
+
+    function aplicarModoSiteAtivo() {
+      var manutencaoAtiva = INFRA_CONFIG.manutencaoAtiva === true || SITE_EM_CONSTRUCAO === true;
+      var telaConstrucao = document.getElementById("tela-site-construcao");
+      var tituloManut = document.getElementById("titulo-manutencao");
+      var msgManut = document.getElementById("mensagem-manutencao");
+      if (tituloManut) tituloManut.textContent = "NORTCH5 SHOP";
+      if (msgManut && INFRA_CONFIG.mensagemManutencao) msgManut.textContent = INFRA_CONFIG.mensagemManutencao;
+      if (telaConstrucao) {
+        if (manutencaoAtiva) telaConstrucao.classList.add("ativo");
+        else telaConstrucao.classList.remove("ativo");
+      }
+
+      var vitrinePrincipal = document.getElementById("vitrine-produtos");
+      var blocoBusca = document.getElementById("bloco-busca-vitrine");
+      var blocoSlider = document.getElementById("bloco-slider-topo");
+      var tituloDestaques = document.querySelector("main > h2");
+      var btnAtalhoMais = document.getElementById("btn-atalho-mais-produto");
+
+      if (vitrinePrincipal) vitrinePrincipal.style.display = ATIVAR_SITE_1_PRINCIPAL ? "" : "none";
+      if (blocoBusca) blocoBusca.style.display = ATIVAR_SITE_1_PRINCIPAL ? "" : "none";
+      if (blocoSlider) blocoSlider.style.display = ATIVAR_SITE_1_PRINCIPAL ? "" : "none";
+      if (tituloDestaques) tituloDestaques.style.display = ATIVAR_SITE_1_PRINCIPAL ? "" : "none";
+      if (btnAtalhoMais) btnAtalhoMais.style.display = ATIVAR_SITE_2_CATALOGO_EXTRA ? "" : "none";
+
+      var blocoMaisProduto = document.getElementById("bloco-mais-produto");
+      if (blocoMaisProduto) blocoMaisProduto.style.display = ATIVAR_SITE_2_CATALOGO_EXTRA ? "" : "none";
     }
 
-    aplicarEstadoManutencaoInicial();
-    if (ATIVAR_SITE_1_PRINCIPAL) {
-      renderizarVitrine();
-    }
+    aplicarModoSiteAtivo();
+    renderizarVitrine();
+    renderizarDepoimentosAprovados();
+    atualizarCarrinho();
     if (ATIVAR_SITE_2_CATALOGO_EXTRA && ABRIR_SITE_2_DIRETO_NA_TELA) {
       var painelExtraInicial = document.getElementById("painel-mais-produtos");
+      var setaExtraInicial = document.getElementById("seta-mais-produto");
       if (painelExtraInicial) painelExtraInicial.classList.add("aberto");
+      if (setaExtraInicial) setaExtraInicial.innerHTML = "&#9652;";
       renderizarMaisProdutos();
     }
     filtrarVitrine();
-    atualizarCarrinho();
-    atualizarPainelBastidoresInfra();
+
+    window.abrirCarrinho = abrirCarrinho;
+    window.fecharCarrinho = fecharCarrinho;
+    window.consultarCepTopo = consultarCepTopo;
+    window.aoDigitarCepTopo = aoDigitarCepTopo;
+    window.abrirModalRastreio = abrirModalRastreio;
+    window.mudarSlide = mudarSlide;
+    window.irParaSlide = irParaSlide;
+    window.filtrarVitrine = filtrarVitrine;
+    window.limparBuscaVitrine = limparBuscaVitrine;
+    window.selecionarFiltroCategoria = selecionarFiltroCategoria;
+    window.irParaMaisProdutos = irParaMaisProdutos;
+    window.retornarDiretoParaMaisProduto = retornarDiretoParaMaisProduto;
+    window.selecionarCategoriaExtra = selecionarCategoriaExtra;
+    window.abrirLinkOficial = abrirLinkOficial;
+    window.alternarLeituraQuemSomos = alternarLeituraQuemSomos;
+    window.alternarLeituraEntrega = alternarLeituraEntrega;
+    window.alternarLeituraGarantiaFaq = alternarLeituraGarantiaFaq;
+    window.alternarAbaAreaCliente = alternarAbaAreaCliente;
+    window.abrirModalDepoimentos = abrirModalDepoimentos;
+    window.abrirModalEnviarDepoimento = abrirModalEnviarDepoimento;
+    window.abrirModalAtendimento = abrirModalAtendimento;
+    window.fecharModalCliente = fecharModalCliente;
+    window.enviarDepoimentoCliente = enviarDepoimentoCliente;
+    window.enviarAtendimentoCliente = enviarAtendimentoCliente;
+    window.consultarRastreioPedido = consultarRastreioPedido;
+    window.alternarZoomFotoDetalhe = alternarZoomFotoDetalhe;
+    window.compartilharProdutoAtual = compartilharProdutoAtual;
+    window.alternarMeiosPagamento = alternarMeiosPagamento;
+    window.ativarCalculoFreteCheckout = ativarCalculoFreteCheckout;
+    window.aoDigitarCepCheckout = aoDigitarCepCheckout;
+    window.consultarCep = consultarCep;
+    window.limparErroCampo = limparErroCampo;
+    window.selecionarArteCheckout = selecionarArteCheckout;
+    window.aplicarCupomDesconto = aplicarCupomDesconto;
+    window.copiarPix = copiarPix;
+    window.enviarPedidoPix = enviarPedidoPix;
+    window.pagarComMercadoPago = pagarComMercadoPago;
+    window.pagarComPix = pagarComPix;
+    window.alternarMaisInformacoes = alternarMaisInformacoes;
+    window.atualizarResumo = atualizarResumo;
   </script>
 </body>
 </html>
