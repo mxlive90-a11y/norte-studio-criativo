@@ -522,47 +522,13 @@
       box-shadow: 0 4px 14px rgba(0, 51, 198, 0.16);
     }
 
-    /* Galeria em coluna no card (miniaturas à esquerda + foto principal à direita) */
-    .produto-galeria-card {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-      margin-bottom: 10px;
-    }
-
-    .produto-miniaturas-card {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-      justify-content: flex-start;
-    }
-
-    .produto-miniatura-item {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 2px solid #e2e8f0;
-      background: #f3f4f6;
-      cursor: pointer;
-      box-sizing: border-box;
-      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-    }
-
-    .produto-miniatura-item:hover,
-    .produto-miniatura-item.ativa {
-      border-color: #0033c6;
-      box-shadow: 0 0 0 1px rgba(0, 51, 198, 0.25);
-    }
-
     .produto-img-box {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       height: 155px;
       border-radius: 8px;
       background: #f8fafc;
       overflow: hidden;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -573,11 +539,6 @@
       border: 2px solid transparent;
       box-sizing: border-box;
       transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    /* Ajuste de altura do box principal quando houver 5 miniaturas (Sublimação) */
-    .produto-galeria-card.cinco-miniaturas .produto-img-box {
-      height: 190px;
     }
 
     .produto:hover .produto-img-box {
@@ -595,6 +556,29 @@
 
     .produto:hover .produto-img-box img {
       transform: scale(1.03);
+    }
+
+    .produto-miniaturas-card {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .produto-miniatura-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      background: #f3f4f6;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .produto-miniatura-item:hover,
+    .produto-miniatura-item.ativa {
+      border-color: #0033c6;
     }
 
     .produto h3 {
@@ -1424,13 +1408,6 @@
       .galeria-thumbs-vertical {
         flex-direction: row;
         flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .galeria-thumb {
-        width: 48px;
-        height: 48px;
       }
     }
 
@@ -1497,13 +1474,10 @@
       border: 2px solid #e2e8f0;
       cursor: pointer;
       background: #f3f4f6;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .galeria-thumb:hover,
     .galeria-thumb.ativa {
-      border: 2px solid #0033c6;
-      box-shadow: 0 0 0 2px rgba(0, 51, 198, 0.22);
+      border-color: #0033c6;
     }
 
     .detalhe-foto-wrap {
@@ -2437,11 +2411,9 @@
                   <input class="campo" type="text" id="input-cupom-desconto" placeholder="Ex: WESLEY, DALVILENE, THAIS" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
                   <button class="btn-cep" type="button" onclick="aplicarCupomDesconto()">Aplicar</button>
                 </div>
-                <!-- Dica oculta da tela, mantida no HTML conforme solicitado:
                 <div class="dica-cupons-teste">
                   Cupons configurados: <strong>WESLEY</strong>, <strong>DALVILENE</strong>, <strong>THAIS</strong> e exemplos <strong>EXEMPLO1</strong>, <strong>EXEMPLO2</strong>.
                 </div>
-                -->
                 <div class="status-cupom-checkout" id="status-cupom-checkout"></div>
 
                 <!-- Flash temporário com foto e dados do parceiro -->
@@ -2548,7 +2520,7 @@
     }
 
     function SVG_CANECA(corCaneca, rotulo) {
-      var corTexto = corCaneca === "#111" || corCaneca === "#111111" ? "#fff" : "#111";
+      var corTexto = corCaneca === "#111" ? "#fff" : "#111";
       return montarDataUriSvg(
         '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
         '<rect width="320" height="220" fill="#f1f5f9"/>' +
@@ -2803,8 +2775,6 @@
             descricao: "Montada com Cabo PP Flexível 2x1,5mm² SIL 100% cobre e plugues 10A com prensa-cabo.",
             preco: 49.90,
             foto1: SVG_EXTENSAO("3M"),
-            foto2: SVG_EXTENSAO("PLUGUE 10A"),
-            foto3: SVG_EXTENSAO("CABO PP SIL"),
             exigeArte: false
           },
           {
@@ -2813,8 +2783,6 @@
             descricao: "Ideal para bancada, oficina, casa e equipamentos elétricos de até 10A.",
             preco: 64.90,
             foto1: SVG_EXTENSAO("5M"),
-            foto2: SVG_EXTENSAO("TOMADA 10A"),
-            foto3: SVG_EXTENSAO("100% COBRE"),
             exigeArte: false
           },
           {
@@ -2823,8 +2791,6 @@
             descricao: "Alcance de 10 metros com dupla isolação em PVC e plugues reforçados.",
             preco: 98.90,
             foto1: SVG_EXTENSAO("10M"),
-            foto2: SVG_EXTENSAO("DUPLA ISOL."),
-            foto3: SVG_EXTENSAO("PRENSA-CABO"),
             exigeArte: false
           },
           {
@@ -2833,8 +2799,6 @@
             descricao: "Entrada 10A (pino fino) e saída 20A (pino grosso) com prensa-cabo parafusado.",
             preco: 39.90,
             foto1: SVG_EXTENSAO("10A->20A"),
-            foto2: SVG_EXTENSAO("PINO 20A"),
-            foto3: SVG_EXTENSAO("ACABAMENTO"),
             exigeArte: false
           }
         ]
@@ -2849,8 +2813,6 @@
             descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros.",
             preco: 19.90,
             foto1: SVG_FERRAMENTA("TESTE 110/220V"),
-            foto2: SVG_FERRAMENTA("PONTA ISOLADA"),
-            foto3: SVG_FERRAMENTA("VISOR NEON"),
             exigeArte: false
           },
           {
@@ -2859,8 +2821,6 @@
             descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.",
             preco: 44.90,
             foto1: SVG_FERRAMENTA("ALICATE 8\""),
-            foto2: SVG_FERRAMENTA("CORTE AÇO"),
-            foto3: SVG_FERRAMENTA("CABO ISOLADO"),
             exigeArte: false
           },
           {
@@ -2869,8 +2829,6 @@
             descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.",
             preco: 54.90,
             foto1: SVG_FERRAMENTA("CHAVES 6PÇ"),
-            foto2: SVG_FERRAMENTA("PONTA IMÃ"),
-            foto3: SVG_FERRAMENTA("KIT COMPLETO"),
             exigeArte: false
           },
           {
@@ -2879,8 +2837,6 @@
             descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.",
             preco: 29.90,
             foto1: SVG_FERRAMENTA("TRENA 5M"),
-            foto2: SVG_FERRAMENTA("TRAVA RÁPIDA"),
-            foto3: SVG_FERRAMENTA("FITA LARGA"),
             exigeArte: false
           }
         ]
@@ -2896,9 +2852,6 @@
             preco: 39.90,
             foto1: SVG_CANECA("#ffffff", "LIVE 325ML"),
             foto2: SVG_CANECA("#eff6ff", "ARTE FRENTE"),
-            foto3: SVG_CANECA("#fef9c3", "ARTE VERSO"),
-            foto4: SVG_CANECA("#f0fdf4", "BRILHO AAA"),
-            foto5: SVG_CANECA("#fdf2f8", "CAIXA PRESENTE"),
             exigeArte: true
           },
           {
@@ -2907,10 +2860,6 @@
             descricao: "Revela a estampa personalizada com líquido quente. Acabamento fosco.",
             preco: 49.90,
             foto1: SVG_CANECA("#111111", "MÁGICA"),
-            foto2: SVG_CANECA("#334155", "AQUECENDO"),
-            foto3: SVG_CANECA("#ffffff", "REVELADA"),
-            foto4: SVG_CANECA("#eff6ff", "ARTE TOTAL"),
-            foto5: SVG_CANECA("#1e293b", "FOSCA 325ML"),
             exigeArte: true
           },
           {
@@ -2919,10 +2868,6 @@
             descricao: "Leve e resistente, ideal para academia, trabalho, escola ou brindes.",
             preco: 36.90,
             foto1: SVG_SQUEEZE("600ML"),
-            foto2: SVG_SQUEEZE("TAMPA ROSCA"),
-            foto3: SVG_SQUEEZE("ARTE LOGO"),
-            foto4: SVG_SQUEEZE("ALUMÍNIO"),
-            foto5: SVG_SQUEEZE("BRINDE"),
             exigeArte: true
           },
           {
@@ -2931,10 +2876,6 @@
             descricao: "Acabamento resinado brilhante com sua foto, logo ou frase.",
             preco: 42.90,
             foto1: SVG_CANECA("#f8fafc", "PLACA MDF"),
-            foto2: SVG_CANECA("#eff6ff", "RESINADA"),
-            foto3: SVG_CANECA("#fef3c7", "FOTO FAMÍLIA"),
-            foto4: SVG_CANECA("#ecfdf5", "LOGO LOJA"),
-            foto5: SVG_CANECA("#f1f5f9", "20x27,5CM"),
             exigeArte: true
           }
         ]
@@ -2949,8 +2890,6 @@
             descricao: "Fragrância clássica de carro novo com boa fixação para veículos e ambientes.",
             preco: 24.90,
             foto1: SVG_AROMATIZANTE("CARRO NOVO"),
-            foto2: SVG_AROMATIZANTE("BORRIFADOR"),
-            foto3: SVG_AROMATIZANTE("ALTA FIXAÇÃO"),
             exigeArte: false
           },
           {
@@ -2959,8 +2898,6 @@
             descricao: "Aroma agradável e equilibrado de lavanda com fixador de longa duração.",
             preco: 24.90,
             foto1: SVG_AROMATIZANTE("LAVANDA"),
-            foto2: SVG_AROMATIZANTE("FRASCO 100ML"),
-            foto3: SVG_AROMATIZANTE("SUAVE"),
             exigeArte: false
           },
           {
@@ -2969,8 +2906,6 @@
             descricao: "Aroma frutado marcante em frasco spray prático de 100ml.",
             preco: 24.90,
             foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"),
-            foto2: SVG_AROMATIZANTE("SPRAY FINO"),
-            foto3: SVG_AROMATIZANTE("FRUTADO"),
             exigeArte: false
           },
           {
@@ -2979,8 +2914,6 @@
             descricao: "Fragrância refrescante inspirada em perfumaria masculina.",
             preco: 24.90,
             foto1: SVG_AROMATIZANTE("MASCULINO"),
-            foto2: SVG_AROMATIZANTE("PERFUMADO"),
-            foto3: SVG_AROMATIZANTE("100ML"),
             exigeArte: false
           }
         ]
@@ -3053,22 +2986,14 @@
       return (Number(valor) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function obterFotosDoItem(item, secaoId) {
+    function obterFotosDoItem(item) {
       var fotos = [];
-      ["foto1", "foto2", "foto3", "foto4", "foto5"].forEach(function(chave) {
+      ["foto1", "foto2", "foto3", "foto4"].forEach(function(chave) {
         if (item && typeof item[chave] === "string" && item[chave].trim() !== "") {
           fotos.push(item[chave].trim());
         }
       });
-
-      var qtdAlvo = secaoId === "secao-sublimacao" ? 5 : 3;
-      if (fotos.length > 0 && fotos.length < qtdAlvo) {
-        var base = fotos[0];
-        while (fotos.length < qtdAlvo) {
-          fotos.push(base);
-        }
-      }
-      return fotos.slice(0, qtdAlvo);
+      return fotos;
     }
 
     /* =========================================================================
@@ -3179,7 +3104,7 @@
           var nomeStr = (item.nome || "Produto").trim();
           var descStr = (item.descricao || "").trim();
           var precoNum = Number(item.preco) || 0;
-          var fotos = obterFotosDoItem(item, secao.id);
+          var fotos = obterFotosDoItem(item);
           var fotoCapa = fotos[0] || "";
           var pedeArte = item.exigeArte === true;
 
@@ -3188,7 +3113,6 @@
               id: idStr,
               nome: nomeStr,
               descricao: descStr,
-              preco: precoNum,
               imagem: fotoCapa,
               imagens: fotos
             });
@@ -3213,6 +3137,26 @@
           }
           topo.appendChild(imgBox);
 
+          if (fotos.length > 1) {
+            var thumbs = document.createElement("div");
+            thumbs.className = "produto-miniaturas-card";
+            fotos.forEach(function(url, fIdx) {
+              var t = document.createElement("img");
+              t.src = url;
+              t.alt = nomeStr + " miniatura " + (fIdx + 1);
+              t.className = "produto-miniatura-item" + (fIdx === 0 ? " ativa" : "");
+              t.onclick = function(ev) {
+                ev.stopPropagation();
+                var mainImg = imgBox.querySelector("img");
+                if (mainImg) mainImg.src = url;
+                thumbs.querySelectorAll(".produto-miniatura-item").forEach(function(el) { el.classList.remove("ativa"); });
+                t.classList.add("ativa");
+              };
+              thumbs.appendChild(t);
+            });
+            topo.appendChild(thumbs);
+          }
+
           var h3 = document.createElement("h3");
           h3.textContent = nomeStr;
           var p = document.createElement("p");
@@ -3231,8 +3175,7 @@
           btn.textContent = "Comprar";
           btn.onclick = function(ev) {
             ev.stopPropagation();
-            var mainImg = imgBox.querySelector("img");
-            acaoComprar(mainImg ? mainImg.src : fotoCapa);
+            acaoComprar();
           };
 
           rodape.appendChild(precoEl);
@@ -3288,17 +3231,13 @@
       Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(cat) {
         if (categoriaExtraAtual === "todas" || categoriaExtraAtual === cat) {
           (CATALOGO_EXTRA_POR_CATEGORIA[cat] || []).forEach(function(prod) {
-            var f1 = SVG_EXTRA(cat.toUpperCase(), prod.rotuloSvg || prod.id);
-            var f2 = SVG_EXTRA(cat.toUpperCase(), "DETALHE");
-            var f3 = SVG_EXTRA(cat.toUpperCase(), "MEDIDAS");
             lista.push({
               id: prod.id,
               categoria: cat,
               nome: prod.nome,
               preco: Number(prod.preco) || 0,
               descricao: prod.descricao || "",
-              foto: f1,
-              imagens: [f1, f2, f3]
+              foto: SVG_EXTRA(cat.toUpperCase(), prod.rotuloSvg || prod.id)
             });
           });
         }
@@ -3315,9 +3254,8 @@
             id: item.id,
             nome: item.nome,
             descricao: item.descricao,
-            preco: item.preco,
             imagem: item.foto,
-            imagens: item.imagens
+            imagens: [item.foto]
           });
         };
 
@@ -3380,10 +3318,7 @@
         });
       }
 
-      if (detalheObj) {
-        produtoSelecionadoDetalhe = detalheObj;
-        produtoSelecionadoDetalhe.preco = Number(preco) || 0;
-      }
+      if (detalheObj) produtoSelecionadoDetalhe = detalheObj;
       ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
 
       atualizarCarrinho();
@@ -3421,12 +3356,9 @@
           imgs.forEach(function(url, i) {
             var t = document.createElement("img");
             t.src = url;
-            t.alt = (produtoSelecionadoDetalhe.nome || "Produto") + " miniatura " + (i + 1);
-            var isAtiva = produtoSelecionadoDetalhe.imagem ? (url === produtoSelecionadoDetalhe.imagem) : (i === 0);
-            t.className = "galeria-thumb" + (isAtiva ? " ativa" : "");
+            t.className = "galeria-thumb" + (i === 0 ? " ativa" : "");
             t.onclick = function() {
               if (fotoEl) fotoEl.src = url;
-              produtoSelecionadoDetalhe.imagem = url;
               thumbsEl.querySelectorAll(".galeria-thumb").forEach(function(el) { el.classList.remove("ativa"); });
               t.classList.add("ativa");
             };
@@ -3663,20 +3595,6 @@
       if (CONFIG_LOJA.comprasBloqueadas) return;
       if (!ultimoElementoFocoAntesModal && document.activeElement && document.activeElement !== document.body) {
         ultimoElementoFocoAntesModal = document.activeElement;
-      }
-      if (!produtoSelecionadoDetalhe && vitrinesNotch5[0] && vitrinesNotch5[0].itens[0]) {
-        var secPadrao = vitrinesNotch5[0];
-        var padrao = secPadrao.itens[0];
-        var fotosPadrao = obterFotosDoItem(padrao, secPadrao.id);
-        produtoSelecionadoDetalhe = {
-          id: padrao.id,
-          nome: padrao.nome,
-          descricao: padrao.descricao,
-          preco: padrao.preco,
-          imagem: fotosPadrao[0] || "",
-          imagens: fotosPadrao
-        };
-        atualizarFichaDetalheProduto();
       }
       limparTodosErrosCheckout();
       document.getElementById("box-pix-pagamento").classList.remove("ativo");
