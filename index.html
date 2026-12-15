@@ -2670,25 +2670,38 @@
     var ModuloCupom = {
       descontos: {
         "WESLEY": 10,
+        "WESLEYRODRIGUES": 10,
         "DALVILENE": 10,
         "THAIS": 10,
         "EXEMPLO1": 10,
         "EXEMPLO2": 15
       },
       entregaEmMaos: {
-        "MAOSWESLEY": "Entrega em Mãos Combinada — Wesley",
+        "WESLEY": "Entrega em Mãos Combinada — Wesley Rodrigues",
+        "WESLEYRODRIGUES": "Entrega em Mãos Combinada — Wesley Rodrigues",
+        "MAOSWESLEY": "Entrega em Mãos Combinada — Wesley Rodrigues",
+        "DALVILENE": "Entrega em Mãos Combinada — Dalvilene",
         "MAOSDALVILENE": "Entrega em Mãos Combinada — Dalvilene",
-        "MAOSTHAIS": "Entrega em Mãos Combinada — Thaís"
+        "THAIS": "Entrega em Mãos Combinada — Thaís",
+        "MAOSTHAIS": "Entrega em Mãos Combinada — Thaís",
+        "EXEMPLO1": "Entrega em Mãos Combinada — Parceiro Exemplo 1",
+        "EXEMPLO2": "Entrega em Mãos Combinada — Parceiro Exemplo 2"
       },
       parceiros: {
         "WESLEY": {
-          nome: "Wesley",
+          nome: "Wesley Rodrigues",
+          foto: SVG_PARCEIRO("Wesley", "#0033c6"),
+          tempoVisivelMs: 2800,
+          irParaEntrega: true
+        },
+        "WESLEYRODRIGUES": {
+          nome: "Wesley Rodrigues",
           foto: SVG_PARCEIRO("Wesley", "#0033c6"),
           tempoVisivelMs: 2800,
           irParaEntrega: true
         },
         "MAOSWESLEY": {
-          nome: "Wesley",
+          nome: "Wesley Rodrigues",
           foto: SVG_PARCEIRO("Wesley", "#0033c6"),
           tempoVisivelMs: 2800,
           irParaEntrega: true
@@ -2740,13 +2753,14 @@
       },
 
       obterResumoTexto: function() {
-        if (this.emMaosAtivo) {
-          return this.emMaosAtivo.descricao + " (" + this.emMaosAtivo.codigo + ")";
-        }
+        var partes = [];
         if (this.ativo) {
-          return "Cupom " + this.ativo.codigo + " (" + this.ativo.percentual + "% OFF)";
+          partes.push("Cupom " + this.ativo.codigo + " (" + this.ativo.percentual + "% OFF)");
         }
-        return "";
+        if (this.emMaosAtivo) {
+          partes.push(this.emMaosAtivo.descricao);
+        }
+        return partes.join(" • ");
       },
 
       exibirFlashParceiro: function(codigo, mensagemDetalhe) {
@@ -2780,7 +2794,7 @@
       },
 
       aplicar: function(codigoDigitado) {
-        var codigo = String(codigoDigitado || "").trim().toUpperCase();
+        var codigo = String(codigoDigitado || "").trim().toUpperCase().replace(/\s+/g, "");
         var statusEl = document.getElementById("status-cupom-checkout");
         var flashBox = document.getElementById("flash-parceiro-cupom");
         if (flashBox) flashBox.style.display = "none";
@@ -2792,25 +2806,29 @@
           return;
         }
 
-        if (this.entregaEmMaos[codigo]) {
-          this.emMaosAtivo = { codigo: codigo, descricao: this.entregaEmMaos[codigo] };
+        var temEmMaos = Boolean(this.entregaEmMaos[codigo]);
+        var perc = this.descontos[codigo] || 0;
+
+        if (temEmMaos || perc > 0) {
+          var msgs = [];
+          if (perc > 0) {
+            this.ativo = { codigo: codigo, percentual: perc };
+            msgs.push(perc + "% de desconto");
+          }
+          if (temEmMaos) {
+            this.emMaosAtivo = { codigo: codigo, descricao: this.entregaEmMaos[codigo] };
+            msgs.push(this.emMaosAtivo.descricao + " (CEP travado)");
+          }
+          var textoFinal = msgs.join(" + ");
           if (statusEl) {
             statusEl.style.color = "#15803d";
-            statusEl.textContent = "✓ Cupom " + codigo + " aplicado: " + this.emMaosAtivo.descricao + ".";
+            statusEl.textContent = "✓ Cupom " + codigo + " aplicado: " + textoFinal + ".";
           }
-          this.exibirFlashParceiro(codigo, this.emMaosAtivo.descricao);
-        } else if (this.descontos[codigo]) {
-          var perc = this.descontos[codigo];
-          this.ativo = { codigo: codigo, percentual: perc };
-          if (statusEl) {
-            statusEl.style.color = "#15803d";
-            statusEl.textContent = "✓ Cupom " + codigo + " aplicado (" + perc + "% de desconto).";
-          }
-          this.exibirFlashParceiro(codigo, perc + "% de desconto aplicado no pedido.");
+          this.exibirFlashParceiro(codigo, textoFinal);
         } else {
           if (statusEl) {
             statusEl.style.color = "#b91c1c";
-            statusEl.textContent = "Cupom não encontrado. Tente WESLEY, DALVILENE, THAIS, EXEMPLO1 ou EXEMPLO2.";
+            statusEl.textContent = "Cupom não encontrado.";
           }
         }
 
@@ -2819,20 +2837,47 @@
 
       sincronizarEntrega: function() {
         var optMaos = document.getElementById("opcao-entrega-em-maos");
+        var optRetirada = document.querySelector('#tipo-entrega option[value="Retirada no local"]');
+        var optEnvio = document.querySelector('#tipo-entrega option[value="Entrega / Envio"]');
         var selectEntrega = document.getElementById("tipo-entrega");
         var inputCep = document.getElementById("cep-cliente");
         var btnCep = document.getElementById("btn-calcular-cep-checkout");
+        var statusCep = document.getElementById("status-cep");
 
         if (this.emMaosAtivo) {
           if (optMaos) optMaos.style.display = "block";
-          if (selectEntrega) selectEntrega.value = "Entrega em Mãos (Cupom)";
-          if (inputCep) inputCep.disabled = true;
+          if (optRetirada) optRetirada.disabled = true;
+          if (optEnvio) optEnvio.disabled = true;
+          if (selectEntrega) {
+            selectEntrega.value = "Entrega em Mãos (Cupom)";
+            selectEntrega.disabled = true;
+          }
+          if (inputCep) {
+            inputCep.value = "";
+            inputCep.disabled = true;
+            inputCep.placeholder = "CEP travado — Entrega em Mãos pelo cupom";
+          }
           if (btnCep) btnCep.disabled = true;
+          if (statusCep) {
+            statusCep.style.color = "#15803d";
+            statusCep.textContent = "✓ Entrega em Mãos ativada pelo cupom (frete grátis e CEP bloqueado).";
+          }
         } else {
           if (optMaos) optMaos.style.display = "none";
-          if (selectEntrega && selectEntrega.value === "Entrega em Mãos (Cupom)") selectEntrega.value = "";
-          if (inputCep) inputCep.disabled = false;
+          if (optRetirada) optRetirada.disabled = false;
+          if (optEnvio) optEnvio.disabled = false;
+          if (selectEntrega) {
+            selectEntrega.disabled = false;
+            if (selectEntrega.value === "Entrega em Mãos (Cupom)") selectEntrega.value = "";
+          }
+          if (inputCep) {
+            inputCep.disabled = false;
+            inputCep.placeholder = "Digite seu CEP (ex: 09900-000)";
+          }
           if (btnCep) btnCep.disabled = false;
+          if (statusCep && statusCep.textContent.indexOf("CEP bloqueado") !== -1) {
+            statusCep.textContent = "";
+          }
         }
       },
 
