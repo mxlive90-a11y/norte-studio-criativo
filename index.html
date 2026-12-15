@@ -313,40 +313,41 @@
 
     @media (max-width: 600px) {
       header {
-        padding: 14px 12px 12px;
+        padding: 12px 12px 10px;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
       }
 
       header h1 {
-        font-size: 20px;
+        font-size: 18px;
         line-height: 1.2;
-        text-align: center;
-        width: 100%;
+        text-align: left;
+        width: auto;
       }
 
       .btn-carrinho-topo {
         position: static;
-        align-self: flex-end;
-        padding: 7px 12px;
-        font-size: 12.5px;
+        padding: 7px 11px;
+        font-size: 12px;
         box-shadow: none;
+        flex-shrink: 0;
       }
 
       .slide {
         height: auto;
-        min-height: 185px;
-        padding: 20px 36px;
+        min-height: 165px;
+        padding: 18px 34px;
       }
 
       .slide-conteudo h3 {
-        font-size: 17px;
+        font-size: 16px;
       }
 
       .slide-conteudo p {
-        font-size: 13px;
+        font-size: 12.5px;
       }
     }
 
@@ -492,7 +493,41 @@
     @media (max-width: 900px) {
       .vitrine {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .vitrine {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .produto {
+        padding: 10px;
+      }
+
+      .produto-img-box {
+        height: 125px;
+      }
+
+      .produto h3 {
+        font-size: 14px;
+      }
+
+      .produto p {
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+
+      .preco {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      .btn-comprar {
+        padding: 9px 10px;
+        font-size: 13.5px;
       }
     }
 
@@ -1409,28 +1444,51 @@
 
     @media (max-width: 680px) {
       .painel-carrinho {
-        padding: 14px 12px 32px;
+        padding: 10px 10px 28px;
+      }
+
+      .topo-carrinho {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+
+      .topo-carrinho h2 {
+        font-size: 16px;
       }
 
       .checkout-colunas-grande {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
       }
 
+      /* Mantém as miniaturas na lateral esquerda da foto no celular igual ao computador */
       .detalhe-galeria-ml {
-        flex-direction: column-reverse;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 8px;
       }
 
       .galeria-thumbs-vertical {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
+        flex-direction: column;
+        width: auto;
+        gap: 6px;
       }
 
       .galeria-thumb {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
+      }
+
+      .detalhe-produto-foto {
+        max-height: 220px;
+      }
+
+      .ml-titulo-produto {
+        font-size: 18px;
+      }
+
+      .ml-preco-destaque {
+        font-size: 24px;
       }
     }
 
