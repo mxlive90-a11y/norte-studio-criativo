@@ -3371,6 +3371,70 @@
     setInterval(function() { mudarSlide(1); }, 6000);
 
     /* =========================================================================
+       BUSCA INTELIGENTE SILENCIOSA ("POR BAIXO DOS PANOS")
+       - Normaliza acentos e maiúsculas (ex: "eletrica" acha "Elétrica").
+       - Corrige erros comuns de digitação e aceita sinônimos/apelidos.
+       - Busca também nos itens do catálogo extra ("Mais Produto") sem mudar o visual.
+       ========================================================================= */
+    function normalizarTextoBusca(texto) {
+      var limpo = String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s\/\-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      var correcoes = [
+        [/\bcaneka(s)?\b/g, "caneca$1"],
+        [/\bchop\b/g, "chopp"],
+        [/\bextencao\b/g, "extensao"],
+        [/\bextencoes\b/g, "extensoes"],
+        [/\balikate(s)?\b/g, "alicate$1"],
+        [/\bmultimetro(s)?\b/g, "multimetro$1"],
+        [/\bmutimetro(s)?\b/g, "multimetro$1"],
+        [/\bsoquet(e|es)?\b/g, "soquete$1"],
+        [/\bsokete(s)?\b/g, "soquete$1"],
+        [/\bhelerman\b/g, "hellerman"],
+        [/\belerman\b/g, "hellerman"],
+        [/\babracadeira(s)?\b/g, "hellerman abracadeira"],
+        [/\bpretin\b/g, "pretinho"],
+        [/\bdifuzor\b/g, "difusor"],
+        [/\bsabonet\b/g, "sabonete"],
+        [/\bvella\b/g, "vela"],
+        [/\bvelas\b/g, "vela"],
+        [/\bsquize\b/g, "squeeze"],
+        [/\bsquesse\b/g, "squeeze"],
+        [/\bgarrafa(s)?\b/g, "squeeze garrafinha"],
+        [/\bquadro(s)?\b/g, "quadro placa mdf"],
+        [/\bcheirinho(s)?\b/g, "aromatizante difusor"],
+        [/\bperfume(s)?\b/g, "aromatizante difusor"],
+        [/\bpneu(s)?\b/g, "pretinho pneu"]
+      ];
+
+      for (var i = 0; i < correcoes.length; i++) {
+        limpo = limpo.replace(correcoes[i][0], correcoes[i][1]);
+      }
+      return limpo;
+    }
+
+    function textoCombinaBusca(textoBaseNorm, termoNorm) {
+      if (!termoNorm) return true;
+      var palavras = termoNorm.split(" ").filter(Boolean);
+      for (var i = 0; i < palavras.length; i++) {
+        var p = palavras[i];
+        if (textoBaseNorm.indexOf(p) === -1) {
+          // Tolerância para radical (ex: "canecas" encontra "caneca", "velas" encontra "vela")
+          if (p.length >= 4 && textoBaseNorm.indexOf(p.slice(0, -1)) !== -1) {
+            continue;
+          }
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /* =========================================================================
        FILTROS E RENDERIZAÇÃO DA VITRINE PRINCIPAL
        ========================================================================= */
     function limparBuscaVitrine() {
@@ -3411,15 +3475,16 @@
     function filtrarVitrine() {
       var input = document.getElementById("campo-busca-vitrine");
       var btnLimpar = document.getElementById("btn-limpar-busca");
-      var termo = input ? input.value.trim().toLowerCase() : "";
-      if (btnLimpar) btnLimpar.style.display = termo.length > 0 ? "inline-block" : "none";
+      var termoBruto = input ? input.value.trim() : "";
+      var termoNorm = normalizarTextoBusca(termoBruto);
+      if (btnLimpar) btnLimpar.style.display = termoBruto.length > 0 ? "inline-block" : "none";
 
       var totalVisiveis = 0;
       document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
         var visiveisNaSecao = 0;
         secaoEl.querySelectorAll(".produto").forEach(function(cardEl) {
-          var texto = cardEl.getAttribute("data-busca") || "";
-          var match = !termo || texto.indexOf(termo) !== -1;
+          var textoNorm = cardEl.getAttribute("data-busca") || "";
+          var match = textoCombinaBusca(textoNorm, termoNorm);
           cardEl.style.display = match ? "flex" : "none";
           if (match) {
             visiveisNaSecao++;
@@ -3429,8 +3494,41 @@
         secaoEl.style.display = visiveisNaSecao > 0 ? "block" : "none";
       });
 
+      // Também busca silenciosamente no catálogo extra ("Mais Produto")
+      var encontradosExtra = 0;
+      if (termoNorm) {
+        Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(cat) {
+          (CATALOGO_EXTRA_POR_CATEGORIA[cat] || []).forEach(function(prod) {
+            var baseExtra = normalizarTextoBusca(prod.nome + " " + prod.descricao + " " + cat);
+            if (textoCombinaBusca(baseExtra, termoNorm)) {
+              encontradosExtra++;
+            }
+          });
+        });
+
+        var painelExtra = document.getElementById("painel-mais-produtos");
+        var setaExtra = document.getElementById("seta-mais-produto");
+        if (encontradosExtra > 0) {
+          categoriaExtraAtual = "todas";
+          if (painelExtra && !painelExtra.classList.contains("aberto")) {
+            painelExtra.classList.add("aberto");
+            if (setaExtra) setaExtra.innerHTML = "&#9652;";
+          }
+          renderizarMaisProdutos(termoNorm);
+        } else if (painelExtra && painelExtra.classList.contains("aberto")) {
+          renderizarMaisProdutos("");
+        }
+      } else {
+        var painelAberto = document.getElementById("painel-mais-produtos");
+        if (painelAberto && painelAberto.classList.contains("aberto")) {
+          renderizarMaisProdutos("");
+        }
+      }
+
       var aviso = document.getElementById("aviso-sem-resultados");
-      if (aviso) aviso.style.display = totalVisiveis === 0 ? "block" : "none";
+      if (aviso) {
+        aviso.style.display = (totalVisiveis === 0 && encontradosExtra === 0) ? "block" : "none";
+      }
     }
 
     function renderizarVitrine() {
@@ -3472,7 +3570,7 @@
 
           var card = document.createElement("div");
           card.className = "produto";
-          card.setAttribute("data-busca", (nomeStr + " " + descStr + " " + secao.titulo).toLowerCase());
+          card.setAttribute("data-busca", normalizarTextoBusca(nomeStr + " " + descStr + " " + secao.titulo));
           card.onclick = acaoComprar;
 
           var topo = document.createElement("div");
@@ -3555,7 +3653,7 @@
       renderizarMaisProdutos();
     }
 
-    function renderizarMaisProdutos() {
+    function renderizarMaisProdutos(termoFiltroNorm) {
       var gridEl = document.getElementById("grid-mais-produtos");
       var tituloEl = document.getElementById("titulo-categoria-extra");
       if (!gridEl) return;
@@ -3564,6 +3662,10 @@
       Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(cat) {
         if (categoriaExtraAtual === "todas" || categoriaExtraAtual === cat) {
           (CATALOGO_EXTRA_POR_CATEGORIA[cat] || []).forEach(function(prod) {
+            var baseExtra = normalizarTextoBusca(prod.nome + " " + prod.descricao + " " + cat);
+            if (termoFiltroNorm && !textoCombinaBusca(baseExtra, termoFiltroNorm)) {
+              return;
+            }
             var f1 = SVG_EXTRA(cat.toUpperCase(), prod.rotuloSvg || prod.id);
             var f2 = SVG_EXTRA(cat.toUpperCase(), "DETALHE");
             var f3 = SVG_EXTRA(cat.toUpperCase(), "MEDIDAS");
@@ -3581,7 +3683,9 @@
       });
 
       if (tituloEl) {
-        tituloEl.textContent = categoriaExtraAtual === "todas" ? "Variedades & Utilidades" : categoriaExtraAtual;
+        tituloEl.textContent = termoFiltroNorm
+          ? "Encontrados em Variedades & Utilidades"
+          : (categoriaExtraAtual === "todas" ? "Variedades & Utilidades" : categoriaExtraAtual);
       }
 
       gridEl.innerHTML = "";
