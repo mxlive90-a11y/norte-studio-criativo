@@ -6,10 +6,11 @@
   <title>NORTCH5 SHOP — Vitrine Interativa</title>
   <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL e componentes Magirus, ferramentas, sublimação personalizada em alta definição e linha carro e casa.">
 
+  <!-- =========================================================================
+       [NÃO MEXER — ESTRUTURA E MOTOR DO SITE]
+       BLOCO DE ESTILOS VISUAIS (CSS) — LAYOUT, RESPONSIVIDADE E CORES DOS BOTÕES
+       ========================================================================= -->
   <style>
-    /* =========================================================================
-       ESTILOS GERAIS E LAYOUT RESPONSIVO
-       ========================================================================= */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
@@ -31,7 +32,7 @@
       touch-action: manipulation;
     }
 
-    /* Tela de manutenção opcional */
+    /* Tela de manutenção opcional (ativada no 🔴 PONTO 1 do JavaScript) */
     .tela-site-construcao {
       display: none;
       position: fixed;
@@ -89,7 +90,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Botão fixo do carrinho */
+    /* Botão fixo do carrinho no canto superior direito */
     .btn-carrinho-topo {
       position: fixed;
       top: 16px;
@@ -175,7 +176,7 @@
       color: #111;
     }
 
-    /* Botão discreto de limpar CEP no topo (visível somente quando há texto) */
+    /* Botão "✕" do CEP no topo (visível apenas quando há texto digitado) */
     .btn-limpar-cep-topo {
       display: none;
       background: #334155 !important;
@@ -346,9 +347,7 @@
       .slide-conteudo p { font-size: 12.5px; }
     }
 
-    /* =========================================================================
-       BARRA DE BUSCA E BOTÕES DE FILTRO (PRETO NORMAL -> AMARELO AO TOCAR)
-       ========================================================================= */
+    /* Barra de busca e botões de filtro (preto #111 normal -> amarelo #facc15 ao tocar/clicar) */
     .barra-busca-vitrine {
       background: #fff;
       border: 1px solid #e2e8f0;
@@ -381,7 +380,7 @@
     .busca-input-wrap span { font-size: 14px; color: #64748b; flex-shrink: 0; }
     .busca-input-wrap input { flex: 1; min-width: 0; border: none; background: transparent; padding: 6px 4px; font-size: 14px; color: #111; outline: none; }
 
-    /* Botão "X" para limpar texto da busca */
+    /* Botão "✕" para apagar texto da busca (só aparece ao digitar) */
     .btn-limpar-busca {
       display: none;
       background: #e2e8f0;
@@ -402,7 +401,7 @@
       color: #111;
     }
 
-    /* Botão preto "Procurar" posicionado à direita do "X" */
+    /* Botão "Procurar" à direita do "✕" (só aparece ao digitar) */
     .btn-procurar-vitrine {
       display: none;
       background: #111;
@@ -434,7 +433,6 @@
       gap: 6px;
     }
 
-    /* Botões de categoria: preto #111 normal, amarelo #facc15 ao encostar/clicar */
     .btn-filtro-cat {
       background: #111;
       color: #fff;
@@ -478,7 +476,7 @@
       }
     }
 
-    /* Botão limpo flutuante "↑ Topo" no canto inferior direito: sem fundo, sem borda, oculto no topo */
+    /* Botão limpo flutuante "↑ Topo": sem fundo, sem borda, oculto no topo, 2 etapas */
     .btn-voltar-topo-flutuante {
       position: fixed;
       bottom: 22px;
@@ -632,7 +630,7 @@
 
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
 
-    /* Botão Comprar: preto #111 normal, amarelo #facc15 ao encostar/clicar */
+    /* Botão Comprar: preto #111 normal -> amarelo #facc15 ao encostar/clicar */
     .btn-comprar {
       width: 100%;
       background: #111;
@@ -655,9 +653,7 @@
       outline: none;
     }
 
-    /* =========================================================================
-       CATÁLOGO EXTRA ("MAIS PRODUTO") — PRETO NORMAL -> AMARELO AO TOCAR
-       ========================================================================= */
+    /* Catálogo Extra ("MAIS PRODUTO") — preto #111 normal -> amarelo #facc15 ao encostar/clicar */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
 
     .btn-mais-produto {
@@ -739,7 +735,6 @@
       }
     }
 
-    /* Botões internos de Mais Produto: preto #111 normal, amarelo #facc15 ao encostar/clicar */
     .btn-cat-extra-horiz {
       width: 100%;
       background: #111;
@@ -829,7 +824,7 @@
       outline: none;
     }
 
-    /* Redes Sociais & Sanfona */
+    /* Redes Sociais & Sanfona Mais Informações */
     .redes-oficiais-destaque-box {
       margin-top: 28px;
       background: #fff;
@@ -1268,7 +1263,7 @@
     }
     .btn-cep:disabled { background: #94a3b8; border-color: #94a3b8; }
 
-    /* Cupom + botão direto de cancelar cupom (visível somente com cupom ativo) */
+    /* Cupom + botão direto de cancelar cupom (só aparece com cupom ativo) */
     .box-cupom-checkout { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
     .box-cupom-checkout label { display: block; font-size: 12.5px; font-weight: bold; color: #111; margin-bottom: 5px; }
     .status-cupom-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
@@ -1351,7 +1346,12 @@
   </style>
 </head>
 <body>
-  <!-- Tela de manutenção opcional -->
+  <!-- =========================================================================
+       [NÃO MEXER — ESTRUTURA E MOTOR DO SITE]
+       ESTRUTURA HTML DA PÁGINA (TOPO, SLIDER, VITRINES, MAIS PRODUTO, CHECKOUT)
+       ========================================================================= -->
+
+  <!-- Tela de manutenção opcional (ativada no 🔴 PONTO 1 do JavaScript) -->
   <div class="tela-site-construcao" id="tela-site-construcao" role="dialog" aria-modal="true" aria-labelledby="titulo-manutencao">
     <h1 id="titulo-manutencao">NORTCH5 SHOP</h1>
     <p id="mensagem-manutencao">Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.</p>
@@ -1433,7 +1433,7 @@
       </div>
     </div>
 
-    <!-- Busca inteligente e botões de categoria -->
+    <!-- Busca inteligente + botão "✕" + botão "Procurar" + filtros de categoria -->
     <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
@@ -1456,10 +1456,10 @@
       Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
     </div>
 
-    <!-- Vitrines principais -->
+    <!-- Vitrines principais (preenchidas automaticamente pelo 🔴 PONTO 4) -->
     <div id="vitrine-produtos"></div>
 
-    <!-- Catálogo Extra Organizado: MAIS PRODUTO -->
+    <!-- Catálogo Extra: MAIS PRODUTO (preenchido automaticamente pelo 🔴 PONTO 5) -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto">
         <span>MAIS PRODUTO</span>
@@ -1495,7 +1495,7 @@
       </div>
     </div>
 
-    <!-- Redes Sociais -->
+    <!-- Redes Sociais (links configurados no 🔴 PONTO 2) -->
     <div class="redes-oficiais-destaque-box" aria-label="Redes Sociais e Links Oficiais">
       <p class="redes-oficiais-destaque-titulo">Redes Sociais &amp; Links Oficiais</p>
       <div class="grid-redes-oficiais-destaque" id="grid-redes-oficiais">
@@ -1508,7 +1508,7 @@
       </div>
     </div>
 
-    <!-- Sanfona Mais Informações -->
+    <!-- Sanfona Mais Informações (fecha sozinha ao rolar de volta para cima) -->
     <div class="info-sanfona-box" id="bloco-mais-informacoes">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
         <div class="info-grid">
@@ -1593,10 +1593,10 @@
     </div>
   </main>
 
-  <!-- Botão limpo flutuante para voltar ao topo (só aparece ao rolar a página para baixo) -->
+  <!-- Botão limpo flutuante "↑ Topo" (sem fundo e sem borda, oculto no topo, 2 etapas) -->
   <button type="button" class="btn-voltar-topo-flutuante" id="btn-voltar-topo" aria-label="Voltar ao topo">&#8593; Topo</button>
 
-  <!-- Botão flutuante WhatsApp -->
+  <!-- Botão flutuante WhatsApp (ativado no 🔴 PONTO 1) -->
   <a class="btn-whatsapp-flutuante" id="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
     <span>WhatsApp</span>
@@ -1814,52 +1814,111 @@
       "use strict";
 
       /* =======================================================================
-         PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA
+         🔴 GUIA RÁPIDO PARA EDITAR SEM ERRO (PONTOS, VÍRGULAS E ASPAS)
+         =======================================================================
+         1. ASPAS DUPLAS ("texto"):
+            - Todo texto (nome do produto, descrição, link de foto, link de rede)
+              precisa ficar DENTRO das aspas duplas: "Assim".
+            - Nunca apague a aspa do começo nem a aspa do final.
+            - Se deixar vazio "", a foto fica como "Foto do Produto" e não dá erro.
+
+         2. PONTO (.) NOS PREÇOS — NUNCA USE VÍRGULA NO PREÇO:
+            - Correto:   preco: 49.90
+            - Errado:    preco: 49,90  (vírgula no número quebra o código!)
+
+         3. VÍRGULA (,) NO FINAL DE CADA LINHA E ENTRE OS PRODUTOS:
+            - Cada linha dentro de um produto termina com vírgula (,):
+              nome: "Produto",
+              preco: 49.90,
+              foto1: "https://...",
+            - A última linha dentro do bloco { ... } não precisa de vírgula.
+            - Entre um produto { ... } e o próximo { ... }, sempre há uma vírgula:
+              },
+              {
+            - No ÚLTIMO produto da lista, NÃO coloque vírgula depois do } final.
+
+         4. LIGAR / DESLIGAR OPÇÕES (true ou false — sem aspas):
+            - true  = LIGADO / SIM
+            - false = DESLIGADO / NÃO
          ======================================================================= */
-      var SITE_EM_CONSTRUCAO = false;
+
+      /* =======================================================================
+         🔴 [MEXER AQUI] — PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA
+         ======================================================================= */
+      var SITE_EM_CONSTRUCAO = false; // 🔴 Mude para true para fechar o site com tela de manutenção; false deixa a vitrine aberta.
+
       var CONFIG_LOJA = {
-        manutencaoAtiva: false,
-        mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.",
-        comprasBloqueadas: false,
-        mensagemCompraBloqueada: "Compras temporariamente pausadas.",
-        mostrarWhatsappFlutuante: false,
-        linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha",
-        chavePix: "11971416225",
-        recebedorPix: "Anderson Alves da Rocha",
-        whatsapp: "5511971416225"
+        manutencaoAtiva: false, // 🔴 true = ativa tela de manutenção | false = loja aberta normalmente
+        mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.", // 🔴 Mensagem exibida quando manutencaoAtiva for true
+        comprasBloqueadas: false, // 🔴 true = pausa o carrinho mantendo a vitrine visível | false = compras liberadas
+        mensagemCompraBloqueada: "Compras temporariamente pausadas.", // 🔴 Aviso caso comprasBloqueadas seja true
+        mostrarWhatsappFlutuante: false, // 🔴 true = mostra botão verde flutuante do WhatsApp no canto | false = oculta
+        linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha", // 🔴 Link oficial de pagamento Mercado Pago
+        chavePix: "11971416225", // 🔴 Chave Pix que aparece para o cliente copiar
+        recebedorPix: "Anderson Alves da Rocha", // 🔴 Nome do titular da conta Pix exibido no checkout
+        whatsapp: "5511971416225" // 🔴 Número oficial do WhatsApp com DDI 55 + DDD (sem espaços ou traços)
       };
 
       /* =======================================================================
-         PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
+         🔴 [MEXER AQUI] — PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
+         - Cole o endereço completo (https://...) entre as aspas "" de cada rede.
+         - Se deixar "", abre o aviso oficial com botão direto para o WhatsApp.
          ======================================================================= */
       var LINKS_OFICIAIS_LOJA = {
-        whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
-        instagram: "https://www.instagram.com/notch5_oficial/",
-        tiktok: "https://www.tiktok.com/@notch5_oficial",
-        youtube: "https://www.youtube.com/@notch5_oficial",
-        facebook: "https://www.facebook.com/profile.php?id=61597199259120",
-        google: ""
+        whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.", // 🔴 Link WhatsApp Oficial
+        instagram: "https://www.instagram.com/notch5_oficial/", // 🔴 Link Instagram
+        tiktok: "https://www.tiktok.com/@notch5_oficial", // 🔴 Link TikTok
+        youtube: "https://www.youtube.com/@notch5_oficial", // 🔴 Link YouTube
+        facebook: "https://www.facebook.com/profile.php?id=61597199259120", // 🔴 Link Facebook
+        google: "" // 🔴 Cole aqui o link de Avaliação no Google entre as aspas ""
       };
 
       /* =======================================================================
-         PONTO 3: CONTROLE DE CUPONS (WESLEY47, DALVILENE E THAIS)
+         🔴 [MEXER AQUI] — PONTO 3: CONTROLE DE CUPONS E FOTOS DOS PARCEIROS
+         - descontos: coloque o número do desconto em % (ex: 10 para 10% OFF, ou 0 para sem desconto).
+         - entregaEmMaos: texto exibido quando o cupom libera Entrega em Mãos grátis.
+         - parceiros:
+             * nome: nome exibido no aviso quando o cliente digita o cupom.
+             * foto: 🔴 COLE O LINK DA FOTO DO PARCEIRO ENTRE AS ASPAS "" (ex: "https://i.imgur.com/foto.jpg").
+                     Se ficar "", o aviso aparece sem foto sem dar erro.
+             * tempoVisivelMs: tempo em milissegundos que o card fica visível (5200 = 5,2 segundos).
+             * irParaEntrega: true rola sozinho para o campo de entrega após mostrar o parceiro.
          ======================================================================= */
       var ModuloCupom = {
         descontos: {
-          "WESLEY47": 0,
-          "DALVILENE": 0,
-          "THAIS": 0
+          "WESLEY47": 0,   // 🔴 Percentual de desconto do cupom WESLEY47 (ex: 10 = 10% OFF, 0 = sem desconto)
+          "DALVILENE": 0,  // 🔴 Percentual de desconto do cupom DALVILENE
+          "THAIS": 0       // 🔴 Percentual de desconto do cupom THAIS
         },
         entregaEmMaos: {
-          "WESLEY47": "Entrega em Mãos Combinada — Wesley",
-          "DALVILENE": "Entrega em Mãos Combinada — Dalvilene",
-          "THAIS": "Entrega em Mãos Combinada — Thaís"
+          "WESLEY47": "Entrega em Mãos Combinada — Wesley",      // 🔴 Texto da entrega em mãos para WESLEY47
+          "DALVILENE": "Entrega em Mãos Combinada — Dalvilene", // 🔴 Texto da entrega em mãos para DALVILENE
+          "THAIS": "Entrega em Mãos Combinada — Thaís"          // 🔴 Texto da entrega em mãos para THAIS
         },
         parceiros: {
-          "WESLEY47": { nome: "Wesley", foto: "", tempoVisivelMs: 5200, irParaEntrega: true },
-          "DALVILENE": { nome: "Dalvilene", foto: "", tempoVisivelMs: 5200, irParaEntrega: true },
-          "THAIS": { nome: "Thaís", foto: "", tempoVisivelMs: 5200, irParaEntrega: true }
+          "WESLEY47": {
+            nome: "Wesley",        // 🔴 Nome exibido no aviso do cupom
+            foto: "",              // 🔴 Cole aqui o link da foto do Wesley entre as aspas ""
+            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela (5200 = 5,2 segundos)
+            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+          },
+          "DALVILENE": {
+            nome: "Dalvilene",     // 🔴 Nome exibido no aviso do cupom
+            foto: "",              // 🔴 Cole aqui o link da foto da Dalvilene entre as aspas ""
+            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela
+            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+          },
+          "THAIS": {
+            nome: "Thaís",         // 🔴 Nome exibido no aviso do cupom
+            foto: "",              // 🔴 Cole aqui o link da foto da Thaís entre as aspas ""
+            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela
+            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+          }
         },
+
+        /* ---------------------------------------------------------------------
+           [NÃO MEXER — MOTOR INTERNO DO CUPOM]
+           --------------------------------------------------------------------- */
         ativo: null,
         emMaosAtivo: null,
         timerFlash: null,
@@ -2026,125 +2085,804 @@
       };
 
       /* =======================================================================
-         PONTO 4: VITRINES PRINCIPAIS (8 PRODUTOS EM CADA CATEGORIA)
+         🔴 [MEXER AQUI] — PONTO 4: PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS)
+         COMO EDITAR CADA PRODUTO ABAIXO:
+         - id:        código do produto entre aspas ("01", "02"...)
+         - nome:      título do produto entre aspas ("...")
+         - descricao: texto explicativo entre aspas ("...")
+         - preco:     valor numérico usando PONTO no lugar da vírgula (ex: 49.90)
+         - foto1:     cole o link da foto principal entre aspas ("https://...")
+         - foto2..5:  cole links de fotos extras da galeria (se deixar "", repete foto1)
+         - exigeArte: true = mostra campo "Anexar foto ou arte" no checkout | false = compra direta
          ======================================================================= */
       var vitrinesNotch5 = [
+        /* ---------------------------------------------------------------------
+           🔴 CATEGORIA 1: ELÉTRICA (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         {
           id: "secao-eletrica",
           titulo: "Elétrica",
           itens: [
-            { id: "01", nome: "Extensão Elétrica Reforçada 3m Cabo PP 2x1,5mm SIL 10A", descricao: "Montada com Cabo PP Flexível 2x1,5mm² SIL 100% cobre e plugues Magirus 10A com prensa-cabo.", preco: 49.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "02", nome: "Extensão Elétrica Profissional 5m Cabo PP 2x1,5mm SIL 10A", descricao: "Ideal para bancada, oficina, casa e equipamentos elétricos de até 10A.", preco: 64.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "03", nome: "Extensão Elétrica Pesada 10m Cabo PP 2x1,5mm SIL 10A", descricao: "Alcance de 10 metros com dupla isolação em PVC e plugues Magirus reforçados.", preco: 98.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "04", nome: "Rabicho Adaptador 10A para 20A Cabo PP 2x1,5mm SIL", descricao: "Entrada 10A (pino fino) e saída 20A (pino grosso) com prensa-cabo Magirus parafusado.", preco: 39.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "05", nome: "Chave Teste 110V / 220V para Tomadas e Circuitos", descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros elétricos.", preco: 19.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "06", nome: "Multímetro Digital Portátil com Pontas de Prova", descricao: "Medição de tensão AC/DC, corrente, resistência e teste de continuidade com bip.", preco: 49.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "07", nome: "Fita Isolante Antichama 19mm x 20m Profissional", descricao: "Alta aderência e isolação elétrica segura para emendas residenciais e automotivas.", preco: 12.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "08", nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado", descricao: "Corte preciso de fios e cabos de cobre com empunhadura isolada e ergonômica.", preco: 36.90, foto1: "", foto2: "", foto3: "", exigeArte: false }
+            {
+              id: "01",
+              nome: "Extensão Elétrica Reforçada 3m Cabo PP 2x1,5mm SIL 10A",
+              descricao: "Montada com Cabo PP Flexível 2x1,5mm² SIL 100% cobre e plugues Magirus 10A com prensa-cabo.",
+              preco: 49.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "02",
+              nome: "Extensão Elétrica Profissional 5m Cabo PP 2x1,5mm SIL 10A",
+              descricao: "Ideal para bancada, oficina, casa e equipamentos elétricos de até 10A.",
+              preco: 64.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "03",
+              nome: "Extensão Elétrica Pesada 10m Cabo PP 2x1,5mm SIL 10A",
+              descricao: "Alcance de 10 metros com dupla isolação em PVC e plugues Magirus reforçados.",
+              preco: 98.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "04",
+              nome: "Rabicho Adaptador 10A para 20A Cabo PP 2x1,5mm SIL",
+              descricao: "Entrada 10A (pino fino) e saída 20A (pino grosso) com prensa-cabo Magirus parafusado.",
+              preco: 39.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "05",
+              nome: "Chave Teste 110V / 220V para Tomadas e Circuitos",
+              descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros elétricos.",
+              preco: 19.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "06",
+              nome: "Multímetro Digital Portátil com Pontas de Prova",
+              descricao: "Medição de tensão AC/DC, corrente, resistência e teste de continuidade com bip.",
+              preco: 49.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "07",
+              nome: "Fita Isolante Antichama 19mm x 20m Profissional",
+              descricao: "Alta aderência e isolação elétrica segura para emendas residenciais e automotivas.",
+              preco: 12.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "08",
+              nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
+              descricao: "Corte preciso de fios e cabos de cobre com empunhadura isolada e ergonômica.",
+              preco: 36.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            }
           ]
         },
+
+        /* ---------------------------------------------------------------------
+           🔴 CATEGORIA 2: FERRAMENTAS (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         {
           id: "secao-ferramentas",
           titulo: "Ferramentas",
           itens: [
-            { id: "01", nome: "Alicate Universal 8 Polegadas Cabo Isolado", descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.", preco: 44.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "02", nome: "Jogo Chaves Fenda e Phillips Imantadas (6 Peças)", descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.", preco: 54.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "03", nome: "Trena Emborrachada 5 Metros com Trava", descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.", preco: 29.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "04", nome: "Estilete Profissional Largo 18mm com Trava Metálica", descricao: "Corpo reforçado com guia metálica e lâmina retrátil de corte preciso.", preco: 16.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "05", nome: "Canetão Marcador Permanente Ponta Chanfrada", descricao: "Tinta preta de secagem rápida para marcar caixas, cabos, plásticos e metais.", preco: 9.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "06", nome: "Soquete Sextavado 9/16 Polegada Encaixe 1/2\"", descricao: "Fabricado em aço cromo vanádio de alta resistência para aperto firme.", preco: 22.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "07", nome: "Alongador Extensor de Soquete 5 Polegadas Encaixe 1/2\"", descricao: "Alcança parafusos e porcas em locais profundos com encaixe seguro.", preco: 28.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "08", nome: "Pacote Fita Hellerman Abraçadeira de Nylon (100 Unid.)", descricao: "Organização e fixação resistente de fios, cabos e mangueiras.", preco: 18.90, foto1: "", foto2: "", foto3: "", exigeArte: false }
+            {
+              id: "01",
+              nome: "Alicate Universal 8 Polegadas Cabo Isolado",
+              descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.",
+              preco: 44.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "02",
+              nome: "Jogo Chaves Fenda e Phillips Imantadas (6 Peças)",
+              descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.",
+              preco: 54.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "03",
+              nome: "Trena Emborrachada 5 Metros com Trava",
+              descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.",
+              preco: 29.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "04",
+              nome: "Estilete Profissional Largo 18mm com Trava Metálica",
+              descricao: "Corpo reforçado com guia metálica e lâmina retrátil de corte preciso.",
+              preco: 16.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "05",
+              nome: "Canetão Marcador Permanente Ponta Chanfrada",
+              descricao: "Tinta preta de secagem rápida para marcar caixas, cabos, plásticos e metais.",
+              preco: 9.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "06",
+              nome: "Soquete Sextavado 9/16 Polegada Encaixe 1/2\"",
+              descricao: "Fabricado em aço cromo vanádio de alta resistência para aperto firme.",
+              preco: 22.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "07",
+              nome: "Alongador Extensor de Soquete 5 Polegadas Encaixe 1/2\"",
+              descricao: "Alcança parafusos e porcas em locais profundos com encaixe seguro.",
+              preco: 28.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "08",
+              nome: "Pacote Fita Hellerman Abraçadeira de Nylon (100 Unid.)",
+              descricao: "Organização e fixação resistente de fios, cabos e mangueiras.",
+              preco: 18.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            }
           ]
         },
+
+        /* ---------------------------------------------------------------------
+           🔴 CATEGORIA 3: SUBLIMAÇÃO E BRINDES (8 PRODUTOS — ATÉ 5 FOTOS CADA)
+           --------------------------------------------------------------------- */
         {
           id: "secao-sublimacao",
           titulo: "Sublimação e Brindes",
           itens: [
-            { id: "01", nome: "Caneca Branca 325ml — Coloque Sua Arte Aqui", descricao: "Personalize com sua foto, logo ou frase. Anexe sua arte no fechamento do pedido.", preco: 39.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: true },
-            { id: "02", nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta", descricao: "Estampa exclusiva criada pelo nosso estúdio em alta definição. Compra direta.", preco: 35.00, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "03", nome: "Caneca Mágica Preta Fosca 325ml — Arte Pronta", descricao: "Revela a estampa exclusiva quando recebe bebida quente. Compra direta.", preco: 45.00, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "04", nome: "Squeeze Alumínio Sport Branco 600ml", descricao: "Leve e resistente com estampa de alta durabilidade para academia ou trabalho.", preco: 36.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "05", nome: "Caneca de Chopp Vidro Jateado 475ml", descricao: "Vidro grosso jateado com acabamento fosco elegante e estampa em alta definição.", preco: 49.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "06", nome: "Placa Decorativa MDF 3mm Sublimada 20x28cm", descricao: "Placa leve em MDF 3mm com brilho intenso e fita dupla face para fixação.", preco: 29.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "07", nome: "Placa Decorativa MDF 6mm Reforçada 20x28cm", descricao: "Espessura robusta de 6mm com acabamento resinado brilhante de alta resistência.", preco: 39.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false },
-            { id: "08", nome: "Kit Presente Caneca + Placa Decorativa MDF", descricao: "Combinação pronta para presentear com acabamento sublimado profissional.", preco: 59.90, foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", exigeArte: false }
+            {
+              id: "01",
+              nome: "Caneca Branca 325ml — Coloque Sua Arte Aqui",
+              descricao: "Personalize com sua foto, logo ou frase. Anexe sua arte no fechamento do pedido.",
+              preco: 39.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: true
+            },
+            {
+              id: "02",
+              nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta",
+              descricao: "Estampa exclusiva criada pelo nosso estúdio em alta definição. Compra direta.",
+              preco: 35.00,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "03",
+              nome: "Caneca Mágica Preta Fosca 325ml — Arte Pronta",
+              descricao: "Revela a estampa exclusiva quando recebe bebida quente. Compra direta.",
+              preco: 45.00,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "04",
+              nome: "Squeeze Alumínio Sport Branco 600ml",
+              descricao: "Leve e resistente com estampa de alta durabilidade para academia ou trabalho.",
+              preco: 36.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "05",
+              nome: "Caneca de Chopp Vidro Jateado 475ml",
+              descricao: "Vidro grosso jateado com acabamento fosco elegante e estampa em alta definição.",
+              preco: 49.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "06",
+              nome: "Placa Decorativa MDF 3mm Sublimada 20x28cm",
+              descricao: "Placa leve em MDF 3mm com brilho intenso e fita dupla face para fixação.",
+              preco: 29.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "07",
+              nome: "Placa Decorativa MDF 6mm Reforçada 20x28cm",
+              descricao: "Espessura robusta de 6mm com acabamento resinado brilhante de alta resistência.",
+              preco: 39.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            },
+            {
+              id: "08",
+              nome: "Kit Presente Caneca + Placa Decorativa MDF",
+              descricao: "Combinação pronta para presentear com acabamento sublimado profissional.",
+              preco: 59.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              foto4: "",
+              foto5: "",
+              exigeArte: false
+            }
           ]
         },
+
+        /* ---------------------------------------------------------------------
+           🔴 CATEGORIA 4: CARRO E CASA (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         {
           id: "secao-carro-casa",
           titulo: "Carro e Casa",
           itens: [
-            { id: "01", nome: "Aromatizante Automotivo Spray Carro Novo 100ml", descricao: "Fragrância clássica de carro novo com boa fixação para veículos.", preco: 24.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "02", nome: "Aromatizante Spray Lavanda Suave 100ml", descricao: "Aroma equilibrado de lavanda para interiores de carros e ambientes.", preco: 24.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "03", nome: "Aromatizante Spray Tutti-Frutti 100ml", descricao: "Aroma frutado marcante em frasco spray prático de 100ml.", preco: 24.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "04", nome: "Aromatizante Spray Masculino 100ml", descricao: "Fragrância refrescante inspirada em perfumaria masculina.", preco: 24.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "05", nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml", descricao: "Realça o preto dos pneus com brilho duradouro e acabamento limpo sem ressecar.", preco: 22.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "06", nome: "Difusor de Aromas com Varetas para Casa 250ml", descricao: "Perfuma salas, quartos e escritórios continuamente. Acompanha varetas difusoras.", preco: 34.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "07", nome: "Sabonete Artesanal Perfumado em Barra", descricao: "Espuma cremosa e fragrância marcante para banho, lavabo ou presente.", preco: 14.90, foto1: "", foto2: "", foto3: "", exigeArte: false },
-            { id: "08", nome: "Vela Aromática Decorativa em Copo", descricao: "Cria um ambiente acolhedor e perfumado em casa com queima limpa e duradoura.", preco: 29.90, foto1: "", foto2: "", foto3: "", exigeArte: false }
+            {
+              id: "01",
+              nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
+              descricao: "Fragrância clássica de carro novo com boa fixação para veículos.",
+              preco: 24.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "02",
+              nome: "Aromatizante Spray Lavanda Suave 100ml",
+              descricao: "Aroma equilibrado de lavanda para interiores de carros e ambientes.",
+              preco: 24.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "03",
+              nome: "Aromatizante Spray Tutti-Frutti 100ml",
+              descricao: "Aroma frutado marcante em frasco spray prático de 100ml.",
+              preco: 24.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "04",
+              nome: "Aromatizante Spray Masculino 100ml",
+              descricao: "Fragrância refrescante inspirada em perfumaria masculina.",
+              preco: 24.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "05",
+              nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml",
+              descricao: "Realça o preto dos pneus com brilho duradouro e acabamento limpo sem ressecar.",
+              preco: 22.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "06",
+              nome: "Difusor de Aromas com Varetas para Casa 250ml",
+              descricao: "Perfuma salas, quartos e escritórios continuamente. Acompanha varetas difusoras.",
+              preco: 34.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "07",
+              nome: "Sabonete Artesanal Perfumado em Barra",
+              descricao: "Espuma cremosa e fragrância marcante para banho, lavabo ou presente.",
+              preco: 14.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            },
+            {
+              id: "08",
+              nome: "Vela Aromática Decorativa em Copo",
+              descricao: "Cria um ambiente acolhedor e perfumado em casa com queima limpa e duradoura.",
+              preco: 29.90,
+              foto1: "",
+              foto2: "",
+              foto3: "",
+              exigeArte: false
+            }
           ]
         }
       ];
 
       /* =======================================================================
-         PONTO 5: CATÁLOGO EXTRA ("MAIS PRODUTO")
+         🔴 [MEXER AQUI] — PONTO 5: PRODUTOS DA ABA "MAIS PRODUTO" (5 SUBCATEGORIAS)
+         CADA PRODUTO ESTÁ ORGANIZADO UM CAMPO EMBAIXO DO OUTRO PARA FACILITAR:
+         - id:        código do item entre aspas ("CMB-01", "DO-01"...)
+         - nome:      título do produto entre aspas ("...")
+         - preco:     preço numérico usando PONTO (ex: 79.90 — nunca use vírgula!)
+         - foto1:     cole o link da foto principal entre aspas ("https://...")
+         - foto2:     opcional — cole o link da 2ª foto entre aspas ("")
+         - foto3:     opcional — cole o link da 3ª foto entre aspas ("")
+         - descricao: texto explicativo do produto entre aspas ("...")
          ======================================================================= */
       var CATALOGO_EXTRA_POR_CATEGORIA = {
+        /* ---------------------------------------------------------------------
+           🔴 SUBCATEGORIA 1: CAMA, MESA & BANHO (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         "Cama, Mesa & Banho": [
-          { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, foto1: "", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
-          { id: "CMB-02", nome: "Kit Toalha de Banho e Rosto", preco: 49.90, foto1: "", descricao: "Kit toalhas de banho e rosto absorventes para uso diário." },
-          { id: "CMB-03", nome: "Jogo de Lençol Infantil Estampado", preco: 54.90, foto1: "", descricao: "Conjunto macio e colorido para quarto infantil e crianças." },
-          { id: "CMB-04", nome: "Toalha de Banho Infantil com Capuz", preco: 39.90, foto1: "", descricao: "Toalha felpuda infantil confortável para o pós-banho." },
-          { id: "CMB-05", nome: "Cobre-Leito Matelassê Dupla Face", preco: 89.90, foto1: "", descricao: "Acabamento matelassê leve e elegante para cama casal." },
-          { id: "CMB-06", nome: "Kit 2 Fronhas Travesseiro Toque Macio", preco: 24.90, foto1: "", descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida." },
-          { id: "CMB-07", nome: "Toalha de Mesa Retangular 6 Lugares", preco: 44.90, foto1: "", descricao: "Protege e decora a mesa de jantar com estampa moderna." },
-          { id: "CMB-08", nome: "Tapete Antiderrapante para Banheiro", preco: 29.90, foto1: "", descricao: "Base antiderrapante segura e toque macio ao sair do banho." }
+          {
+            id: "CMB-01",
+            nome: "Jogo de Cama Casal Microfibra",
+            preco: 79.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Jogo de cama casal macio em microfibra de toque suave."
+          },
+          {
+            id: "CMB-02",
+            nome: "Kit Toalha de Banho e Rosto",
+            preco: 49.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Kit toalhas de banho e rosto absorventes para uso diário."
+          },
+          {
+            id: "CMB-03",
+            nome: "Jogo de Lençol Infantil Estampado",
+            preco: 54.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Conjunto macio e colorido para quarto infantil e crianças."
+          },
+          {
+            id: "CMB-04",
+            nome: "Toalha de Banho Infantil com Capuz",
+            preco: 39.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Toalha felpuda infantil confortável para o pós-banho."
+          },
+          {
+            id: "CMB-05",
+            nome: "Cobre-Leito Matelassê Dupla Face",
+            preco: 89.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Acabamento matelassê leve e elegante para cama casal."
+          },
+          {
+            id: "CMB-06",
+            nome: "Kit 2 Fronhas Travesseiro Toque Macio",
+            preco: 24.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida."
+          },
+          {
+            id: "CMB-07",
+            nome: "Toalha de Mesa Retangular 6 Lugares",
+            preco: 44.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Protege e decora a mesa de jantar com estampa moderna."
+          },
+          {
+            id: "CMB-08",
+            nome: "Tapete Antiderrapante para Banheiro",
+            preco: 29.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Base antiderrapante segura e toque macio ao sair do banho."
+          }
         ],
+
+        /* ---------------------------------------------------------------------
+           🔴 SUBCATEGORIA 2: DECORA & ORGANIZA (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         "Decora & Organiza": [
-          { id: "DO-01", nome: "Vaso Decorativo Minimalista", preco: 34.90, foto1: "", descricao: "Vaso decorativo moderno para salas, estantes e mesas." },
-          { id: "DO-02", nome: "Porta-Retrato 15x20cm Clássico", preco: 22.90, foto1: "", descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede." },
-          { id: "DO-03", nome: "Caixa Organizadora com Tampa 20L", preco: 35.90, foto1: "", descricao: "Caixa organizadora empilhável com tampa firme para armários." },
-          { id: "DO-04", nome: "Organizador de Cabos e Viagem", preco: 27.90, foto1: "", descricao: "Estojo prático para guardar cabos, carregadores e acessórios." },
-          { id: "DO-05", nome: "Cesto Organizador Multiuso Flexível", preco: 31.90, foto1: "", descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório." },
-          { id: "DO-06", nome: "Prateleira Suporte Multiuso Parede", preco: 39.90, foto1: "", descricao: "Suporte compacto para organizar livros, plantas e objetos." },
-          { id: "DO-07", nome: "Kit 3 Nichos Organizadores de Gaveta", preco: 26.90, foto1: "", descricao: "Divisórias práticas para manter gavetas sempre arrumadas." },
-          { id: "DO-08", nome: "Relógio de Parede Moderno Silencioso", preco: 45.90, foto1: "", descricao: "Design limpo com mecanismo contínuo sem tique-taque." }
+          {
+            id: "DO-01",
+            nome: "Vaso Decorativo Minimalista",
+            preco: 34.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Vaso decorativo moderno para salas, estantes e mesas."
+          },
+          {
+            id: "DO-02",
+            nome: "Porta-Retrato 15x20cm Clássico",
+            preco: 22.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede."
+          },
+          {
+            id: "DO-03",
+            nome: "Caixa Organizadora com Tampa 20L",
+            preco: 35.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Caixa organizadora empilhável com tampa firme para armários."
+          },
+          {
+            id: "DO-04",
+            nome: "Organizador de Cabos e Viagem",
+            preco: 27.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Estojo prático para guardar cabos, carregadores e acessórios."
+          },
+          {
+            id: "DO-05",
+            nome: "Cesto Organizador Multiuso Flexível",
+            preco: 31.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório."
+          },
+          {
+            id: "DO-06",
+            nome: "Prateleira Suporte Multiuso Parede",
+            preco: 39.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Suporte compacto para organizar livros, plantas e objetos."
+          },
+          {
+            id: "DO-07",
+            nome: "Kit 3 Nichos Organizadores de Gaveta",
+            preco: 26.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Divisórias práticas para manter gavetas sempre arrumadas."
+          },
+          {
+            id: "DO-08",
+            nome: "Relógio de Parede Moderno Silencioso",
+            preco: 45.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Design limpo com mecanismo contínuo sem tique-taque."
+          }
         ],
+
+        /* ---------------------------------------------------------------------
+           🔴 SUBCATEGORIA 3: CASA & COZINHA (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         "Casa & Cozinha": [
-          { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças", preco: 59.90, foto1: "", descricao: "Potes herméticos com vedação para organizar mantimentos." },
-          { id: "COZ-02", nome: "Tábua de Corte Bambu Natural", preco: 38.90, foto1: "", descricao: "Tábua de corte em bambu resistente e higiênica." },
-          { id: "COZ-03", nome: "Garrafinha Infantil com Canudo 400ml", preco: 32.90, foto1: "", descricao: "Garrafinha leve com canudo retrátil para lancheira." },
-          { id: "COZ-04", nome: "Kit Utensílios de Silicone 5 Peças", preco: 49.90, foto1: "", descricao: "Espátulas e concha de silicone que não riscam panelas." },
-          { id: "COZ-05", nome: "Escorredor de Louças Compacto", preco: 46.90, foto1: "", descricao: "Porta-pratos e talheres prático para bancada da pia." },
-          { id: "COZ-06", nome: "Jarra de Vidro com Tampa 1,5 Litro", preco: 36.90, foto1: "", descricao: "Ideal para sucos e água na geladeira com alça ergonômica." },
-          { id: "COZ-07", nome: "Kit 3 Panos de Prato Reforçados", preco: 21.90, foto1: "", descricao: "Tecido 100% algodão com excelente absorção na cozinha." },
-          { id: "COZ-08", nome: "Porta-Temperos Giratório 6 Potes", preco: 54.90, foto1: "", descricao: "Mantém os temperos organizados e fáceis de alcançar." }
+          {
+            id: "COZ-01",
+            nome: "Kit Potes Herméticos 5 Peças",
+            preco: 59.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Potes herméticos com vedação para organizar mantimentos."
+          },
+          {
+            id: "COZ-02",
+            nome: "Tábua de Corte Bambu Natural",
+            preco: 38.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Tábua de corte em bambu resistente e higiênica."
+          },
+          {
+            id: "COZ-03",
+            nome: "Garrafinha Infantil com Canudo 400ml",
+            preco: 32.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Garrafinha leve com canudo retrátil para lancheira."
+          },
+          {
+            id: "COZ-04",
+            nome: "Kit Utensílios de Silicone 5 Peças",
+            preco: 49.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Espátulas e concha de silicone que não riscam panelas."
+          },
+          {
+            id: "COZ-05",
+            nome: "Escorredor de Louças Compacto",
+            preco: 46.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Porta-pratos e talheres prático para bancada da pia."
+          },
+          {
+            id: "COZ-06",
+            nome: "Jarra de Vidro com Tampa 1,5 Litro",
+            preco: 36.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Ideal para sucos e água na geladeira com alça ergonômica."
+          },
+          {
+            id: "COZ-07",
+            nome: "Kit 3 Panos de Prato Reforçados",
+            preco: 21.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Tecido 100% algodão com excelente absorção na cozinha."
+          },
+          {
+            id: "COZ-08",
+            nome: "Porta-Temperos Giratório 6 Potes",
+            preco: 54.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Mantém os temperos organizados e fáceis de alcançar."
+          }
         ],
+
+        /* ---------------------------------------------------------------------
+           🔴 SUBCATEGORIA 4: CHURRASCO & LAZER (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         "Churrasco & Lazer": [
-          { id: "CHU-01", nome: "Kit Churrasco Faca 8\" e Garfo Trinchante", preco: 69.90, foto1: "", descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos." },
-          { id: "CHU-02", nome: "Tábua de Carne Madeira com Canaleta", preco: 58.90, foto1: "", descricao: "Canaleta funda para reter líquidos durante o corte do churrasco." },
-          { id: "CHU-03", nome: "Pegador de Carne e Grelha Aço Inox", preco: 27.90, foto1: "", descricao: "Pegador reforçado com trava para manusear cortes na brasa." },
-          { id: "CHU-04", nome: "Acendedor Elétrico Rápido para Carvão", preco: 49.90, foto1: "", descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva." },
-          { id: "CHU-05", nome: "Bolsa Térmica Cooler 18 Litros", preco: 64.90, foto1: "", descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio." },
-          { id: "CHU-06", nome: "Grelha Argentina Inox para Churrasqueira", preco: 84.90, foto1: "", descricao: "Calhas inclinadas que evitam labaredas e assam por igual." },
-          { id: "CHU-07", nome: "Kit 6 Espetos Simples de Aço Inox", preco: 44.90, foto1: "", descricao: "Espetos resistentes com cabo térmico para carnes e petiscos." },
-          { id: "CHU-08", nome: "Copo Térmico Inox com Tampa 473ml", preco: 39.90, foto1: "", descricao: "Parede dupla isolada a vácuo para conservar bebida gelada." }
+          {
+            id: "CHU-01",
+            nome: "Kit Churrasco Faca 8\" e Garfo Trinchante",
+            preco: 69.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos."
+          },
+          {
+            id: "CHU-02",
+            nome: "Tábua de Carne Madeira com Canaleta",
+            preco: 58.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Canaleta funda para reter líquidos durante o corte do churrasco."
+          },
+          {
+            id: "CHU-03",
+            nome: "Pegador de Carne e Grelha Aço Inox",
+            preco: 27.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Pegador reforçado com trava para manusear cortes na brasa."
+          },
+          {
+            id: "CHU-04",
+            nome: "Acendedor Elétrico Rápido para Carvão",
+            preco: 49.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva."
+          },
+          {
+            id: "CHU-05",
+            nome: "Bolsa Térmica Cooler 18 Litros",
+            preco: 64.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio."
+          },
+          {
+            id: "CHU-06",
+            nome: "Grelha Argentina Inox para Churrasqueira",
+            preco: 84.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Calhas inclinadas que evitam labaredas e assam por igual."
+          },
+          {
+            id: "CHU-07",
+            nome: "Kit 6 Espetos Simples de Aço Inox",
+            preco: 44.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Espetos resistentes com cabo térmico para carnes e petiscos."
+          },
+          {
+            id: "CHU-08",
+            nome: "Copo Térmico Inox com Tampa 473ml",
+            preco: 39.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Parede dupla isolada a vácuo para conservar bebida gelada."
+          }
         ],
+
+        /* ---------------------------------------------------------------------
+           🔴 SUBCATEGORIA 5: BIJUTERIAS (8 PRODUTOS)
+           --------------------------------------------------------------------- */
         "Bijuterias": [
-          { id: "BIJ-01", nome: "Conjunto Colar e Brinco Ponto de Luz", preco: 29.90, foto1: "", descricao: "Conjunto delicado para uso diário ou presente." },
-          { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos", preco: 24.90, foto1: "", descricao: "Três pares de argolas em tamanhos variados." },
-          { id: "BIJ-03", nome: "Pulseira Elo Português Delicada", preco: 22.90, foto1: "", descricao: "Acabamento brilhante leve e confortável no pulso." },
-          { id: "BIJ-04", nome: "Colar Corrente Veneziana Pingente Coração", preco: 27.90, foto1: "", descricao: "Modelo clássico versátil que combina com qualquer look." },
-          { id: "BIJ-05", nome: "Anel Solitário Regulável Brilho", preco: 19.90, foto1: "", descricao: "Aro ajustável com pedra central brilhante." },
-          { id: "BIJ-06", nome: "Kit 3 Pares de Brincos Pérola Clássica", preco: 21.90, foto1: "", descricao: "Tamanhos P, M e G para variar no dia a dia." },
-          { id: "BIJ-07", nome: "Tornozeleira Feminina Bolinhas Delicada", preco: 23.90, foto1: "", descricao: "Leve e resistente para usar com sandálias e tênis." },
-          { id: "BIJ-08", nome: "Porta-Joias Portátil Viagem Compacto", preco: 32.90, foto1: "", descricao: "Estojo com divisórias para anéis, colares e brincos." }
+          {
+            id: "BIJ-01",
+            nome: "Conjunto Colar e Brinco Ponto de Luz",
+            preco: 29.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Conjunto delicado para uso diário ou presente."
+          },
+          {
+            id: "BIJ-02",
+            nome: "Kit Brincos Argola 3 Tamanhos",
+            preco: 24.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Três pares de argolas em tamanhos variados."
+          },
+          {
+            id: "BIJ-03",
+            nome: "Pulseira Elo Português Delicada",
+            preco: 22.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Acabamento brilhante leve e confortável no pulso."
+          },
+          {
+            id: "BIJ-04",
+            nome: "Colar Corrente Veneziana Pingente Coração",
+            preco: 27.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Modelo clássico versátil que combina com qualquer look."
+          },
+          {
+            id: "BIJ-05",
+            nome: "Anel Solitário Regulável Brilho",
+            preco: 19.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Aro ajustável com pedra central brilhante."
+          },
+          {
+            id: "BIJ-06",
+            nome: "Kit 3 Pares de Brincos Pérola Clássica",
+            preco: 21.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Tamanhos P, M e G para variar no dia a dia."
+          },
+          {
+            id: "BIJ-07",
+            nome: "Tornozeleira Feminina Bolinhas Delicada",
+            preco: 23.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Leve e resistente para usar com sandálias e tênis."
+          },
+          {
+            id: "BIJ-08",
+            nome: "Porta-Joias Portátil Viagem Compacto",
+            preco: 32.90,
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            descricao: "Estojo com divisórias para anéis, colares e brincos."
+          }
         ]
       };
 
       /* =======================================================================
-         PONTO 6: DEPOIMENTOS DE CLIENTES
+         🔴 [MEXER AQUI] — PONTO 6: DEPOIMENTOS APROVADOS DE CLIENTES
+         - nome:    nome do cliente entre aspas ("...")
+         - cidade:  cidade/estado entre aspas ("...")
+         - produto: nome do produto comprado entre aspas ("...")
+         - texto:   comentário do cliente entre aspas ("...")
+         - foto:    cole o link da foto do cliente entre aspas ("https://...")
          ======================================================================= */
       var DEPOIMENTOS_CLIENTES = [
         {
@@ -2164,7 +2902,8 @@
       ];
 
       /* =======================================================================
-         MOTOR INTERNO DO SITE
+         [NÃO MEXER — ESTRUTURA E MOTOR DO SITE]
+         DAQUI PARA BAIXO FICA TODO O FUNCIONAMENTO INTERNO DA LOJA
          ======================================================================= */
       var carrinho = [];
       var freteCalculado = 0;
@@ -3394,9 +4133,7 @@
         btnTopo.classList.toggle("visivel", rolagem > 260);
       }
 
-      /* =======================================================================
-         REGISTRO CENTRAL DE TODOS OS EVENTOS DE CLIQUE E TOQUE
-         ======================================================================= */
+      /* Registro central de todos os eventos de clique e toque */
       function registrarEventos() {
         document.getElementById("btn-carrinho-topo").addEventListener("click", abrirCarrinho);
 
@@ -3459,9 +4196,7 @@
         document.getElementById("btn-acao-enviar-dep").addEventListener("click", abrirModalEnviarDepoimento);
         document.getElementById("btn-acao-atendimento").addEventListener("click", abrirModalAtendimento);
 
-        // Botão inteligente "↑ Topo" em 2 etapas:
-        // 1º toque (se MAIS PRODUTO estiver aberto e o usuário abaixo dele) para no botão MAIS PRODUTO e fecha o painel;
-        // 2º toque leva ao topo da página.
+        // Botão inteligente "↑ Topo" em 2 etapas
         document.getElementById("btn-voltar-topo").addEventListener("click", function() {
           var painel = document.getElementById("painel-mais-produtos");
           var btnMais = document.getElementById("btn-mais-produto");
@@ -3480,7 +4215,7 @@
           liberarFocoBotoes();
         });
 
-        // Controla visibilidade do "↑ Topo" e fecha "MAIS PRODUTO" e "MAIS INFORMAÇÕES" ao rolar de volta para cima
+        // Fecha "MAIS PRODUTO" e "MAIS INFORMAÇÕES" automaticamente ao rolar de volta para cima
         window.addEventListener("scroll", function() {
           atualizarVisibilidadeBotaoTopo();
 
