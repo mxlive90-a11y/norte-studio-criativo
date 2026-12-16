@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>NORTCH5 SHOP — Vitrine (Prévia Visual)</title>
-  <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e aromatizantes automotivos.">
+  <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL, ferramentas, sublimação personalizada em alta definição e linha carro e casa.">
 
   <style>
     /* =========================================================================
@@ -499,8 +499,8 @@
 
     @media (max-width: 480px) {
       .vitrine {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .produto {
@@ -531,13 +531,6 @@
       }
     }
 
-    @media (max-width: 480px) {
-      .vitrine {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-    }
-
     .produto {
       background: #fff;
       border-radius: 10px;
@@ -557,40 +550,6 @@
       box-shadow: 0 4px 14px rgba(0, 51, 198, 0.16);
     }
 
-    /* Galeria em coluna no card (miniaturas à esquerda + foto principal à direita) */
-    .produto-galeria-card {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-      margin-bottom: 10px;
-    }
-
-    .produto-miniaturas-card {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-      justify-content: flex-start;
-    }
-
-    .produto-miniatura-item {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 2px solid #e2e8f0;
-      background: #f3f4f6;
-      cursor: pointer;
-      box-sizing: border-box;
-      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-    }
-
-    .produto-miniatura-item:hover,
-    .produto-miniatura-item.ativa {
-      border-color: #0033c6;
-      box-shadow: 0 0 0 1px rgba(0, 51, 198, 0.25);
-    }
-
     .produto-img-box {
       flex: 1;
       min-width: 0;
@@ -607,12 +566,8 @@
       position: relative;
       border: 2px solid transparent;
       box-sizing: border-box;
+      margin-bottom: 10px;
       transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    /* Ajuste de altura do box principal quando houver 5 miniaturas (Sublimação) */
-    .produto-galeria-card.cinco-miniaturas .produto-img-box {
-      height: 190px;
     }
 
     .produto:hover .produto-img-box {
@@ -1461,7 +1416,6 @@
         gap: 12px;
       }
 
-      /* Mantém as miniaturas na lateral esquerda da foto no celular igual ao computador */
       .detalhe-galeria-ml {
         flex-direction: row;
         align-items: flex-start;
@@ -1872,11 +1826,22 @@
       margin-bottom: 5px;
     }
 
-    .dica-cupons-teste {
-      font-size: 11.5px;
-      color: #475569;
-      margin-top: 5px;
-      line-height: 1.35;
+    .btn-cancelar-cupom {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-cancelar-cupom:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
     }
 
     .status-cupom-checkout {
@@ -2108,7 +2073,7 @@
           <div class="slide" style="background: linear-gradient(125deg, #000000 0%, #1a1a1a 65%, #333333 100%);">
             <div class="slide-conteudo">
               <h3>Elétrica, Ferramentas &amp; Personalizados</h3>
-              <p>Cabos PP 100% cobre SIL, componentes certificados, sublimação em alta definição e aromatizantes.</p>
+              <p>Cabos PP 100% cobre SIL, componentes certificados, sublimação em alta definição e linha carro e casa.</p>
             </div>
           </div>
 
@@ -2128,8 +2093,8 @@
 
           <div class="slide" style="background: linear-gradient(125deg, #050505 0%, #171717 65%, #2e2e2e 100%);">
             <div class="slide-conteudo">
-              <h3>Aromatizantes Automotivos</h3>
-              <p>Sprays 100ml de alta fixação para carros, caminhões e ambientes com envio para todo o Brasil.</p>
+              <h3>Linha Carro e Casa</h3>
+              <p>Aromatizantes spray, pretinho para pneus, difusor de varetas, sabonete artesanal e velas aromáticas com envio para todo o Brasil.</p>
             </div>
           </div>
         </div>
@@ -2150,7 +2115,7 @@
     <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
-        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, alicate, caneca, lavanda)..." oninput="filtrarVitrine()">
+        <input type="text" id="campo-busca-vitrine" placeholder="Buscar produto (ex: 10m, alicate, caneca, difusor)..." oninput="filtrarVitrine()">
         <button type="button" class="btn-limpar-busca" id="btn-limpar-busca" onclick="limparBuscaVitrine()">Limpar</button>
       </div>
       <div class="filtros-categoria-grupo" id="filtros-categoria-grupo">
@@ -2158,7 +2123,7 @@
         <button type="button" class="btn-filtro-cat" data-cat="secao-eletrica" onclick="selecionarFiltroCategoria('secao-eletrica', this)">Elétrica</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-ferramentas" onclick="selecionarFiltroCategoria('secao-ferramentas', this)">Ferramentas</button>
         <button type="button" class="btn-filtro-cat" data-cat="secao-sublimacao" onclick="selecionarFiltroCategoria('secao-sublimacao', this)">Sublimação</button>
-        <button type="button" class="btn-filtro-cat" data-cat="secao-aromatizantes" onclick="selecionarFiltroCategoria('secao-aromatizantes', this)">Aromatizantes</button>
+        <button type="button" class="btn-filtro-cat" data-cat="secao-carro-casa" onclick="selecionarFiltroCategoria('secao-carro-casa', this)">Carro e Casa</button>
         <button type="button" class="btn-filtro-cat" id="btn-atalho-mais-produto" data-cat="mais-produto" onclick="selecionarFiltroCategoria('mais-produto', this)">Mais Produto</button>
       </div>
     </div>
@@ -2488,21 +2453,21 @@
                 <div class="status-anexo-checkout" id="status-anexo-checkout"></div>
               </div>
 
-              <!-- Módulo de Cupom -->
+              <!-- =================================================================
+                   ÁREA DE CUPOM NA TELA (LIMPA: SEM LISTA DE NOMES E SEM DESCONTO)
+                   - O cliente digita o código que você passou e clica em "Aplicar".
+                   - Se precisar remover na hora, basta clicar em "Cancelar Cupom".
+                   ================================================================= -->
               <div class="box-cupom-checkout">
-                <label for="input-cupom-desconto">Cupom de Parceiro / Desconto:</label>
+                <label for="input-cupom-desconto">Código do Cupom:</label>
                 <div class="linha-cep" style="margin-bottom:0;">
-                  <input class="campo" type="text" id="input-cupom-desconto" placeholder="Ex: WESLEY, DALVILENE, THAIS" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
+                  <input class="campo" type="text" id="input-cupom-desconto" placeholder="Digite o código" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); aplicarCupomDesconto(); }">
                   <button class="btn-cep" type="button" onclick="aplicarCupomDesconto()">Aplicar</button>
+                  <button class="btn-cancelar-cupom" id="btn-cancelar-cupom" type="button" onclick="cancelarCupomAtivo()">Cancelar Cupom</button>
                 </div>
-                <!-- Dica oculta da tela, mantida no HTML conforme solicitado:
-                <div class="dica-cupons-teste">
-                  Cupons configurados: <strong>WESLEY</strong>, <strong>DALVILENE</strong>, <strong>THAIS</strong> e exemplos <strong>EXEMPLO1</strong>, <strong>EXEMPLO2</strong>.
-                </div>
-                -->
                 <div class="status-cupom-checkout" id="status-cupom-checkout"></div>
 
-                <!-- Flash temporário com foto e dados do parceiro -->
+                <!-- Card rápido com a foto da pessoa ao aplicar o cupom -->
                 <div class="flash-parceiro-cupom" id="flash-parceiro-cupom" role="status" aria-live="polite">
                   <img id="flash-parceiro-foto" src="" alt="">
                   <div>
@@ -2550,7 +2515,7 @@
 
   <script>
     /* =========================================================================
-       CONFIGURAÇÃO CENTRAL (ENXUTA)
+       CONFIGURAÇÃO CENTRAL
        ========================================================================= */
     var SITE_EM_CONSTRUCAO = false;
     var CONFIG_LOJA = {
@@ -2574,7 +2539,7 @@
     };
 
     /* =========================================================================
-       ILUSTRAÇÕES SVG EMBUTIDAS (PRÉVIA VISUAL LIMPA)
+       ILUSTRAÇÕES SVG EMBUTIDAS
        ========================================================================= */
     function montarDataUriSvg(svgTexto) {
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgTexto);
@@ -2589,7 +2554,7 @@
         '<circle cx="160" cy="96" r="30" fill="none" stroke="#93c5fd" stroke-width="6"/>' +
         '<rect x="74" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
         '<rect x="214" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
-        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">PP SIL • ' + rotulo + '</text>' +
+        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">ELÉTRICA • ' + rotulo + '</text>' +
         '</svg>'
       );
     }
@@ -2630,13 +2595,13 @@
       );
     }
 
-    function SVG_AROMATIZANTE(rotulo) {
+    function SVG_CARRO_CASA(rotulo) {
       return montarDataUriSvg(
         '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
         '<rect width="320" height="220" fill="#f8fafc"/>' +
         '<rect x="134" y="54" width="52" height="102" rx="10" fill="#111"/>' +
         '<rect x="148" y="36" width="24" height="20" rx="3" fill="#60a5fa"/>' +
-        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SPRAY 100ML • ' + rotulo + '</text>' +
+        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">CARRO &amp; CASA • ' + rotulo + '</text>' +
         '</svg>'
       );
     }
@@ -2665,69 +2630,72 @@
     }
 
     /* =========================================================================
-       MÓDULO DE CUPONS (WESLEY, DALVILENE, THAÍS + 2 EXEMPLOS)
+       CONTROLE DE CUPONS (FÁCIL DE EDITAR)
+       =========================================================================
+       COMO EDITAR OU CANCELAR UM CUPOM AQUI NO CÓDIGO:
+       1. Porcentagem de desconto:
+          - Está tudo em 0 (sem desconto) como você pediu.
+          - Quando quiser dar desconto no futuro, basta trocar 0 por 10, 15, etc.
+       2. Para trocar o código de alguém (ex: WESLEY47 -> WESLEY50):
+          - Altere o nome dentro das aspas em "entregaEmMaos" e "parceiros".
+       3. Para CANCELAR / DESATIVAR um cupom permanente:
+          - Apague a linha do código ou coloque // no começo da linha (ex: // "WESLEY47": ...).
+       4. Para CANCELAR na hora durante o atendimento na tela:
+          - Clique no botão vermelho "Cancelar Cupom" ao lado do campo de cupom.
        ========================================================================= */
     var ModuloCupom = {
+      // Percentual de desconto de cada cupom (0 = sem desconto no valor dos produtos)
       descontos: {
-        "WESLEY": 00,
-        "WESLEY47": 00,
-        "DALVILENE": 00,
-        "THAIS": 00,
-        "EXEMPLO1": 00,
-        "EXEMPLO2": 00
+        "WESLEY47": 0,
+        "WESLEY": 0,
+        "DALVILENE": 0,
+        "THAIS": 0,
+        "COLOBORADO": 0,
+        "EXEMPLO1": 0,
+        "EXEMPLO2": 0
       },
+
+      // Cupons que liberam Entrega em Mãos (frete grátis) e travam a digitação de CEP
       entregaEmMaos: {
-        "WESLEY": "Entrega em Mãos Combinada — Wesley47",
         "WESLEY47": "Entrega em Mãos Combinada — Wesley47",
-        "MAOSWESLEY": "Entrega em Mãos Combinada — Wesley47",
+        "WESLEY": "Entrega em Mãos Combinada — Wesley47",
         "DALVILENE": "Entrega em Mãos Combinada — Dalvilene",
-        "MAOSDALVILENE": "Entrega em Mãos Combinada — Dalvilene",
         "THAIS": "Entrega em Mãos Combinada — Thaís",
-        "MAOSTHAIS": "Entrega em Mãos Combinada — Thaís",
+        "COLOBORADO": "Entrega em Mãos Combinada — Thaís",
         "EXEMPLO1": "Entrega em Mãos Combinada — Parceiro Exemplo 1",
         "EXEMPLO2": "Entrega em Mãos Combinada — Parceiro Exemplo 2"
       },
+
+      // Foto e tempo (em milissegundos) que o cartão aparece ao digitar o cupom
       parceiros: {
-        "WESLEY": {
-          nome: "Wesley47",
-          foto: SVG_PARCEIRO("Wesley", "#0033c6"),
-          tempoVisivelMs: 4800,
-          irParaEntrega: true
-        },
         "WESLEY47": {
           nome: "Wesley47",
           foto: SVG_PARCEIRO("Wesley", "#0033c6"),
-          tempoVisivelMs: 4800,
+          tempoVisivelMs: 3200,
           irParaEntrega: true
         },
-        "MAOSWESLEY": {
+        "WESLEY": {
           nome: "Wesley47",
           foto: SVG_PARCEIRO("Wesley", "#0033c6"),
-          tempoVisivelMs: 4800,
+          tempoVisivelMs: 3200,
           irParaEntrega: true
         },
         "DALVILENE": {
           nome: "Dalvilene",
           foto: SVG_PARCEIRO("Dalvilene", "#15803d"),
-          tempoVisivelMs: 4800,
+          tempoVisivelMs: 3200,
           irParaEntrega: true
         },
-        "MAOSDALVILENE": {
-          nome: "Dalvilene",
-          foto: SVG_PARCEIRO("Dalvilene", "#15803d"),
-          tempoVisivelMs: 4800,
-          irParaEntrega: true
-        },
-        "Coloborado": {
+        "THAIS": {
           nome: "Thaís",
           foto: SVG_PARCEIRO("Thaís", "#7c3aed"),
-          tempoVisivelMs: 4800,
+          tempoVisivelMs: 3200,
           irParaEntrega: true
         },
-        "Coloborado": {
+        "COLOBORADO": {
           nome: "Thaís",
           foto: SVG_PARCEIRO("Thaís", "#7c3aed"),
-          tempoVisivelMs: 2800,
+          tempoVisivelMs: 3200,
           irParaEntrega: true
         },
         "EXEMPLO1": {
@@ -2743,19 +2711,45 @@
           irParaEntrega: true
         }
       },
+
       ativo: null,
       emMaosAtivo: null,
       timerFlash: null,
 
+      // Zera o cupom na memória e esconde o card/botão de cancelar
       limpar: function() {
         this.ativo = null;
         this.emMaosAtivo = null;
+        if (this.timerFlash) {
+          clearTimeout(this.timerFlash);
+          this.timerFlash = null;
+        }
+        var flashBox = document.getElementById("flash-parceiro-cupom");
+        if (flashBox) flashBox.style.display = "none";
+        var btnCancelar = document.getElementById("btn-cancelar-cupom");
+        if (btnCancelar) btnCancelar.style.display = "none";
       },
 
+      // Cancela o cupom ativo na hora e destrava o CEP/Entrega
+      cancelarNaHora: function() {
+        this.limpar();
+        var input = document.getElementById("input-cupom-desconto");
+        if (input) input.value = "";
+        var statusEl = document.getElementById("status-cupom-checkout");
+        if (statusEl) {
+          statusEl.style.color = "#b91c1c";
+          statusEl.textContent = "Cupom cancelado. Entrega e CEP destravados.";
+        }
+        atualizarResumo();
+      },
+
+      // Texto que vai no resumo do pedido
       obterResumoTexto: function() {
         var partes = [];
-        if (this.ativo) {
+        if (this.ativo && this.ativo.percentual > 0) {
           partes.push("Cupom " + this.ativo.codigo + " (" + this.ativo.percentual + "% OFF)");
+        } else if (this.ativo) {
+          partes.push("Cupom " + this.ativo.codigo);
         }
         if (this.emMaosAtivo) {
           partes.push(this.emMaosAtivo.descricao);
@@ -2763,6 +2757,7 @@
         return partes.join(" • ");
       },
 
+      // Mostra a foto rápida da pessoa e rola para a entrega
       exibirFlashParceiro: function(codigo, mensagemDetalhe) {
         var parceiro = this.parceiros[codigo];
         var box = document.getElementById("flash-parceiro-cupom");
@@ -2793,11 +2788,11 @@
         }, parceiro.tempoVisivelMs || 2800);
       },
 
+      // Valida o código digitado pelo cliente
       aplicar: function(codigoDigitado) {
         var codigo = String(codigoDigitado || "").trim().toUpperCase().replace(/\s+/g, "");
         var statusEl = document.getElementById("status-cupom-checkout");
-        var flashBox = document.getElementById("flash-parceiro-cupom");
-        if (flashBox) flashBox.style.display = "none";
+        var btnCancelar = document.getElementById("btn-cancelar-cupom");
         this.limpar();
 
         if (!codigo) {
@@ -2807,34 +2802,39 @@
         }
 
         var temEmMaos = Boolean(this.entregaEmMaos[codigo]);
-        var perc = this.descontos[codigo] || 0;
+        var existeNoCadastro = Object.prototype.hasOwnProperty.call(this.descontos, codigo);
+        var perc = existeNoCadastro ? (Number(this.descontos[codigo]) || 0) : 0;
 
-        if (temEmMaos || perc > 0) {
+        if (temEmMaos || existeNoCadastro) {
           var msgs = [];
+          this.ativo = { codigo: codigo, percentual: perc };
+
           if (perc > 0) {
-            this.ativo = { codigo: codigo, percentual: perc };
             msgs.push(perc + "% de desconto");
           }
           if (temEmMaos) {
             this.emMaosAtivo = { codigo: codigo, descricao: this.entregaEmMaos[codigo] };
             msgs.push(this.emMaosAtivo.descricao + " (CEP travado)");
           }
-          var textoFinal = msgs.join(" + ");
+
+          var textoFinal = msgs.length > 0 ? msgs.join(" + ") : "Código de parceiro validado";
           if (statusEl) {
             statusEl.style.color = "#15803d";
             statusEl.textContent = "✓ Cupom " + codigo + " aplicado: " + textoFinal + ".";
           }
+          if (btnCancelar) btnCancelar.style.display = "inline-block";
           this.exibirFlashParceiro(codigo, textoFinal);
         } else {
           if (statusEl) {
             statusEl.style.color = "#b91c1c";
-            statusEl.textContent = "Cupom não encontrado.";
+            statusEl.textContent = "Cupom inválido ou cancelado.";
           }
         }
 
         atualizarResumo();
       },
 
+      // Trava ou destrava o CEP conforme o cupom ativo
       sincronizarEntrega: function() {
         var optMaos = document.getElementById("opcao-entrega-em-maos");
         var optRetirada = document.querySelector('#tipo-entrega option[value="Retirada no local"]');
@@ -2881,8 +2881,9 @@
         }
       },
 
+      // Calcula o valor em R$ do desconto (0 quando percentual for 0)
       calcularDesconto: function(subtotal) {
-        if (!this.ativo || subtotal <= 0) return 0;
+        if (!this.ativo || subtotal <= 0 || !this.ativo.percentual) return 0;
         return subtotal * (this.ativo.percentual / 100);
       }
     };
@@ -2892,8 +2893,12 @@
       ModuloCupom.aplicar(input ? input.value : "");
     }
 
+    function cancelarCupomAtivo() {
+      ModuloCupom.cancelarNaHora();
+    }
+
     /* =========================================================================
-       CATÁLOGO PRINCIPAL (4 SEÇÕES)
+       CATÁLOGO PRINCIPAL (4 SEÇÕES — 8 PRODUTOS EM CADA CATEGORIA)
        ========================================================================= */
     var vitrinesNotch5 = [
       {
@@ -2939,6 +2944,46 @@
             foto2: SVG_EXTENSAO("PINO 20A"),
             foto3: SVG_EXTENSAO("ACABAMENTO"),
             exigeArte: false
+          },
+          {
+            id: "05",
+            nome: "Chave Teste 110V / 220V para Tomadas e Circuitos",
+            descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros.",
+            preco: 19.90,
+            foto1: SVG_EXTENSAO("TESTE 110/220V"),
+            foto2: SVG_EXTENSAO("PONTA ISOLADA"),
+            foto3: SVG_EXTENSAO("VISOR NEON"),
+            exigeArte: false
+          },
+          {
+            id: "06",
+            nome: "Multímetro Digital Portátil AC/DC com Pontas de Prova",
+            descricao: "Mede tensão alternada, contínua, corrente, resistência e continuidade.",
+            preco: 49.90,
+            foto1: SVG_EXTENSAO("MULTÍMETRO"),
+            foto2: SVG_EXTENSAO("VISOR LCD"),
+            foto3: SVG_EXTENSAO("PONTAS PROVA"),
+            exigeArte: false
+          },
+          {
+            id: "07",
+            nome: "Fita Isolante Elétrica Preta 19mm x 20m Antichama",
+            descricao: "Alta aderência e isolação elétrica segura até 750V para emendas e acabamentos.",
+            preco: 12.90,
+            foto1: SVG_EXTENSAO("FITA ISOLANTE"),
+            foto2: SVG_EXTENSAO("19MM x 20M"),
+            foto3: SVG_EXTENSAO("ANTICHAMA"),
+            exigeArte: false
+          },
+          {
+            id: "08",
+            nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
+            descricao: "Corte preciso de fios e cabos elétricos com cabo anatômico isolado.",
+            preco: 36.90,
+            foto1: SVG_EXTENSAO("ALICATE CORTE"),
+            foto2: SVG_EXTENSAO("6 POLEGADAS"),
+            foto3: SVG_EXTENSAO("CABO ISOLADO"),
+            exigeArte: false
           }
         ]
       },
@@ -2948,16 +2993,6 @@
         itens: [
           {
             id: "01",
-            nome: "Chave Teste 110V / 220V para Tomadas e Circuitos",
-            descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros.",
-            preco: 19.90,
-            foto1: SVG_FERRAMENTA("TESTE 110/220V"),
-            foto2: SVG_FERRAMENTA("PONTA ISOLADA"),
-            foto3: SVG_FERRAMENTA("VISOR NEON"),
-            exigeArte: false
-          },
-          {
-            id: "02",
             nome: "Alicate Universal 8 Polegadas Cabo Isolado",
             descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.",
             preco: 44.90,
@@ -2967,7 +3002,7 @@
             exigeArte: false
           },
           {
-            id: "03",
+            id: "02",
             nome: "Jogo Chaves Fenda e Phillips Imantadas (6 Peças)",
             descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.",
             preco: 54.90,
@@ -2977,13 +3012,63 @@
             exigeArte: false
           },
           {
-            id: "04",
+            id: "03",
             nome: "Trena Emborrachada 5 Metros com Trava",
             descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.",
             preco: 29.90,
             foto1: SVG_FERRAMENTA("TRENA 5M"),
             foto2: SVG_FERRAMENTA("TRAVA RÁPIDA"),
             foto3: SVG_FERRAMENTA("FITA LARGA"),
+            exigeArte: false
+          },
+          {
+            id: "04",
+            nome: "Estilete Profissional Largo 18mm com Trava Metálica",
+            descricao: "Corpo reforçado com trava de segurança e lâmina afiada para cortes precisos.",
+            preco: 14.90,
+            foto1: SVG_FERRAMENTA("ESTILETE 18MM"),
+            foto2: SVG_FERRAMENTA("TRAVA SEGURA"),
+            foto3: SVG_FERRAMENTA("CORTE PRECISO"),
+            exigeArte: false
+          },
+          {
+            id: "05",
+            nome: "Canetão Marcador Permanente Ponta Chanfrada Preto",
+            descricao: "Tinta de secagem rápida para marcar metais, plásticos, caixas e ferramentas.",
+            preco: 9.90,
+            foto1: SVG_FERRAMENTA("CANETÃO PRETO"),
+            foto2: SVG_FERRAMENTA("PONTA CHANFR."),
+            foto3: SVG_FERRAMENTA("PERMANENTE"),
+            exigeArte: false
+          },
+          {
+            id: "06",
+            nome: "Soquete Sextavado 9/16 Polegadas Encaixe 1/2\" Cromo Vanádio",
+            descricao: "Alta resistência mecânica para aperto e desaperto em oficina e manutenção.",
+            preco: 22.90,
+            foto1: SVG_FERRAMENTA("SOQUETE 9/16"),
+            foto2: SVG_FERRAMENTA("ENCAIXE 1/2\""),
+            foto3: SVG_FERRAMENTA("CROMO VANÁDIO"),
+            exigeArte: false
+          },
+          {
+            id: "07",
+            nome: "Alongador Extensão para Soquete Encaixe 1/2\" (125mm)",
+            descricao: "Facilita o alcance de parafusos e porcas em locais profundos de difícil acesso.",
+            preco: 28.90,
+            foto1: SVG_FERRAMENTA("ALONGADOR 1/2\""),
+            foto2: SVG_FERRAMENTA("ALCANCE EXTRA"),
+            foto3: SVG_FERRAMENTA("AÇO FORJADO"),
+            exigeArte: false
+          },
+          {
+            id: "08",
+            nome: "Fita Hellerman Abraçadeira de Nylon 200mm (Pacote 100 Un.)",
+            descricao: "Organização e amarração firme de cabos, fios, chicotes e peças.",
+            preco: 16.90,
+            foto1: SVG_FERRAMENTA("HELLERMAN 100UN"),
+            foto2: SVG_FERRAMENTA("NYLON 200MM"),
+            foto3: SVG_FERRAMENTA("TRAVA FIRME"),
             exigeArte: false
           }
         ]
@@ -2994,10 +3079,10 @@
         itens: [
           {
             id: "01",
-            nome: "Caneca Branca de Porcelana Live 325ml Personalizada",
-            descricao: "Estampa em alta definição com cores vivas. Envie sua foto, nome ou arte.",
+            nome: "Caneca Branca de Porcelana 325ml — Coloque Sua Arte Aqui",
+            descricao: "Personalize do seu jeito! Anexe sua foto, logo, frase ou arte no checkout.",
             preco: 39.90,
-            foto1: SVG_CANECA("#ffffff", "LIVE 325ML"),
+            foto1: SVG_CANECA("#ffffff", "SUA ARTE AQUI"),
             foto2: SVG_CANECA("#eff6ff", "ARTE FRENTE"),
             foto3: SVG_CANECA("#fef9c3", "ARTE VERSO"),
             foto4: SVG_CANECA("#f0fdf4", "BRILHO AAA"),
@@ -3006,84 +3091,172 @@
           },
           {
             id: "02",
-            nome: "Caneca Mágica Preta Fosca 325ml Personalizada",
-            descricao: "Revela a estampa personalizada com líquido quente. Acabamento fosco.",
+            nome: "Caneca Mágica Preta Fosca 325ml — Arte Exclusiva NORTCH5",
+            descricao: "Revela a estampa autoral NORTCH5 com líquido quente. Modelo pronto para compra direta.",
             preco: 49.90,
             foto1: SVG_CANECA("#111111", "MÁGICA"),
             foto2: SVG_CANECA("#334155", "AQUECENDO"),
             foto3: SVG_CANECA("#ffffff", "REVELADA"),
             foto4: SVG_CANECA("#eff6ff", "ARTE TOTAL"),
             foto5: SVG_CANECA("#1e293b", "FOSCA 325ML"),
-            exigeArte: true
+            exigeArte: false
           },
           {
             id: "03",
-            nome: "Squeeze Alumínio Sport Branco 600ml Personalizado",
-            descricao: "Leve e resistente, ideal para academia, trabalho, escola ou brindes.",
+            nome: "Squeeze Alumínio Sport Branco 600ml — Edição Pronta",
+            descricao: "Leve e resistente, ideal para academia, trabalho ou escola. Compra direta sem anexo.",
             preco: 36.90,
             foto1: SVG_SQUEEZE("600ML"),
             foto2: SVG_SQUEEZE("TAMPA ROSCA"),
-            foto3: SVG_SQUEEZE("ARTE LOGO"),
+            foto3: SVG_SQUEEZE("ESTAMPA HD"),
             foto4: SVG_SQUEEZE("ALUMÍNIO"),
-            foto5: SVG_SQUEEZE("BRINDE"),
-            exigeArte: true
+            foto5: SVG_SQUEEZE("PRONTO"),
+            exigeArte: false
           },
           {
             id: "04",
-            nome: "Quadro Placa Decorativa MDF 20x27,5cm Personalizada",
-            descricao: "Acabamento resinado brilhante com sua foto, logo ou frase.",
+            nome: "Quadro Placa Decorativa MDF 20x27,5cm — Coleção Loja",
+            descricao: "Acabamento resinado brilhante com arte temática NORTCH5 pronta para envio.",
             preco: 42.90,
             foto1: SVG_CANECA("#f8fafc", "PLACA MDF"),
             foto2: SVG_CANECA("#eff6ff", "RESINADA"),
-            foto3: SVG_CANECA("#fef3c7", "FOTO FAMÍLIA"),
-            foto4: SVG_CANECA("#ecfdf5", "LOGO LOJA"),
+            foto3: SVG_CANECA("#fef3c7", "DECORATIVA"),
+            foto4: SVG_CANECA("#ecfdf5", "ALTO BRILHO"),
             foto5: SVG_CANECA("#f1f5f9", "20x27,5CM"),
-            exigeArte: true
+            exigeArte: false
+          },
+          {
+            id: "05",
+            nome: "Caneca de Chopp Vidro Jateado 475ml",
+            descricao: "Caneca de chopp robusta em vidro fosco jateado com estampa térmica de alta fixação.",
+            preco: 54.90,
+            foto1: SVG_CANECA("#e2e8f0", "CHOPP 475ML"),
+            foto2: SVG_CANECA("#cbd5e1", "VIDRO JATEADO"),
+            foto3: SVG_CANECA("#f8fafc", "ESTAMPA HD"),
+            foto4: SVG_CANECA("#eff6ff", "ALÇA FIRME"),
+            foto5: SVG_CANECA("#e2e8f0", "CHURRASCO"),
+            exigeArte: false
+          },
+          {
+            id: "06",
+            nome: "Placa Decorativa MDF 3mm 20x27,5cm",
+            descricao: "Placa leve em MDF 3mm sublimado com brilho intenso e fita dupla face para parede.",
+            preco: 32.90,
+            foto1: SVG_CANECA("#f8fafc", "MDF 3MM"),
+            foto2: SVG_CANECA("#eff6ff", "LEVE 3MM"),
+            foto3: SVG_CANECA("#fef9c3", "BRILHO HD"),
+            foto4: SVG_CANECA("#f1f5f9", "PAREDE / PORTA"),
+            foto5: SVG_CANECA("#e2e8f0", "20x27,5CM"),
+            exigeArte: false
+          },
+          {
+            id: "07",
+            nome: "Placa Decorativa MDF 6mm 20x27,5cm Reforçada",
+            descricao: "Placa mais espessa e resistente em MDF 6mm com acabamento resinado profissional.",
+            preco: 44.90,
+            foto1: SVG_CANECA("#e2e8f0", "MDF 6MM"),
+            foto2: SVG_CANECA("#cbd5e1", "REFORÇADA 6MM"),
+            foto3: SVG_CANECA("#eff6ff", "ALTA DEFINIÇÃO"),
+            foto4: SVG_CANECA("#f8fafc", "ACABAMENTO"),
+            foto5: SVG_CANECA("#e2e8f0", "20x27,5CM"),
+            exigeArte: false
+          },
+          {
+            id: "08",
+            nome: "Caneca Arte Autoral NORTCH5 (Modelo Pronto — Preço Fixo)",
+            descricao: "Estampa exclusiva criada pela NORTCH5 Studio. Produto pronto para compra direta.",
+            preco: 35.00,
+            foto1: SVG_CANECA("#111111", "ARTE NORTCH5"),
+            foto2: SVG_CANECA("#0033c6", "EDIÇÃO LOJA"),
+            foto3: SVG_CANECA("#1e293b", "COMPRA DIRETA"),
+            foto4: SVG_CANECA("#f8fafc", "325ML AAA"),
+            foto5: SVG_CANECA("#111111", "PRONTA ENTREGA"),
+            exigeArte: false
           }
         ]
       },
       {
-        id: "secao-aromatizantes",
-        titulo: "Aromatizantes",
+        id: "secao-carro-casa",
+        titulo: "Carro e Casa",
         itens: [
           {
             id: "01",
             nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
-            descricao: "Fragrância clássica de carro novo com boa fixação para veículos e ambientes.",
+            descricao: "Fragrância clássica de carro novo com boa fixação para veículos.",
             preco: 24.90,
-            foto1: SVG_AROMATIZANTE("CARRO NOVO"),
-            foto2: SVG_AROMATIZANTE("BORRIFADOR"),
-            foto3: SVG_AROMATIZANTE("ALTA FIXAÇÃO"),
+            foto1: SVG_CARRO_CASA("CARRO NOVO"),
+            foto2: SVG_CARRO_CASA("BORRIFADOR"),
+            foto3: SVG_CARRO_CASA("ALTA FIXAÇÃO"),
             exigeArte: false
           },
           {
             id: "02",
-            nome: "Aromatizante Automotivo Spray Lavanda Suave 100ml",
-            descricao: "Aroma agradável e equilibrado de lavanda com fixador de longa duração.",
+            nome: "Aromatizante Spray Lavanda Suave 100ml",
+            descricao: "Aroma agradável e equilibrado de lavanda para carro e ambientes.",
             preco: 24.90,
-            foto1: SVG_AROMATIZANTE("LAVANDA"),
-            foto2: SVG_AROMATIZANTE("FRASCO 100ML"),
-            foto3: SVG_AROMATIZANTE("SUAVE"),
+            foto1: SVG_CARRO_CASA("LAVANDA"),
+            foto2: SVG_CARRO_CASA("FRASCO 100ML"),
+            foto3: SVG_CARRO_CASA("SUAVE"),
             exigeArte: false
           },
           {
             id: "03",
-            nome: "Aromatizante Automotivo Spray Tutti-Frutti 100ml",
+            nome: "Aromatizante Spray Tutti-Frutti 100ml",
             descricao: "Aroma frutado marcante em frasco spray prático de 100ml.",
             preco: 24.90,
-            foto1: SVG_AROMATIZANTE("TUTTI-FRUTTI"),
-            foto2: SVG_AROMATIZANTE("SPRAY FINO"),
-            foto3: SVG_AROMATIZANTE("FRUTADO"),
+            foto1: SVG_CARRO_CASA("TUTTI-FRUTTI"),
+            foto2: SVG_CARRO_CASA("SPRAY FINO"),
+            foto3: SVG_CARRO_CASA("FRUTADO"),
             exigeArte: false
           },
           {
             id: "04",
-            nome: "Aromatizante Automotivo Spray Masculino 100ml",
+            nome: "Aromatizante Spray Masculino 100ml",
             descricao: "Fragrância refrescante inspirada em perfumaria masculina.",
             preco: 24.90,
-            foto1: SVG_AROMATIZANTE("MASCULINO"),
-            foto2: SVG_AROMATIZANTE("PERFUMADO"),
-            foto3: SVG_AROMATIZANTE("100ML"),
+            foto1: SVG_CARRO_CASA("MASCULINO"),
+            foto2: SVG_CARRO_CASA("PERFUMADO"),
+            foto3: SVG_CARRO_CASA("100ML"),
+            exigeArte: false
+          },
+          {
+            id: "05",
+            nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml",
+            descricao: "Realça o preto dos pneus com brilho duradouro e acabamento limpo sem ressecar.",
+            preco: 22.90,
+            foto1: SVG_CARRO_CASA("PRETINHO PNEU"),
+            foto2: SVG_CARRO_CASA("BRILHO INTENSO"),
+            foto3: SVG_CARRO_CASA("500ML"),
+            exigeArte: false
+          },
+          {
+            id: "06",
+            nome: "Difusor de Aromas com Varetas para Casa 250ml",
+            descricao: "Perfuma salas, quartos e escritórios continuamente. Acompanha varetas difusoras.",
+            preco: 34.90,
+            foto1: SVG_CARRO_CASA("DIFUSOR VARETAS"),
+            foto2: SVG_CARRO_CASA("CASA & LOJA"),
+            foto3: SVG_CARRO_CASA("250ML"),
+            exigeArte: false
+          },
+          {
+            id: "07",
+            nome: "Sabonete Artesanal Perfumado em Barra",
+            descricao: "Espuma cremosa e fragrância marcante para banho, lavabo ou presente.",
+            preco: 14.90,
+            foto1: SVG_CARRO_CASA("SABONETE"),
+            foto2: SVG_CARRO_CASA("ARTESANAL"),
+            foto3: SVG_CARRO_CASA("PERFUMADO"),
+            exigeArte: false
+          },
+          {
+            id: "08",
+            nome: "Vela Aromática Decorativa em Copo",
+            descricao: "Cria um ambiente acolhedor e perfumado em casa com queima limpa e duradoura.",
+            preco: 29.90,
+            foto1: SVG_CARRO_CASA("VELA AROMÁTICA"),
+            foto2: SVG_CARRO_CASA("COPO VIDRO"),
+            foto3: SVG_CARRO_CASA("AMBIENTE"),
             exigeArte: false
           }
         ]
@@ -3615,7 +3788,7 @@
       var nomeCupomEl = document.getElementById("nome-cupom-aplicado");
       var valorDescontoEl = document.getElementById("valor-desconto-cupom");
 
-      if (ModuloCupom.ativo && subtotal > 0) {
+      if (ModuloCupom.ativo && descontoValor > 0 && subtotal > 0) {
         if (linhaDesconto) linhaDesconto.style.display = "flex";
         if (nomeCupomEl) nomeCupomEl.textContent = ModuloCupom.ativo.codigo;
         if (valorDescontoEl) valorDescontoEl.textContent = "- " + formatarReal(descontoValor);
