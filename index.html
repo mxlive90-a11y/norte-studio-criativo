@@ -477,34 +477,34 @@
         text-overflow: ellipsis;
       }
     }
-
-    /* Botão preto flutuante "↑ Topo" no canto inferior direito */
+    /* Botão limpo flutuante "↑ Topo" no canto inferior direito (sem fundo preto e sem borda) */
     .btn-voltar-topo-flutuante {
       position: fixed;
       bottom: 22px;
       right: 16px;
       z-index: 890;
-      background: #111;
-      color: #fff;
-      border: 2px solid #111;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 13px;
+      background: transparent;
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      gap: 4px;
+      box-shadow: none;
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.9);
+      transition: transform 0.15s, opacity 0.2s;
     }
 
     .btn-voltar-topo-flutuante:hover,
     .btn-voltar-topo-flutuante:active,
     .btn-voltar-topo-flutuante:focus {
-      background: #111;
-      border-color: #111;
-      color: #fff;
+      background: transparent;
+      border: none;
+      color: #111;
       transform: translateY(-1px);
       outline: none;
     }
@@ -2112,14 +2112,10 @@
       }
 
       function selecionarFiltroCategoria(catId) {
+        // Fecha sempre o painel "MAIS PRODUTO" ao acionar qualquer filtro do topo
+        fecharPainelMaisProdutosSilencioso();
+
         if (catId === "mais-produto") {
-          var painel = document.getElementById("painel-mais-produtos");
-          var seta = document.getElementById("seta-mais-produto");
-          if (painel && !painel.classList.contains("aberto")) {
-            painel.classList.add("aberto");
-            if (seta) seta.innerHTML = "&#9652;";
-            renderizarMaisProdutos();
-          }
           var btnMais = document.getElementById("btn-mais-produto");
           if (btnMais) btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
           liberarFocoBotoesFiltro();
@@ -2142,6 +2138,15 @@
         if (catId && catId !== "todas") {
           var vitrineEl = document.getElementById("vitrine-produtos");
           if (vitrineEl) vitrineEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function fecharPainelMaisProdutosSilencioso() {
+        var painel = document.getElementById("painel-mais-produtos");
+        var seta = document.getElementById("seta-mais-produto");
+        if (painel && painel.classList.contains("aberto")) {
+          painel.classList.remove("aberto");
+          if (seta) seta.innerHTML = "&#9662;";
         }
       }
 
@@ -2175,12 +2180,6 @@
           renderizarMaisProdutos(grupos);
           var gridExtra = document.getElementById("grid-mais-produtos");
           totalExtras = gridExtra ? gridExtra.children.length : 0;
-          var painelExtra = document.getElementById("painel-mais-produtos");
-          var setaExtra = document.getElementById("seta-mais-produto");
-          if (painelExtra && totalExtras > 0) {
-            painelExtra.classList.add("aberto");
-            if (setaExtra) setaExtra.innerHTML = "&#9652;";
-          }
         } else {
           renderizarMaisProdutos();
         }
@@ -2344,9 +2343,17 @@
           return;
         }
 
+        // Coloca a categoria clicada no topo e mantém todas as demais descendo em sequência
+        var secoesOrdenadas = [];
         vitrinesNotch5.forEach(function(secao) {
-          if (secao.id !== categoriaFiltroPrincipalAtual) return;
+          if (secao.id === categoriaFiltroPrincipalAtual) {
+            secoesOrdenadas.unshift(secao);
+          } else {
+            secoesOrdenadas.push(secao);
+          }
+        });
 
+        secoesOrdenadas.forEach(function(secao) {
           var blocoSecao = document.createElement("section");
           blocoSecao.className = "secao-categoria";
           blocoSecao.id = secao.id;
@@ -3228,8 +3235,22 @@
         document.getElementById("btn-acao-atendimento").addEventListener("click", abrirModalAtendimento);
 
         document.getElementById("btn-voltar-topo").addEventListener("click", function() {
+          fecharPainelMaisProdutosSilencioso();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
+
+        // Fecha automaticamente o painel "MAIS PRODUTO" se o usuário rolar de volta para cima
+        window.addEventListener("scroll", function() {
+          var painel = document.getElementById("painel-mais-produtos");
+          var blocoMais = document.getElementById("bloco-mais-produto");
+          if (!painel || !blocoMais || !painel.classList.contains("aberto")) return;
+
+          var rect = blocoMais.getBoundingClientRect();
+          // Se o usuário subiu a página a ponto de o bloco "MAIS PRODUTO" sair para baixo da tela
+          if (rect.top > window.innerHeight * 0.92) {
+            fecharPainelMaisProdutosSilencioso();
+          }
+        }, { passive: true });
 
         document.querySelectorAll("[data-fechar-modal]").forEach(function(btn) {
           btn.addEventListener("click", function() {
