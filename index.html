@@ -373,22 +373,8 @@
     .btn-limpar-busca:hover { background: #cbd5e1; color: #111; }
 
     .btn-procurar-vitrine {
-      display: none;
-      background: #111;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.2s;
+      display: none !important;
     }
-
-    .btn-procurar-vitrine:hover,
-    .btn-procurar-vitrine:active { background: #0033c6; }
 
     .filtros-categoria-grupo {
       display: flex;
@@ -440,9 +426,9 @@
       bottom: 22px;
       right: 16px;
       z-index: 890;
-      background: #facc15;
-      color: #111;
-      border: 2px solid #eab308;
+      background: #111;
+      color: #fff;
+      border: 2px solid #111;
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 13px;
@@ -451,12 +437,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 3px 12px rgba(234, 179, 8, 0.42);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       transition: background 0.2s, border-color 0.2s, transform 0.15s;
     }
 
     .btn-voltar-topo-flutuante:hover,
-    .btn-voltar-topo-flutuante:active { background: #eab308; border-color: #ca8a04; transform: translateY(-1px); }
+    .btn-voltar-topo-flutuante:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
 
     .aviso-sem-resultados {
       display: none;
@@ -1254,7 +1240,7 @@
     </div>
   </main>
 
-  <!-- Botão amarelo para voltar ao topo -->
+  <!-- Botão preto para voltar ao topo -->
   <button type="button" class="btn-voltar-topo-flutuante" id="btn-voltar-topo" aria-label="Voltar ao topo">&#8593; Topo</button>
 
   <!-- Botão flutuante WhatsApp -->
@@ -1993,7 +1979,7 @@
         var grupos = expandirTermosBusca(termoBruto);
         var temTexto = termoBruto.length > 0;
         if (btnLimpar) btnLimpar.style.display = temTexto ? "inline-block" : "none";
-        if (btnProcurar) btnProcurar.style.display = temTexto ? "inline-block" : "none";
+        if (btnProcurar) btnProcurar.style.display = "none";
 
         var totalVisiveis = 0;
         document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
@@ -2113,27 +2099,6 @@
               idx: idx,
               secaoId: secao.id,
               secaoTitulo: secao.titulo
-            });
-          });
-        });
-
-        Object.keys(CATALOGO_EXTRA_POR_CATEGORIA).forEach(function(cat) {
-          (CATALOGO_EXTRA_POR_CATEGORIA[cat] || []).forEach(function(prod, idx) {
-            pool.push({
-              chaveUnica: "extra-" + (prod.id || idx),
-              item: {
-                id: prod.id,
-                nome: prod.nome,
-                descricao: prod.descricao || "",
-                preco: prod.preco,
-                foto1: prod.foto1 || "",
-                foto2: prod.foto2 || "",
-                foto3: prod.foto3 || "",
-                exigeArte: false
-              },
-              idx: idx,
-              secaoId: "secao-extra",
-              secaoTitulo: cat
             });
           });
         });
