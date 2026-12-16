@@ -128,7 +128,7 @@
 
     .cep-form-topo {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 6px;
     }
@@ -307,6 +307,12 @@
       }
       header h1 { font-size: 18px; line-height: 1.2; text-align: left; width: auto; }
       .btn-carrinho-topo { position: static; padding: 7px 11px; font-size: 12px; box-shadow: none; flex-shrink: 0; }
+      .barra-cep-topo { padding: 8px 10px; }
+      .barra-cep-interna { gap: 6px; }
+      .cep-chamada { font-size: 12.5px; }
+      .cep-form-topo { width: 100%; flex-wrap: nowrap; gap: 5px; }
+      .cep-form-topo input { flex: 1; min-width: 0; width: auto; padding: 7px 8px; font-size: 13px; }
+      .cep-form-topo button { padding: 7px 10px; font-size: 11.5px; white-space: nowrap; flex-shrink: 0; }
       .slide { height: auto; min-height: 165px; padding: 18px 34px; }
       .slide-conteudo h3 { font-size: 16px; }
       .slide-conteudo p { font-size: 12.5px; }
@@ -373,6 +379,24 @@
       font-weight: bold;
       cursor: pointer;
       transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    @media (max-width: 600px) {
+      .filtros-categoria-grupo {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .btn-filtro-cat {
+        width: 100%;
+        padding: 8px 4px;
+        font-size: 11.5px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     .btn-filtro-cat:hover { background: #0033c6; border-color: #0033c6; color: #fff; }
@@ -1429,99 +1453,6 @@
       google: ""
     };
 
-    /* =========================================================================
-       MOTOR INTERNO: ILUSTRAÇÕES SVG EMBUTIDAS (FOTOS PROVISÓRIAS DE PRÉVIA)
-       Quando tiver as fotos reais, troque SVG_... pelo caminho (ex: "img/foto.jpg")
-       ========================================================================= */
-    function montarDataUriSvg(svgTexto) {
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgTexto);
-    }
-
-    function SVG_EXTENSAO(rotulo) {
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f8fafc"/>' +
-        '<rect x="18" y="18" width="284" height="184" rx="14" fill="#111"/>' +
-        '<circle cx="160" cy="96" r="46" fill="none" stroke="#60a5fa" stroke-width="10"/>' +
-        '<circle cx="160" cy="96" r="30" fill="none" stroke="#93c5fd" stroke-width="6"/>' +
-        '<rect x="74" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
-        '<rect x="214" y="88" width="32" height="16" rx="4" fill="#fff"/>' +
-        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">PP SIL • ' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_FERRAMENTA(rotulo) {
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f8fafc"/>' +
-        '<rect x="18" y="18" width="284" height="184" rx="14" fill="#1e293b"/>' +
-        '<rect x="90" y="84" width="140" height="24" rx="8" fill="#60a5fa"/>' +
-        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_CANECA(corCaneca, rotulo) {
-      var corTexto = corCaneca === "#111" || corCaneca === "#111111" ? "#fff" : "#111";
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f1f5f9"/>' +
-        '<rect x="108" y="48" width="92" height="106" rx="10" fill="' + corCaneca + '" stroke="#111" stroke-width="4"/>' +
-        '<path d="M200 68 C226 68, 226 132, 200 132" fill="none" stroke="#111" stroke-width="8"/>' +
-        '<text x="154" y="106" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="' + corTexto + '" text-anchor="middle">' + rotulo + '</text>' +
-        '<text x="160" y="186" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SUBLIMAÇÃO • ' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_SQUEEZE(rotulo) {
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f1f5f9"/>' +
-        '<rect x="132" y="48" width="56" height="110" rx="14" fill="#fff" stroke="#111" stroke-width="4"/>' +
-        '<rect x="142" y="34" width="36" height="16" rx="4" fill="#111"/>' +
-        '<text x="160" y="110" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#0033c6" text-anchor="middle">' + rotulo + '</text>' +
-        '<text x="160" y="188" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">SQUEEZE ' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_CARRO_CASA(rotulo) {
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f8fafc"/>' +
-        '<rect x="18" y="18" width="284" height="184" rx="14" fill="#111"/>' +
-        '<rect x="134" y="46" width="52" height="96" rx="10" fill="#334155"/>' +
-        '<rect x="148" y="32" width="24" height="16" rx="3" fill="#60a5fa"/>' +
-        '<text x="160" y="176" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">CARRO &amp; CASA • ' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_PARCEIRO(nome, corFundo) {
-      var iniciais = String(nome || "P").slice(0, 2).toUpperCase();
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
-        '<rect width="120" height="120" rx="16" fill="' + (corFundo || "#0033c6") + '"/>' +
-        '<circle cx="60" cy="46" r="20" fill="#fff" opacity="0.92"/>' +
-        '<path d="M24 102 C28 76, 92 76, 96 102" fill="#fff" opacity="0.92"/>' +
-        '<text x="60" y="114" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">' + iniciais + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function SVG_EXTRA(categoria, rotulo) {
-      return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
-        '<rect width="320" height="220" fill="#f8fafc"/>' +
-        '<rect x="18" y="18" width="284" height="184" rx="12" fill="#111"/>' +
-        '<text x="160" y="88" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">' + categoria + '</text>' +
-        '<text x="160" y="122" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">' + rotulo + '</text>' +
-        '</svg>'
-      );
-    }
-
     var GUIA_PONTO_3 = `
 🔴 PONTO 3: CONTROLE DE CUPONS (CUPOM ÚNICO WESLEY47, DALVILENE E THAIS)
 COMO USAR E EDITAR ESTE BLOCO:
@@ -1531,7 +1462,7 @@ COMO USAR E EDITAR ESTE BLOCO:
 2. Entrega em Mãos (entregaEmMaos):
    - Quem digitar o código libera "Entrega em Mãos (Grátis)" e trava o CEP.
 3. Foto e tempo de exibição (parceiros):
-   - Controla o nome, a foto (pode trocar SVG_PARCEIRO por "img/wesley.jpg") e o tempo na tela.
+   - Controla o nome, a foto (coloque o caminho entre aspas, ex: "img/wesley.jpg", ou deixe "") e o tempo na tela.
 4. Como CANCELAR ou DESATIVAR um cupom:
    - Na hora da venda na tela: clique no botão vermelho "Cancelar Cupom".
    - No código (definitivo): apague a linha do cupom ou coloque // no início.
@@ -1552,19 +1483,19 @@ COMO USAR E EDITAR ESTE BLOCO:
       parceiros: {
         "WESLEY47": {
           nome: "Wesley",
-          foto: SVG_PARCEIRO("Wesley", "#0033c6"),
+          foto: "",
           tempoVisivelMs: 5200,
           irParaEntrega: true
         },
         "DALVILENE": {
           nome: "Dalvilene",
-          foto: SVG_PARCEIRO("Dalvilene", "#15803d"),
+          foto: "",
           tempoVisivelMs: 5200,
           irParaEntrega: true
         },
         "THAIS": {
           nome: "Thaís",
-          foto: SVG_PARCEIRO("Thaís", "#7c3aed"),
+          foto: "",
           tempoVisivelMs: 5200,
           irParaEntrega: true
         }
@@ -1620,8 +1551,13 @@ COMO USAR E EDITAR ESTE BLOCO:
         if (!parceiro || !box) return;
 
         if (img) {
-          img.src = parceiro.foto;
-          img.alt = parceiro.nome;
+          if (parceiro.foto) {
+            img.src = parceiro.foto;
+            img.alt = parceiro.nome;
+            img.style.display = "block";
+          } else {
+            img.style.display = "none";
+          }
         }
         if (nomeEl) nomeEl.textContent = "Cupom de " + parceiro.nome + " (" + codigo + ")";
         if (detEl) detEl.textContent = mensagemDetalhe;
@@ -1767,9 +1703,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Extensão Elétrica Reforçada 3m Cabo PP 2x1,5mm SIL 10A",
             descricao: "Montada com Cabo PP Flexível 2x1,5mm² SIL 100% cobre e plugues 10A com prensa-cabo.",
             preco: 49.90,
-            foto1: SVG_EXTENSAO("3M"),
-            foto2: SVG_EXTENSAO("PLUGUE 10A"),
-            foto3: SVG_EXTENSAO("CABO PP SIL"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1777,9 +1713,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Extensão Elétrica Profissional 5m Cabo PP 2x1,5mm SIL 10A",
             descricao: "Ideal para bancada, oficina, casa e equipamentos elétricos de até 10A.",
             preco: 64.90,
-            foto1: SVG_EXTENSAO("5M"),
-            foto2: SVG_EXTENSAO("TOMADA 10A"),
-            foto3: SVG_EXTENSAO("100% COBRE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1787,9 +1723,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Extensão Elétrica Pesada 10m Cabo PP 2x1,5mm SIL 10A",
             descricao: "Alcance de 10 metros com dupla isolação em PVC e plugues reforçados.",
             preco: 98.90,
-            foto1: SVG_EXTENSAO("10M"),
-            foto2: SVG_EXTENSAO("DUPLA ISOL."),
-            foto3: SVG_EXTENSAO("PRENSA-CABO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1797,9 +1733,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Rabicho Adaptador 10A para 20A Cabo PP 2x1,5mm SIL",
             descricao: "Entrada 10A (pino fino) e saída 20A (pino grosso) com prensa-cabo parafusado.",
             preco: 39.90,
-            foto1: SVG_EXTENSAO("10A->20A"),
-            foto2: SVG_EXTENSAO("PINO 20A"),
-            foto3: SVG_EXTENSAO("ACABAMENTO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1807,9 +1743,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Chave Teste 110V / 220V para Tomadas e Circuitos",
             descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros elétricos.",
             preco: 19.90,
-            foto1: SVG_EXTENSAO("CHAVE TESTE"),
-            foto2: SVG_EXTENSAO("110/220V"),
-            foto3: SVG_EXTENSAO("VISOR NEON"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1817,9 +1753,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Multímetro Digital Portátil com Pontas de Prova",
             descricao: "Medição de tensão AC/DC, corrente, resistência e teste de continuidade com bip.",
             preco: 49.90,
-            foto1: SVG_EXTENSAO("MULTÍMETRO"),
-            foto2: SVG_EXTENSAO("VISOR LCD"),
-            foto3: SVG_EXTENSAO("PONTAS PROVA"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1827,9 +1763,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Fita Isolante Antichama 19mm x 20m Profissional",
             descricao: "Alta aderência e isolação elétrica segura para emendas residenciais e automotivas.",
             preco: 12.90,
-            foto1: SVG_EXTENSAO("FITA ISOLANTE"),
-            foto2: SVG_EXTENSAO("ANTICHAMA"),
-            foto3: SVG_EXTENSAO("20 METROS"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1837,9 +1773,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
             descricao: "Corte preciso de fios e cabos de cobre com empunhadura isolada e ergonômica.",
             preco: 36.90,
-            foto1: SVG_EXTENSAO("ALICATE CORTE"),
-            foto2: SVG_EXTENSAO("AÇO TEMPERADO"),
-            foto3: SVG_EXTENSAO("CABO ISOLADO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           }
         ]
@@ -1853,9 +1789,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Alicate Universal 8 Polegadas Cabo Isolado",
             descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.",
             preco: 44.90,
-            foto1: SVG_FERRAMENTA("ALICATE 8\""),
-            foto2: SVG_FERRAMENTA("CORTE AÇO"),
-            foto3: SVG_FERRAMENTA("CABO ISOLADO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1863,9 +1799,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Jogo Chaves Fenda e Phillips Imantadas (6 Peças)",
             descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.",
             preco: 54.90,
-            foto1: SVG_FERRAMENTA("CHAVES 6PÇ"),
-            foto2: SVG_FERRAMENTA("PONTA IMÃ"),
-            foto3: SVG_FERRAMENTA("KIT COMPLETO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1873,9 +1809,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Trena Emborrachada 5 Metros com Trava",
             descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.",
             preco: 29.90,
-            foto1: SVG_FERRAMENTA("TRENA 5M"),
-            foto2: SVG_FERRAMENTA("TRAVA RÁPIDA"),
-            foto3: SVG_FERRAMENTA("FITA LARGA"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1883,9 +1819,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Estilete Profissional Largo 18mm com Trava Metálica",
             descricao: "Corpo reforçado com guia metálica e lâmina retrátil de corte preciso.",
             preco: 16.90,
-            foto1: SVG_FERRAMENTA("ESTILETE 18MM"),
-            foto2: SVG_FERRAMENTA("TRAVA FIRME"),
-            foto3: SVG_FERRAMENTA("LÂMINA AÇO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1893,9 +1829,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Canetão Marcador Permanente Ponta Chanfrada",
             descricao: "Tinta preta de secagem rápida para marcar caixas, cabos, plásticos e metais.",
             preco: 9.90,
-            foto1: SVG_FERRAMENTA("CANETÃO"),
-            foto2: SVG_FERRAMENTA("PERMANENTE"),
-            foto3: SVG_FERRAMENTA("PONTA GROSSA"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1903,9 +1839,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Soquete Sextavado 9/16 Polegada Encaixe 1/2\"",
             descricao: "Fabricado em aço cromo vanádio de alta resistência para aperto firme.",
             preco: 22.90,
-            foto1: SVG_FERRAMENTA("SOQUETE 9/16"),
-            foto2: SVG_FERRAMENTA("CROMO VANÁDIO"),
-            foto3: SVG_FERRAMENTA("ENCAIXE 1/2\""),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1913,9 +1849,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Alongador Extensor de Soquete 5 Polegadas Encaixe 1/2\"",
             descricao: "Alcança parafusos e porcas em locais profundos com encaixe seguro.",
             preco: 28.90,
-            foto1: SVG_FERRAMENTA("ALONGADOR"),
-            foto2: SVG_FERRAMENTA("ENCAIXE 1/2\""),
-            foto3: SVG_FERRAMENTA("AÇO CR-V"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -1923,9 +1859,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Pacote Fita Hellerman Abraçadeira de Nylon (100 Unid.)",
             descricao: "Organização e fixação resistente de fios, cabos e mangueiras.",
             preco: 18.90,
-            foto1: SVG_FERRAMENTA("FITA HELLERMAN"),
-            foto2: SVG_FERRAMENTA("100 UNIDADES"),
-            foto3: SVG_FERRAMENTA("NYLON FORTE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           }
         ]
@@ -1939,11 +1875,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Caneca Branca 325ml — Coloque Sua Arte Aqui",
             descricao: "Personalize com sua foto, logo ou frase. Anexe sua arte no fechamento do pedido.",
             preco: 39.90,
-            foto1: SVG_CANECA("#ffffff", "SUA ARTE AQUI"),
-            foto2: SVG_CANECA("#eff6ff", "ARTE FRENTE"),
-            foto3: SVG_CANECA("#fef9c3", "ARTE VERSO"),
-            foto4: SVG_CANECA("#f0fdf4", "PORCELANA AAA"),
-            foto5: SVG_CANECA("#fdf2f8", "CAIXA PRESENTE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: true
           },
           {
@@ -1951,11 +1887,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta",
             descricao: "Estampa exclusiva criada pelo nosso estúdio em alta definição. Compra direta.",
             preco: 35.00,
-            foto1: SVG_CANECA("#eff6ff", "ARTE PRONTA"),
-            foto2: SVG_CANECA("#ffffff", "ALTA DEFINIÇÃO"),
-            foto3: SVG_CANECA("#fef9c3", "BRILHO VIVO"),
-            foto4: SVG_CANECA("#f0fdf4", "325ML"),
-            foto5: SVG_CANECA("#fdf2f8", "ENVIO RÁPIDO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -1963,11 +1899,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Caneca Mágica Preta Fosca 325ml — Arte Pronta",
             descricao: "Revela a estampa exclusiva quando recebe bebida quente. Compra direta.",
             preco: 45.00,
-            foto1: SVG_CANECA("#111111", "MÁGICA"),
-            foto2: SVG_CANECA("#334155", "AQUECENDO"),
-            foto3: SVG_CANECA("#ffffff", "REVELADA"),
-            foto4: SVG_CANECA("#eff6ff", "ARTE STUDIO"),
-            foto5: SVG_CANECA("#1e293b", "FOSCA 325ML"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -1975,11 +1911,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Squeeze Alumínio Sport Branco 600ml",
             descricao: "Leve e resistente com estampa de alta durabilidade para academia ou trabalho.",
             preco: 36.90,
-            foto1: SVG_SQUEEZE("600ML"),
-            foto2: SVG_SQUEEZE("TAMPA ROSCA"),
-            foto3: SVG_SQUEEZE("ESTAMPA HD"),
-            foto4: SVG_SQUEEZE("ALUMÍNIO"),
-            foto5: SVG_SQUEEZE("SPORT"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -1987,11 +1923,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Caneca de Chopp Vidro Jateado 475ml",
             descricao: "Vidro grosso jateado com acabamento fosco elegante e estampa em alta definição.",
             preco: 49.90,
-            foto1: SVG_CANECA("#e2e8f0", "CHOPP 475ML"),
-            foto2: SVG_CANECA("#f8fafc", "VIDRO JATEADO"),
-            foto3: SVG_CANECA("#eff6ff", "ALÇA FORTE"),
-            foto4: SVG_CANECA("#fef9c3", "CHURRASCO"),
-            foto5: SVG_CANECA("#f1f5f9", "PRESENTE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -1999,11 +1935,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Placa Decorativa MDF 3mm Sublimada 20x28cm",
             descricao: "Placa leve em MDF 3mm com brilho intenso e fita dupla face para fixação.",
             preco: 29.90,
-            foto1: SVG_CANECA("#f8fafc", "MDF 3MM"),
-            foto2: SVG_CANECA("#eff6ff", "BRILHO HD"),
-            foto3: SVG_CANECA("#fef3c7", "20x28CM"),
-            foto4: SVG_CANECA("#ecfdf5", "DUPLA FACE"),
-            foto5: SVG_CANECA("#f1f5f9", "DECORAÇÃO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -2011,11 +1947,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Placa Decorativa MDF 6mm Reforçada 20x28cm",
             descricao: "Espessura robusta de 6mm com acabamento resinado brilhante de alta resistência.",
             preco: 39.90,
-            foto1: SVG_CANECA("#e2e8f0", "MDF 6MM"),
-            foto2: SVG_CANECA("#eff6ff", "REFORÇADA"),
-            foto3: SVG_CANECA("#fef3c7", "RESINADA"),
-            foto4: SVG_CANECA("#ecfdf5", "20x28CM"),
-            foto5: SVG_CANECA("#f1f5f9", "PREMIUM"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           },
           {
@@ -2023,11 +1959,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Kit Presente Caneca + Placa Decorativa MDF",
             descricao: "Combinação pronta para presentear com acabamento sublimado profissional.",
             preco: 59.90,
-            foto1: SVG_CANECA("#ffffff", "KIT PRESENTE"),
-            foto2: SVG_CANECA("#eff6ff", "CANECA 325ML"),
-            foto3: SVG_CANECA("#fef9c3", "PLACA MDF"),
-            foto4: SVG_CANECA("#f0fdf4", "ESTAMPA HD"),
-            foto5: SVG_CANECA("#fdf2f8", "PRONTO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
+            foto4: "",
+            foto5: "",
             exigeArte: false
           }
         ]
@@ -2041,9 +1977,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
             descricao: "Fragrância clássica de carro novo com boa fixação para veículos.",
             preco: 24.90,
-            foto1: SVG_CARRO_CASA("CARRO NOVO"),
-            foto2: SVG_CARRO_CASA("SPRAY 100ML"),
-            foto3: SVG_CARRO_CASA("ALTA FIXAÇÃO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2051,9 +1987,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Aromatizante Spray Lavanda Suave 100ml",
             descricao: "Aroma equilibrado de lavanda para interiores de carros e ambientes.",
             preco: 24.90,
-            foto1: SVG_CARRO_CASA("LAVANDA"),
-            foto2: SVG_CARRO_CASA("FRASCO 100ML"),
-            foto3: SVG_CARRO_CASA("SUAVE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2061,9 +1997,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Aromatizante Spray Tutti-Frutti 100ml",
             descricao: "Aroma frutado marcante em frasco spray prático de 100ml.",
             preco: 24.90,
-            foto1: SVG_CARRO_CASA("TUTTI-FRUTTI"),
-            foto2: SVG_CARRO_CASA("SPRAY FINO"),
-            foto3: SVG_CARRO_CASA("FRUTADO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2071,9 +2007,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Aromatizante Spray Masculino 100ml",
             descricao: "Fragrância refrescante inspirada em perfumaria masculina.",
             preco: 24.90,
-            foto1: SVG_CARRO_CASA("MASCULINO"),
-            foto2: SVG_CARRO_CASA("PERFUMADO"),
-            foto3: SVG_CARRO_CASA("100ML"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2081,9 +2017,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml",
             descricao: "Realça o preto dos pneus com brilho duradouro e acabamento limpo sem ressecar.",
             preco: 22.90,
-            foto1: SVG_CARRO_CASA("PRETINHO PNEU"),
-            foto2: SVG_CARRO_CASA("BRILHO INTENSO"),
-            foto3: SVG_CARRO_CASA("500ML"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2091,9 +2027,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Difusor de Aromas com Varetas para Casa 250ml",
             descricao: "Perfuma salas, quartos e escritórios continuamente. Acompanha varetas difusoras.",
             preco: 34.90,
-            foto1: SVG_CARRO_CASA("DIFUSOR VARETAS"),
-            foto2: SVG_CARRO_CASA("CASA & LOJA"),
-            foto3: SVG_CARRO_CASA("250ML"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2101,9 +2037,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Sabonete Artesanal Perfumado em Barra",
             descricao: "Espuma cremosa e fragrância marcante para banho, lavabo ou presente.",
             preco: 14.90,
-            foto1: SVG_CARRO_CASA("SABONETE"),
-            foto2: SVG_CARRO_CASA("ARTESANAL"),
-            foto3: SVG_CARRO_CASA("PERFUMADO"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           },
           {
@@ -2111,9 +2047,9 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             nome: "Vela Aromática Decorativa em Copo",
             descricao: "Cria um ambiente acolhedor e perfumado em casa com queima limpa e duradoura.",
             preco: 29.90,
-            foto1: SVG_CARRO_CASA("VELA AROMÁTICA"),
-            foto2: SVG_CARRO_CASA("COPO VIDRO"),
-            foto3: SVG_CARRO_CASA("AMBIENTE"),
+            foto1: "",
+            foto2: "",
+            foto3: "",
             exigeArte: false
           }
         ]
@@ -2122,58 +2058,58 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
 
     var GUIA_PONTO_5 = `
 🔴 PONTO 5: CATÁLOGO EXTRA ("MAIS PRODUTO" — 8 VITRINES POR ABA)
-- Aqui você edita os produtos das 5 abas extras (Cama, Mesa & Banho, Decora & Organiza, Casa & Cozinha, Churrasco & Lazer e Bijuterias).
+- Aqui você edita os produtos das 5 abas extras (pode adicionar foto1: "img/foto.jpg" em qualquer item).
 `;
     var CATALOGO_EXTRA_POR_CATEGORIA = {
       "Cama, Mesa & Banho": [
-        { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, rotuloSvg: "CASAL", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
-        { id: "CMB-02", nome: "Kit Toalha de Banho e Rosto", preco: 49.90, rotuloSvg: "TOALHAS", descricao: "Kit toalhas de banho e rosto absorventes para uso diário." },
-        { id: "CMB-03", nome: "Jogo de Lençol Infantil Estampado", preco: 54.90, rotuloSvg: "INFANTIL", descricao: "Conjunto macio e colorido para quarto infantil e crianças." },
-        { id: "CMB-04", nome: "Toalha de Banho Infantil com Capuz", preco: 39.90, rotuloSvg: "BANHO KIDS", descricao: "Toalha felpuda infantil confortável para o pós-banho." },
-        { id: "CMB-05", nome: "Cobre-Leito Matelassê Dupla Face", preco: 89.90, rotuloSvg: "COBRE-LEITO", descricao: "Acabamento matelassê leve e elegante para cama casal." },
-        { id: "CMB-06", nome: "Kit 2 Fronhas Travesseiro Toque Macio", preco: 24.90, rotuloSvg: "FRONHAS", descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida." },
-        { id: "CMB-07", nome: "Toalha de Mesa Retangular 6 Lugares", preco: 44.90, rotuloSvg: "MESA 6 LUG.", descricao: "Protege e decora a mesa de jantar com estampa moderna." },
-        { id: "CMB-08", nome: "Tapete Antiderrapante para Banheiro", preco: 29.90, rotuloSvg: "TAPETE", descricao: "Base antiderrapante segura e toque macio ao sair do banho." }
+        { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, foto1: "", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
+        { id: "CMB-02", nome: "Kit Toalha de Banho e Rosto", preco: 49.90, foto1: "", descricao: "Kit toalhas de banho e rosto absorventes para uso diário." },
+        { id: "CMB-03", nome: "Jogo de Lençol Infantil Estampado", preco: 54.90, foto1: "", descricao: "Conjunto macio e colorido para quarto infantil e crianças." },
+        { id: "CMB-04", nome: "Toalha de Banho Infantil com Capuz", preco: 39.90, foto1: "", descricao: "Toalha felpuda infantil confortável para o pós-banho." },
+        { id: "CMB-05", nome: "Cobre-Leito Matelassê Dupla Face", preco: 89.90, foto1: "", descricao: "Acabamento matelassê leve e elegante para cama casal." },
+        { id: "CMB-06", nome: "Kit 2 Fronhas Travesseiro Toque Macio", preco: 24.90, foto1: "", descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida." },
+        { id: "CMB-07", nome: "Toalha de Mesa Retangular 6 Lugares", preco: 44.90, foto1: "", descricao: "Protege e decora a mesa de jantar com estampa moderna." },
+        { id: "CMB-08", nome: "Tapete Antiderrapante para Banheiro", preco: 29.90, foto1: "", descricao: "Base antiderrapante segura e toque macio ao sair do banho." }
       ],
       "Decora & Organiza": [
-        { id: "DO-01", nome: "Vaso Decorativo Minimalista", preco: 34.90, rotuloSvg: "VASO", descricao: "Vaso decorativo moderno para salas, estantes e mesas." },
-        { id: "DO-02", nome: "Porta-Retrato 15x20cm Clássico", preco: 22.90, rotuloSvg: "RETRATO", descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede." },
-        { id: "DO-03", nome: "Caixa Organizadora com Tampa 20L", preco: 35.90, rotuloSvg: "CAIXA 20L", descricao: "Caixa organizadora empilhável com tampa firme para armários." },
-        { id: "DO-04", nome: "Organizador de Cabos e Viagem", preco: 27.90, rotuloSvg: "CABOS", descricao: "Estojo prático para guardar cabos, carregadores e acessórios." },
-        { id: "DO-05", nome: "Cesto Organizador Multiuso Flexível", preco: 31.90, rotuloSvg: "CESTO", descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório." },
-        { id: "DO-06", nome: "Prateleira Suporte Multiuso Parede", preco: 39.90, rotuloSvg: "PRATELEIRA", descricao: "Suporte compacto para organizar livros, plantas e objetos." },
-        { id: "DO-07", nome: "Kit 3 Nichos Organizadores de Gaveta", preco: 26.90, rotuloSvg: "GAVETA", descricao: "Divisórias práticas para manter gavetas sempre arrumadas." },
-        { id: "DO-08", nome: "Relógio de Parede Moderno Silencioso", preco: 45.90, rotuloSvg: "RELÓGIO", descricao: "Design limpo com mecanismo contínuo sem tique-taque." }
+        { id: "DO-01", nome: "Vaso Decorativo Minimalista", preco: 34.90, foto1: "", descricao: "Vaso decorativo moderno para salas, estantes e mesas." },
+        { id: "DO-02", nome: "Porta-Retrato 15x20cm Clássico", preco: 22.90, foto1: "", descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede." },
+        { id: "DO-03", nome: "Caixa Organizadora com Tampa 20L", preco: 35.90, foto1: "", descricao: "Caixa organizadora empilhável com tampa firme para armários." },
+        { id: "DO-04", nome: "Organizador de Cabos e Viagem", preco: 27.90, foto1: "", descricao: "Estojo prático para guardar cabos, carregadores e acessórios." },
+        { id: "DO-05", nome: "Cesto Organizador Multiuso Flexível", preco: 31.90, foto1: "", descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório." },
+        { id: "DO-06", nome: "Prateleira Suporte Multiuso Parede", preco: 39.90, foto1: "", descricao: "Suporte compacto para organizar livros, plantas e objetos." },
+        { id: "DO-07", nome: "Kit 3 Nichos Organizadores de Gaveta", preco: 26.90, foto1: "", descricao: "Divisórias práticas para manter gavetas sempre arrumadas." },
+        { id: "DO-08", nome: "Relógio de Parede Moderno Silencioso", preco: 45.90, foto1: "", descricao: "Design limpo com mecanismo contínuo sem tique-taque." }
       ],
       "Casa & Cozinha": [
-        { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças", preco: 59.90, rotuloSvg: "POTES", descricao: "Potes herméticos com vedação para organizar mantimentos." },
-        { id: "COZ-02", nome: "Tábua de Corte Bambu Natural", preco: 38.90, rotuloSvg: "TÁBUA", descricao: "Tábua de corte em bambu resistente e higiênica." },
-        { id: "COZ-03", nome: "Garrafinha Infantil com Canudo 400ml", preco: 32.90, rotuloSvg: "GARRAFINHA", descricao: "Garrafinha leve com canudo retrátil para lancheira." },
-        { id: "COZ-04", nome: "Kit Utensílios de Silicone 5 Peças", preco: 49.90, rotuloSvg: "UTENSÍLIOS", descricao: "Espátulas e concha de silicone que não riscam panelas." },
-        { id: "COZ-05", nome: "Escorredor de Louças Compacto", preco: 46.90, rotuloSvg: "ESCORREDOR", descricao: "Porta-pratos e talheres prático para bancada da pia." },
-        { id: "COZ-06", nome: "Jarra de Vidro com Tampa 1,5 Litro", preco: 36.90, rotuloSvg: "JARRA 1,5L", descricao: "Ideal para sucos e água na geladeira com alça ergonômica." },
-        { id: "COZ-07", nome: "Kit 3 Panos de Prato Reforçados", preco: 21.90, rotuloSvg: "PANOS PRATO", descricao: "Tecido 100% algodão com excelente absorção na cozinha." },
-        { id: "COZ-08", nome: "Porta-Temperos Giratório 6 Potes", preco: 54.90, rotuloSvg: "TEMPEROS", descricao: "Mantém os temperos organizados e fáceis de alcançar." }
+        { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças", preco: 59.90, foto1: "", descricao: "Potes herméticos com vedação para organizar mantimentos." },
+        { id: "COZ-02", nome: "Tábua de Corte Bambu Natural", preco: 38.90, foto1: "", descricao: "Tábua de corte em bambu resistente e higiênica." },
+        { id: "COZ-03", nome: "Garrafinha Infantil com Canudo 400ml", preco: 32.90, foto1: "", descricao: "Garrafinha leve com canudo retrátil para lancheira." },
+        { id: "COZ-04", nome: "Kit Utensílios de Silicone 5 Peças", preco: 49.90, foto1: "", descricao: "Espátulas e concha de silicone que não riscam panelas." },
+        { id: "COZ-05", nome: "Escorredor de Louças Compacto", preco: 46.90, foto1: "", descricao: "Porta-pratos e talheres prático para bancada da pia." },
+        { id: "COZ-06", nome: "Jarra de Vidro com Tampa 1,5 Litro", preco: 36.90, foto1: "", descricao: "Ideal para sucos e água na geladeira com alça ergonômica." },
+        { id: "COZ-07", nome: "Kit 3 Panos de Prato Reforçados", preco: 21.90, foto1: "", descricao: "Tecido 100% algodão com excelente absorção na cozinha." },
+        { id: "COZ-08", nome: "Porta-Temperos Giratório 6 Potes", preco: 54.90, foto1: "", descricao: "Mantém os temperos organizados e fáceis de alcançar." }
       ],
       "Churrasco & Lazer": [
-        { id: "CHU-01", nome: "Kit Churrasco Faca 8\" e Garfo Trinchante", preco: 69.90, rotuloSvg: "FACA & GARFO", descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos." },
-        { id: "CHU-02", nome: "Tábua de Carne Madeira com Canaleta", preco: 58.90, rotuloSvg: "TÁBUA CARNE", descricao: "Canaleta funda para reter líquidos durante o corte do churrasco." },
-        { id: "CHU-03", nome: "Pegador de Carne e Grelha Aço Inox", preco: 27.90, rotuloSvg: "PEGADOR", descricao: "Pegador reforçado com trava para manusear cortes na brasa." },
-        { id: "CHU-04", nome: "Acendedor Elétrico Rápido para Carvão", preco: 49.90, rotuloSvg: "ACENDEDOR", descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva." },
-        { id: "CHU-05", nome: "Bolsa Térmica Cooler 18 Litros", preco: 64.90, rotuloSvg: "TÉRMICA 18L", descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio." },
-        { id: "CHU-06", nome: "Grelha Argentina Inox para Churrasqueira", preco: 84.90, rotuloSvg: "GRELHA INOX", descricao: "Calhas inclinadas que evitam labaredas e assam por igual." },
-        { id: "CHU-07", nome: "Kit 6 Espetos Simples de Aço Inox", preco: 44.90, rotuloSvg: "ESPETOS 6PÇ", descricao: "Espetos resistentes com cabo térmico para carnes e petiscos." },
-        { id: "CHU-08", nome: "Copo Térmico Inox com Tampa 473ml", preco: 39.90, rotuloSvg: "COPO TÉRMICO", descricao: "Parede dupla isolada a vácuo para conservar bebida gelada." }
+        { id: "CHU-01", nome: "Kit Churrasco Faca 8\" e Garfo Trinchante", preco: 69.90, foto1: "", descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos." },
+        { id: "CHU-02", nome: "Tábua de Carne Madeira com Canaleta", preco: 58.90, foto1: "", descricao: "Canaleta funda para reter líquidos durante o corte do churrasco." },
+        { id: "CHU-03", nome: "Pegador de Carne e Grelha Aço Inox", preco: 27.90, foto1: "", descricao: "Pegador reforçado com trava para manusear cortes na brasa." },
+        { id: "CHU-04", nome: "Acendedor Elétrico Rápido para Carvão", preco: 49.90, foto1: "", descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva." },
+        { id: "CHU-05", nome: "Bolsa Térmica Cooler 18 Litros", preco: 64.90, foto1: "", descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio." },
+        { id: "CHU-06", nome: "Grelha Argentina Inox para Churrasqueira", preco: 84.90, foto1: "", descricao: "Calhas inclinadas que evitam labaredas e assam por igual." },
+        { id: "CHU-07", nome: "Kit 6 Espetos Simples de Aço Inox", preco: 44.90, foto1: "", descricao: "Espetos resistentes com cabo térmico para carnes e petiscos." },
+        { id: "CHU-08", nome: "Copo Térmico Inox com Tampa 473ml", preco: 39.90, foto1: "", descricao: "Parede dupla isolada a vácuo para conservar bebida gelada." }
       ],
       "Bijuterias": [
-        { id: "BIJ-01", nome: "Conjunto Colar e Brinco Ponto de Luz", preco: 29.90, rotuloSvg: "CONJUNTO", descricao: "Conjunto delicado para uso diário ou presente." },
-        { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos", preco: 24.90, rotuloSvg: "ARGOLAS", descricao: "Três pares de argolas em tamanhos variados." },
-        { id: "BIJ-03", nome: "Pulseira Elo Português Delicada", preco: 22.90, rotuloSvg: "PULSEIRA", descricao: "Acabamento brilhante leve e confortável no pulso." },
-        { id: "BIJ-04", nome: "Colar Corrente Veneziana Pingente Coração", preco: 27.90, rotuloSvg: "COLAR", descricao: "Modelo clássico versátil que combina com qualquer look." },
-        { id: "BIJ-05", nome: "Anel Solitário Regulável Brilho", preco: 19.90, rotuloSvg: "ANEL", descricao: "Aro ajustável com pedra central brilhante." },
-        { id: "BIJ-06", nome: "Kit 3 Pares de Brincos Pérola Clássica", preco: 21.90, rotuloSvg: "PÉROLAS", descricao: "Tamanhos P, M e G para variar no dia a dia." },
-        { id: "BIJ-07", nome: "Tornozeleira Feminina Bolinhas Delicada", preco: 23.90, rotuloSvg: "TORNOZELEIRA", descricao: "Leve e resistente para usar com sandálias e tênis." },
-        { id: "BIJ-08", nome: "Porta-Joias Portátil Viagem Compacto", preco: 32.90, rotuloSvg: "PORTA-JOIAS", descricao: "Estojo com divisórias para anéis, colares e brincos." }
+        { id: "BIJ-01", nome: "Conjunto Colar e Brinco Ponto de Luz", preco: 29.90, foto1: "", descricao: "Conjunto delicado para uso diário ou presente." },
+        { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos", preco: 24.90, foto1: "", descricao: "Três pares de argolas em tamanhos variados." },
+        { id: "BIJ-03", nome: "Pulseira Elo Português Delicada", preco: 22.90, foto1: "", descricao: "Acabamento brilhante leve e confortável no pulso." },
+        { id: "BIJ-04", nome: "Colar Corrente Veneziana Pingente Coração", preco: 27.90, foto1: "", descricao: "Modelo clássico versátil que combina com qualquer look." },
+        { id: "BIJ-05", nome: "Anel Solitário Regulável Brilho", preco: 19.90, foto1: "", descricao: "Aro ajustável com pedra central brilhante." },
+        { id: "BIJ-06", nome: "Kit 3 Pares de Brincos Pérola Clássica", preco: 21.90, foto1: "", descricao: "Tamanhos P, M e G para variar no dia a dia." },
+        { id: "BIJ-07", nome: "Tornozeleira Feminina Bolinhas Delicada", preco: 23.90, foto1: "", descricao: "Leve e resistente para usar com sandálias e tênis." },
+        { id: "BIJ-08", nome: "Porta-Joias Portátil Viagem Compacto", preco: 32.90, foto1: "", descricao: "Estojo com divisórias para anéis, colares e brincos." }
       ]
     };
 
@@ -2187,14 +2123,14 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
         cidade: "Diadema / SP",
         produto: "Extensão 10m Cabo PP 2x1,5mm SIL",
         texto: "Cabo firme de verdade, plugue não solta fácil e aguenta bem o uso diário.",
-        foto: SVG_EXTENSAO("10M • REAL")
+        foto: ""
       },
       {
         nome: "Juliana Almeida",
         cidade: "São Bernardo / SP",
         produto: "Caneca Branca de Porcelana 325ml",
         texto: "Estampa bem nítida e brilhante, ficou exatamente como enviei na arte.",
-        foto: SVG_CANECA("#eff6ff", "CLIENTE")
+        foto: ""
       }
     ];
 
@@ -2446,6 +2382,8 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             img.alt = nomeStr;
             img.loading = "lazy";
             imgBox.appendChild(img);
+          } else {
+            imgBox.textContent = "Foto do Produto";
           }
           topo.appendChild(imgBox);
 
@@ -2522,9 +2460,10 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
             var textoNorm = normalizarTextoBusca(prod.nome + " " + (prod.descricao || "") + " " + cat);
             if (gruposBusca && !textoCombinaComBusca(textoNorm, gruposBusca)) return;
 
-            var f1 = SVG_EXTRA(cat.toUpperCase(), prod.rotuloSvg || prod.id);
-            var f2 = SVG_EXTRA(cat.toUpperCase(), "DETALHE");
-            var f3 = SVG_EXTRA(cat.toUpperCase(), "MEDIDAS");
+            var f1 = (prod.foto1 || "").trim();
+            var f2 = (prod.foto2 || f1).trim();
+            var f3 = (prod.foto3 || f1).trim();
+            var imgsExtra = f1 ? [f1, f2, f3] : [];
             lista.push({
               id: prod.id,
               categoria: cat,
@@ -2532,7 +2471,7 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
               preco: Number(prod.preco) || 0,
               descricao: prod.descricao || "",
               foto: f1,
-              imagens: [f1, f2, f3]
+              imagens: imgsExtra
             });
           });
         }
@@ -2564,11 +2503,15 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
         var topo = document.createElement("div");
         var imgBox = document.createElement("div");
         imgBox.className = "produto-img-box";
-        var img = document.createElement("img");
-        img.src = item.foto;
-        img.alt = item.nome;
-        img.loading = "lazy";
-        imgBox.appendChild(img);
+        if (item.foto) {
+          var img = document.createElement("img");
+          img.src = item.foto;
+          img.alt = item.nome;
+          img.loading = "lazy";
+          imgBox.appendChild(img);
+        } else {
+          imgBox.textContent = "Foto do Produto";
+        }
         topo.appendChild(imgBox);
 
         var catTag = document.createElement("span");
@@ -2650,8 +2593,14 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
       if (!produtoSelecionadoDetalhe) return;
 
       if (fotoEl) {
-        fotoEl.src = produtoSelecionadoDetalhe.imagem || "";
-        fotoEl.alt = produtoSelecionadoDetalhe.nome || "Produto";
+        if (produtoSelecionadoDetalhe.imagem) {
+          fotoEl.src = produtoSelecionadoDetalhe.imagem;
+          fotoEl.alt = produtoSelecionadoDetalhe.nome || "Produto";
+          fotoEl.style.display = "inline-block";
+        } else {
+          fotoEl.removeAttribute("src");
+          fotoEl.style.display = "none";
+        }
       }
 
       if (thumbsEl) {
@@ -3176,8 +3125,11 @@ GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
         DEPOIMENTOS_CLIENTES.forEach(function(dep) {
           var card = document.createElement("div");
           card.className = "card-depoimento";
+          var imgHtml = dep.foto
+            ? '<img src="' + dep.foto + '" alt="' + dep.produto + '" onclick="this.classList.toggle(\'ampliada\')">'
+            : '';
           card.innerHTML =
-            '<img src="' + dep.foto + '" alt="' + dep.produto + '" onclick="this.classList.toggle(\'ampliada\')">' +
+            imgHtml +
             '<span class="depoimento-produto-tag">' + dep.produto + '</span>' +
             '<p class="depoimento-texto">"' + dep.texto + '"</p>' +
             '<div class="depoimento-autor">' + dep.nome + ' — ' + dep.cidade + '</div>';
