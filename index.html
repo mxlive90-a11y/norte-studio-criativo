@@ -12,7 +12,7 @@
        ========================================================================= */
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: rgba(0, 51, 198, 0.15);
+      -webkit-tap-highlight-color: rgba(17, 17, 17, 0.12);
     }
 
     html {
@@ -31,6 +31,7 @@
       touch-action: manipulation;
     }
 
+    /* Tela de manutenção opcional */
     .tela-site-construcao {
       display: none;
       position: fixed;
@@ -73,6 +74,7 @@
       font-size: 15px;
     }
 
+    /* Cabeçalho principal */
     header {
       background: #111;
       color: #fff;
@@ -87,6 +89,7 @@
       letter-spacing: 0.5px;
     }
 
+    /* Botão fixo do carrinho */
     .btn-carrinho-topo {
       position: fixed;
       top: 16px;
@@ -106,10 +109,11 @@
 
     .btn-carrinho-topo:hover,
     .btn-carrinho-topo:active {
-      background: #0033c6;
-      border-color: #0033c6;
+      background: #111;
+      border-color: #fff;
     }
 
+    /* Barra superior de CEP e rastreio */
     .barra-cep-topo {
       background: #1a1a1a;
       color: #fff;
@@ -170,6 +174,21 @@
       color: #111;
     }
 
+    /* Botão discreto de limpar CEP no topo (visível somente quando há texto) */
+    .btn-limpar-cep-topo {
+      display: none;
+      background: #334155 !important;
+      color: #fff !important;
+      padding: 7px 10px !important;
+      font-size: 12px !important;
+    }
+
+    .btn-limpar-cep-topo:hover,
+    .btn-limpar-cep-topo:active {
+      background: #475569 !important;
+      color: #fff !important;
+    }
+
     .btn-rastrear-topo {
       background: #facc15 !important;
       color: #111 !important;
@@ -201,6 +220,7 @@
       margin: 0 0 16px;
     }
 
+    /* Slider rotativo com 4 banners */
     .slider-wrapper {
       margin-bottom: 20px;
     }
@@ -274,7 +294,7 @@
 
     .slider-seta:hover,
     .slider-seta:active {
-      color: #60a5fa;
+      color: #fff;
       transform: translateY(-50%) scale(1.15);
     }
 
@@ -300,7 +320,7 @@
       transition: all 0.25s ease;
     }
 
-    .ponto:hover { background: #0033c6; }
+    .ponto:hover { background: #111; }
     .ponto.ativo { width: 13px; height: 13px; background: #111; }
 
     @media (max-width: 600px) {
@@ -325,6 +345,9 @@
       .slide-conteudo p { font-size: 12.5px; }
     }
 
+    /* =========================================================================
+       BARRA DE BUSCA E BOTÕES DE FILTRO (SEMPRE PRETO SÓLIDO #111)
+       ========================================================================= */
     .barra-busca-vitrine {
       background: #fff;
       border: 1px solid #e2e8f0;
@@ -348,32 +371,59 @@
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 4px 8px 4px 10px;
       overflow: hidden;
       transition: border-color 0.2s;
     }
 
-    .busca-input-wrap:focus-within { border-color: #0033c6; background: #fff; }
+    .busca-input-wrap:focus-within { border-color: #111; background: #fff; }
     .busca-input-wrap span { font-size: 14px; color: #64748b; flex-shrink: 0; }
     .busca-input-wrap input { flex: 1; min-width: 0; border: none; background: transparent; padding: 6px 4px; font-size: 14px; color: #111; outline: none; }
 
+    /* Botão "X" para limpar texto da busca */
     .btn-limpar-busca {
       display: none;
       background: #e2e8f0;
       color: #475569;
       border: none;
       border-radius: 5px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       flex-shrink: 0;
+      line-height: 1;
     }
 
-    .btn-limpar-busca:hover { background: #cbd5e1; color: #111; }
+    .btn-limpar-busca:hover,
+    .btn-limpar-busca:active {
+      background: #cbd5e1;
+      color: #111;
+    }
 
+    /* Botão preto "Procurar" posicionado à direita do "X" */
     .btn-procurar-vitrine {
-      display: none !important;
+      display: none;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.1;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-procurar-vitrine:hover,
+    .btn-procurar-vitrine:active,
+    .btn-procurar-vitrine:focus {
+      background: #111;
+      color: #fff;
+      outline: none;
     }
 
     .filtros-categoria-grupo {
@@ -382,22 +432,32 @@
       gap: 6px;
     }
 
+    /* Botões de categoria: sempre preto #111, sem ficar preso em azul */
     .btn-filtro-cat {
-      background: #111;
-      color: #fff;
-      border: 2px solid #111;
+      background: #111 !important;
+      color: #fff !important;
+      border: 2px solid #111 !important;
       border-radius: 7px;
       padding: 8px 12px;
       font-size: 12.5px;
       font-weight: bold;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      outline: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
+    .btn-filtro-cat:hover,
+    .btn-filtro-cat:focus,
+    .btn-filtro-cat:active,
     .btn-filtro-cat.ativo {
-      background: #0033c6;
-      border-color: #0033c6;
-      color: #fff;
+      background: #111 !important;
+      border-color: #111 !important;
+      color: #fff !important;
+      outline: none;
+    }
+
+    .btn-filtro-cat:active {
+      transform: scale(0.97);
     }
 
     @media (max-width: 600px) {
@@ -418,9 +478,7 @@
       }
     }
 
-    .btn-filtro-cat:hover,
-    .btn-filtro-cat:active { background: #0033c6; border-color: #0033c6; color: #fff; }
-
+    /* Botão preto flutuante "↑ Topo" no canto inferior direito */
     .btn-voltar-topo-flutuante {
       position: fixed;
       bottom: 22px;
@@ -442,7 +500,14 @@
     }
 
     .btn-voltar-topo-flutuante:hover,
-    .btn-voltar-topo-flutuante:active { background: #0033c6; border-color: #0033c6; transform: translateY(-1px); }
+    .btn-voltar-topo-flutuante:active,
+    .btn-voltar-topo-flutuante:focus {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+      transform: translateY(-1px);
+      outline: none;
+    }
 
     .aviso-sem-resultados {
       display: none;
@@ -500,8 +565,8 @@
 
     .produto:hover,
     .produto:active {
-      border-color: #0033c6;
-      box-shadow: 0 4px 14px rgba(0, 51, 198, 0.16);
+      border-color: #111;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
     .produto-img-box {
@@ -522,8 +587,8 @@
     }
 
     .produto:hover .produto-img-box {
-      border-color: #0033c6;
-      box-shadow: 0 2px 8px rgba(0, 51, 198, 0.18);
+      border-color: #111;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
     .produto-img-box img {
@@ -541,7 +606,10 @@
       font-size: 11px;
       font-weight: bold;
       text-transform: uppercase;
-      color: #0033c6;
+      color: #111;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
       margin-bottom: 6px;
     }
 
@@ -569,13 +637,15 @@
       font-weight: bold;
       font-size: 15px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
 
     .btn-comprar:hover,
-    .btn-comprar:active { background: #0033c6; }
+    .btn-comprar:active { background: #111; color: #fff; }
 
-    /* Catálogo Extra (MAIS PRODUTO) */
+    /* =========================================================================
+       CATÁLOGO EXTRA ("MAIS PRODUTO") ORGANIZADO + BOTÕES SEMPRE PRETOS
+       ========================================================================= */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
 
     .btn-mais-produto {
@@ -600,47 +670,113 @@
     .painel-mais-produtos {
       display: none;
       margin-top: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #fff;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       text-align: left;
     }
 
     .painel-mais-produtos.aberto { display: block; }
 
-    .barra-categorias-horizontal {
+    .cabecalho-painel-extra {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .btn-cat-extra-horiz {
-      background: #111;
-      color: #fff;
-      border: 2px solid #111;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
+    .subtitulo-painel-extra {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      text-align: center;
     }
 
-    .btn-cat-extra-horiz:hover { background: #0033c6; border-color: #0033c6; color: #fff; }
-    .btn-cat-extra-horiz.ativa { background: #fff; color: #0033c6; border-color: #0033c6; }
+    .barra-categorias-horizontal {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .barra-categorias-horizontal {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .barra-categorias-horizontal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+    }
+
+    /* Botões internos de Mais Produto: sempre preto #111, sem travar em azul */
+    .btn-cat-extra-horiz {
+      width: 100%;
+      background: #111 !important;
+      color: #fff !important;
+      border: 2px solid #111 !important;
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      line-height: 1.25;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-cat-extra-horiz:hover,
+    .btn-cat-extra-horiz:focus,
+    .btn-cat-extra-horiz:active,
+    .btn-cat-extra-horiz.ativa {
+      background: #111 !important;
+      border-color: #111 !important;
+      color: #fff !important;
+      outline: none;
+    }
+
+    .btn-cat-extra-horiz:active {
+      transform: scale(0.97);
+    }
+
+    .topo-lista-extra-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
 
     .titulo-secao-extra-topo {
-      margin: 0 0 14px;
+      margin: 0;
       font-size: 16px;
       font-weight: 800;
       color: #111;
       text-transform: uppercase;
       letter-spacing: 0.4px;
+      border-left: 4px solid #111;
+      padding-left: 10px;
+    }
+
+    .contador-itens-extra {
+      font-size: 12px;
+      font-weight: bold;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .rodape-mais-produtos-acao {
@@ -651,9 +787,9 @@
     }
 
     .btn-voltar-mais-produto {
-      background: #facc15;
-      color: #111;
-      border: 2px solid #eab308;
+      background: #111 !important;
+      color: #fff !important;
+      border: 2px solid #111 !important;
       border-radius: 8px;
       padding: 11px 22px;
       font-size: 13.5px;
@@ -663,6 +799,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      outline: none;
+    }
+
+    .btn-voltar-mais-produto:hover,
+    .btn-voltar-mais-produto:focus,
+    .btn-voltar-mais-produto:active {
+      background: #111 !important;
+      color: #fff !important;
+      border-color: #111 !important;
+      outline: none;
     }
 
     /* Redes Sociais & Sanfona */
@@ -695,9 +841,11 @@
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
 
-    .btn-rede-oficial-destaque:hover { background: #0033c6; border-color: #0033c6; }
+    .btn-rede-oficial-destaque:hover,
+    .btn-rede-oficial-destaque:active { background: #111; border-color: #111; color: #fff; }
 
     .info-sanfona-box {
       margin-top: 18px;
@@ -769,7 +917,8 @@
     .email-loja-box { font-size: 13px; color: #1e293b; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; word-break: break-all; }
     .lista-acoes-cliente { display: flex; flex-direction: column; gap: 7px; }
     .btn-acao-cliente { width: 100%; background: #fff; color: #111; border: 1px solid #111; border-radius: 6px; padding: 10px 10px; font-size: 13px; font-weight: bold; text-align: left; cursor: pointer; }
-    .btn-acao-cliente:hover { background: #0033c6; color: #fff; border-color: #0033c6; }
+    .btn-acao-cliente:hover,
+    .btn-acao-cliente:active { background: #111; color: #fff; border-color: #111; }
 
     .selos-rodape-vitrine {
       margin-top: 18px;
@@ -795,7 +944,7 @@
       color: #1e293b;
     }
 
-    .selo-seguranca-item svg { width: 18px; height: 18px; flex-shrink: 0; color: #0033c6; }
+    .selo-seguranca-item svg { width: 18px; height: 18px; flex-shrink: 0; color: #111; }
     .selo-seguranca-item strong { color: #111; display: block; font-size: 12px; line-height: 1.2; }
     .selo-seguranca-item span { color: #64748b; font-size: 10.5px; display: block; line-height: 1.2; }
 
@@ -864,16 +1013,16 @@
     .card-depoimento { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .card-depoimento img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; cursor: zoom-in; }
     .card-depoimento img.ampliada { height: auto; max-height: 340px; object-fit: contain; cursor: zoom-out; }
-    .depoimento-produto-tag { display: inline-block; background: #eff6ff; color: #0033c6; border: 1px solid #bfdbfe; border-radius: 5px; padding: 3px 8px; font-size: 11.5px; font-weight: bold; align-self: flex-start; }
+    .depoimento-produto-tag { display: inline-block; background: #f1f5f9; color: #111; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 8px; font-size: 11.5px; font-weight: bold; align-self: flex-start; }
     .depoimento-texto { font-size: 13.5px; color: #334155; font-style: italic; margin: 0; }
     .depoimento-autor { font-size: 12.5px; font-weight: bold; color: #111; }
     .label-form-modal { display: block; font-size: 13px; font-weight: bold; margin: 8px 0 4px; }
     .btn-enviar-modal { width: 100%; background: #111; color: #fff; border: none; border-radius: 8px; padding: 12px; font-weight: bold; cursor: pointer; margin-top: 8px; }
     .status-form-modal { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; }
     .status-form-modal.sucesso { display: block; background: #f0fdf4; border: 1px solid #16a34a; color: #166534; }
-    .box-status-rastreio { margin-top: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0033c6; border-radius: 8px; padding: 12px; font-size: 13.5px; display: none; }
+    .box-status-rastreio { margin-top: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #111; border-radius: 8px; padding: 12px; font-size: 13.5px; display: none; }
     .box-status-rastreio.visivel { display: block; }
-    .badge-status-pedido { display: inline-block; background: #0033c6; color: #fff; font-size: 11.5px; font-weight: bold; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .badge-status-pedido { display: inline-block; background: #111; color: #fff; font-size: 11.5px; font-weight: bold; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
 
     .overlay {
       display: none;
@@ -911,7 +1060,7 @@
     .detalhe-galeria-ml { display: flex; gap: 12px; align-items: flex-start; }
     .galeria-thumbs-vertical { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
     .galeria-thumb { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; border: 2px solid #e2e8f0; cursor: pointer; }
-    .galeria-thumb.ativa { border-color: #0033c6; }
+    .galeria-thumb.ativa { border-color: #111; }
     .detalhe-foto-wrap { flex: 1; text-align: center; background: #f8fafc; border-radius: 8px; padding: 10px; border: 1px solid #e5e7eb; }
     .detalhe-produto-foto { width: 100%; max-height: 290px; border-radius: 6px; object-fit: contain; background: #fff; cursor: zoom-in; }
     .detalhe-produto-foto.ampliada { max-height: 460px; cursor: zoom-out; }
@@ -931,7 +1080,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #ffffff;
-      background: #0033c6;
+      background: #111;
       padding: 5px 10px;
       border-radius: 6px;
       margin: 0 0 10px;
@@ -960,7 +1109,7 @@
     .btn-cep { background: #111; color: #fff; border: none; padding: 0 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .btn-cep:disabled { background: #94a3b8; }
 
-    /* Cupom + botão direto de cancelar cupom */
+    /* Cupom + botão direto de cancelar cupom (visível somente com cupom ativo) */
     .box-cupom-checkout { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
     .box-cupom-checkout label { display: block; font-size: 12.5px; font-weight: bold; color: #111; margin-bottom: 5px; }
     .status-cupom-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
@@ -984,7 +1133,7 @@
       gap: 12px;
       background: #111;
       color: #fff;
-      border: 2px solid #0033c6;
+      border: 2px solid #111;
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 10px;
@@ -1033,6 +1182,7 @@
       </div>
       <div class="cep-form-topo">
         <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" aria-label="CEP na barra superior">
+        <button type="button" class="btn-limpar-cep-topo" id="btn-limpar-cep-topo" title="Limpar CEP">&#10005;</button>
         <button type="button" id="btn-ok-cep-topo">OK</button>
         <button type="button" class="btn-rastrear-topo" id="btn-rastrear-topo">&#128230; Rastrear Pedido</button>
       </div>
@@ -1088,7 +1238,7 @@
       </div>
     </div>
 
-    <!-- Busca inteligente silenciosa e filtros -->
+    <!-- Busca inteligente e botões de categoria (sempre pretos, sem travar em azul) -->
     <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
@@ -1114,7 +1264,7 @@
     <!-- Vitrines principais -->
     <div id="vitrine-produtos"></div>
 
-    <!-- Catálogo Extra: MAIS PRODUTO -->
+    <!-- Catálogo Extra Organizado: MAIS PRODUTO -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto">
         <span>MAIS PRODUTO</span>
@@ -1122,17 +1272,25 @@
       </button>
 
       <div class="painel-mais-produtos" id="painel-mais-produtos">
-        <div class="barra-categorias-horizontal" id="barra-categorias-extra">
-          <button type="button" class="btn-cat-extra-horiz ativa" data-cat-extra="todas">Todos</button>
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho">Cama, Mesa &amp; Banho</button>
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decora & Organiza">Decora &amp; Organiza</button>
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Casa & Cozinha">Casa &amp; Cozinha</button>
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Churrasco & Lazer">Churrasco &amp; Lazer</button>
-          <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Bijuterias">Bijuterias</button>
+        <div class="cabecalho-painel-extra">
+          <p class="subtitulo-painel-extra">Escolha uma linha de variedades abaixo</p>
+          <div class="barra-categorias-horizontal" id="barra-categorias-extra">
+            <button type="button" class="btn-cat-extra-horiz ativa" data-cat-extra="todas">Todos</button>
+            <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Cama, Mesa & Banho">Cama, Mesa &amp; Banho</button>
+            <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Decora & Organiza">Decora &amp; Organiza</button>
+            <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Casa & Cozinha">Casa &amp; Cozinha</button>
+            <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Churrasco & Lazer">Churrasco &amp; Lazer</button>
+            <button type="button" class="btn-cat-extra-horiz" data-cat-extra="Bijuterias">Bijuterias</button>
+          </div>
         </div>
 
-        <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
+        <div class="topo-lista-extra-bar">
+          <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
+          <span class="contador-itens-extra" id="contador-itens-extra">40 itens</span>
+        </div>
+
         <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
+
         <div class="rodape-mais-produtos-acao">
           <button type="button" class="btn-voltar-mais-produto" id="btn-voltar-mais-produto">
             <span>&#8593;</span>
@@ -1240,7 +1398,7 @@
     </div>
   </main>
 
-  <!-- Botão preto para voltar ao topo -->
+  <!-- Botão preto flutuante para voltar ao topo -->
   <button type="button" class="btn-voltar-topo-flutuante" id="btn-voltar-topo" aria-label="Voltar ao topo">&#8593; Topo</button>
 
   <!-- Botão flutuante WhatsApp -->
@@ -1825,6 +1983,14 @@
       var totalSlidesTopo = 4;
       var ultimoElementoFocoAntesModal = null;
 
+      function liberarFocoBotoesFiltro() {
+        document.querySelectorAll(".btn-filtro-cat, .btn-cat-extra-horiz, .btn-procurar-vitrine, .btn-voltar-mais-produto").forEach(function(btn) {
+          if (document.activeElement === btn) {
+            try { btn.blur(); } catch (e) {}
+          }
+        });
+      }
+
       function formatarReal(valor) {
         return (Number(valor) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       }
@@ -1938,7 +2104,14 @@
         filtrarVitrine();
       }
 
-      function selecionarFiltroCategoria(catId, botaoClicado) {
+      function executarBotaoProcurar() {
+        filtrarVitrine();
+        liberarFocoBotoesFiltro();
+        var vitrineEl = document.getElementById("vitrine-produtos");
+        if (vitrineEl) vitrineEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function selecionarFiltroCategoria(catId) {
         if (catId === "mais-produto") {
           var painel = document.getElementById("painel-mais-produtos");
           var seta = document.getElementById("seta-mais-produto");
@@ -1949,13 +2122,13 @@
           }
           var btnMais = document.getElementById("btn-mais-produto");
           if (btnMais) btnMais.scrollIntoView({ behavior: "smooth", block: "center" });
+          liberarFocoBotoesFiltro();
           return;
         }
 
         document.querySelectorAll(".btn-filtro-cat").forEach(function(b) {
           b.classList.remove("ativo");
         });
-        if (botaoClicado) botaoClicado.classList.add("ativo");
 
         categoriaFiltroPrincipalAtual = catId || "todas";
         var input = document.getElementById("campo-busca-vitrine");
@@ -1964,6 +2137,7 @@
         }
         renderizarVitrine();
         filtrarVitrine();
+        liberarFocoBotoesFiltro();
 
         if (catId && catId !== "todas") {
           var vitrineEl = document.getElementById("vitrine-produtos");
@@ -1979,7 +2153,7 @@
         var grupos = expandirTermosBusca(termoBruto);
         var temTexto = termoBruto.length > 0;
         if (btnLimpar) btnLimpar.style.display = temTexto ? "inline-block" : "none";
-        if (btnProcurar) btnProcurar.style.display = "none";
+        if (btnProcurar) btnProcurar.style.display = temTexto ? "inline-block" : "none";
 
         var totalVisiveis = 0;
         document.querySelectorAll(".secao-categoria").forEach(function(secaoEl) {
@@ -2203,6 +2377,7 @@
         var aberto = painel.classList.toggle("aberto");
         if (seta) seta.innerHTML = aberto ? "&#9652;" : "&#9662;";
         if (aberto) renderizarMaisProdutos();
+        liberarFocoBotoesFiltro();
       }
 
       function retornarDiretoParaMaisProduto() {
@@ -2212,20 +2387,22 @@
         if (seta) seta.innerHTML = "&#9662;";
         var btn = document.getElementById("btn-mais-produto");
         if (btn) btn.scrollIntoView({ behavior: "smooth", block: "center" });
+        liberarFocoBotoesFiltro();
       }
 
-      function selecionarCategoriaExtra(nomeCat, botaoClicado) {
+      function selecionarCategoriaExtra(nomeCat) {
         document.querySelectorAll(".btn-cat-extra-horiz").forEach(function(btn) {
           btn.classList.remove("ativa");
         });
         categoriaExtraAtual = nomeCat || "todas";
-        if (botaoClicado) botaoClicado.classList.add("ativa");
         renderizarMaisProdutos();
+        liberarFocoBotoesFiltro();
       }
 
       function renderizarMaisProdutos(gruposBusca) {
         var gridEl = document.getElementById("grid-mais-produtos");
         var tituloEl = document.getElementById("titulo-categoria-extra");
+        var contadorEl = document.getElementById("contador-itens-extra");
         if (!gridEl) return;
 
         var lista = [];
@@ -2256,6 +2433,10 @@
           tituloEl.textContent = gruposBusca
             ? "Encontrados em Variedades & Utilidades"
             : (categoriaExtraAtual === "todas" ? "Variedades & Utilidades" : categoriaExtraAtual);
+        }
+
+        if (contadorEl) {
+          contadorEl.textContent = lista.length + (lista.length === 1 ? " item" : " itens");
         }
 
         gridEl.innerHTML = "";
@@ -2508,6 +2689,36 @@
       function formatarMascaraCep(valor) {
         var nums = String(valor || "").replace(/\D/g, "").slice(0, 8);
         return nums.length > 5 ? (nums.slice(0, 5) + "-" + nums.slice(5)) : nums;
+      }
+
+      function atualizarVisibilidadeLimparCepTopo() {
+        var input = document.getElementById("cep-topo-input");
+        var btn = document.getElementById("btn-limpar-cep-topo");
+        if (!btn) return;
+        var temTexto = input && input.value.trim().length > 0;
+        btn.style.display = temTexto ? "inline-block" : "none";
+      }
+
+      function limparCepTopo() {
+        var input = document.getElementById("cep-topo-input");
+        var resEl = document.getElementById("resultado-cep-topo");
+        var textoTopo = document.getElementById("texto-cep-topo");
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
+        if (resEl) {
+          resEl.style.display = "none";
+          resEl.textContent = "";
+        }
+        if (textoTopo) {
+          textoTopo.innerHTML = "<strong>Informe seu CEP</strong> para consultar prazo e entrega";
+        }
+        ultimoCepConsultado = null;
+        freteCalculado = 0;
+        prazoEstimadoTexto = "";
+        atualizarVisibilidadeLimparCepTopo();
+        atualizarResumo();
       }
 
       function calcularFreteSimples(cepLimpo, uf, localidade) {
@@ -2958,8 +3169,12 @@
         document.getElementById("btn-carrinho-topo").addEventListener("click", abrirCarrinho);
 
         var cepTopoInput = document.getElementById("cep-topo-input");
-        cepTopoInput.addEventListener("input", function() { this.value = formatarMascaraCep(this.value); });
+        cepTopoInput.addEventListener("input", function() {
+          this.value = formatarMascaraCep(this.value);
+          atualizarVisibilidadeLimparCepTopo();
+        });
         cepTopoInput.addEventListener("keydown", function(ev) { if (ev.key === "Enter") consultarCepTopo(); });
+        document.getElementById("btn-limpar-cep-topo").addEventListener("click", limparCepTopo);
         document.getElementById("btn-ok-cep-topo").addEventListener("click", consultarCepTopo);
         document.getElementById("btn-rastrear-topo").addEventListener("click", abrirModalRastreio);
 
@@ -2976,15 +3191,15 @@
         campoBusca.addEventListener("keydown", function(ev) {
           if (ev.key === "Enter") {
             ev.preventDefault();
-            filtrarVitrine();
+            executarBotaoProcurar();
           }
         });
         document.getElementById("btn-limpar-busca").addEventListener("click", limparBuscaVitrine);
-        document.getElementById("btn-procurar-vitrine").addEventListener("click", filtrarVitrine);
+        document.getElementById("btn-procurar-vitrine").addEventListener("click", executarBotaoProcurar);
 
         document.querySelectorAll("#filtros-categoria-grupo .btn-filtro-cat").forEach(function(btn) {
           btn.addEventListener("click", function() {
-            selecionarFiltroCategoria(this.getAttribute("data-cat"), this);
+            selecionarFiltroCategoria(this.getAttribute("data-cat"));
           });
         });
 
@@ -2992,7 +3207,7 @@
         document.getElementById("btn-voltar-mais-produto").addEventListener("click", retornarDiretoParaMaisProduto);
         document.querySelectorAll("#barra-categorias-extra .btn-cat-extra-horiz").forEach(function(btn) {
           btn.addEventListener("click", function() {
-            selecionarCategoriaExtra(this.getAttribute("data-cat-extra"), this);
+            selecionarCategoriaExtra(this.getAttribute("data-cat-extra"));
           });
         });
 
@@ -3130,6 +3345,7 @@
         }
         registrarEventos();
         renderizarVitrine();
+        atualizarVisibilidadeLimparCepTopo();
         atualizarCarrinho();
         filtrarVitrine();
       }
