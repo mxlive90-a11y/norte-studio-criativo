@@ -859,8 +859,19 @@
     .ml-preco-destaque { font-size: 28px; font-weight: 800; margin: 6px 0 4px; }
     .ml-parcelamento-destaque { font-size: 14px; font-weight: bold; color: #16a34a; margin: 0 0 8px; }
     .ml-condicao-pag { font-size: 13px; color: #475569; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
-    .ml-desc-titulo { font-size: 13px; font-weight: bold; text-transform: uppercase; margin: 0 0 6px; }
-    .detalhe-produto-desc { color: #334155; font-size: 14px; line-height: 1.55; margin: 0; }
+    .ml-desc-titulo {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      background: #0033c6;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin: 0 0 10px;
+    }
+    .detalhe-produto-desc { color: #111827; font-size: 14.5px; line-height: 1.6; margin: 0; white-space: pre-line; }
     .item-carrinho { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0; gap: 10px; }
     .item-info { flex: 1; font-size: 14px; }
     .item-info strong { display: block; margin-bottom: 3px; }
@@ -1540,19 +1551,19 @@
         "WESLEY47": {
           nome: "Wesley",
           foto: SVG_PARCEIRO("Wesley", "#0033c6"),
-          tempoVisivelMs: 3200,
+          tempoVisivelMs: 5200,
           irParaEntrega: true
         },
         "DALVILENE": {
           nome: "Dalvilene",
           foto: SVG_PARCEIRO("Dalvilene", "#15803d"),
-          tempoVisivelMs: 3200,
+          tempoVisivelMs: 5200,
           irParaEntrega: true
         },
         "THAIS": {
           nome: "Thaís",
           foto: SVG_PARCEIRO("Thaís", "#7c3aed"),
-          tempoVisivelMs: 3200,
+          tempoVisivelMs: 5200,
           irParaEntrega: true
         }
       },
@@ -1733,10 +1744,16 @@
     /* =========================================================================
        PONTO 5: VITRINES PRINCIPAIS (8 PRODUTOS EM CADA CATEGORIA)
        =========================================================================
-       - Para editar nome, descrição ou preço de qualquer produto, altere o
-         bloco correspondente abaixo.
-       - exigeArte: true faz aparecer o campo "Anexar foto ou arte" no checkout.
-       - exigeArte: false libera compra direta sem pedir arquivo do cliente.
+       GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
+       1. ASPAS DUPLAS ("..."): use para textos em uma linha só (nome, foto, etc).
+          - Cuidado: nunca coloque aspas duplas soltas dentro de aspas duplas!
+            Se precisar escrever polegadas (ex: 8"), escreva \" ou use crase `...`.
+       2. CRASES (`...`): use na descrição quando quiser PULAR LINHA (apertar Enter)
+          ou escrever aspas normais (" ou ') livremente sem travar o código.
+       3. VÍRGULA (,): vai sempre no final de cada campo (menos no último antes de }).
+       4. DOIS PONTOS (:): separa o nome do campo do seu valor (ex: preco: 49.90,).
+       5. PONTO (.) NO PREÇO: use ponto e não vírgula nos centavos (ex: 49.90).
+       6. exigeArte: true = pede foto/arte do cliente | false = compra direta.
        ========================================================================= */
     var vitrinesNotch5 = [
       {
