@@ -769,7 +769,7 @@
       font-weight: bold;
       font-size: 14px;
       text-decoration: none;
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 8px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
@@ -1174,8 +1174,8 @@
     </div>
   </main>
 
-  <!-- Botão flutuante WhatsApp -->
-  <a class="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <!-- Botão flutuante WhatsApp (escondido por padrão; ative no PONTO 1: mostrarWhatsappFlutuante: true) -->
+  <a class="btn-whatsapp-flutuante" id="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -1387,33 +1387,39 @@
   </div>
 
   <script>
-    /* =========================================================================
-       PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA (ONDE VOCÊ ALTERA SEUS DADOS)
-       =========================================================================
-       - manutencaoAtiva: troque para true se quiser fechar o site para manutenção.
-       - comprasBloqueadas: troque para true se quiser pausar pedidos temporariamente.
-       - linkMercadoPago: link de cobrança do seu Mercado Pago.
-       - chavePix / recebedorPix: sua chave Pix e nome que aparecem no checkout.
-       - whatsapp: seu número com DDI 55 e DDD (ex: 5511971416225).
-       ========================================================================= */
+    var REGRA_DE_CORES_NO_EDITOR = `
+🔴 ATENÇÃO — LEIA ANTES DE EDITAR O CÓDIGO:
+- TUDO QUE ESTIVER EM VERMELHO (PONTO 1 até PONTO 6) = ÁREA LIBERADA ONDE VOCÊ PODE MEXER E EDITAR.
+- TUDO QUE ESTIVER EM CINZA (/* ... */) = MOTOR INTERNO DO SITE (NÃO PRECISA MEXER).
+`;
+
+    var GUIA_PONTO_1 = `
+🔴 PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA (ONDE VOCÊ ALTERA SEUS DADOS)
+- manutencaoAtiva: true = fecha o site para manutenção | false = site aberto.
+- comprasBloqueadas: true = pausa compras | false = compras liberadas.
+- mostrarWhatsappFlutuante: false = esconde o botão verde do WhatsApp no canto | true = mostra o botão.
+- linkMercadoPago: link de cobrança do seu Mercado Pago.
+- chavePix / recebedorPix: sua chave Pix e nome que aparecem no checkout.
+- whatsapp: seu número com DDI 55 e DDD (ex: 5511971416225).
+`;
     var SITE_EM_CONSTRUCAO = false;
     var CONFIG_LOJA = {
       manutencaoAtiva: false,
       mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.",
       comprasBloqueadas: false,
       mensagemCompraBloqueada: "Compras temporariamente pausadas.",
+      mostrarWhatsappFlutuante: false,
       linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha",
       chavePix: "11971416225",
       recebedorPix: "Anderson Alves da Rocha",
       whatsapp: "5511971416225"
     };
 
-    /* =========================================================================
-       PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
-       =========================================================================
-       - Cole entre as aspas o endereço de cada rede social da loja.
-       - Se deixar vazio "", aparece o aviso padrão pedindo para chamar no WhatsApp.
-       ========================================================================= */
+    var GUIA_PONTO_2 = `
+🔴 PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
+- Cole entre as aspas o endereço de cada rede social da loja.
+- Se deixar vazio "", aparece o aviso padrão pedindo para chamar no WhatsApp.
+`;
     var LINKS_OFICIAIS_LOJA = {
       whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
       instagram: "https://www.instagram.com/notch5_oficial/",
@@ -1424,10 +1430,8 @@
     };
 
     /* =========================================================================
-       PONTO 3: ILUSTRAÇÕES SVG EMBUTIDAS (FOTOS PROVISÓRIAS DE PRÉVIA)
-       =========================================================================
-       - Quando você tiver as fotos reais dos produtos ou parceiros, basta trocar
-         a chamada SVG_... pelo caminho da foto (ex: "img/caneca.jpg").
+       MOTOR INTERNO: ILUSTRAÇÕES SVG EMBUTIDAS (FOTOS PROVISÓRIAS DE PRÉVIA)
+       Quando tiver as fotos reais, troque SVG_... pelo caminho (ex: "img/foto.jpg")
        ========================================================================= */
     function montarDataUriSvg(svgTexto) {
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgTexto);
@@ -1449,7 +1453,7 @@
 
     function SVG_FERRAMENTA(rotulo) {
       return montarDataUriSvg(
-        '<svg xmlns="http://www.w3.org/200/svg" width="320" height="220" viewBox="0 0 320 220">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">' +
         '<rect width="320" height="220" fill="#f8fafc"/>' +
         '<rect x="18" y="18" width="284" height="184" rx="14" fill="#1e293b"/>' +
         '<rect x="90" y="84" width="140" height="24" rx="8" fill="#60a5fa"/>' +
@@ -1518,22 +1522,20 @@
       );
     }
 
-    /* =========================================================================
-       PONTO 4: CONTROLE DE CUPONS (CUPOM ÚNICO WESLEY47, SEM LISTA NA TELA E SEM 10%)
-       =========================================================================
-       COMO USAR E EDITAR ESTE BLOCO:
-       1. Descontos (descontos):
-          - Todos estão em 0 (0% de desconto no preço dos produtos).
-          - No futuro, quando quiser ativar desconto, troque 0 por 10, 15, etc.
-       2. Entrega em Mãos (entregaEmMaos):
-          - Quem digitar o código libera "Entrega em Mãos (Grátis)" e trava o CEP.
-       3. Foto e tempo de exibição (parceiros):
-          - Controla o nome, a foto (pode trocar SVG_PARCEIRO por "img/wesley.jpg")
-            e quantos milissegundos o cartão fica visível (3200 = 3,2 segundos).
-       4. Como CANCELAR ou DESATIVAR um cupom:
-          - Na hora da venda na tela: clique no botão vermelho "Cancelar Cupom".
-          - No código (definitivo): apague a linha do cupom ou coloque // no início.
-       ========================================================================= */
+    var GUIA_PONTO_3 = `
+🔴 PONTO 3: CONTROLE DE CUPONS (CUPOM ÚNICO WESLEY47, DALVILENE E THAIS)
+COMO USAR E EDITAR ESTE BLOCO:
+1. Descontos (descontos):
+   - Todos estão em 0 (0% de desconto no preço dos produtos).
+   - No futuro, quando quiser ativar desconto, troque 0 por 10, 15, etc.
+2. Entrega em Mãos (entregaEmMaos):
+   - Quem digitar o código libera "Entrega em Mãos (Grátis)" e trava o CEP.
+3. Foto e tempo de exibição (parceiros):
+   - Controla o nome, a foto (pode trocar SVG_PARCEIRO por "img/wesley.jpg") e o tempo na tela.
+4. Como CANCELAR ou DESATIVAR um cupom:
+   - Na hora da venda na tela: clique no botão vermelho "Cancelar Cupom".
+   - No código (definitivo): apague a linha do cupom ou coloque // no início.
+`;
     var ModuloCupom = {
       descontos: {
         "WESLEY47": 0,
@@ -1568,6 +1570,7 @@
         }
       },
 
+      /* Motor interno do cupom (cinza = não precisa mexer) */
       ativo: null,
       emMaosAtivo: null,
       timerFlash: null,
@@ -1741,20 +1744,19 @@
       ModuloCupom.cancelarNaHora();
     }
 
-    /* =========================================================================
-       PONTO 5: VITRINES PRINCIPAIS (8 PRODUTOS EM CADA CATEGORIA)
-       =========================================================================
-       GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
-       1. ASPAS DUPLAS ("..."): use para textos em uma linha só (nome, foto, etc).
-          - Cuidado: nunca coloque aspas duplas soltas dentro de aspas duplas!
-            Se precisar escrever polegadas (ex: 8"), escreva \" ou use crase `...`.
-       2. CRASES (`...`): use na descrição quando quiser PULAR LINHA (apertar Enter)
-          ou escrever aspas normais (" ou ') livremente sem travar o código.
-       3. VÍRGULA (,): vai sempre no final de cada campo (menos no último antes de }).
-       4. DOIS PONTOS (:): separa o nome do campo do seu valor (ex: preco: 49.90,).
-       5. PONTO (.) NO PREÇO: use ponto e não vírgula nos centavos (ex: 49.90).
-       6. exigeArte: true = pede foto/arte do cliente | false = compra direta.
-       ========================================================================= */
+    var GUIA_PONTO_4 = `
+🔴 PONTO 4: VITRINES PRINCIPAIS (8 PRODUTOS EM CADA CATEGORIA)
+GUIA RÁPIDO PARA EDITAR SEM QUEBRAR O SITE:
+1. ASPAS DUPLAS ("..."): use para textos em uma linha só (nome, foto, etc).
+   - Cuidado: nunca coloque aspas duplas soltas dentro de aspas duplas!
+     Se precisar escrever polegadas (ex: 8"), escreva \\" ou use crase \`...\`.
+2. CRASES (\`...\`): use na descrição quando quiser PULAR LINHA (apertar Enter)
+   ou escrever aspas normais (" ou ') livremente sem travar o código.
+3. VÍRGULA (,): vai sempre no final de cada campo (menos no último antes de }).
+4. DOIS PONTOS (:): separa o nome do campo do seu valor (ex: preco: 49.90,).
+5. PONTO (.) NO PREÇO: use ponto e não vírgula nos centavos (ex: 49.90).
+6. exigeArte: true = pede foto/arte do cliente | false = compra direta.
+`;
     var vitrinesNotch5 = [
       {
         id: "secao-eletrica",
@@ -2118,9 +2120,10 @@
       }
     ];
 
-    /* =========================================================================
-       PONTO 6: CATÁLOGO EXTRA ("MAIS PRODUTO" — 8 VITRINES POR ABA)
-       ========================================================================= */
+    var GUIA_PONTO_5 = `
+🔴 PONTO 5: CATÁLOGO EXTRA ("MAIS PRODUTO" — 8 VITRINES POR ABA)
+- Aqui você edita os produtos das 5 abas extras (Cama, Mesa & Banho, Decora & Organiza, Casa & Cozinha, Churrasco & Lazer e Bijuterias).
+`;
     var CATALOGO_EXTRA_POR_CATEGORIA = {
       "Cama, Mesa & Banho": [
         { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, rotuloSvg: "CASAL", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
@@ -2174,6 +2177,10 @@
       ]
     };
 
+    var GUIA_PONTO_6 = `
+🔴 PONTO 6: DEPOIMENTOS DE CLIENTES NA ÁREA DO CLIENTE
+- Aqui você edita ou adiciona relatos reais de compradores.
+`;
     var DEPOIMENTOS_CLIENTES = [
       {
         nome: "Marcos Vinícius",
@@ -2192,7 +2199,8 @@
     ];
 
     /* =========================================================================
-       PONTO 7: ESTADO DO CARRINHO E VARIÁVEIS DO SITE
+       MOTOR INTERNO DO SITE (CINZA = NÃO PRECISA MEXER)
+       Estado do carrinho, slider, busca inteligente, renderização, CEP e checkout
        ========================================================================= */
     var carrinho = [];
     var freteCalculado = 0;
@@ -2225,9 +2233,7 @@
       return fotos.slice(0, qtdAlvo);
     }
 
-    /* =========================================================================
-       PONTO 8: SLIDER ROTATIVO E BUSCA INTELIGENTE SILENCIOSA
-       ========================================================================= */
+    /* Slider rotativo */
     function atualizarPosicaoSlider() {
       var trilho = document.getElementById("slider-trilho");
       if (trilho) trilho.style.transform = "translateX(-" + (slideAtualIndex * 100) + "%)";
@@ -2388,9 +2394,7 @@
       if (aviso) aviso.style.display = (totalVisiveis + totalExtras) === 0 ? "block" : "none";
     }
 
-    /* =========================================================================
-       PONTO 9: RENDERIZAÇÃO DA VITRINE PRINCIPAL E DO MAIS PRODUTO
-       ========================================================================= */
+    /* Renderização da vitrine principal e do Mais Produto */
     function renderizarVitrine() {
       var container = document.getElementById("vitrine-produtos");
       if (!container) return;
@@ -2601,9 +2605,7 @@
       });
     }
 
-    /* =========================================================================
-       PONTO 10: CARRINHO, CHECKOUT, CÁLCULO DE CEP E PAGAMENTO
-       ========================================================================= */
+    /* Carrinho, checkout, cálculo de CEP e pagamento */
     function adicionarAoCarrinho(nome, preco, exigeArte, detalheObj) {
       if (CONFIG_LOJA.comprasBloqueadas) return;
 
@@ -3093,9 +3095,7 @@
       );
     }
 
-    /* =========================================================================
-       SANFONA, REDES E MODAIS
-       ========================================================================= */
+    /* Sanfona, redes e modais */
     function alternarMaisInformacoes() {
       var cont = document.getElementById("conteudo-mais-info");
       var btn = document.getElementById("btn-mais-info");
@@ -3250,6 +3250,10 @@
     /* Inicialização */
     if (CONFIG_LOJA.manutencaoAtiva || SITE_EM_CONSTRUCAO) {
       document.getElementById("tela-site-construcao").classList.add("ativo");
+    }
+    var btnWhatsFlutuante = document.getElementById("btn-whatsapp-flutuante");
+    if (btnWhatsFlutuante) {
+      btnWhatsFlutuante.style.display = CONFIG_LOJA.mostrarWhatsappFlutuante ? "inline-flex" : "none";
     }
     renderizarVitrine();
     atualizarCarrinho();
