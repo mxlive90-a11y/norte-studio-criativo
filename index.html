@@ -3291,6 +3291,7 @@
          DAQUI PARA BAIXO FICA TODO O FUNCIONAMENTO INTERNO DA LOJA
          ======================================================================= */
       var carrinho = [];
+      var CHAVE_STORAGE_CARRINHO = "nortch5_shop_carrinho_v1";
       var freteCalculado = 0;
       var prazoEstimadoTexto = "";
       var ultimoCepConsultado = null;
@@ -3312,6 +3313,45 @@
 
       function formatarReal(valor) {
         return (Number(valor) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function salvarCarrinhoNoNavegador() {
+        try {
+          localStorage.setItem(CHAVE_STORAGE_CARRINHO, JSON.stringify(carrinho));
+        } catch (e) {}
+      }
+
+      function carregarCarrinhoDoNavegador() {
+        try {
+          var salvo = localStorage.getItem(CHAVE_STORAGE_CARRINHO);
+          if (salvo) {
+            var lista = JSON.parse(salvo);
+            if (Array.isArray(lista)) {
+              carrinho = lista.filter(function(item) {
+                return item && typeof item.nome === "string" && Number(item.qtd) > 0;
+              });
+              ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
+            }
+          }
+        } catch (e) {}
+      }
+
+      function limparCarrinhoAposPedido() {
+        carrinho = [];
+        ultimoItemPermiteArte = false;
+        arteCheckoutArquivo = null;
+        var inputArte = document.getElementById("anexo-arte-checkout");
+        if (inputArte) inputArte.value = "";
+        var statusArte = document.getElementById("status-anexo-checkout");
+        if (statusArte) statusArte.textContent = "";
+        salvarCarrinhoNoNavegador();
+        atualizarCarrinho();
+      }
+
+      function abrirConversaWhatsApp(mensagemTexto) {
+        var numero = String(CONFIG_LOJA.whatsapp || "5511971416225").replace(/\D/g, "");
+        var url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagemTexto);
+        window.open(url, "_blank", "noopener,noreferrer");
       }
 
       function obterFotosDoItem(item, secaoId) {
@@ -3777,6 +3817,7 @@
         }
         ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
 
+        salvarCarrinhoNoNavegador();
         atualizarCarrinho();
         abrirCarrinho();
       }
@@ -3786,6 +3827,7 @@
         carrinho[index].qtd += delta;
         if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
         ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
+        salvarCarrinhoNoNavegador();
         atualizarCarrinho();
       }
 
@@ -4218,6 +4260,9 @@
           : (ultimoCepConsultado ? freteCalculado : 0);
         var total = Math.max(0, subtotal - descontoValor) + frete;
         var resumoCupom = ModuloCupom.obterResumoTexto();
+        var listaDetalhada = carrinho.map(function(i) {
+          return "• " + i.qtd + "x " + i.nome + " (" + formatarReal(i.preco * i.qtd) + ")";
+        }).join("\n");
 
         return {
           numeroPedido: "N5-" + Math.floor(10000 + Math.random() * 90000),
@@ -4231,8 +4276,39 @@
           descontoValor: descontoValor,
           frete: frete,
           total: total,
-          itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome; }).join(", ")
+          temArteAnexada: Boolean(arteCheckoutArquivo),
+          nomeArquivoArte: arteCheckoutArquivo ? arteCheckoutArquivo.name : "",
+          itens: carrinho.map(function(i) { return i.qtd + "x " + i.nome; }).join(", "),
+          listaDetalhada: listaDetalhada
         };
+      }
+
+      function montarMensagemPedidoWhatsApp(dados, formaPagamento) {
+        var linhas = [
+          "*NOVO PEDIDO — NORTCH5 SHOP*",
+          "*Pedido:* " + dados.numeroPedido,
+          "*Pagamento:* " + formaPagamento,
+          "",
+          "*Itens do Pedido:*",
+          dados.listaDetalhada,
+          "",
+          "*Entrega:* " + dados.entrega
+        ];
+        if (dados.cep) linhas.push("*CEP:* " + dados.cep);
+        if (dados.endereco) linhas.push("*Endereço:* " + dados.endereco);
+        if (dados.cupom) linhas.push("*Cupom:* " + dados.cupom);
+        if (dados.temArteAnexada) {
+          linhas.push("*Arte anexada:* " + dados.nomeArquivoArte + " (enviando imagem aqui no chat)");
+        }
+        linhas.push("");
+        linhas.push("*Subtotal:* " + formatarReal(dados.subtotal));
+        if (dados.descontoValor > 0) linhas.push("*Desconto:* - " + formatarReal(dados.descontoValor));
+        linhas.push("*Frete:* " + (dados.frete === 0 ? "Grátis (R$ 0,00)" : formatarReal(dados.frete)));
+        linhas.push("*TOTAL:* " + formatarReal(dados.total));
+        linhas.push("");
+        linhas.push("*Cliente:* " + dados.nome);
+        linhas.push("*WhatsApp do Cliente:* " + dados.whats);
+        return linhas.join("\n");
       }
 
       function pagarComMercadoPago() {
@@ -4240,13 +4316,16 @@
         var dados = obterDadosPedido();
         if (!dados) return;
         document.getElementById("box-pix-pagamento").classList.remove("ativo");
+        var msgWhats = montarMensagemPedidoWhatsApp(dados, "Cartão de Crédito/Débito (Mercado Pago)");
         mostrarRetorno(
-          "Pedido " + dados.numeroPedido + " preparado!\n" +
+          "Pedido " + dados.numeroPedido + " enviado para o WhatsApp da loja!\n" +
           "Cliente: " + dados.nome + "\n" +
           (dados.cupom ? "Cupom: " + dados.cupom + "\n" : "") +
           "Total: " + formatarReal(dados.total) + "\n" +
           "Link Mercado Pago: " + CONFIG_LOJA.linkMercadoPago
         );
+        abrirConversaWhatsApp(msgWhats);
+        limparCarrinhoAposPedido();
       }
 
       function pagarComPix() {
@@ -4278,12 +4357,15 @@
         liberarFocoBotoes();
         var dados = obterDadosPedido();
         if (!dados) return;
+        var msgWhats = montarMensagemPedidoWhatsApp(dados, "Pix (Comprovante)");
         mostrarRetorno(
-          "Pedido Pix " + dados.numeroPedido + " registrado na prévia!\n" +
+          "Pedido Pix " + dados.numeroPedido + " encaminhado para o WhatsApp da loja!\n" +
           "Itens: " + dados.itens + "\n" +
           (dados.cupom ? "Cupom: " + dados.cupom + "\n" : "") +
           "Total: " + formatarReal(dados.total)
         );
+        abrirConversaWhatsApp(msgWhats);
+        limparCarrinhoAposPedido();
       }
 
       /* Sanfona, redes e modais */
@@ -4550,21 +4632,45 @@
 
         document.getElementById("form-depoimento-cliente").addEventListener("submit", function(ev) {
           ev.preventDefault();
+          var nomeDep = (document.getElementById("dep-nome").value || "").trim();
+          var cidadeDep = (document.getElementById("dep-cidade").value || "").trim();
+          var prodDep = (document.getElementById("dep-produto").value || "").trim();
+          var textoDep = (document.getElementById("dep-texto").value || "").trim();
           var statusEl = document.getElementById("status-form-depoimento");
           if (statusEl) {
             statusEl.className = "status-form-modal sucesso";
-            statusEl.textContent = "✓ Foto e depoimento enviados para revisão na prévia!";
+            statusEl.textContent = "✓ Abrindo WhatsApp para enviar seu depoimento e foto!";
           }
+          var msgDep = [
+            "*NOVO DEPOIMENTO DE CLIENTE — NORTCH5 SHOP*",
+            "*Nome:* " + nomeDep,
+            "*Cidade/UF:* " + cidadeDep,
+            "*Produto:* " + prodDep,
+            "*Depoimento:* \"" + textoDep + "\"",
+            "",
+            "(Vou anexar a foto do produto logo abaixo)"
+          ].join("\n");
+          abrirConversaWhatsApp(msgDep);
           liberarFocoBotoes();
         });
 
         document.getElementById("form-atendimento-cliente").addEventListener("submit", function(ev) {
           ev.preventDefault();
+          var nomeAtend = (document.getElementById("atend-nome").value || "").trim();
+          var contatoAtend = (document.getElementById("atend-contato").value || "").trim();
+          var msgAtendTexto = (document.getElementById("atend-mensagem").value || "").trim();
           var statusEl = document.getElementById("status-form-atendimento");
           if (statusEl) {
             statusEl.className = "status-form-modal sucesso";
-            statusEl.textContent = "✓ Mensagem registrada no atendimento!";
+            statusEl.textContent = "✓ Abrindo WhatsApp com sua mensagem de atendimento!";
           }
+          var msgAtend = [
+            "*ATENDIMENTO / FALE CONOSCO — NORTCH5 SHOP*",
+            "*Nome:* " + nomeAtend,
+            "*Contato:* " + contatoAtend,
+            "*Mensagem:* " + msgAtendTexto
+          ].join("\n");
+          abrirConversaWhatsApp(msgAtend);
           liberarFocoBotoes();
         });
 
@@ -4651,6 +4757,7 @@
 
       function iniciarLoja() {
         aplicarConfiguracaoInicial();
+        carregarCarrinhoDoNavegador();
         renderizarVitrine();
         renderizarMaisProdutos();
         registrarEventos();
