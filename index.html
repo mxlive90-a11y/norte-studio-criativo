@@ -11,7 +11,9 @@
        BLOCO DE ESTILOS VISUAIS (CSS) — LAYOUT, RESPONSIVIDADE E CORES DOS BOTÕES
        ========================================================================= -->
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
     }
@@ -197,6 +199,21 @@
       border: 1px solid #eab308 !important;
       text-transform: none !important;
       box-shadow: 0 2px 6px rgba(250, 204, 21, 0.28);
+    }
+
+    /* Botão preto de Rastreamento dentro de MAIS INFORMAÇÕES */
+    .btn-rastrear-mais-info {
+      background: #111111 !important;
+      color: #ffffff !important;
+      border: 2px solid #111111 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-rastrear-mais-info:hover,
+    .btn-rastrear-mais-info:active {
+      background: #facc15 !important;
+      color: #111111 !important;
+      border-color: #eab308 !important;
     }
 
     .btn-rastrear-topo:hover,
@@ -1445,6 +1462,7 @@
     .campo:disabled { background: #e5e7eb; color: #64748b; }
     .campo-erro { border: 2px solid #dc2626 !important; background: #fef2f2; }
     .aviso-validacao-checkout { display: none; background: #fef2f2; border: 1px solid #dc2626; color: #991b1b; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; font-weight: bold; }
+    .aviso-validacao-checkout.visivel { display: block; }
     .anexo-checkout-box { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .anexo-checkout-box.visivel { display: block; }
     .anexo-checkout-box label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 4px; color: #111; }
@@ -1588,7 +1606,6 @@
         <input type="text" id="cep-topo-input" maxlength="9" placeholder="00000-000" aria-label="CEP na barra superior">
         <button type="button" class="btn-limpar-cep-topo" id="btn-limpar-cep-topo" title="Limpar CEP">&#10005;</button>
         <button type="button" id="btn-ok-cep-topo">OK</button>
-        <button type="button" class="btn-rastrear-topo" id="btn-rastrear-topo">&#128230; Rastrear Pedido</button>
       </div>
       <div class="cep-resultado-topo" id="resultado-cep-topo" style="display:none;"></div>
     </div>
@@ -1728,6 +1745,7 @@
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-garantia">Garantia, Troca &amp; FAQ</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-contatos">Contatos &amp; Área do Cliente</button>
           <button type="button" class="btn-info-app-item destaque-entretenimento" data-abrir-info-modal="modal-info-entretenimento">&#127918; Entretenimento</button>
+          <button type="button" class="btn-info-app-item btn-rastrear-mais-info" id="btn-rastrear-mais-info">&#128230; Rastreamento — Rastrear Pedido</button>
         </div>
       </div>
       <div class="info-toggle-area">
@@ -1890,7 +1908,7 @@
           Clientes com código de cupom parceiro habilitado liberam automaticamente a opção <strong>Entrega em Mãos (Grátis)</strong> diretamente no fechamento do pedido.
         </div>
         <p style="font-size:13px; color:#475569;">
-          • Para itens personalizados sob encomenda, considere o prazo de produção de 3 a 5 dias úteis somado ao prazo de entrega.
+          Para itens personalizados sob encomenda, considere o prazo de produção de 3 a 5 dias úteis somado ao prazo de entrega.
         </p>
       </div>
       <div class="modal-info-app-footer">
@@ -1990,9 +2008,6 @@
 
   <!-- =========================================================================
        🔴 [MEXER AQUI] — PONTO 7: ÁREA DE ENTRETENIMENTO (SITE DENTRO DO SITE)
-       - Esta janela abre ao clicar no botão "🎮 Entretenimento" dentro de MAIS INFORMAÇÕES.
-       - Estrutura modular pronta para expandir jogos clássicos por décadas,
-         sala da comunidade e roteiros/viagens nas próximas etapas.
        ========================================================================= -->
   <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-entretenimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-entretenimento">
     <div class="modal-info-app-card modal-entretenimento-amplo">
@@ -2008,7 +2023,6 @@
         </div>
 
         <div class="nortch5-play-grid">
-          <!-- Módulo 1: Jogos Clássicos por Décadas -->
           <div class="nortch5-play-card">
             <div>
               <h5>&#128377;&#65039; Jogos Clássicos por Décadas</h5>
@@ -2022,7 +2036,6 @@
             </div>
           </div>
 
-          <!-- Módulo 2: Sala de Clientes & Comunidade -->
           <div class="nortch5-play-card">
             <div>
               <h5>&#127942; Sala de Clientes &amp; Desafios</h5>
@@ -2034,7 +2047,6 @@
             </div>
           </div>
 
-          <!-- Módulo 3: Roteiros & Viagens -->
           <div class="nortch5-play-card">
             <div>
               <h5>&#128739;&#65039; Roteiros &amp; Viagens</h5>
@@ -2046,7 +2058,6 @@
             </div>
           </div>
 
-          <!-- Módulo 4: Em Breve / Próximas Atualizações -->
           <div class="nortch5-play-card">
             <div>
               <h5>&#9889; Novas Atrações em Preparação</h5>
@@ -2198,111 +2209,69 @@
       "use strict";
 
       /* =======================================================================
-         🔴 GUIA RÁPIDO PARA EDITAR SEM ERRO (PONTOS, VÍRGULAS E ASPAS)
-         =======================================================================
-         1. ASPAS DUPLAS ("texto"):
-            - Todo texto (nome do produto, descrição, link de foto, link de rede)
-              precisa ficar DENTRO das aspas duplas: "Assim".
-            - Nunca apague a aspa do começo nem a aspa do final.
-            - Se deixar vazio "", a foto fica como "Foto do Produto" e não dá erro.
-
-         2. PONTO (.) NOS PREÇOS — NUNCA USE VÍRGULA NO PREÇO:
-            - Correto:   preco: 49.90
-            - Errado:    preco: 49,90  (vírgula no número quebra o código!)
-
-         3. VÍRGULA (,) NO FINAL DE CADA LINHA E ENTRE OS PRODUTOS:
-            - Cada linha dentro de um produto termina com vírgula (,):
-              nome: "Produto",
-              preco: 49.90,
-              foto1: "https://...",
-            - A última linha dentro do bloco { ... } não precisa de vírgula.
-            - Entre um produto { ... } e o próximo { ... }, sempre há uma vírgula:
-              },
-              {
-            - No ÚLTIMO produto da lista, NÃO coloque vírgula depois do } final.
-
-         4. LIGAR / DESLIGAR OPÇÕES (true ou false — sem aspas):
-            - true  = LIGADO / SIM
-            - false = DESLIGADO / NÃO
-         ======================================================================= */
-
-      /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA
          ======================================================================= */
-      var SITE_EM_CONSTRUCAO = false; // 🔴 Mude para true para fechar o site com tela de manutenção; false deixa a vitrine aberta.
+      var SITE_EM_CONSTRUCAO = false;
 
       var CONFIG_LOJA = {
-        manutencaoAtiva: false, // 🔴 true = ativa tela de manutenção | false = loja aberta normalmente
-        mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.", // 🔴 Mensagem exibida quando manutencaoAtiva for true
-        comprasBloqueadas: false, // 🔴 true = pausa o carrinho mantendo a vitrine visível | false = compras liberadas
-        mensagemCompraBloqueada: "Compras temporariamente pausadas.", // 🔴 Aviso caso comprasBloqueadas seja true
-        mostrarWhatsappFlutuante: false, // 🔴 true = mostra botão verde flutuante do WhatsApp no canto | false = oculta
-        linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha", // 🔴 Link oficial de pagamento Mercado Pago
-        chavePix: "11971416225", // 🔴 Chave Pix que aparece para o cliente copiar
-        recebedorPix: "Anderson Alves da Rocha", // 🔴 Nome do titular da conta Pix exibido no checkout
-        whatsapp: "5511971416225" // 🔴 Número oficial do WhatsApp com DDI 55 + DDD (sem espaços ou traços)
+        manutencaoAtiva: false,
+        mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.",
+        comprasBloqueadas: false,
+        mensagemCompraBloqueada: "Compras temporariamente pausadas.",
+        mostrarWhatsappFlutuante: false,
+        linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha",
+        chavePix: "11971416225",
+        recebedorPix: "Anderson Alves da Rocha",
+        whatsapp: "5511971416225"
       };
 
       /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
-         - Cole o endereço completo (https://...) entre as aspas "" de cada rede.
-         - Se deixar "", abre o aviso oficial com botão direto para o WhatsApp.
          ======================================================================= */
       var LINKS_OFICIAIS_LOJA = {
-        whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.", // 🔴 Link WhatsApp Oficial
-        instagram: "https://www.instagram.com/notch5_oficial/", // 🔴 Link Instagram
-        tiktok: "https://www.tiktok.com/@notch5_oficial", // 🔴 Link TikTok
-        youtube: "https://www.youtube.com/@notch5_oficial", // 🔴 Link YouTube
-        facebook: "https://www.facebook.com/profile.php?id=61597199259120", // 🔴 Link Facebook
-        google: "" // 🔴 Cole aqui o link de Avaliação no Google entre as aspas ""
+        whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
+        instagram: "https://www.instagram.com/notch5_oficial/",
+        tiktok: "https://www.tiktok.com/@notch5_oficial",
+        youtube: "https://www.youtube.com/@notch5_oficial",
+        facebook: "https://www.facebook.com/profile.php?id=61597199259120",
+        google: ""
       };
 
       /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 3: CONTROLE DE CUPONS E FOTOS DOS PARCEIROS
-         - descontos: coloque o número do desconto em % (ex: 10 para 10% OFF, ou 0 para sem desconto).
-         - entregaEmMaos: texto exibido quando o cupom libera Entrega em Mãos grátis.
-         - parceiros:
-           - nome: nome exibido no aviso quando o cliente digita o cupom.
-           - foto: 🔴 COLE O LINK DA FOTO DO PARCEIRO ENTRE AS ASPAS "" (ex: "https://i.imgur.com/foto.jpg").
-                     Se ficar "", o aviso aparece sem foto sem dar erro.
-           - tempoVisivelMs: tempo em milissegundos que o card fica visível (5200 = 5,2 segundos).
-           - irParaEntrega: true rola sozinho para o campo de entrega após mostrar o parceiro.
          ======================================================================= */
       var ModuloCupom = {
         descontos: {
-          "WESLEY47": 0,   // 🔴 Percentual de desconto do cupom WESLEY47 (ex: 10 = 10% OFF, 0 = sem desconto)
-          "DALVILENE": 0,  // 🔴 Percentual de desconto do cupom DALVILENE
-          "THAIS": 0       // 🔴 Percentual de desconto do cupom THAIS
+          "WESLEY47": 0,
+          "DALVILENE": 0,
+          "THAIS": 0
         },
         entregaEmMaos: {
-          "WESLEY47": "Entrega em Mãos Combinada — Wesley",      // 🔴 Texto da entrega em mãos para WESLEY47
-          "DALVILENE": "Entrega em Mãos Combinada — Dalvilene", // 🔴 Texto da entrega em mãos para DALVILENE
-          "THAIS": "Entrega em Mãos Combinada — Thaís"          // 🔴 Texto da entrega em mãos para THAIS
+          "WESLEY47": "Entrega em Mãos Combinada — Wesley",
+          "DALVILENE": "Entrega em Mãos Combinada — Dalvilene",
+          "THAIS": "Entrega em Mãos Combinada — Thaís"
         },
         parceiros: {
           "WESLEY47": {
-            nome: "Wesley",        // 🔴 Nome exibido no aviso do cupom
-            foto: "",              // 🔴 Cole aqui o link da foto do Wesley entre as aspas ""
-            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela (5200 = 5,2 segundos)
-            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+            nome: "Wesley",
+            foto: "",
+            tempoVisivelMs: 5200,
+            irParaEntrega: true
           },
           "DALVILENE": {
-            nome: "Dalvilene",     // 🔴 Nome exibido no aviso do cupom
-            foto: "",              // 🔴 Cole aqui o link da foto da Dalvilene entre as aspas ""
-            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela
-            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+            nome: "Dalvilene",
+            foto: "",
+            tempoVisivelMs: 5200,
+            irParaEntrega: true
           },
           "THAIS": {
-            nome: "Thaís",         // 🔴 Nome exibido no aviso do cupom
-            foto: "",              // 🔴 Cole aqui o link da foto da Thaís entre as aspas ""
-            tempoVisivelMs: 5200,  // 🔴 Tempo que a foto/aviso fica na tela
-            irParaEntrega: true    // 🔴 true = leva o cliente direto para a entrega após o aviso
+            nome: "Thaís",
+            foto: "",
+            tempoVisivelMs: 5200,
+            irParaEntrega: true
           }
         },
 
-        /* ---------------------------------------------------------------------
-           [NÃO MEXER — MOTOR INTERNO DO CUPOM]
-           --------------------------------------------------------------------- */
         ativo: null,
         emMaosAtivo: null,
         timerFlash: null,
@@ -2470,19 +2439,8 @@
 
       /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 4: PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS)
-         COMO EDITAR CADA PRODUTO ABAIXO:
-         - id:        código do produto entre aspas ("01", "02"...)
-         - nome:      título do produto entre aspas ("...")
-         - descricao: texto explicativo entre aspas ("...")
-         - preco:     valor numérico usando PONTO no lugar da vírgula (ex: 49.90)
-         - foto1:     cole o link da foto principal entre aspas ("https://...")
-         - foto2..5:  cole links de fotos extras da galeria (se deixar "", repete foto1)
-         - exigeArte: true = mostra campo "Anexar foto ou arte" no checkout | false = compra direta
          ======================================================================= */
       var vitrinesNotch5 = [
-        /* ---------------------------------------------------------------------
-           🔴 CATEGORIA 1: ELÉTRICA (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         {
           id: "secao-eletrica",
           titulo: "Elétrica",
@@ -2569,10 +2527,6 @@
             }
           ]
         },
-
-        /* ---------------------------------------------------------------------
-           🔴 CATEGORIA 2: FERRAMENTAS (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         {
           id: "secao-ferramentas",
           titulo: "Ferramentas",
@@ -2659,10 +2613,6 @@
             }
           ]
         },
-
-        /* ---------------------------------------------------------------------
-           🔴 CATEGORIA 3: SUBLIMAÇÃO E BRINDES (8 PRODUTOS — ATÉ 5 FOTOS CADA)
-           --------------------------------------------------------------------- */
         {
           id: "secao-sublimacao",
           titulo: "Sublimação e Brindes",
@@ -2689,30 +2639,18 @@
               foto3: "https://placehold.co/600x450/1e293b/facc15?text=Arte+do+Estudio",
               foto4: "https://placehold.co/600x450/111111/ffffff?text=Compra+Direta",
               foto5: "https://placehold.co/600x450/0f172a/facc15?text=Alta+Definicao",
-              exigeArte: true
+              exigeArte: false
             },
             {
               id: "03",
               nome: "Caneca Mágica Preta Fosca 325ml — Arte Pronta",
-              descricao: "Revela a estampa exclusiva quando recebe bebida quente. Compra direta.",
+              descricao: "Revela a estampa exclusiva quando recebe bebida quente. Envie sua arte no fechamento do pedido.",
               preco: 45.00,
               foto1: "https://placehold.co/600x450/09090b/ffffff?text=Caneca+Magica+Preta+325ml",
               foto2: "https://placehold.co/600x450/111111/facc15?text=Revela+com+Calor",
               foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Acabamento+Fosco",
               foto4: "https://placehold.co/600x450/09090b/facc15?text=Efeito+Surpresa",
               foto5: "https://placehold.co/600x450/111111/ffffff?text=Pronta+Entrega",
-              exigeArte: true
-            },
-            {
-              id: "04",
-              nome: "Squeeze Alumínio Sport Branco 600ml",
-              descricao: "Leve e resistente com estampa de alta durabilidade para academia ou trabalho.",
-              preco: 36.90,
-              foto1: "https://placehold.co/600x450/f8fafc/111111?text=Squeeze+Aluminio+600ml",
-              foto2: "https://placehold.co/600x450/111111/facc15?text=Ideal+Academia+e+Trabalho",
-              foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Leve+e+Resistente",
-              foto4: "https://placehold.co/600x450/111111/facc15?text=Tampa+Segura",
-              foto5: "https://placehold.co/600x450/0f172a/ffffff?text=Alta+Durabilidade",
               exigeArte: true
             },
             {
@@ -2765,10 +2703,6 @@
             }
           ]
         },
-
-        /* ---------------------------------------------------------------------
-           🔴 CATEGORIA 4: CARRO E CASA (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         {
           id: "secao-carro-casa",
           titulo: "Carro e Casa",
@@ -2859,414 +2793,62 @@
 
       /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 5: PRODUTOS DA ABA "MAIS PRODUTO" (5 SUBCATEGORIAS)
-         CADA PRODUTO ESTÁ ORGANIZADO UM CAMPO EMBAIXO DO OUTRO PARA FACILITAR:
-         - id:        código do item entre aspas ("CMB-01", "DO-01"...)
-         - nome:      título do produto entre aspas ("...")
-         - preco:     preço numérico usando PONTO (ex: 79.90 — nunca use vírgula!)
-         - foto1:     cole o link da foto principal entre aspas ("https://...")
-         - foto2:     opcional — cole o link da 2ª foto entre aspas ("")
-         - foto3:     opcional — cole o link da 3ª foto entre aspas ("")
-         - descricao: texto explicativo do produto entre aspas ("...")
          ======================================================================= */
       var CATALOGO_EXTRA_POR_CATEGORIA = {
-        /* ---------------------------------------------------------------------
-           🔴 SUBCATEGORIA 1: CAMA, MESA & BANHO (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         "Cama, Mesa & Banho": [
-          {
-            id: "CMB-01",
-            nome: "Jogo de Cama Casal Microfibra",
-            preco: 79.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Jogo+Cama+Casal",
-            foto2: "",
-            foto3: "",
-            descricao: "Jogo de cama casal macio em microfibra de toque suave."
-          },
-          {
-            id: "CMB-02",
-            nome: "Kit Toalha de Banho e Rosto",
-            preco: 49.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Toalhas",
-            foto2: "",
-            foto3: "",
-            descricao: "Kit toalhas de banho e rosto absorventes para uso diário."
-          },
-          {
-            id: "CMB-03",
-            nome: "Jogo de Lençol Infantil Estampado",
-            preco: 54.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Lencol+Infantil",
-            foto2: "",
-            foto3: "",
-            descricao: "Conjunto macio e colorido para quarto infantil e crianças."
-          },
-          {
-            id: "CMB-04",
-            nome: "Toalha de Banho Infantil com Capuz",
-            preco: 39.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+Capuz",
-            foto2: "",
-            foto3: "",
-            descricao: "Toalha felpuda infantil confortável para o pós-banho."
-          },
-          {
-            id: "CMB-05",
-            nome: "Cobre-Leito Matelassê Dupla Face",
-            preco: 89.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Cobre-Leito",
-            foto2: "",
-            foto3: "",
-            descricao: "Acabamento matelassê leve e elegante para cama casal."
-          },
-          {
-            id: "CMB-06",
-            nome: "Kit 2 Fronhas Travesseiro Toque Macio",
-            preco: 24.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+2+Fronhas",
-            foto2: "",
-            foto3: "",
-            descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida."
-          },
-          {
-            id: "CMB-07",
-            nome: "Toalha de Mesa Retangular 6 Lugares",
-            preco: 44.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+de+Mesa",
-            foto2: "",
-            foto3: "",
-            descricao: "Protege e decora a mesa de jantar com estampa moderna."
-          },
-          {
-            id: "CMB-08",
-            nome: "Tapete Antiderrapante para Banheiro",
-            preco: 29.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Tapete+Banheiro",
-            foto2: "",
-            foto3: "",
-            descricao: "Base antiderrapante segura e toque macio ao sair do banho."
-          }
+          { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Jogo+Cama+Casal", foto2: "", foto3: "", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
+          { id: "CMB-02", nome: "Kit Toalha de Banho e Rosto", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Toalhas", foto2: "", foto3: "", descricao: "Kit toalhas de banho e rosto absorventes para uso diário." },
+          { id: "CMB-03", nome: "Jogo de Lençol Infantil Estampado", preco: 54.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Lencol+Infantil", foto2: "", foto3: "", descricao: "Conjunto macio e colorido para quarto infantil e crianças." },
+          { id: "CMB-04", nome: "Toalha de Banho Infantil com Capuz", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+Capuz", foto2: "", foto3: "", descricao: "Toalha felpuda infantil confortável para o pós-banho." },
+          { id: "CMB-05", nome: "Cobre-Leito Matelassê Dupla Face", preco: 89.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cobre-Leito", foto2: "", foto3: "", descricao: "Acabamento matelassê leve e elegante para cama casal." },
+          { id: "CMB-06", nome: "Kit 2 Fronhas Travesseiro Toque Macio", preco: 24.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+2+Fronhas", foto2: "", foto3: "", descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida." },
+          { id: "CMB-07", nome: "Toalha de Mesa Retangular 6 Lugares", preco: 44.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+de+Mesa", foto2: "", foto3: "", descricao: "Protege e decora a mesa de jantar com estampa moderna." },
+          { id: "CMB-08", nome: "Tapete Antiderrapante para Banheiro", preco: 29.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tapete+Banheiro", foto2: "", foto3: "", descricao: "Base antiderrapante segura e toque macio ao sair do banho." }
         ],
-
-        /* ---------------------------------------------------------------------
-           🔴 SUBCATEGORIA 2: DECORA & ORGANIZA (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         "Decora & Organiza": [
-          {
-            id: "DO-01",
-            nome: "Vaso Decorativo Minimalista",
-            preco: 34.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Vaso+Decorativo",
-            foto2: "",
-            foto3: "",
-            descricao: "Vaso decorativo moderno para salas, estantes e mesas."
-          },
-          {
-            id: "DO-02",
-            nome: "Porta-Retrato 15x20cm Clássico",
-            preco: 22.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Retrato",
-            foto2: "",
-            foto3: "",
-            descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede."
-          },
-          {
-            id: "DO-03",
-            nome: "Caixa Organizadora com Tampa 20L",
-            preco: 35.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Caixa+20L",
-            foto2: "",
-            foto3: "",
-            descricao: "Caixa organizadora empilhável com tampa firme para armários."
-          },
-          {
-            id: "DO-04",
-            nome: "Organizador de Cabos e Viagem",
-            preco: 27.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Organizador+Cabos",
-            foto2: "",
-            foto3: "",
-            descricao: "Estojo prático para guardar cabos, carregadores e acessórios."
-          },
-          {
-            id: "DO-05",
-            nome: "Cesto Organizador Multiuso Flexível",
-            preco: 31.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Cesto+Organizador",
-            foto2: "",
-            foto3: "",
-            descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório."
-          },
-          {
-            id: "DO-06",
-            nome: "Prateleira Suporte Multiuso Parede",
-            preco: 39.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Suporte+Parede",
-            foto2: "",
-            foto3: "",
-            descricao: "Suporte compacto para organizar livros, plantas e objetos."
-          },
-          {
-            id: "DO-07",
-            nome: "Kit 3 Nichos Organizadores de Gaveta",
-            preco: 26.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Nichos+Gaveta",
-            foto2: "",
-            foto3: "",
-            descricao: "Divisórias práticas para manter gavetas sempre arrumadas."
-          },
-          {
-            id: "DO-08",
-            nome: "Relógio de Parede Moderno Silencioso",
-            preco: 45.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Relogio+Parede",
-            foto2: "",
-            foto3: "",
-            descricao: "Design limpo com mecanismo contínuo sem tique-taque."
-          }
+          { id: "DO-01", nome: "Vaso Decorativo Minimalista", preco: 34.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Vaso+Decorativo", foto2: "", foto3: "", descricao: "Vaso decorativo moderno para salas, estantes e mesas." },
+          { id: "DO-02", nome: "Porta-Retrato 15x20cm Clássico", preco: 22.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Retrato", foto2: "", foto3: "", descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede." },
+          { id: "DO-03", nome: "Caixa Organizadora com Tampa 20L", preco: 35.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Caixa+20L", foto2: "", foto3: "", descricao: "Caixa organizadora empilhável com tampa firme para armários." },
+          { id: "DO-04", nome: "Organizador de Cabos e Viagem", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Organizador+Cabos", foto2: "", foto3: "", descricao: "Estojo prático para guardar cabos, carregadores e acessórios." },
+          { id: "DO-05", nome: "Cesto Organizador Multiuso Flexível", preco: 31.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cesto+Organizador", foto2: "", foto3: "", descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório." },
+          { id: "DO-06", nome: "Prateleira Suporte Multiuso Parede", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Suporte+Parede", foto2: "", foto3: "", descricao: "Suporte compacto para organizar livros, plantas e objetos." },
+          { id: "DO-07", nome: "Kit 3 Nichos Organizadores de Gaveta", preco: 26.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Nichos+Gaveta", foto2: "", foto3: "", descricao: "Divisórias práticas para manter gavetas sempre arrumadas." },
+          { id: "DO-08", nome: "Relógio de Parede Moderno Silencioso", preco: 45.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Relogio+Parede", foto2: "", foto3: "", descricao: "Design limpo com mecanismo contínuo sem tique-taque." }
         ],
-
-        /* ---------------------------------------------------------------------
-           🔴 SUBCATEGORIA 3: CASA & COZINHA (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         "Casa & Cozinha": [
-          {
-            id: "COZ-01",
-            nome: "Kit Potes Herméticos 5 Peças",
-            preco: 59.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Potes+Hermeticos",
-            foto2: "",
-            foto3: "",
-            descricao: "Potes herméticos com vedação para organizar mantimentos."
-          },
-          {
-            id: "COZ-02",
-            nome: "Tábua de Corte Bambu Natural",
-            preco: 38.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+Bambu",
-            foto2: "",
-            foto3: "",
-            descricao: "Tábua de corte em bambu resistente e higiênica."
-          },
-          {
-            id: "COZ-03",
-            nome: "Garrafinha Infantil com Canudo 400ml",
-            preco: 32.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Garrafinha+400ml",
-            foto2: "",
-            foto3: "",
-            descricao: "Garrafinha leve com canudo retrátil para lancheira."
-          },
-          {
-            id: "COZ-04",
-            nome: "Kit Utensílios de Silicone 5 Peças",
-            preco: 49.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Utensilios+Silicone",
-            foto2: "",
-            foto3: "",
-            descricao: "Espátulas e concha de silicone que não riscam panelas."
-          },
-          {
-            id: "COZ-05",
-            nome: "Escorredor de Louças Compacto",
-            preco: 46.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Escorredor+Loucas",
-            foto2: "",
-            foto3: "",
-            descricao: "Porta-pratos e talheres prático para bancada da pia."
-          },
-          {
-            id: "COZ-06",
-            nome: "Jarra de Vidro com Tampa 1,5 Litro",
-            preco: 36.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Jarra+1.5L",
-            foto2: "",
-            foto3: "",
-            descricao: "Ideal para sucos e água na geladeira com alça ergonômica."
-          },
-          {
-            id: "COZ-07",
-            nome: "Kit 3 Panos de Prato Reforçados",
-            preco: 21.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Panos+de+Prato",
-            foto2: "",
-            foto3: "",
-            descricao: "Tecido 100% algodão com excelente absorção na cozinha."
-          },
-          {
-            id: "COZ-08",
-            nome: "Porta-Temperos Giratório 6 Potes",
-            preco: 54.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Temperos",
-            foto2: "",
-            foto3: "",
-            descricao: "Mantém os temperos organizados e fáceis de alcançar."
-          }
+          { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças", preco: 59.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Potes+Hermeticos", foto2: "", foto3: "", descricao: "Potes herméticos com vedação para organizar mantimentos." },
+          { id: "COZ-02", nome: "Tábua de Corte Bambu Natural", preco: 38.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+Bambu", foto2: "", foto3: "", descricao: "Tábua de corte em bambu resistente e higiênica." },
+          { id: "COZ-03", nome: "Garrafinha Infantil com Canudo 400ml", preco: 32.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Garrafinha+400ml", foto2: "", foto3: "", descricao: "Garrafinha leve com canudo retrátil para lancheira." },
+          { id: "COZ-04", nome: "Kit Utensílios de Silicone 5 Peças", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Utensilios+Silicone", foto2: "", foto3: "", descricao: "Espátulas e concha de silicone que não riscam panelas." },
+          { id: "COZ-05", nome: "Escorredor de Louças Compacto", preco: 46.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Escorredor+Loucas", foto2: "", foto3: "", descricao: "Porta-pratos e talheres prático para bancada da pia." },
+          { id: "COZ-06", nome: "Jarra de Vidro com Tampa 1,5 Litro", preco: 36.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Jarra+1.5L", foto2: "", foto3: "", descricao: "Ideal para sucos e água na geladeira com alça ergonômica." },
+          { id: "COZ-07", nome: "Kit 3 Panos de Prato Reforçados", preco: 21.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Panos+de+Prato", foto2: "", foto3: "", descricao: "Tecido 100% algodão com excelente absorção na cozinha." },
+          { id: "COZ-08", nome: "Porta-Temperos Giratório 6 Potes", preco: 54.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Temperos", foto2: "", foto3: "", descricao: "Mantém os temperos organizados e fáceis de alcançar." }
         ],
-
-        /* ---------------------------------------------------------------------
-           🔴 SUBCATEGORIA 4: CHURRASCO & LAZER (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         "Churrasco & Lazer": [
-          {
-            id: "CHU-01",
-            nome: "Kit Churrasco Faca 8\" e Garfo Trinchante",
-            preco: 69.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Churrasco",
-            foto2: "",
-            foto3: "",
-            descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos."
-          },
-          {
-            id: "CHU-02",
-            nome: "Tábua de Carne Madeira com Canaleta",
-            preco: 58.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+de+Carne",
-            foto2: "",
-            foto3: "",
-            descricao: "Canaleta funda para reter líquidos durante o corte do churrasco."
-          },
-          {
-            id: "CHU-03",
-            nome: "Pegador de Carne e Grelha Aço Inox",
-            preco: 27.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Pegador+Inox",
-            foto2: "",
-            foto3: "",
-            descricao: "Pegador reforçado com trava para manusear cortes na brasa."
-          },
-          {
-            id: "CHU-04",
-            nome: "Acendedor Elétrico Rápido para Carvão",
-            preco: 49.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Acendedor+Carvao",
-            foto2: "",
-            foto3: "",
-            descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva."
-          },
-          {
-            id: "CHU-05",
-            nome: "Bolsa Térmica Cooler 18 Litros",
-            preco: 64.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Cooler+18L",
-            foto2: "",
-            foto3: "",
-            descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio."
-          },
-          {
-            id: "CHU-06",
-            nome: "Grelha Argentina Inox para Churrasqueira",
-            preco: 84.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Grelha+Argentina",
-            foto2: "",
-            foto3: "",
-            descricao: "Calhas inclinadas que evitam labaredas e assam por igual."
-          },
-          {
-            id: "CHU-07",
-            nome: "Kit 6 Espetos Simples de Aço Inox",
-            preco: 44.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=6+Espetos+Inox",
-            foto2: "",
-            foto3: "",
-            descricao: "Espetos resistentes com cabo térmico para carnes e petiscos."
-          },
-          {
-            id: "CHU-08",
-            nome: "Copo Térmico Inox com Tampa 473ml",
-            preco: 39.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Copo+Termico+473ml",
-            foto2: "",
-            foto3: "",
-            descricao: "Parede dupla isolada a vácuo para conservar bebida gelada."
-          }
+          { id: "CHU-01", nome: "Kit Churrasco Faca 8\" e Garfo Trinchante", preco: 69.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Churrasco", foto2: "", foto3: "", descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos." },
+          { id: "CHU-02", nome: "Tábua de Carne Madeira com Canaleta", preco: 58.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+de+Carne", foto2: "", foto3: "", descricao: "Canaleta funda para reter líquidos durante o corte do churrasco." },
+          { id: "CHU-03", nome: "Pegador de Carne e Grelha Aço Inox", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Pegador+Inox", foto2: "", foto3: "", descricao: "Pegador reforçado com trava para manusear cortes na brasa." },
+          { id: "CHU-04", nome: "Acendedor Elétrico Rápido para Carvão", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Acendedor+Carvao", foto2: "", foto3: "", descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva." },
+          { id: "CHU-05", nome: "Bolsa Térmica Cooler 18 Litros", preco: 64.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cooler+18L", foto2: "", foto3: "", descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio." },
+          { id: "CHU-06", nome: "Grelha Argentina Inox para Churrasqueira", preco: 84.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Grelha+Argentina", foto2: "", foto3: "", descricao: "Calhas inclinadas que evitam labaredas e assam por igual." },
+          { id: "CHU-07", nome: "Kit 6 Espetos Simples de Aço Inox", preco: 44.90, foto1: "https://placehold.co/600x450/111111/facc15?text=6+Espetos+Inox", foto2: "", foto3: "", descricao: "Espetos resistentes com cabo térmico para carnes e petiscos." },
+          { id: "CHU-08", nome: "Copo Térmico Inox com Tampa 473ml", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Copo+Termico+473ml", foto2: "", foto3: "", descricao: "Parede dupla isolada a vácuo para conservar bebida gelada." }
         ],
-
-        /* ---------------------------------------------------------------------
-           🔴 SUBCATEGORIA 5: BIJUTERIAS (8 PRODUTOS)
-           --------------------------------------------------------------------- */
         "Bijuterias": [
-          {
-            id: "BIJ-01",
-            nome: "Conjunto Colar e Brinco Ponto de Luz",
-            preco: 29.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Conjunto+Ponto+Luz",
-            foto2: "",
-            foto3: "",
-            descricao: "Conjunto delicado para uso diário ou presente."
-          },
-          {
-            id: "BIJ-02",
-            nome: "Kit Brincos Argola 3 Tamanhos",
-            preco: 24.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Argolas",
-            foto2: "",
-            foto3: "",
-            descricao: "Três pares de argolas em tamanhos variados."
-          },
-          {
-            id: "BIJ-03",
-            nome: "Pulseira Elo Português Delicada",
-            preco: 22.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Pulseira+Elo",
-            foto2: "",
-            foto3: "",
-            descricao: "Acabamento brilhante leve e confortável no pulso."
-          },
-          {
-            id: "BIJ-04",
-            nome: "Colar Corrente Veneziana Pingente Coração",
-            preco: 27.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Colar+Coracao",
-            foto2: "",
-            foto3: "",
-            descricao: "Modelo clássico versátil que combina com qualquer look."
-          },
-          {
-            id: "BIJ-05",
-            nome: "Anel Solitário Regulável Brilho",
-            preco: 19.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Anel+Solitario",
-            foto2: "",
-            foto3: "",
-            descricao: "Aro ajustável com pedra central brilhante."
-          },
-          {
-            id: "BIJ-06",
-            nome: "Kit 3 Pares de Brincos Pérola Clássica",
-            preco: 21.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Brincos+Perola",
-            foto2: "",
-            foto3: "",
-            descricao: "Tamanhos P, M e G para variar no dia a dia."
-          },
-          {
-            id: "BIJ-07",
-            nome: "Tornozeleira Feminina Bolinhas Delicada",
-            preco: 23.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Tornozeleira",
-            foto2: "",
-            foto3: "",
-            descricao: "Leve e resistente para usar com sandálias e tênis."
-          },
-          {
-            id: "BIJ-08",
-            nome: "Porta-Joias Portátil Viagem Compacto",
-            preco: 32.90,
-            foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Joias",
-            foto2: "",
-            foto3: "",
-            descricao: "Estojo com divisórias para anéis, colares e brincos."
-          }
+          { id: "BIJ-01", nome: "Conjunto Colar e Brinco Ponto de Luz", preco: 29.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Conjunto+Ponto+Luz", foto2: "", foto3: "", descricao: "Conjunto delicado para uso diário ou presente." },
+          { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos", preco: 24.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Argolas", foto2: "", foto3: "", descricao: "Três pares de argolas em tamanhos variados." },
+          { id: "BIJ-03", nome: "Pulseira Elo Português Delicada", preco: 22.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Pulseira+Elo", foto2: "", foto3: "", descricao: "Acabamento brilhante leve e confortável no pulso." },
+          { id: "BIJ-04", nome: "Colar Corrente Veneziana Pingente Coração", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Colar+Coracao", foto2: "", foto3: "", descricao: "Modelo clássico versátil que combina com qualquer look." },
+          { id: "BIJ-05", nome: "Anel Solitário Regulável Brilho", preco: 19.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Anel+Solitario", foto2: "", foto3: "", descricao: "Aro ajustável com pedra central brilhante." },
+          { id: "BIJ-06", nome: "Kit 3 Pares de Brincos Pérola Clássica", preco: 21.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Brincos+Perola", foto2: "", foto3: "", descricao: "Tamanhos P, M e G para variar no dia a dia." },
+          { id: "BIJ-07", nome: "Tornozeleira Feminina Bolinhas Delicada", preco: 23.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tornozeleira", foto2: "", foto3: "", descricao: "Leve e resistente para usar com sandálias e tênis." },
+          { id: "BIJ-08", nome: "Porta-Joias Portátil Viagem Compacto", preco: 32.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Joias", foto2: "", foto3: "", descricao: "Estojo com divisórias para anéis, colares e brincos." }
         ]
       };
 
       /* =======================================================================
          🔴 [MEXER AQUI] — PONTO 6: DEPOIMENTOS APROVADOS DE CLIENTES
-         - nome:    nome do cliente entre aspas ("...")
-         - cidade:  cidade/estado entre aspas ("...")
-         - produto: nome do produto comprado entre aspas ("...")
-         - texto:   comentário do cliente entre aspas ("...")
-         - foto:    cole o link da foto do cliente entre aspas ("https://...")
          ======================================================================= */
       var DEPOIMENTOS_CLIENTES = [
         {
@@ -3329,7 +2911,7 @@
               carrinho = lista.filter(function(item) {
                 return item && typeof item.nome === "string" && Number(item.qtd) > 0;
               });
-              ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
+              ultimoItemPermiteArte = produtoSelecionadoDetalhe ? Boolean(produtoSelecionadoDetalhe.exigeArte) : false;
             }
           }
         } catch (e) {}
@@ -3406,9 +2988,9 @@
           .trim();
       }
 
+      /* Chave "extencao" corrigida sem duplicata para que ambas variações expandam corretamente */
       var SINONIMOS_BUSCA = {
         "extencao": "extensao",
-        "extensao": "extensao",
         "fio": "cabo extensao",
         "tomada": "extensao rabicho",
         "caneca": "caneca chopp",
@@ -3814,7 +3396,9 @@
           produtoSelecionadoDetalhe = detalheObj;
           produtoSelecionadoDetalhe.preco = Number(preco) || 0;
         }
-        ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
+        ultimoItemPermiteArte = produtoSelecionadoDetalhe
+          ? Boolean(produtoSelecionadoDetalhe.exigeArte)
+          : Boolean(exigeArte);
 
         salvarCarrinhoNoNavegador();
         atualizarCarrinho();
@@ -3825,7 +3409,7 @@
         if (!carrinho[index]) return;
         carrinho[index].qtd += delta;
         if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
-        ultimoItemPermiteArte = carrinho.some(function(i) { return i.exigeArte === true; });
+        ultimoItemPermiteArte = produtoSelecionadoDetalhe ? Boolean(produtoSelecionadoDetalhe.exigeArte) : false;
         salvarCarrinhoNoNavegador();
         atualizarCarrinho();
       }
@@ -4136,10 +3720,13 @@
             descricao: padrao.descricao,
             preco: padrao.preco,
             imagem: fotosPadrao[0] || "",
-            imagens: fotosPadrao
+            imagens: fotosPadrao,
+            exigeArte: Boolean(padrao.exigeArte)
           };
           atualizarFichaDetalheProduto();
         }
+        ultimoItemPermiteArte = produtoSelecionadoDetalhe ? Boolean(produtoSelecionadoDetalhe.exigeArte) : false;
+        atualizarCarrinho();
         limparTodosErrosCheckout();
         document.getElementById("box-pix-pagamento").classList.remove("ativo");
         document.getElementById("box-retorno-pagamento").style.display = "none";
@@ -4501,7 +4088,7 @@
         cepTopoInput.addEventListener("keydown", function(ev) { if (ev.key === "Enter") consultarCepTopo(); });
         document.getElementById("btn-limpar-cep-topo").addEventListener("click", limparCepTopo);
         document.getElementById("btn-ok-cep-topo").addEventListener("click", consultarCepTopo);
-        document.getElementById("btn-rastrear-topo").addEventListener("click", abrirModalRastreio);
+        document.getElementById("btn-rastrear-mais-info").addEventListener("click", abrirModalRastreio);
 
         document.getElementById("btn-slide-ant").addEventListener("click", function() { mudarSlide(-1); });
         document.getElementById("btn-slide-prox").addEventListener("click", function() { mudarSlide(1); });
