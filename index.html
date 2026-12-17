@@ -1077,93 +1077,6 @@
       border-color: #eab308;
     }
 
-    /* NORTCH5 PLAY */
-    .nortch5-play-banner {
-      background: linear-gradient(135deg, #09090b 0%, #1f1f23 100%);
-      color: #fff;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-      border: 1px solid #27272a;
-    }
-
-    .nortch5-play-badge {
-      display: inline-block;
-      background: #facc15;
-      color: #111;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .nortch5-play-banner h4 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .nortch5-play-banner p {
-      margin: 0;
-      font-size: 13px;
-      color: #e4e4e7;
-    }
-
-    .nortch5-play-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .nortch5-play-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .nortch5-play-card {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .nortch5-play-card h5 {
-      margin: 0;
-      font-size: 14.5px;
-      color: #111;
-      font-weight: 800;
-    }
-
-    .nortch5-play-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: #475569;
-      line-height: 1.45;
-    }
-
-    .nortch5-play-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .nortch5-play-tag {
-      background: #111;
-      color: #fff;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-
     .info-toggle-area { text-align: center; padding: 14px; background: #fff; }
     .btn-info-toggle {
       background: #111;
@@ -1961,73 +1874,6 @@
     </div>
   </div>
 
-  <!-- Área de Entretenimento -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-entretenimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-entretenimento">
-    <div class="modal-info-app-card modal-entretenimento-amplo">
-      <div class="modal-info-app-header">
-        <h3 id="titulo-modal-entretenimento">&#127918; NORTCH5 PLAY — Entretenimento</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-entretenimento">✕ Fechar</button>
-      </div>
-      <div class="modal-info-app-body">
-        <div class="nortch5-play-banner">
-          <span class="nortch5-play-badge">Espaço Interativo NORTCH5</span>
-          <h4>Bem-vindo ao NORTCH5 PLAY</h4>
-          <p>Um espaço exclusivo dentro da NORTCH5 SHOP reunindo jogos clássicos organizados por décadas, interações da comunidade e roteiros de viagem.</p>
-        </div>
-
-        <div class="nortch5-play-grid">
-          <div class="nortch5-play-card">
-            <div>
-              <h5>&#128377;&#65039; Jogos Clássicos por Décadas</h5>
-              <p>Arena retrô organizada por gerações para jogar direto no navegador sem instalar nada.</p>
-            </div>
-            <div class="nortch5-play-tags">
-              <span class="nortch5-play-tag">1990–2000</span>
-              <span class="nortch5-play-tag">2001–2010</span>
-              <span class="nortch5-play-tag">2011–2020</span>
-              <span class="nortch5-play-tag">2021–2026</span>
-            </div>
-          </div>
-
-          <div class="nortch5-play-card">
-            <div>
-              <h5>&#127942; Sala de Clientes &amp; Desafios</h5>
-              <p>Mural da galera NORTCH5, ranking amistoso, bastidores de montagem e novidades da loja.</p>
-            </div>
-            <div class="nortch5-play-tags">
-              <span class="nortch5-play-tag">Comunidade</span>
-              <span class="nortch5-play-tag">Bastidores</span>
-            </div>
-          </div>
-
-          <div class="nortch5-play-card">
-            <div>
-              <h5>&#128739;&#65039; Roteiros &amp; Viagens</h5>
-              <p>Dicas de estrada, destinos, checklists práticos para o carro e experiências de viagem.</p>
-            </div>
-            <div class="nortch5-play-tags">
-              <span class="nortch5-play-tag">Pé na Estrada</span>
-              <span class="nortch5-play-tag">Checklists</span>
-            </div>
-          </div>
-
-          <div class="nortch5-play-card">
-            <div>
-              <h5>&#9889; Novas Atrações em Preparação</h5>
-              <p>Estrutura pronta para receber novos minigames e conteúdos interativos nas próximas atualizações.</p>
-            </div>
-            <div class="nortch5-play-tags">
-              <span class="nortch5-play-tag">Em Expansão</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-entretenimento">Voltar para Mais Informações</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Checkout em 3 Colunas -->
   <div class="overlay" id="overlay-carrinho" role="dialog" aria-modal="true">
     <div class="painel-carrinho">
@@ -2164,6 +2010,9 @@
         mostrarWhatsappFlutuante: false,
         comprasBloqueadas: false,
         whatsapp: "5511971416225",
+        whatsappSecundario: "5511988776655",
+        emailPrincipal: "contato@nortch5shop.com.br",
+        emailExcursoes: "excursoes@nortch5shop.com.br",
         chavePix: "contato@nortch5shop.com.br",
         recebedorPix: "NORTCH5 SHOP",
         linkMercadoPago: "https://www.mercadopago.com.br/"
@@ -2192,6 +2041,13 @@
           produto: "Caneca de Chopp Vidro Jateado",
           texto: "A personalização ficou nítida e chegou muito bem embalada.",
           foto: "https://placehold.co/400x260/1f2937/ffffff?text=Depoimento+2"
+        },
+        {
+          nome: "Roberto A.",
+          cidade: "São Paulo - SP",
+          produto: "Excursão Ibitinga — Poltrona 08",
+          texto: "Ônibus pontual, reserva digital simples e viagem super tranquila.",
+          foto: "https://placehold.co/400x260/0f172a/facc15?text=Excursao+Ibitinga"
         }
       ];
 
@@ -3638,12 +3494,22 @@
       }
 
       /* =======================================================================
-         EXCURSÕES E VIAGENS: LAYOUT ESTILO CLICKBUS + MODAL 46 ASSENTOS
-         (CLIQUE NA FOTO ABRE DIRETO O ÔNIBUS COM DESTINO E PREÇO)
+         EXCURSÕES E VIAGENS — 3 AJUSTES INTEGRADOS:
+         1. RESERVAR PASSAGEM abre a estrutura completa de reserva/poltronas (46)
+         2. GALERIA e INSTRUÇÕES ativos ao lado de RESERVAR PASSAGEM
+         3. EMBARQUE E DESEMBARQUE, CONTATOS (2 WhatsApps e 2 e-mails) e
+            faixa de horários de saída e retorno abaixo dos 6 destinos,
+            pausando ao tocar / passar o mouse / foco.
          ======================================================================= */
-      function abrirPaginaExcursoesNovaAba() {
+      function construirHtmlPaginaExcursoes() {
         var chaveAssentos = "nortch5_excursao_assentos_ocupados_v1";
-        var htmlNovaAba = [
+        var whats1 = String(CONFIG_LOJA.whatsapp || "5511971416225").replace(/\D/g, "");
+        var whats2 = String(CONFIG_LOJA.whatsappSecundario || "5511988776655").replace(/\D/g, "");
+        var email1 = CONFIG_LOJA.emailPrincipal || "contato@nortch5shop.com.br";
+        var email2 = CONFIG_LOJA.emailExcursoes || "excursoes@nortch5shop.com.br";
+        var depoimentosJson = JSON.stringify(DEPOIMENTOS_CLIENTES).replace(/</g, "\\u003c");
+
+        return [
           "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'>",
           "<meta name='viewport' content='width=device-width,initial-scale=1.0'>",
           "<title>NORTCH5 — Excursões e Viagens</title>",
@@ -3654,13 +3520,16 @@
           ".topo h1{margin:0;font-size:19px}",
           ".topo-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
           ".btn-whats-topo{background:#16a34a;color:#fff;text-decoration:none;border:none;padding:9px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}",
+          ".btn-whats-topo:hover{background:#facc15;color:#111}",
           ".btn-voltar{background:#facc15;color:#111;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer}",
-          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:24px 20px;text-align:center}",
-          ".hero-titulo-linha{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}",
-          ".hero h2{margin:0;font-size:clamp(22px,4vw,30px);text-transform:uppercase}",
-          ".btn-reservar-topo-hero{background:#fff;color:#111;border:2px solid #fff;border-radius:8px;padding:10px 18px;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:background .15s,color .15s,border-color .15s}",
-          ".btn-reservar-topo-hero:hover{background:#facc15;border-color:#eab308;color:#111}",
-          ".hero p{margin:0 auto;max-width:640px;color:#e5e7eb;font-size:14px;line-height:1.45}",
+          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:24px 18px;text-align:center}",
+          ".hero h2{margin:0 0 14px;font-size:clamp(22px,4vw,30px);text-transform:uppercase}",
+          ".barra-acoes-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}",
+          ".btn-acao-hero{background:#111;color:#fff;border:2px solid #fff;border-radius:8px;padding:10px 16px;font-weight:900;font-size:13px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:background .15s,color .15s,border-color .15s,transform .12s}",
+          ".btn-acao-hero:hover,.btn-acao-hero:active{background:#facc15;border-color:#eab308;color:#111;transform:translateY(-1px)}",
+          ".btn-acao-hero.primario{background:#fff;color:#111;border-color:#fff}",
+          ".btn-acao-hero.primario:hover,.btn-acao-hero.primario:active{background:#facc15;border-color:#eab308;color:#111}",
+          ".hero p{margin:0 auto;max-width:680px;color:#e5e7eb;font-size:14px;line-height:1.45}",
           "/* GRADE ESTILO CLICKBUS NA FRENTE BRANCA */",
           ".frente-site-limpa{max-width:1100px;margin:0 auto;padding:26px 18px 80px;background:#ffffff}",
           ".titulo-destinos{margin:0 0 16px;font-size:20px;font-weight:900;color:#111}",
@@ -3682,16 +3551,31 @@
           ".card-preco-overlay{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}",
           ".card-preco-overlay small{display:block;font-size:11.5px;font-weight:600;color:#e5e7eb}",
           ".card-preco-overlay strong{font-size:24px;font-weight:900;line-height:1}",
+          "/* FAIXA COMPACTA DE HORÁRIOS ABAIXO DOS DESTINOS (PAUSA AO TOCAR) */",
+          ".faixa-horarios-box{margin-top:22px;background:#111;color:#fff;border-radius:12px;padding:12px 14px;border:2px solid #111;box-shadow:0 4px 14px rgba(0,0,0,.12)}",
+          ".faixa-horarios-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}",
+          ".faixa-horarios-titulo{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:#facc15}",
+          ".faixa-horarios-status{font-size:11.5px;color:#d1d5db;font-weight:bold}",
+          ".faixa-horarios-viewport{overflow:hidden;width:100%;border-radius:8px;background:#1e293b;padding:8px 0}",
+          ".faixa-horarios-trilho{display:flex;gap:10px;width:max-content;animation:rolarHorarios 28s linear infinite}",
+          ".faixa-horarios-box.pausada .faixa-horarios-trilho{animation-play-state:paused}",
+          "@keyframes rolarHorarios{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}",
+          ".horario-chip{flex:0 0 auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#f8fafc;white-space:nowrap}",
+          ".horario-chip strong{color:#facc15}",
           "/* BOTÃO FLUTUANTE WHATSAPP ESTILO CLICKBUS */",
           ".btn-whats-flutuante{position:fixed;bottom:18px;right:18px;z-index:900;background:#16a34a;color:#fff;text-decoration:none;padding:12px 18px;border-radius:50px;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:8px}",
-          "/* MODAL INTERNO DO ÔNIBUS (46 ASSENTOS) */",
+          ".btn-whats-flutuante:hover{background:#facc15;color:#111}",
+          "/* MODAIS DA PÁGINA DE EXCURSÕES */",
           ".modal-reserva-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;align-items:center;justify-content:center;padding:16px;overflow-y:auto}",
           ".modal-reserva-overlay.aberto{display:flex}",
-          ".modal-reserva-card{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;border:2px solid #111;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}",
+          ".modal-reserva-card{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border:2px solid #111;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}",
           ".modal-reserva-topo{position:sticky;top:0;z-index:10;background:#111;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}",
           ".modal-reserva-topo h3{margin:0;font-size:16px;font-weight:800}",
           ".btn-fechar-modal{background:#facc15;color:#111;border:none;border-radius:7px;padding:7px 13px;font-weight:900;font-size:13px;cursor:pointer}",
-          ".modal-reserva-corpo{padding:18px}",
+          ".modal-reserva-corpo{padding:18px;font-size:14px;line-height:1.55;color:#1e293b}",
+          ".seletor-destino-modal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:14px}",
+          ".seletor-destino-modal label{font-size:12.5px;font-weight:800;color:#111}",
+          ".seletor-destino-modal select{padding:8px 10px;border-radius:7px;border:1.5px solid #111;font-size:13px;font-weight:bold;background:#fff;color:#111}",
           ".legenda{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-bottom:16px;font-size:13px;font-weight:bold}",
           ".bolinha{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:6px}",
           ".vago{background:#dc2626}.selecionado{background:#facc15;border:1px solid #ca8a04}.ocupado{background:#2563eb}",
@@ -3709,24 +3593,47 @@
           ".btn-comprar-interno:disabled{opacity:.5;cursor:not-allowed}",
           ".btn-comprar-interno small{display:block;font-size:12px;font-weight:700;margin-top:2px;text-transform:none}",
           ".dica{text-align:center;font-size:13px;color:#475569;margin-top:14px}",
+          ".galeria-excursao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}",
+          ".galeria-excursao-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px}",
+          ".galeria-excursao-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:zoom-in;margin-bottom:8px}",
+          ".galeria-excursao-card img.ampliada{height:auto;max-height:300px;object-fit:contain;cursor:zoom-out}",
+          ".bloco-info-excursao{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #111;border-radius:8px;padding:12px 14px;margin-bottom:12px}",
+          ".bloco-info-excursao strong{display:block;color:#111;margin-bottom:4px}",
+          ".lista-contatos-excursao{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}",
+          ".card-contato-excursao{background:#f8fafc;border:1.5px solid #111;border-radius:10px;padding:12px}",
+          ".btn-link-contato{display:inline-block;margin-top:8px;background:#111;color:#fff;text-decoration:none;padding:8px 12px;border-radius:7px;font-weight:800;font-size:12.5px}",
+          ".btn-link-contato:hover{background:#facc15;color:#111}",
           "</style></head><body>",
           "<div class='topo'><h1>&#128652; NORTCH5 — Excursões e Viagens</h1>",
           "<div class='topo-acoes'>",
-          "<a class='btn-whats-topo' href='https://wa.me/5511971416225?text=Ol%C3%A1!%20Quero%20reservar%20uma%20excurs%C3%A3o%20da%20NORTCH5.' target='_blank' rel='noopener noreferrer'>&#128172; Compre no WhatsApp</a>",
+          "<a class='btn-whats-topo' href='https://wa.me/" + whats1 + "?text=Ol%C3%A1!%20Quero%20reservar%20uma%20excurs%C3%A3o%20da%20NORTCH5.' target='_blank' rel='noopener noreferrer'>&#128172; Compre no WhatsApp</a>",
           "<button class='btn-voltar' onclick='window.close()'>&#10005; Fechar Aba</button></div></div>",
-          "<div class='hero'><div class='hero-titulo-linha'><h2>Reserve sua Passagem Digital</h2>",
-          "<button type='button' class='btn-reservar-topo-hero' id='btn-reservar-passagem'>Reservar Passagem</button></div>",
-          "<p>Escolha um destino abaixo para abrir direto o mapa com <strong>46 poltronas</strong>, ou clique em <strong>RESERVAR PASSAGEM</strong>.</p></div>",
+          "<div class='hero'><h2>Reserve sua Passagem Digital</h2>",
+          "<div class='barra-acoes-hero'>",
+          "<button type='button' class='btn-acao-hero primario' id='btn-reservar-passagem'>Reservar Passagem</button>",
+          "<button type='button' class='btn-acao-hero' id='btn-abrir-galeria-excursao'>Galeria</button>",
+          "<button type='button' class='btn-acao-hero' id='btn-abrir-instrucoes-excursao'>Instruções</button>",
+          "<button type='button' class='btn-acao-hero' id='btn-abrir-embarque-excursao'>Embarque e Desembarque</button>",
+          "<button type='button' class='btn-acao-hero' id='btn-abrir-contatos-excursao'>Contatos</button>",
+          "</div>",
+          "<p>Clique em <strong>RESERVAR PASSAGEM</strong> ou em qualquer destino abaixo para abrir o mapa com <strong>46 poltronas</strong>, confira a <strong>Galeria</strong>, <strong>Instruções</strong>, <strong>Embarque e Desembarque</strong> e <strong>Contatos</strong>.</p></div>",
           "<main class='frente-site-limpa'>",
           "<h3 class='titulo-destinos'>Excursões &amp; Destinos em Destaque</h3>",
           "<div class='grid-destinos' id='grid-destinos'></div>",
+          "<div class='faixa-horarios-box' id='faixa-horarios-excursoes' tabindex='0'>",
+          "<div class='faixa-horarios-topo'><span class='faixa-horarios-titulo'>&#128336; Horários de Saída e Retorno</span><span class='faixa-horarios-status' id='status-faixa-horarios'>Rolando • Toque ou passe o dedo para pausar</span></div>",
+          "<div class='faixa-horarios-viewport'><div class='faixa-horarios-trilho' id='trilho-horarios-excursoes'></div></div>",
+          "</div>",
           "</main>",
-          "<a class='btn-whats-flutuante' href='https://wa.me/5511971416225?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20excurs%C3%B5es.' target='_blank' rel='noopener noreferrer'>&#128172; Compre pelo WhatsApp</a>",
+          "<a class='btn-whats-flutuante' href='https://wa.me/" + whats1 + "?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20as%20excurs%C3%B5es.' target='_blank' rel='noopener noreferrer'>&#128172; Compre pelo WhatsApp</a>",
+
+          "<!-- MODAL 1: RESERVA E 46 ASSENTOS -->",
           "<div class='modal-reserva-overlay' id='modal-reserva-onibus' role='dialog' aria-modal='true'>",
           "<div class='modal-reserva-card'>",
           "<div class='modal-reserva-topo'><h3 id='titulo-modal-viagem'>Mapa Digital de Poltronas — 46 Assentos</h3>",
-          "<button type='button' class='btn-fechar-modal' id='btn-fechar-modal-reserva'>&#10005; Fechar</button></div>",
+          "<button type='button' class='btn-fechar-modal' data-fechar-ex='modal-reserva-onibus'>&#10005; Fechar</button></div>",
           "<div class='modal-reserva-corpo'>",
+          "<div class='seletor-destino-modal'><label for='select-destino-onibus'>Destino e Valor:</label><select id='select-destino-onibus'></select></div>",
           "<div class='legenda'>",
           "<span><span class='bolinha vago'></span>Vago</span>",
           "<span><span class='bolinha selecionado'></span>Selecionado</span>",
@@ -3736,29 +3643,91 @@
           "<div class='area-comprar-interna'><button type='button' class='btn-comprar-interno' id='btn-comprar-interno' disabled>Comprar<small>R$ 0,00</small></button></div>",
           "<p class='dica' id='dica-status'>Valor por assento • Sem papel e direto no Pix ou Cartão.</p>",
           "</div></div></div>",
+
+          "<!-- MODAL 2: GALERIA -->",
+          "<div class='modal-reserva-overlay' id='modal-galeria-excursao' role='dialog' aria-modal='true'>",
+          "<div class='modal-reserva-card'>",
+          "<div class='modal-reserva-topo'><h3>&#128248; Galeria — Fotos e Depoimentos</h3>",
+          "<button type='button' class='btn-fechar-modal' data-fechar-ex='modal-galeria-excursao'>&#10005; Fechar</button></div>",
+          "<div class='modal-reserva-corpo'><div class='galeria-excursao-grid' id='grid-galeria-excursao'></div></div>",
+          "</div></div>",
+
+          "<!-- MODAL 3: INSTRUÇÕES -->",
+          "<div class='modal-reserva-overlay' id='modal-instrucoes-excursao' role='dialog' aria-modal='true'>",
+          "<div class='modal-reserva-card'>",
+          "<div class='modal-reserva-topo'><h3>&#128203; Instruções de Reserva e Viagem</h3>",
+          "<button type='button' class='btn-fechar-modal' data-fechar-ex='modal-instrucoes-excursao'>&#10005; Fechar</button></div>",
+          "<div class='modal-reserva-corpo'>",
+          "<div class='bloco-info-excursao'><strong>1. Escolha o Destino e as Poltronas</strong>Clique em <em>RESERVAR PASSAGEM</em> ou no card do destino desejado e selecione até quantas poltronas vermelhas (vagas) quiser.</div>",
+          "<div class='bloco-info-excursao'><strong>2. Envio ao Carrinho e Pagamento</strong>Ao clicar em <em>Comprar</em>, suas passagens digitais vão para o carrinho da NORTCH5 SHOP para finalizar via Pix ou Cartão sem imprimir papel.</div>",
+          "<div class='bloco-info-excursao'><strong>3. Documento e Antecedência</strong>Chegue ao ponto de embarque com pelo menos 30 minutos de antecedência portando documento oficial com foto.</div>",
+          "</div></div></div>",
+
+          "<!-- MODAL 4: EMBARQUE E DESEMBARQUE -->",
+          "<div class='modal-reserva-overlay' id='modal-embarque-excursao' role='dialog' aria-modal='true'>",
+          "<div class='modal-reserva-card'>",
+          "<div class='modal-reserva-topo'><h3>&#128205; Embarque e Desembarque</h3>",
+          "<button type='button' class='btn-fechar-modal' data-fechar-ex='modal-embarque-excursao'>&#10005; Fechar</button></div>",
+          "<div class='modal-reserva-corpo'>",
+          "<div class='bloco-info-excursao'><strong>Ponto Base — São Paulo / ABC</strong>Saídas principais com embarque em São Paulo (região central / metrô) e apoio programado conforme roteiro de cada excursão.</div>",
+          "<div class='bloco-info-excursao'><strong>Desembarque e Retorno</strong>O desembarque no destino ocorre próximo aos polos comerciais/turísticos e o retorno segue os horários programados de cada rota.</div>",
+          "</div></div></div>",
+
+          "<!-- MODAL 5: CONTATOS (2 WHATSAPPS E 2 E-MAILS) -->",
+          "<div class='modal-reserva-overlay' id='modal-contatos-excursao' role='dialog' aria-modal='true'>",
+          "<div class='modal-reserva-card'>",
+          "<div class='modal-reserva-topo'><h3>&#128222; Contatos Oficiais — Excursões NORTCH5</h3>",
+          "<button type='button' class='btn-fechar-modal' data-fechar-ex='modal-contatos-excursao'>&#10005; Fechar</button></div>",
+          "<div class='modal-reserva-corpo'>",
+          "<div class='lista-contatos-excursao'>",
+          "<div class='card-contato-excursao'><strong>WhatsApp 1 (Principal)</strong><div>+55 (11) 97141-6225</div><a class='btn-link-contato' href='https://wa.me/" + whats1 + "?text=Ol%C3%A1!%20Falo%20sobre%20excurs%C3%B5es%20NORTCH5%20(WhatsApp%201).' target='_blank' rel='noopener noreferrer'>Chamar WhatsApp 1</a></div>",
+          "<div class='card-contato-excursao'><strong>WhatsApp 2 (Reservas e Grupos)</strong><div>+55 (11) 98877-6655</div><a class='btn-link-contato' href='https://wa.me/" + whats2 + "?text=Ol%C3%A1!%20Falo%20sobre%20excurs%C3%B5es%20NORTCH5%20(WhatsApp%202).' target='_blank' rel='noopener noreferrer'>Chamar WhatsApp 2</a></div>",
+          "<div class='card-contato-excursao'><strong>E-mail 1 (Atendimento)</strong><div>" + email1 + "</div><a class='btn-link-contato' href='mailto:" + email1 + "'>Enviar E-mail 1</a></div>",
+          "<div class='card-contato-excursao'><strong>E-mail 2 (Excursões e Grupos)</strong><div>" + email2 + "</div><a class='btn-link-contato' href='mailto:" + email2 + "'>Enviar E-mail 2</a></div>",
+          "</div></div></div></div>",
+
           "<" + "script>",
-          "var chave='" + chaveAssentos + "';var precoAssento=120.00;var destinoAtual='Excursão NORTCH5';var ocupados=[];var selecionados=[];",
+          "var chave='" + chaveAssentos + "';var precoAssento=120.00;var destinoAtual='São Paulo → Ibitinga';var ocupados=[];var selecionados=[];",
+          "var DEPOIMENTOS=" + depoimentosJson + ";",
           "var DESTINOS=[",
-          "{origem:'São Paulo',destino:'Ibitinga',preco:120.00,foto:'https://placehold.co/600x400/1e293b/ffffff?text=Ibitinga+Capital+do+Bordado'},",
-          "{origem:'São Paulo',destino:'Porto Ferreira',preco:110.00,foto:'https://placehold.co/600x400/0f172a/ffffff?text=Porto+Ferreira'},",
-          "{origem:'São Paulo',destino:'Zona Cerealista',preco:49.90,foto:'https://placehold.co/600x400/334155/ffffff?text=Zona+Cerealista'},",
-          "{origem:'São Paulo',destino:'Rio de Janeiro',preco:89.99,foto:'https://placehold.co/600x400/1e3a8a/ffffff?text=Rio+de+Janeiro'},",
-          "{origem:'São Paulo',destino:'Belo Horizonte',preco:99.90,foto:'https://placehold.co/600x400/374151/ffffff?text=Belo+Horizonte'},",
-          "{origem:'São Paulo',destino:'Curitiba',preco:89.99,foto:'https://placehold.co/600x400/1f2937/ffffff?text=Curitiba'}",
+          "{origem:'São Paulo',destino:'Ibitinga',preco:120.00,saida:'Sáb 05h30',retorno:'Sáb 18h00',foto:'https://placehold.co/600x400/1e293b/ffffff?text=Ibitinga+Capital+do+Bordado'},",
+          "{origem:'São Paulo',destino:'Porto Ferreira',preco:110.00,saida:'Sáb 06h00',retorno:'Sáb 17h30',foto:'https://placehold.co/600x400/0f172a/ffffff?text=Porto+Ferreira'},",
+          "{origem:'São Paulo',destino:'Zona Cerealista',preco:49.90,saida:'Qua/Sáb 04h30',retorno:'Qua/Sáb 12h00',foto:'https://placehold.co/600x400/334155/ffffff?text=Zona+Cerealista'},",
+          "{origem:'São Paulo',destino:'Rio de Janeiro',preco:89.99,saida:'Sex 22h00',retorno:'Dom 20h00',foto:'https://placehold.co/600x400/1e3a8a/ffffff?text=Rio+de+Janeiro'},",
+          "{origem:'São Paulo',destino:'Belo Horizonte',preco:99.90,saida:'Sex 21h00',retorno:'Dom 19h30',foto:'https://placehold.co/600x400/374151/ffffff?text=Belo+Horizonte'},",
+          "{origem:'São Paulo',destino:'Curitiba',preco:89.99,saida:'Sex 22h00',retorno:'Dom 20h30',foto:'https://placehold.co/600x400/1f2937/ffffff?text=Curitiba'}",
           "];",
           "try{var s=localStorage.getItem(chave);ocupados=s?JSON.parse(s):[1,2,7,12,15];}catch(e){ocupados=[1,2,7,12,15];}",
           "function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
+          "function fecharTodosModaisEx(){document.querySelectorAll('.modal-reserva-overlay').forEach(function(m){m.classList.remove('aberto');});}",
+          "function abrirModalEx(id){fecharTodosModaisEx();var el=document.getElementById(id);if(el)el.classList.add('aberto');}",
+          "function preencherSelectDestinos(rotaAlvo){",
+          "var sel=document.getElementById('select-destino-onibus');if(!sel)return;sel.innerHTML='';",
+          "DESTINOS.forEach(function(d){var rota=d.origem+' → '+d.destino;var opt=document.createElement('option');",
+          "opt.value=rota;opt.setAttribute('data-preco',String(d.preco));opt.textContent=rota+' ('+fmt(d.preco)+')';",
+          "if(rota===rotaAlvo)opt.selected=true;sel.appendChild(opt);});}",
           "function abrirReserva(nomeDestino,valor){",
-          "destinoAtual=nomeDestino||'Excursão NORTCH5';precoAssento=Number(valor)||120.00;selecionados=[];",
+          "destinoAtual=nomeDestino||(DESTINOS[0].origem+' → '+DESTINOS[0].destino);",
+          "precoAssento=Number(valor)||DESTINOS[0].preco;selecionados=[];",
+          "preencherSelectDestinos(destinoAtual);",
           "var t=document.getElementById('titulo-modal-viagem');if(t)t.textContent=destinoAtual+' — 46 Assentos';",
           "var d=document.getElementById('dica-status');if(d)d.innerHTML='Destino: <strong>'+destinoAtual+'</strong> • Valor: <strong>'+fmt(precoAssento)+'</strong> por assento.';",
-          "render();document.getElementById('modal-reserva-onibus').classList.add('aberto');}",
+          "render();abrirModalEx('modal-reserva-onibus');}",
           "function renderDestinos(){var g=document.getElementById('grid-destinos');if(!g)return;g.innerHTML='';",
           "DESTINOS.forEach(function(item){",
           "var c=document.createElement('div');c.className='card-destino';",
           "c.onclick=function(){abrirReserva(item.origem+' → '+item.destino,item.preco);};",
           "c.innerHTML='<div class=\"card-rota\"><div class=\"rota-linha\"><span class=\"rota-ponto\"></span><span class=\"rota-traco\"></span><span class=\"rota-ponto\"></span></div><div class=\"rota-textos\"><span class=\"rota-origem\">'+item.origem+'</span><span class=\"rota-destino\">'+item.destino+'</span></div></div><div class=\"card-foto-wrap\"><img src=\"'+item.foto+'\" alt=\"'+item.destino+'\"><div class=\"card-preco-overlay\"><small>A partir de</small><strong>'+fmt(item.preco)+'</strong></div></div>';",
           "g.appendChild(c);});}",
+          "function renderHorariosFaixa(){var tr=document.getElementById('trilho-horarios-excursoes');if(!tr)return;",
+          "var chipsHtml=DESTINOS.map(function(d){return '<div class=\"horario-chip\"><strong>'+d.destino+'</strong>: Saída '+d.saida+' • Retorno '+d.retorno+'</div>';}).join('');",
+          "tr.innerHTML=chipsHtml+chipsHtml;}",
+          "function renderGaleriaExcursao(){var g=document.getElementById('grid-galeria-excursao');if(!g)return;g.innerHTML='';",
+          "DEPOIMENTOS.forEach(function(dep){var card=document.createElement('div');card.className='galeria-excursao-card';",
+          "var img=document.createElement('img');img.src=dep.foto;img.alt=dep.nome;img.onclick=function(){this.classList.toggle('ampliada');};",
+          "var p=document.createElement('div');p.style.fontSize='12.5px';p.style.fontWeight='bold';p.textContent=dep.nome+' ('+dep.cidade+')';",
+          "var txt=document.createElement('p');txt.style.margin='6px 0 0';txt.style.fontSize='12.5px';txt.style.fontStyle='italic';txt.textContent='\"'+dep.texto+'\"';",
+          "card.appendChild(img);card.appendChild(p);card.appendChild(txt);g.appendChild(card);});}",
           "function atualizarBotaoComprar(){",
           "var btn=document.getElementById('btn-comprar-interno');if(!btn)return;",
           "var q=selecionados.length;btn.disabled=q===0;",
@@ -3772,14 +3741,14 @@
           "});",
           "selecionados=[];render();",
           "if(window.opener&&typeof window.opener.irParaPagamentoExcursao==='function'){window.opener.irParaPagamentoExcursao(passagens);window.opener.focus();window.close();}",
-          "else{var d=document.getElementById('dica-status');if(d){d.innerHTML='<strong style=\"color:#2563eb\">'+passagens.length+' passagem(ns) enviada(s) para o carrinho! Volte à aba da loja para finalizar.</strong>';}}}",
+          "else{var d=document.getElementById('dica-status');if(d){d.innerHTML='<strong style=\"color:#2563eb\">'+passagens.length+' passagem(ns) selecionada(s) para '+destinoAtual+'!</strong>';}}}",
           "function criarBotaoAssento(n){",
           "var b=document.createElement('button');var isOc=ocupados.indexOf(n)!==-1;var isSel=selecionados.indexOf(n)!==-1;",
           "b.className='assento '+(isOc?'ocupado':(isSel?'selecionado':'vago'));b.textContent=(n<10?'0':'')+n;",
           "if(isOc){b.disabled=true;}else{b.onclick=function(){",
           "var idx=selecionados.indexOf(n);if(idx===-1){selecionados.push(n);}else{selecionados.splice(idx,1);}",
           "render();};}return b;}",
-          "function render(){var m=document.getElementById('mapa-assentos');m.innerHTML='';",
+          "function render(){var m=document.getElementById('mapa-assentos');if(!m)return;m.innerHTML='';",
           "for(var i=1;i<=44;i+=4){var r=document.createElement('div');r.className='fileira';",
           "[i,i+1,'|',i+2,i+3].forEach(function(n){if(n==='|'){r.appendChild(document.createElement('div'));return;}r.appendChild(criarBotaoAssento(n));});",
           "m.appendChild(r);}",
@@ -3787,22 +3756,48 @@
           "ultima.appendChild(criarBotaoAssento(45));ultima.appendChild(criarBotaoAssento(46));",
           "ultima.appendChild(document.createElement('div'));ultima.appendChild(document.createElement('div'));ultima.appendChild(document.createElement('div'));",
           "m.appendChild(ultima);atualizarBotaoComprar();}",
-          "var modal=document.getElementById('modal-reserva-onibus');",
-          "document.getElementById('btn-reservar-passagem').onclick=function(){abrirReserva('Excursão NORTCH5',120.00);};",
-          "document.getElementById('btn-fechar-modal-reserva').onclick=function(){modal.classList.remove('aberto');};",
-          "modal.onclick=function(ev){if(ev.target===modal){modal.classList.remove('aberto');}};",
+          "var selDest=document.getElementById('select-destino-onibus');",
+          "if(selDest){selDest.onchange=function(){var opt=this.options[this.selectedIndex];",
+          "destinoAtual=this.value;precoAssento=Number(opt.getAttribute('data-preco'))||120.00;selecionados=[];",
+          "var t=document.getElementById('titulo-modal-viagem');if(t)t.textContent=destinoAtual+' — 46 Assentos';",
+          "var d=document.getElementById('dica-status');if(d)d.innerHTML='Destino: <strong>'+destinoAtual+'</strong> • Valor: <strong>'+fmt(precoAssento)+'</strong> por assento.';",
+          "render();};}",
+          "document.getElementById('btn-reservar-passagem').onclick=function(){abrirReserva(DESTINOS[0].origem+' → '+DESTINOS[0].destino,DESTINOS[0].preco);};",
+          "document.getElementById('btn-abrir-galeria-excursao').onclick=function(){renderGaleriaExcursao();abrirModalEx('modal-galeria-excursao');};",
+          "document.getElementById('btn-abrir-instrucoes-excursao').onclick=function(){abrirModalEx('modal-instrucoes-excursao');};",
+          "document.getElementById('btn-abrir-embarque-excursao').onclick=function(){abrirModalEx('modal-embarque-excursao');};",
+          "document.getElementById('btn-abrir-contatos-excursao').onclick=function(){abrirModalEx('modal-contatos-excursao');};",
+          "document.querySelectorAll('[data-fechar-ex]').forEach(function(btn){btn.onclick=function(){fecharTodosModaisEx();};});",
+          "document.querySelectorAll('.modal-reserva-overlay').forEach(function(ov){ov.onclick=function(ev){if(ev.target===ov)fecharTodosModaisEx();};});",
           "document.getElementById('btn-comprar-interno').onclick=finalizarCompra;",
-          "renderDestinos();render();",
+          "var faixaBox=document.getElementById('faixa-horarios-excursoes');var faixaStatus=document.getElementById('status-faixa-horarios');",
+          "if(faixaBox){",
+          "var pausarFaixa=function(){faixaBox.classList.add('pausada');if(faixaStatus)faixaStatus.textContent='Pausado • Tire o toque ou clique fora para continuar';};",
+          "var retomarFaixa=function(){faixaBox.classList.remove('pausada');if(faixaStatus)faixaStatus.textContent='Rolando • Toque ou passe o dedo para pausar';};",
+          "faixaBox.addEventListener('pointerenter',pausarFaixa);faixaBox.addEventListener('pointerleave',retomarFaixa);",
+          "faixaBox.addEventListener('touchstart',pausarFaixa,{passive:true});faixaBox.addEventListener('touchend',retomarFaixa,{passive:true});",
+          "faixaBox.addEventListener('focusin',pausarFaixa);faixaBox.addEventListener('focusout',retomarFaixa);}",
+          "renderDestinos();renderHorariosFaixa();render();",
           "</" + "script></body></html>"
         ].join("");
+      }
 
+      function abrirPaginaExcursoesNovaAba() {
+        var htmlNovaAba = construirHtmlPaginaExcursoes();
         var novaAba = window.open("", "_blank");
         if (novaAba) {
           novaAba.document.open();
           novaAba.document.write(htmlNovaAba);
           novaAba.document.close();
         } else {
-          abrirModalCliente("modal-info-excursoes");
+          var host = document.getElementById("host-previa-excursoes");
+          if (host) {
+            host.style.display = "block";
+            host.innerHTML = '<iframe title="Prévia Excursões e Viagens" style="width:100%;height:760px;border:2px solid #111;border-radius:12px;background:#fff;" srcdoc="' + htmlNovaAba.replace(/"/g, "&quot;") + '"></iframe>';
+            host.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            abrirModalCliente("modal-info-excursoes");
+          }
         }
       }
       window.abrirPaginaExcursoesNovaAba = abrirPaginaExcursoesNovaAba;
@@ -3986,7 +3981,11 @@
 
         document.querySelectorAll(".modal-cliente-overlay").forEach(function(overlay) {
           overlay.addEventListener("click", function(ev) {
-            if (ev.target === overlay) fecharModalCliente(overlay.id);
+            if (ev.target === overlay) {
+              overlay.classList.remove("ativo");
+              liberarFocoBotoes();
+              restaurarFocoAnterior();
+            }
           });
         });
 
@@ -3997,50 +3996,46 @@
 
         document.getElementById("form-depoimento-cliente").addEventListener("submit", function(ev) {
           ev.preventDefault();
-          var nomeDep = (document.getElementById("dep-nome").value || "").trim();
-          var cidadeDep = (document.getElementById("dep-cidade").value || "").trim();
-          var prodDep = (document.getElementById("dep-produto").value || "").trim();
-          var textoDep = (document.getElementById("dep-texto").value || "").trim();
-          var statusEl = document.getElementById("status-form-depoimento");
-          if (statusEl) {
-            statusEl.className = "status-form-modal sucesso";
-            statusEl.textContent = "✓ Abrindo WhatsApp para enviar seu depoimento e foto!";
-          }
-          var msgDep = [
-            "*NOVO DEPOIMENTO DE CLIENTE — NORTCH5 SHOP*",
-            "*Nome:* " + nomeDep,
-            "*Cidade/UF:* " + cidadeDep,
-            "*Produto:* " + prodDep,
-            "*Depoimento:* \"" + textoDep + "\"",
-            "",
-            "(Vou anexar a foto do produto logo abaixo)"
-          ].join("\n");
-          abrirConversaWhatsApp(msgDep);
-          liberarFocoBotoes();
+          var nome = document.getElementById("dep-nome").value.trim();
+          var cidade = document.getElementById("dep-cidade").value.trim();
+          var produto = document.getElementById("dep-produto").value.trim();
+          var texto = document.getElementById("dep-texto").value.trim();
+          var arq = document.getElementById("dep-foto").files[0];
+          if (!nome || !cidade || !produto || !texto || !arq) return;
+
+          var reader = new FileReader();
+          reader.onload = function() {
+            DEPOIMENTOS_CLIENTES.unshift({
+              nome: nome,
+              cidade: cidade,
+              produto: produto,
+              texto: texto,
+              foto: String(reader.result || "")
+            });
+            var st = document.getElementById("status-form-depoimento");
+            st.className = "status-form-modal sucesso";
+            st.textContent = "✓ Foto e depoimento enviados e adicionados à galeria!";
+            ev.target.reset();
+          };
+          reader.readAsDataURL(arq);
         });
 
         document.getElementById("form-atendimento-cliente").addEventListener("submit", function(ev) {
           ev.preventDefault();
-          var nomeAtend = (document.getElementById("atend-nome").value || "").trim();
-          var contatoAtend = (document.getElementById("atend-contato").value || "").trim();
-          var msgAtendTexto = (document.getElementById("atend-mensagem").value || "").trim();
-          var statusEl = document.getElementById("status-form-atendimento");
-          if (statusEl) {
-            statusEl.className = "status-form-modal sucesso";
-            statusEl.textContent = "✓ Abrindo WhatsApp com sua mensagem de atendimento!";
-          }
-          var msgAtend = [
-            "*ATENDIMENTO / FALE CONOSCO — NORTCH5 SHOP*",
-            "*Nome:* " + nomeAtend,
-            "*Contato:* " + contatoAtend,
-            "*Mensagem:* " + msgAtendTexto
-          ].join("\n");
-          abrirConversaWhatsApp(msgAtend);
-          liberarFocoBotoes();
+          var nome = document.getElementById("atend-nome").value.trim();
+          var contato = document.getElementById("atend-contato").value.trim();
+          var msg = document.getElementById("atend-mensagem").value.trim();
+          if (!nome || !contato || !msg) return;
+          abrirConversaWhatsApp("*ATENDIMENTO — NORTCH5 SHOP*\n*Nome:* " + nome + "\n*Contato:* " + contato + "\n*Mensagem:* " + msg);
+          var st = document.getElementById("status-form-atendimento");
+          st.className = "status-form-modal sucesso";
+          st.textContent = "✓ Mensagem preparada para envio no WhatsApp!";
+          ev.target.reset();
         });
 
         document.getElementById("btn-fechar-carrinho").addEventListener("click", fecharCarrinho);
-        document.getElementById("btn-continuar-comprando-checkout").addEventListener("click", fecharCarrinho);
+        document.getElementById("detalhe-produto-foto").addEventListener("click", alternarZoomFotoDetalhe);
+        document.getElementById("btn-compartilhar-produto").addEventListener("click", compartilharProdutoAtual);
         document.getElementById("btn-adicionar-carrinho-detalhe").addEventListener("click", function() {
           if (!produtoSelecionadoDetalhe) return;
           adicionarAoCarrinho(
@@ -4049,102 +4044,80 @@
             Boolean(produtoSelecionadoDetalhe.exigeArte),
             produtoSelecionadoDetalhe
           );
-          liberarFocoBotoes();
-        });
-        document.getElementById("detalhe-produto-foto").addEventListener("click", alternarZoomFotoDetalhe);
-        document.getElementById("btn-compartilhar-produto").addEventListener("click", compartilharProdutoAtual);
-
-        var tipoEntrega = document.getElementById("tipo-entrega");
-        tipoEntrega.addEventListener("change", function() {
-          limparErroCampo(this);
-          atualizarResumo();
-        });
-
-        var cepCliente = document.getElementById("cep-cliente");
-        cepCliente.addEventListener("input", function() {
-          limparErroCampo(this);
-          this.value = formatarMascaraCep(this.value);
-        });
-        cepCliente.addEventListener("keydown", function(ev) {
-          if (ev.key === "Enter") {
-            ev.preventDefault();
-            consultarCep();
+          var btn = document.getElementById("btn-adicionar-carrinho-detalhe");
+          if (btn) {
+            var textoOrig = btn.textContent;
+            btn.textContent = "✓ Adicionado ao carrinho!";
+            setTimeout(function() { btn.textContent = textoOrig; }, 1200);
           }
         });
-        document.getElementById("btn-calcular-cep-checkout").addEventListener("click", consultarCep);
-
-        ["endereco-cliente", "nome-cliente", "whats-cliente"].forEach(function(id) {
-          var el = document.getElementById(id);
-          if (el) el.addEventListener("input", function() { limparErroCampo(this); });
-        });
+        document.getElementById("btn-continuar-comprando-checkout").addEventListener("click", fecharCarrinho);
 
         document.getElementById("anexo-arte-checkout").addEventListener("change", function() {
           selecionarArteCheckout(this);
         });
 
-        var inputCupom = document.getElementById("input-cupom-desconto");
-        inputCupom.addEventListener("input", function() {
-          this.value = this.value.toUpperCase();
+        document.getElementById("tipo-entrega").addEventListener("change", function() {
+          limparErroCampo(this);
+          atualizarResumo();
         });
-        inputCupom.addEventListener("keydown", function(ev) {
-          if (ev.key === "Enter") {
-            ev.preventDefault();
-            ModuloCupom.aplicar(this.value);
-          }
+
+        var cepClienteInput = document.getElementById("cep-cliente");
+        cepClienteInput.addEventListener("input", function() {
+          this.value = formatarMascaraCep(this.value);
+          limparErroCampo(this);
         });
+        cepClienteInput.addEventListener("keydown", function(ev) { if (ev.key === "Enter") consultarCep(); });
+        document.getElementById("btn-calcular-cep-checkout").addEventListener("click", consultarCep);
+        document.getElementById("endereco-cliente").addEventListener("input", function() { limparErroCampo(this); });
+        document.getElementById("nome-cliente").addEventListener("input", function() { limparErroCampo(this); });
+        document.getElementById("whats-cliente").addEventListener("input", function() { limparErroCampo(this); });
+
         document.getElementById("btn-aplicar-cupom").addEventListener("click", function() {
-          ModuloCupom.aplicar(inputCupom.value);
-          liberarFocoBotoes();
+          ModuloCupom.aplicar(document.getElementById("input-cupom-desconto").value);
+        });
+        document.getElementById("input-cupom-desconto").addEventListener("keydown", function(ev) {
+          if (ev.key === "Enter") { ev.preventDefault(); ModuloCupom.aplicar(this.value); }
         });
         document.getElementById("btn-cancelar-cupom").addEventListener("click", function() {
           ModuloCupom.cancelarNaHora();
-          liberarFocoBotoes();
         });
 
-        document.getElementById("btn-copiar-pix").addEventListener("click", copiarPix);
-        document.getElementById("btn-avisar-pix").addEventListener("click", enviarPedidoPix);
         document.getElementById("btn-pag-mercadopago").addEventListener("click", pagarComMercadoPago);
         document.getElementById("btn-pag-pix").addEventListener("click", pagarComPix);
-
-        document.addEventListener("keydown", function(ev) {
-          if (ev.key === "Escape") {
-            var modais = document.querySelectorAll(".modal-cliente-overlay.ativo");
-            if (modais.length > 0) {
-              modais.forEach(function(m) { fecharModalCliente(m.id); });
-              return;
-            }
-            if (document.getElementById("overlay-carrinho").classList.contains("ativo")) {
-              fecharCarrinho();
-            }
-          }
-        });
+        document.getElementById("btn-copiar-pix").addEventListener("click", copiarPix);
+        document.getElementById("btn-avisar-pix").addEventListener("click", enviarPedidoPix);
       }
 
-      function aplicarConfiguracaoInicial() {
-        var tela = document.getElementById("tela-site-construcao");
-        var msg = document.getElementById("mensagem-manutencao");
-        if (msg) msg.textContent = CONFIG_LOJA.mensagemManutencao;
-        if (tela) tela.classList.toggle("ativo", Boolean(SITE_EM_CONSTRUCAO || CONFIG_LOJA.manutencaoAtiva));
+      /* Inicialização geral da vitrine */
+      function inicializarLoja() {
+        var manutencao = Boolean(SITE_EM_CONSTRUCAO || CONFIG_LOJA.manutencaoAtiva);
+        document.getElementById("tela-site-construcao").classList.toggle("ativo", manutencao);
+        document.getElementById("mensagem-manutencao").textContent = CONFIG_LOJA.mensagemManutencao;
 
-        var btnWhats = document.getElementById("btn-whatsapp-flutuante");
-        if (btnWhats) btnWhats.style.display = CONFIG_LOJA.mostrarWhatsappFlutuante ? "inline-flex" : "none";
-      }
+        var whatsFlut = document.getElementById("btn-whatsapp-flutuante");
+        if (whatsFlut) {
+          whatsFlut.style.display = CONFIG_LOJA.mostrarWhatsappFlutuante ? "inline-flex" : "none";
+        }
 
-      function iniciarLoja() {
-        aplicarConfiguracaoInicial();
+        if (CONFIG_LOJA.comprasBloqueadas) {
+          document.getElementById("btn-carrinho-topo").style.display = "none";
+          document.getElementById("btn-comprar-topo").style.display = "none";
+        }
+
         carregarCarrinhoDoNavegador();
         renderizarVitrine();
         renderizarMaisProdutos();
-        registrarEventos();
         atualizarCarrinho();
-        atualizarVisibilidadeBotaoTopo();
         atualizarVisibilidadeLimparCepTopo();
+        atualizarVisibilidadeBotaoTopo();
+        registrarEventos();
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", iniciarLoja);
+        document.addEventListener("DOMContentLoaded", inicializarLoja);
       } else {
-        iniciarLoja();
+        inicializarLoja();
       }
     })();
   </script>
