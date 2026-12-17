@@ -34,7 +34,7 @@
       touch-action: manipulation;
     }
 
-    /* Tela de manutenção opcional (ativada no 🔴 PONTO 1 do JavaScript) */
+    /* Tela de manutenção opcional */
     .tela-site-construcao {
       display: none;
       position: fixed;
@@ -178,7 +178,6 @@
       color: #111;
     }
 
-    /* Botão "✕" do CEP no topo (visível apenas quando há texto digitado) */
     .btn-limpar-cep-topo {
       display: none;
       background: #334155 !important;
@@ -193,15 +192,6 @@
       color: #fff !important;
     }
 
-    .btn-rastrear-topo {
-      background: #facc15 !important;
-      color: #111 !important;
-      border: 1px solid #eab308 !important;
-      text-transform: none !important;
-      box-shadow: 0 2px 6px rgba(250, 204, 21, 0.28);
-    }
-
-    /* Botão preto de Rastreamento dentro de MAIS INFORMAÇÕES */
     .btn-rastrear-mais-info {
       background: #111111 !important;
       color: #ffffff !important;
@@ -214,13 +204,6 @@
       background: #facc15 !important;
       color: #111111 !important;
       border-color: #eab308 !important;
-    }
-
-    .btn-rastrear-topo:hover,
-    .btn-rastrear-topo:active {
-      background: #eab308 !important;
-      color: #111 !important;
-      border-color: #ca8a04 !important;
     }
 
     .cep-resultado-topo {
@@ -364,7 +347,7 @@
       .slide-conteudo p { font-size: 12.5px; }
     }
 
-    /* Barra de busca e botões de filtro (preto #111 normal -> amarelo #facc15 ao tocar/clicar) */
+    /* Barra de busca e botões de filtro */
     .barra-busca-vitrine {
       background: #fff;
       border: 1px solid #e2e8f0;
@@ -397,7 +380,6 @@
     .busca-input-wrap span { font-size: 14px; color: #64748b; flex-shrink: 0; }
     .busca-input-wrap input { flex: 1; min-width: 0; border: none; background: transparent; padding: 6px 4px; font-size: 14px; color: #111; outline: none; }
 
-    /* Botão "✕" para apagar texto da busca (só aparece ao digitar) */
     .btn-limpar-busca {
       display: none;
       background: #e2e8f0;
@@ -418,7 +400,6 @@
       color: #111;
     }
 
-    /* Botão "Procurar" à direita do "✕" (só aparece ao digitar) */
     .btn-procurar-vitrine {
       display: none;
       background: #111;
@@ -493,7 +474,7 @@
       }
     }
 
-    /* Botão limpo flutuante "↑ Topo": sem fundo, sem borda, oculto no topo, 2 etapas */
+    /* Botão limpo flutuante "↑ Topo" em 2 etapas */
     .btn-voltar-topo-flutuante {
       position: fixed;
       bottom: 22px;
@@ -647,7 +628,6 @@
 
     .preco { font-size: 19px; font-weight: bold; color: #111; margin-bottom: 12px; }
 
-    /* Botão Comprar: preto #111 normal -> amarelo #facc15 ao encostar/clicar */
     .btn-comprar {
       width: 100%;
       background: #111;
@@ -670,7 +650,6 @@
       outline: none;
     }
 
-    /* Botão explícito "Adicionar ao carrinho" no detalhe do produto */
     .btn-adicionar-carrinho-detalhe {
       width: 100%;
       margin-top: 12px;
@@ -694,7 +673,7 @@
       outline: none;
     }
 
-    /* Catálogo Extra ("MAIS PRODUTO") — preto #111 normal -> amarelo #facc15 ao encostar/clicar */
+    /* Catálogo Extra ("MAIS PRODUTO") */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
 
     .btn-mais-produto {
@@ -918,7 +897,6 @@
     .info-conteudo-expansivel { display: none; padding: 20px 18px 14px; border-bottom: 1px solid #e5e7eb; }
     .info-conteudo-expansivel.aberto { display: block; }
 
-    /* Grade responsiva estilo app dentro de MAIS INFORMAÇÕES (2 colunas no celular, 3 no desktop) */
     .info-app-subtitulo {
       margin: 0 0 12px;
       font-size: 12px;
@@ -969,11 +947,6 @@
       transform: scale(0.97);
     }
 
-    .btn-info-app-item.destaque-entretenimento {
-      border-color: #111;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-    }
-
     @media (max-width: 640px) {
       .info-conteudo-expansivel {
         padding: 14px 12px 12px;
@@ -989,7 +962,7 @@
       }
     }
 
-    /* Janelas Modais Estilo App (Quem Somos, Entrega, Privacidade, Garantia, Contatos e Entretenimento) */
+    /* Modais Estilo App */
     .modal-info-app-card {
       background: #fff;
       width: 94%;
@@ -1104,7 +1077,7 @@
       border-color: #eab308;
     }
 
-    /* Estrutura modular interna da janela NORTCH5 PLAY / ENTRETENIMENTO */
+    /* NORTCH5 PLAY */
     .nortch5-play-banner {
       background: linear-gradient(135deg, #09090b 0%, #1f1f23 100%);
       color: #fff;
@@ -1309,7 +1282,7 @@
 
     .btn-whatsapp-flutuante svg { width: 20px; height: 20px; fill: currentColor; }
 
-    /* Modais & Checkout */
+    /* Modais & Checkout em 3 Colunas */
     .modal-cliente-overlay {
       display: none;
       position: fixed;
@@ -1514,7 +1487,6 @@
     }
     .btn-cep:disabled { background: #94a3b8; border-color: #94a3b8; }
 
-    /* Cupom + botão direto de cancelar cupom (só aparece com cupom ativo) */
     .box-cupom-checkout { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
     .box-cupom-checkout label { display: block; font-size: 12.5px; font-weight: bold; color: #111; margin-bottom: 5px; }
     .status-cupom-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
@@ -1531,19 +1503,6 @@
       cursor: pointer;
     }
     .btn-cancelar-cupom:hover { background: #991b1b; }
-
-    .flash-parceiro-cupom {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      background: #111;
-      color: #fff;
-      border: 2px solid #111;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-    }
-    .flash-parceiro-cupom img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; border: 2px solid #fff; }
 
     .resumo-valores { border-top: 1px solid #ddd; margin-top: 14px; padding-top: 12px; font-size: 15px; }
     .resumo-linha { display: flex; justify-content: space-between; margin-bottom: 6px; }
@@ -1597,12 +1556,7 @@
   </style>
 </head>
 <body>
-  <!-- =========================================================================
-       [NÃO MEXER — ESTRUTURA E MOTOR DO SITE]
-       ESTRUTURA HTML DA PÁGINA (TOPO, SLIDER, VITRINES, MAIS PRODUTO, CHECKOUT)
-       ========================================================================= -->
-
-  <!-- Tela de manutenção opcional (ativada no 🔴 PONTO 1 do JavaScript) -->
+  <!-- Tela de manutenção opcional -->
   <div class="tela-site-construcao" id="tela-site-construcao" role="dialog" aria-modal="true" aria-labelledby="titulo-manutencao">
     <h1 id="titulo-manutencao">NORTCH5 SHOP</h1>
     <p id="mensagem-manutencao">Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.</p>
@@ -1683,7 +1637,7 @@
       </div>
     </div>
 
-    <!-- Busca inteligente + botão "✕" + botão "Procurar" + filtros de categoria -->
+    <!-- Busca inteligente + filtros de categoria -->
     <div class="barra-busca-vitrine" id="bloco-busca-vitrine" aria-label="Busca e filtro de produtos">
       <div class="busca-input-wrap">
         <span>&#128269;</span>
@@ -1706,10 +1660,10 @@
       Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
     </div>
 
-    <!-- Vitrines principais (preenchidas automaticamente pelo 🔴 PONTO 4) -->
+    <!-- Vitrines principais -->
     <div id="vitrine-produtos"></div>
 
-    <!-- Catálogo Extra: MAIS PRODUTO (preenchido automaticamente pelo 🔴 PONTO 5) -->
+    <!-- Catálogo Extra: MAIS PRODUTO -->
     <div class="mais-produto-wrapper" id="bloco-mais-produto">
       <button type="button" class="btn-mais-produto" id="btn-mais-produto">
         <span>MAIS PRODUTO</span>
@@ -1731,7 +1685,7 @@
 
         <div class="topo-lista-extra-bar">
           <h3 class="titulo-secao-extra-topo" id="titulo-categoria-extra">Variedades &amp; Utilidades</h3>
-          <span class="contador-itens-extra" id="contador-itens-extra">40 itens</span>
+          <span class="contador-itens-extra" id="contador-itens-extra">100 itens</span>
         </div>
 
         <div class="vitrine-extra-grid" id="grid-mais-produtos"></div>
@@ -1745,7 +1699,7 @@
       </div>
     </div>
 
-    <!-- Redes Sociais (links configurados no 🔴 PONTO 2) -->
+    <!-- Redes Sociais -->
     <div class="redes-oficiais-destaque-box" aria-label="Redes Sociais e Links Oficiais">
       <p class="redes-oficiais-destaque-titulo">Redes Sociais &amp; Links Oficiais</p>
       <div class="grid-redes-oficiais-destaque" id="grid-redes-oficiais">
@@ -1758,20 +1712,17 @@
       </div>
     </div>
 
-    <!-- Sanfona Mais Informações — Grade limpa de botões estilo app (fecha ao rolar para cima) -->
+    <!-- Sanfona Mais Informações -->
     <div class="info-sanfona-box" id="bloco-mais-informacoes">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
         <p class="info-app-subtitulo">Selecione uma opção para abrir</p>
-        <!-- Grade de botões rápidos dentro de MAIS INFORMAÇÕES -->
         <div class="info-botoes-app-grid" id="grade-botoes-mais-info">
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-quem-somos">Quem Somos</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-entrega">Entrega</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-privacidade">Política de Privacidade</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-garantia">Garantia, Troca &amp; FAQ</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-contatos">Contatos &amp; Área do Cliente</button>
-          <!-- Botão preto de Rastreamento posicionado ao lado de Excursões e Viagens -->
           <button type="button" class="btn-info-app-item btn-rastrear-mais-info" id="btn-rastrear-mais-info">&#128230; Rastreamento — Rastrear Pedido</button>
-          <!-- Botão Excursões e Viagens: abre direto em NOVA ABA separada -->
           <button type="button" class="btn-info-app-item" id="btn-abrir-excursoes-nova-aba">&#128652; Excursões e Viagens</button>
         </div>
       </div>
@@ -1797,10 +1748,10 @@
     </div>
   </main>
 
-  <!-- Botão limpo flutuante "↑ Topo" (sem fundo e sem borda, oculto no topo, 2 etapas) -->
+  <!-- Botão flutuante "↑ Topo" -->
   <button type="button" class="btn-voltar-topo-flutuante" id="btn-voltar-topo" aria-label="Voltar ao topo">&#8593; Topo</button>
 
-  <!-- Botão flutuante WhatsApp (ativado no 🔴 PONTO 1) -->
+  <!-- Botão flutuante WhatsApp -->
   <a class="btn-whatsapp-flutuante" id="btn-whatsapp-flutuante" href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.01 1.06-3.87-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
     <span>WhatsApp</span>
@@ -1884,9 +1835,7 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL FALLBACK: EXCURSÕES E VIAGENS (SE O NAVEGADOR BLOQUEAR NOVA ABA)
-       ========================================================================= -->
+  <!-- Fallback: Excursões e Viagens -->
   <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-excursoes" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-excursoes">
     <div class="modal-info-app-card">
       <div class="modal-info-app-header">
@@ -1896,7 +1845,7 @@
       <div class="modal-info-app-body">
         <div class="modal-info-bloco-destaque">
           <strong>Abrir em Nova Aba</strong>
-          O navegador bloqueou a abertura automática da nova aba. Clique no botão abaixo para abrir o mapa digital de assentos em uma aba separada.
+          O navegador bloqueou a abertura automática da nova aba. Clique no botão abaixo para abrir o mapa digital de 46 poltronas em uma aba separada.
         </div>
         <button type="button" class="btn-info-app-item" onclick="abrirPaginaExcursoesNovaAba()" style="margin-top:8px;">
           &#128652; Abrir Excursões e Viagens
@@ -1908,10 +1857,7 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAIS RESTAURADOS DE "MAIS INFORMAÇÕES" (QUEM SOMOS, ENTREGA + RASTREIO,
-       POLÍTICA DE PRIVACIDADE, GARANTIA/FAQ E CONTATOS/ÁREA DO CLIENTE)
-       ========================================================================= -->
+  <!-- Modais de MAIS INFORMAÇÕES -->
   <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-quem-somos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-quem-somos">
     <div class="modal-info-app-card">
       <div class="modal-info-app-header">
@@ -2015,9 +1961,7 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       🔴 [MEXER AQUI] — PONTO 7: ÁREA DE ENTRETENIMENTO (SITE DENTRO DO SITE)
-       ========================================================================= -->
+  <!-- Área de Entretenimento -->
   <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-entretenimento" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-entretenimento">
     <div class="modal-info-app-card modal-entretenimento-amplo">
       <div class="modal-info-app-header">
@@ -2157,7 +2101,6 @@
               <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo *">
               <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD *">
 
-              <!-- Área de Cupom -->
               <div class="box-cupom-checkout">
                 <label for="input-cupom-desconto">Código de Cupom:</label>
                 <div class="linha-cep" style="margin-bottom:0;">
@@ -2168,14 +2111,6 @@
                 <div class="status-cupom-linha">
                   <div class="status-cupom-checkout" id="status-cupom-checkout"></div>
                   <button type="button" class="btn-cancelar-cupom" id="btn-cancelar-cupom">Cancelar Cupom</button>
-                </div>
-
-                <div class="flash-parceiro-cupom" id="flash-parceiro-cupom" role="status" aria-live="polite">
-                  <img id="flash-parceiro-foto" src="" alt="">
-                  <div>
-                    <strong id="flash-parceiro-nome" style="display:block; font-size:14px;"></strong>
-                    <span id="flash-parceiro-detalhe" style="font-size:12.5px; color:#e2e8f0;"></span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -2265,184 +2200,44 @@
           id: "secao-eletrica",
           titulo: "Elétrica & Extensões Reforçadas",
           itens: [
-            {
-              id: "el-1",
-              nome: "Extensão Elétrica 5m Cabo PP 2x1,5mm",
-              descricao: "Cabo PP 100% cobre SIL com plugue e tomada reforçados Magirus.",
-              preco: 49.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+5m"
-            },
-            {
-              id: "el-2",
-              nome: "Extensão Elétrica 10m Cabo PP 2x1,5mm",
-              descricao: "Ideal para obras, oficinas e uso doméstico pesado.",
-              preco: 79.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+10m"
-            },
-            {
-              id: "el-3",
-              nome: "Extensão Elétrica 20m Cabo PP 2x2,5mm",
-              descricao: "Alta capacidade de corrente para equipamentos profissionais.",
-              preco: 139.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+20m"
-            },
-            {
-              id: "el-4",
-              nome: "Rabicho Elétrico 10A/20A Reforçado",
-              descricao: "Cabo PP com acabamento seguro para reposição e manutenção.",
-              preco: 24.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/111111/facc15?text=Rabicho+10A%2F20A"
-            }
+            { id: "el-1", nome: "Extensão Elétrica 5m Cabo PP 2x1,5mm", descricao: "Cabo PP 100% cobre SIL com plugue e tomada reforçados Magirus.", preco: 49.90, exigeArte: false, foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+5m" },
+            { id: "el-2", nome: "Extensão Elétrica 10m Cabo PP 2x1,5mm", descricao: "Ideal para obras, oficinas e uso doméstico pesado.", preco: 79.90, exigeArte: false, foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+10m" },
+            { id: "el-3", nome: "Extensão Elétrica 20m Cabo PP 2x2,5mm", descricao: "Alta capacidade de corrente para equipamentos profissionais.", preco: 139.90, exigeArte: false, foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+20m" },
+            { id: "el-4", nome: "Rabicho Elétrico 10A/20A Reforçado", descricao: "Cabo PP com acabamento seguro para reposição e manutenção.", preco: 24.90, exigeArte: false, foto1: "https://placehold.co/400x300/111111/facc15?text=Rabicho+10A%2F20A" }
           ]
         },
         {
           id: "secao-ferramentas",
           titulo: "Ferramentas & Utilidades Técnicas",
           itens: [
-            {
-              id: "fe-1",
-              nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
-              descricao: "Aço resistente com cabo ergonômico isolado para uso elétrico.",
-              preco: 36.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Alicate+6%22"
-            },
-            {
-              id: "fe-2",
-              nome: "Kit Chave de Fenda e Phillips Isoladas",
-              descricao: "Conjunto prático para manutenção residencial e automotiva.",
-              preco: 44.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Kit+Chaves"
-            },
-            {
-              id: "fe-3",
-              nome: "Fita Isolante Alta Fusão 19mm x 20m",
-              descricao: "Excelente aderência e proteção contra umidade.",
-              preco: 18.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Fita+Isolante"
-            },
-            {
-              id: "fe-4",
-              nome: "Pacote Abraçadeiras de Nylon (Enforca Gato)",
-              descricao: "Organização prática para fios, cabos e fixações leves.",
-              preco: 14.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Abracadeiras"
-            }
+            { id: "fe-1", nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado", descricao: "Aço resistente com cabo ergonômico isolado para uso elétrico.", preco: 36.90, exigeArte: false, foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Alicate+6%22" },
+            { id: "fe-2", nome: "Kit Chave de Fenda e Phillips Isoladas", descricao: "Conjunto prático para manutenção residencial e automotiva.", preco: 44.90, exigeArte: false, foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Kit+Chaves" },
+            { id: "fe-3", nome: "Fita Isolante Alta Fusão 19mm x 20m", descricao: "Excelente aderência e proteção contra umidade.", preco: 18.90, exigeArte: false, foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Fita+Isolante" },
+            { id: "fe-4", nome: "Pacote Abraçadeiras de Nylon (Enforca Gato)", descricao: "Organização prática para fios, cabos e fixações leves.", preco: 14.90, exigeArte: false, foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Abracadeiras" }
           ]
         },
         {
           id: "secao-sublimacao",
           titulo: "Sublimação e Brindes Personalizados",
           itens: [
-            {
-              id: "sub-1",
-              nome: "Caneca de Cerâmica Personalizada 325ml",
-              descricao: "Envie sua foto, logo ou frase para estampa em alta definição.",
-              preco: 34.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+325ml"
-            },
-            {
-              id: "sub-2",
-              nome: "Caneca de Chopp Vidro Jateado 475ml",
-              descricao: "Acabamento fosco elegante com personalização exclusiva.",
-              preco: 49.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+Chopp"
-            },
-            {
-              id: "sub-3",
-              nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta",
-              descricao: "Modelo pronto para compra direta, sem necessidade de anexar arte.",
-              preco: 32.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/facc15/111111?text=Edicao+Pronta"
-            },
-            {
-              id: "sub-4",
-              nome: "Squeeze Alumínio Personalizado 600ml",
-              descricao: "Leve, resistente e ideal para academia, trabalho ou presente.",
-              preco: 44.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Squeeze+600ml"
-            },
-            {
-              id: "sub-5",
-              nome: "Placa Decorativa MDF Personalizada 20x30cm",
-              descricao: "Impressão sublimática vibrante para parede ou bancada.",
-              preco: 29.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Placa+MDF"
-            },
-            {
-              id: "sub-6",
-              nome: "Camiseta Personalizada Poliéster",
-              descricao: "Estampa durável que não desbota com as lavagens.",
-              preco: 49.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Camiseta"
-            },
-            {
-              id: "sub-7",
-              nome: "Mousepad Personalizado Neoprene",
-              descricao: "Base antiderrapante com estampa nítida em toda a área.",
-              preco: 24.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Mousepad"
-            },
-            {
-              id: "sub-8",
-              nome: "Kit Presente Caneca + Placa Decorativa MDF",
-              descricao: "Combinação pronta para presentear com acabamento sublimado profissional.",
-              preco: 59.90,
-              exigeArte: true,
-              foto1: "https://placehold.co/400x300/111111/ffffff?text=Kit+Presente"
-            }
+            { id: "sub-1", nome: "Caneca de Cerâmica Personalizada 325ml", descricao: "Envie sua foto, logo ou frase para estampa em alta definição.", preco: 34.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+325ml" },
+            { id: "sub-2", nome: "Caneca de Chopp Vidro Jateado 475ml", descricao: "Acabamento fosco elegante com personalização exclusiva.", preco: 49.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+Chopp" },
+            { id: "sub-3", nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta", descricao: "Modelo pronto para compra direta, sem necessidade de anexar arte.", preco: 32.90, exigeArte: false, foto1: "https://placehold.co/400x300/facc15/111111?text=Edicao+Pronta" },
+            { id: "sub-4", nome: "Squeeze Alumínio Personalizado 600ml", descricao: "Leve, resistente e ideal para academia, trabalho ou presente.", preco: 44.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Squeeze+600ml" },
+            { id: "sub-5", nome: "Placa Decorativa MDF Personalizada 20x30cm", descricao: "Impressão sublimática vibrante para parede ou bancada.", preco: 29.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Placa+MDF" },
+            { id: "sub-6", nome: "Camiseta Personalizada Poliéster", descricao: "Estampa durável que não desbota com as lavagens.", preco: 49.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Camiseta" },
+            { id: "sub-7", nome: "Mousepad Personalizado Neoprene", descricao: "Base antiderrapante com estampa nítida em toda a área.", preco: 24.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Mousepad" },
+            { id: "sub-8", nome: "Kit Presente Caneca + Placa Decorativa MDF", descricao: "Combinação pronta para presentear com acabamento sublimado profissional.", preco: 59.90, exigeArte: true, foto1: "https://placehold.co/400x300/111111/ffffff?text=Kit+Presente" }
           ]
         },
         {
           id: "secao-carro-casa",
           titulo: "Linha Carro e Casa",
           itens: [
-            {
-              id: "cc-1",
-              nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml",
-              descricao: "Renova e protege pneus com acabamento brilhante duradouro.",
-              preco: 22.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Pretinho+500ml"
-            },
-            {
-              id: "cc-2",
-              nome: "Aromatizante Spray Automotivo & Ambientes",
-              descricao: "Fragrância marcante de longa duração para carro ou casa.",
-              preco: 19.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Aromatizante"
-            },
-            {
-              id: "cc-3",
-              nome: "Difusor de Varetas Aromático 250ml",
-              descricao: "Perfume contínuo para salas, quartos e escritórios.",
-              preco: 34.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Difusor"
-            },
-            {
-              id: "cc-4",
-              nome: "Vela Aromática Artesanal em Pote de Vidro",
-              descricao: "Cera vegetal perfumada com queima limpa e suave.",
-              preco: 27.90,
-              exigeArte: false,
-              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Vela+Aromatica"
-            }
+            { id: "cc-1", nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml", descricao: "Renova e protege pneus com acabamento brilhante duradouro.", preco: 22.90, exigeArte: false, foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Pretinho+500ml" },
+            { id: "cc-2", nome: "Aromatizante Spray Automotivo & Ambientes", descricao: "Fragrância marcante de longa duração para carro ou casa.", preco: 19.90, exigeArte: false, foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Aromatizante" },
+            { id: "cc-3", nome: "Difusor de Varetas Aromático 250ml", descricao: "Perfume contínuo para salas, quartos e escritórios.", preco: 34.90, exigeArte: false, foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Difusor" },
+            { id: "cc-4", nome: "Vela Aromática Artesanal em Pote de Vidro", descricao: "Cera vegetal perfumada com queima limpa e suave.", preco: 27.90, exigeArte: false, foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Vela+Aromatica" }
           ]
         }
       ];
@@ -2631,7 +2426,6 @@
       var categoriaFiltroPrincipalAtual = "todas";
       var categoriaExtraAtual = "todas";
       var ultimoElementoFocoAntesModal = null;
-      var ultimaRolagemFeed = 0;
       var CHAVE_STORAGE_CARRINHO = "nortch5_shop_carrinho_v1";
 
       function formatarReal(valor) {
@@ -2662,7 +2456,6 @@
       }
 
       function limparCarrinhoAposPedido() {
-        // Confirma como azul (ocupado) somente os assentos de excursão que foram realmente finalizados
         try {
           var chaveAssentos = "nortch5_excursao_assentos_ocupados_v1";
           var salvo = localStorage.getItem(chaveAssentos);
@@ -2684,69 +2477,6 @@
         } catch (e) {}
 
         carrinho = [];
-        salvarCarrinhoNoNavegador();
-        atualizarCarrinho();
-      }
-
-      function embaralharVitrinesPrincipais() {
-        // Mantém a ordem definida no PONTO 4
-      }
-
-      function rotacionarFeedVitrineAoRolar() {
-        // Reservado para rotação futura do feed
-      }
-
-      /* =======================================================================
-         FUNÇÕES DO CARRINHO E DA TELA DE DETALHES DO PRODUTO
-         ======================================================================= */
-
-      // Abre SOMENTE os detalhes do produto selecionado, sem adicionar ao carrinho automaticamente
-      function abrirDetalheProduto(detalheObj) {
-        if (CONFIG_LOJA.comprasBloqueadas) return;
-        if (detalheObj) {
-          produtoSelecionadoDetalhe = detalheObj;
-          produtoSelecionadoDetalhe.preco = Number(detalheObj.preco) || 0;
-        }
-        // O campo de anexar arte fica visível estritamente quando o produto exigeArte === true
-        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
-        atualizarCarrinho();
-        abrirCarrinho();
-      }
-
-      // Adiciona o produto ao carrinho apenas quando o usuário clica no botão verde "+ Adicionar ao carrinho"
-      function adicionarAoCarrinho(nome, preco, exigeArte, detalheObj) {
-        if (CONFIG_LOJA.comprasBloqueadas) return;
-
-        var existente = carrinho.find(function(item) { return item.nome === nome; });
-        if (existente) {
-          existente.qtd += 1;
-        } else {
-          carrinho.push({
-            nome: nome,
-            preco: Number(preco) || 0,
-            qtd: 1,
-            exigeArte: Boolean(exigeArte)
-          });
-        }
-
-        if (detalheObj) {
-          produtoSelecionadoDetalhe = detalheObj;
-          produtoSelecionadoDetalhe.preco = Number(preco) || 0;
-        }
-        // Mantém a exibição do box de arte vinculada ao produto atualmente visualizado
-        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
-
-        salvarCarrinhoNoNavegador();
-        atualizarCarrinho();
-        abrirCarrinho();
-      }
-
-      // Altera a quantidade (+ / -) ou remove o item do carrinho se chegar a zero
-      function alterarQuantidadeCarrinho(index, delta) {
-        if (!carrinho[index]) return;
-        carrinho[index].qtd += delta;
-        if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
-        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
         salvarCarrinhoNoNavegador();
         atualizarCarrinho();
       }
@@ -2810,7 +2540,6 @@
           .trim();
       }
 
-      /* Chave "extencao" corrigida sem duplicata para que ambas variações expandam corretamente */
       var SINONIMOS_BUSCA = {
         "extencao": "extensao",
         "fio": "cabo extensao",
@@ -3003,10 +2732,6 @@
               liberarFocoBotoes();
               abrirDetalheProduto(detalheItem);
             };
-            var adicionarDireto = function() {
-              liberarFocoBotoes();
-              adicionarAoCarrinho(item.nome, item.preco, Boolean(item.exigeArte), detalheItem);
-            };
 
             var card = document.createElement("div");
             card.className = "produto";
@@ -3152,10 +2877,6 @@
           var abrirDetalhe = function() {
             liberarFocoBotoes();
             abrirDetalheProduto(detalheItem);
-          };
-          var adicionarDireto = function() {
-            liberarFocoBotoes();
-            adicionarAoCarrinho(item.nome, item.preco, false, detalheItem);
           };
 
           var card = document.createElement("div");
@@ -3917,67 +3638,77 @@
       }
 
       /* =======================================================================
-         EXCURSÕES E VIAGENS: NOVA ABA COM MAPA DIGITAL DE ASSENTOS
-         (VERMELHO = VAGO / AMARELO = SELECIONADO / AZUL = COMPRADO)
-         -> BOTÃO BRANCO "COMPRAR PASSAGEM" ENVIA VÁRIOS ASSENTOS PRO CHECKOUT
+         EXCURSÕES E VIAGENS: NOVA ABA COM PAINEL BRANCO DE 46 POLTRONAS
+         (11 FILEIRAS DE 4 + FILEIRA FINAL 45 E 46)
+         -> TUDO DENTRO DO BOTÃO "RESERVAR PASSAGEM" + "COMPRAR" INTERNO
          ======================================================================= */
       function abrirPaginaExcursoesNovaAba() {
         var chaveAssentos = "nortch5_excursao_assentos_ocupados_v1";
         var htmlNovaAba = [
           "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'>",
           "<meta name='viewport' content='width=device-width,initial-scale=1.0'>",
-          "<title>NORTCH5 — Excursões e Viagens</title>",
+          "<title>NORTCH5 — Excursões e Viagens (46 Poltronas)</title>",
           "<style>",
           "*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}",
           "body{margin:0;background:#f4f4f4;color:#111}",
-          ".topo{background:#111;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}",
-          ".topo h1{margin:0;font-size:20px}",
-          ".btn-voltar{background:#facc15;color:#111;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer}",
-          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:24px 20px;text-align:center}",
-          ".hero-titulo-linha{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}",
-          ".hero h2{margin:0;font-size:clamp(22px,4vw,32px);text-transform:uppercase}",
-          ".btn-reservar-topo-hero{background:#fff;color:#111;border:2px solid #fff;border-radius:8px;padding:10px 18px;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:background .15s,color .15s,border-color .15s}",
+          ".topo{background:#111;color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #27272a}",
+          ".topo h1{margin:0;font-size:20px;font-weight:800}",
+          ".btn-voltar{background:#facc15;color:#111;border:2px solid #eab308;padding:8px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}",
+          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:26px 20px;text-align:center}",
+          ".hero-titulo-linha{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}",
+          ".hero h2{margin:0;font-size:clamp(20px,3.8vw,30px);font-weight:900;text-transform:uppercase}",
+          ".btn-reservar-topo-hero{background:#fff;color:#111;border:2px solid #fff;border-radius:8px;padding:10px 18px;font-weight:900;font-size:13.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);transition:background .15s,color .15s,border-color .15s}",
           ".btn-reservar-topo-hero:hover{background:#facc15;border-color:#eab308;color:#111}",
-          ".hero p{margin:0 auto;max-width:620px;color:#e5e7eb;font-size:14.5px;line-height:1.5}",
-          ".wrap{max-width:920px;margin:22px auto 40px;padding:0 16px}",
-          ".card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.06)}",
+          ".hero p{margin:0 auto;max-width:650px;color:#e5e7eb;font-size:14px;line-height:1.5}",
+          ".wrap{max-width:920px;margin:22px auto 44px;padding:0 16px}",
+          ".painel-reserva-dentro{display:none;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:20px 18px;box-shadow:0 6px 20px rgba(0,0,0,.08)}",
+          ".painel-reserva-dentro.aberto{display:block}",
+          ".cabecalho-mapa{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0}",
+          ".cabecalho-mapa h3{margin:0;font-size:16px;font-weight:800}",
+          ".badge-46{background:#111;color:#facc15;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase}",
           ".legenda{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-bottom:16px;font-size:13px;font-weight:bold}",
           ".bolinha{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:6px}",
-          ".vago{background:#dc2626}.selecionado{background:#facc15;border:1px solid #ca8a04}.ocupado{background:#2563eb}",
-          ".onibus-area{display:flex;align-items:flex-start;justify-content:center;gap:16px;flex-wrap:wrap}",
-          ".onibus{width:100%;max-width:440px;background:#f8fafc;border:2px solid #111;border-radius:18px;padding:16px}",
-          ".frente{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;background:#111;color:#fff;padding:6px;border-radius:8px;margin-bottom:14px}",
-          ".fileira{position:relative;display:grid;grid-template-columns:1fr 1fr 28px 1fr 1fr;gap:8px;margin-bottom:8px;align-items:center}",
-          ".btn-comprar-lateral{position:absolute;left:calc(100% + 28px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:11px 20px;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:background .15s,color .15s}",
-          ".btn-comprar-lateral:hover:not(:disabled){background:#facc15;border-color:#eab308;color:#111}",
-          ".btn-comprar-lateral:disabled{opacity:.5;cursor:not-allowed}",
-          ".btn-comprar-lateral small{display:block;font-size:11px;font-weight:700;margin-top:2px;text-transform:none}",
-          "@media(max-width:760px){.btn-comprar-lateral{position:static;transform:none;grid-column:1 / -1;width:100%;margin-top:8px}}",
-          ".assento{border:none;border-radius:8px;padding:12px 4px;font-weight:900;font-size:13px;color:#fff;cursor:pointer;transition:transform .12s}",
-          ".assento.vago{background:#dc2626}.assento.vago:hover{transform:scale(1.05)}",
-          ".assento.selecionado{background:#facc15;color:#111;border:2px solid #111;transform:scale(1.04)}",
+          ".vago{background:#dc2626}.selecionado{background:#facc15;border:1.5px solid #ca8a04}.ocupado{background:#2563eb}",
+          ".onibus-area{display:flex;justify-content:center;width:100%}",
+          ".onibus{width:100%;max-width:440px;background:#f8fafc;border:2px solid #111;border-radius:20px;padding:16px}",
+          ".frente{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;background:#111;color:#fff;padding:8px;border-radius:10px;margin-bottom:14px}",
+          ".fileira{display:grid;grid-template-columns:1fr 1fr 28px 1fr 1fr;gap:8px;margin-bottom:8px;align-items:center}",
+          ".assento{border:none;border-radius:8px;padding:11px 4px;font-weight:900;font-size:13px;color:#fff;cursor:pointer;transition:transform .12s}",
+          ".assento.vago{background:#dc2626}.assento.vago:hover{transform:scale(1.04)}",
+          ".assento.selecionado{background:#facc15;color:#111;border:2px solid #111;transform:scale(1.03)}",
           ".assento.ocupado{background:#2563eb;cursor:not-allowed;opacity:.92}",
-          ".dica{text-align:center;font-size:13px;color:#475569;margin-top:14px}",
+          ".area-comprar-interna{margin-top:18px;padding-top:16px;border-top:1px solid #e2e8f0;text-align:center}",
+          ".btn-comprar-interno{background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:12px 26px;font-weight:900;font-size:14.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:background .15s,color .15s}",
+          ".btn-comprar-interno:hover:not(:disabled){background:#facc15;border-color:#eab308;color:#111}",
+          ".btn-comprar-interno:disabled{opacity:.52;cursor:not-allowed;box-shadow:none}",
+          ".btn-comprar-interno small{display:block;font-size:12px;font-weight:800;margin-top:2px;text-transform:none}",
+          ".dica{text-align:center;font-size:13px;color:#475569;margin-top:12px}",
           "</style></head><body>",
           "<div class='topo'><h1>&#128652; NORTCH5 — Excursões e Viagens</h1>",
           "<button class='btn-voltar' onclick='window.close()'>&#10005; Fechar Aba</button></div>",
           "<div class='hero'><div class='hero-titulo-linha'><h2>Reserve sua Passagem Digital</h2>",
-          "<button type='button' class='btn-reservar-topo-hero' onclick='document.getElementById(\"mapa-assentos\").scrollIntoView({behavior:\"smooth\",block:\"center\"})'>Reservar Passagem</button></div>",
-          "<p>Clique nos assentos <strong>vermelhos</strong> para escolher (eles ficam <strong>amarelos</strong>). Depois clique em <strong>Comprar</strong> ali do lado do <strong>20</strong>!</p></div>",
-          "<div class='wrap'><div class='card'>",
+          "<button type='button' class='btn-reservar-topo-hero' id='btn-reservar-passagem'>Reservar Passagem</button></div>",
+          "<p>Clique em <strong>RESERVAR PASSAGEM</strong> para abrir e focar o painel com <strong>46 poltronas</strong>, escolha os assentos <strong>vermelhos</strong> (ficam <strong>amarelos</strong>) e clique em <strong>Comprar</strong>.</p></div>",
+          "<div class='wrap'><div class='painel-reserva-dentro aberto' id='painel-reserva-dentro'>",
+          "<div class='cabecalho-mapa'><h3>Mapa Digital de Poltronas — Ônibus de Viagem</h3><span class='badge-46'>46 Assentos (01 a 46)</span></div>",
           "<div class='legenda'>",
           "<span><span class='bolinha vago'></span>Vago</span>",
           "<span><span class='bolinha selecionado'></span>Selecionado</span>",
           "<span><span class='bolinha ocupado'></span>Comprado / Ocupado</span>",
           "</div>",
           "<div class='onibus-area'><div class='onibus'><div class='frente'>&#128652; Frente do Ônibus / Motorista</div><div id='mapa-assentos'></div></div></div>",
+          "<div class='area-comprar-interna'><button type='button' class='btn-comprar-interno' id='btn-comprar-interno' disabled>Comprar<small>R$ 0,00</small></button></div>",
           "<p class='dica' id='dica-status'>Valor exemplo: <strong>R$ 120,00</strong> por assento • Sem papel e direto no Pix ou Cartão.</p>",
           "</div></div>",
           "<" + "script>",
           "var chave='" + chaveAssentos + "';var precoAssento=120.00;var ocupados=[];var selecionados=[];",
           "try{var s=localStorage.getItem(chave);ocupados=s?JSON.parse(s):[1,2,7,12,15];}catch(e){ocupados=[1,2,7,12,15];}",
-          "function salvar(){try{localStorage.setItem(chave,JSON.stringify(ocupados));}catch(e){}}",
           "function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
+          "function atualizarBotaoComprar(){",
+          "var btn=document.getElementById('btn-comprar-interno');if(!btn)return;",
+          "var q=selecionados.length;btn.disabled=q===0;",
+          "btn.innerHTML='Comprar'+(q>0?' ('+q+')':'')+'<small>'+fmt(q*precoAssento)+'</small>';",
+          "}",
           "function finalizarCompra(){",
           "if(selecionados.length===0)return;",
           "var ordenados=selecionados.slice().sort(function(a,b){return a-b;});",
@@ -3989,16 +3720,24 @@
           "if(window.opener&&typeof window.opener.irParaPagamentoExcursao==='function'){window.opener.irParaPagamentoExcursao(passagens);window.opener.focus();window.close();}",
           "else{var d=document.getElementById('dica-status');if(d){d.innerHTML='<strong style=\"color:#2563eb\">'+passagens.length+' passagem(ns) enviada(s) para o carrinho! Volte à aba da loja para finalizar o pagamento.</strong>';}}",
           "}",
-          "function render(){var m=document.getElementById('mapa-assentos');m.innerHTML='';",
-          "for(var i=1;i<=40;i+=4){var r=document.createElement('div');r.className='fileira';",
-          "[i,i+1,'|',i+2,i+3].forEach(function(n){if(n==='|'){r.appendChild(document.createElement('div'));return;}",
+          "function criarBotaoAssento(n){",
           "var b=document.createElement('button');var isOc=ocupados.indexOf(n)!==-1;var isSel=selecionados.indexOf(n)!==-1;",
           "b.className='assento '+(isOc?'ocupado':(isSel?'selecionado':'vago'));b.textContent=(n<10?'0':'')+n;",
           "if(isOc){b.disabled=true;}else{b.onclick=function(){",
           "var idx=selecionados.indexOf(n);if(idx===-1){selecionados.push(n);}else{selecionados.splice(idx,1);}",
-          "render();};}r.appendChild(b);});",
-          "if(i===17){var btn=document.createElement('button');btn.type='button';btn.className='btn-comprar-lateral';var q=selecionados.length;btn.disabled=q===0;btn.innerHTML='Comprar'+(q>0?' ('+q+')':'')+'<small>'+fmt(q*precoAssento)+'</small>';btn.onclick=finalizarCompra;r.appendChild(btn);}",
-          "m.appendChild(r);}}",
+          "render();};}return b;}",
+          "function render(){var m=document.getElementById('mapa-assentos');m.innerHTML='';",
+          "for(var i=1;i<=44;i+=4){var r=document.createElement('div');r.className='fileira';",
+          "[i,i+1,'|',i+2,i+3].forEach(function(n){if(n==='|'){r.appendChild(document.createElement('div'));return;}r.appendChild(criarBotaoAssento(n));});",
+          "m.appendChild(r);}",
+          "var ultima=document.createElement('div');ultima.className='fileira';",
+          "ultima.appendChild(criarBotaoAssento(45));ultima.appendChild(criarBotaoAssento(46));",
+          "ultima.appendChild(document.createElement('div'));ultima.appendChild(document.createElement('div'));ultima.appendChild(document.createElement('div'));",
+          "m.appendChild(ultima);atualizarBotaoComprar();}",
+          "document.getElementById('btn-reservar-passagem').onclick=function(){",
+          "var p=document.getElementById('painel-reserva-dentro');p.classList.add('aberto');",
+          "p.scrollIntoView({behavior:'smooth',block:'start'});};",
+          "document.getElementById('btn-comprar-interno').onclick=finalizarCompra;",
           "render();",
           "</" + "script></body></html>"
         ].join("");
@@ -4040,7 +3779,7 @@
         btnTopo.classList.toggle("visivel", rolagem > 260);
       }
 
-      /* Registro central de todos os eventos de clique e toque */
+      /* Registro central de todos os eventos */
       function registrarEventos() {
         document.getElementById("btn-carrinho-topo").addEventListener("click", abrirCarrinho);
 
@@ -4054,11 +3793,9 @@
         document.getElementById("btn-ok-cep-topo").addEventListener("click", consultarCepTopo);
         document.getElementById("btn-rastrear-mais-info").addEventListener("click", abrirModalRastreio);
 
-        // Botão Excursões e Viagens dentro de MAIS INFORMAÇÕES -> abre em nova aba
         var btnExcursoesNovaAba = document.getElementById("btn-abrir-excursoes-nova-aba");
         if (btnExcursoesNovaAba) btnExcursoesNovaAba.addEventListener("click", abrirPaginaExcursoesNovaAba);
 
-        // Botões da sanfona MAIS INFORMAÇÕES e seus modais (Quem Somos, Entrega, Privacidade, Garantia, Contatos)
         var btnMaisInfo = document.getElementById("btn-mais-info");
         if (btnMaisInfo) btnMaisInfo.addEventListener("click", alternarMaisInformacoes);
         document.querySelectorAll("[data-abrir-info-modal]").forEach(function(btn) {
@@ -4067,7 +3804,6 @@
           });
         });
 
-        // Botão MAIS PRODUTO e categorias extras (20 itens em cada)
         var btnMaisProduto = document.getElementById("btn-mais-produto");
         if (btnMaisProduto) btnMaisProduto.addEventListener("click", alternarMaisProdutos);
         var btnVoltarMaisProduto = document.getElementById("btn-voltar-mais-produto");
@@ -4078,7 +3814,6 @@
           });
         });
 
-        // Slider rotativo do topo
         var btnSlideAnt = document.getElementById("btn-slide-ant");
         var btnSlideProx = document.getElementById("btn-slide-prox");
         if (btnSlideAnt) btnSlideAnt.addEventListener("click", function() { mudarSlide(-1); });
@@ -4089,7 +3824,6 @@
           });
         });
 
-        // Busca inteligente e filtros de categoria
         var campoBusca = document.getElementById("campo-busca-vitrine");
         if (campoBusca) {
           campoBusca.addEventListener("input", filtrarVitrine);
@@ -4107,7 +3841,6 @@
           });
         });
 
-        // Redes sociais oficiais
         document.querySelectorAll("[data-rede]").forEach(function(btn) {
           btn.addEventListener("click", function() {
             abrirLinkOficial(this.getAttribute("data-rede"));
@@ -4169,16 +3902,8 @@
           liberarFocoBotoes();
         });
 
-        // Fecha "MAIS PRODUTO" e "MAIS INFORMAÇÕES" automaticamente ao rolar de volta para cima
         window.addEventListener("scroll", function() {
           atualizarVisibilidadeBotaoTopo();
-
-          var rolagemAtual = window.scrollY || document.documentElement.scrollTop || 0;
-          if (Math.abs(rolagemAtual - ultimaRolagemFeed) > 120) {
-            var direcao = rolagemAtual > ultimaRolagemFeed ? "descer" : "subir";
-            ultimaRolagemFeed = rolagemAtual;
-            rotacionarFeedVitrineAoRolar(direcao);
-          }
 
           var painel = document.getElementById("painel-mais-produtos");
           var blocoMais = document.getElementById("bloco-mais-produto");
@@ -4354,7 +4079,6 @@
       function iniciarLoja() {
         aplicarConfiguracaoInicial();
         carregarCarrinhoDoNavegador();
-        embaralharVitrinesPrincipais();
         renderizarVitrine();
         renderizarMaisProdutos();
         registrarEventos();
