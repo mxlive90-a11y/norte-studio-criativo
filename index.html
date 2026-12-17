@@ -670,6 +670,30 @@
       outline: none;
     }
 
+    /* Botão explícito "Adicionar ao carrinho" no detalhe do produto */
+    .btn-adicionar-carrinho-detalhe {
+      width: 100%;
+      margin-top: 12px;
+      background: #16a34a;
+      color: #fff;
+      border: 2px solid #15803d;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+    }
+
+    .btn-adicionar-carrinho-detalhe:hover,
+    .btn-adicionar-carrinho-detalhe:active {
+      background: #facc15;
+      color: #111;
+      border-color: #eab308;
+      outline: none;
+    }
+
     /* Catálogo Extra ("MAIS PRODUTO") — preto #111 normal -> amarelo #facc15 ao encostar/clicar */
     .mais-produto-wrapper { margin-top: 28px; text-align: center; }
 
@@ -2116,6 +2140,7 @@
               <p class="ml-condicao-pag">Pagamento via Mercado Pago (até 4x no cartão) ou Pix</p>
               <p class="ml-desc-titulo">Descrição do Produto</p>
               <p class="detalhe-produto-desc" id="detalhe-produto-desc"></p>
+              <button type="button" class="btn-adicionar-carrinho-detalhe" id="btn-adicionar-carrinho-detalhe">+ Adicionar ao carrinho</button>
             </div>
 
             <div class="bloco-checkout" style="margin-top:0; background:#fff;">
@@ -2654,6 +2679,18 @@
               exigeArte: true
             },
             {
+              id: "04",
+              nome: "Squeeze Alumínio 600ml Personalizado",
+              descricao: "Garrafa squeeze em alumínio 600ml com estampa sublimada em alta definição. Anexe sua arte no fechamento do pedido.",
+              preco: 44.90,
+              foto1: "https://placehold.co/600x450/111111/facc15?text=Squeeze+Aluminio+600ml",
+              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Estampa+Alta+Definicao",
+              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Envie+Sua+Arte",
+              foto4: "https://placehold.co/600x450/111111/ffffff?text=Tampa+com+Vedacao",
+              foto5: "https://placehold.co/600x450/1e293b/facc15?text=NORTCH5+SHOP",
+              exigeArte: true
+            },
+            {
               id: "05",
               nome: "Caneca de Chopp Vidro Jateado 475ml",
               descricao: "Vidro grosso jateado com acabamento fosco elegante e estampa em alta definição.",
@@ -2884,6 +2921,51 @@
       var slideAtualIndex = 0;
       var totalSlidesTopo = 4;
       var ultimoElementoFocoAntesModal = null;
+      var ultimaRolagemFeed = 0;
+      var ultimaTrocaFeedMs = 0;
+
+      function embaralharLista(lista) {
+        var copia = lista.slice();
+        for (var i = copia.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copia[i];
+          copia[i] = copia[j];
+          copia[j] = tmp;
+        }
+        return copia;
+      }
+
+      function embaralharVitrinesPrincipais() {
+        vitrinesNotch5 = embaralharLista(vitrinesNotch5);
+        vitrinesNotch5.forEach(function(secao) {
+          if (Array.isArray(secao.itens)) {
+            secao.itens = embaralharLista(secao.itens);
+          }
+        });
+      }
+
+      function rotacionarFeedVitrineAoRolar(direcao) {
+        var container = document.getElementById("vitrine-produtos");
+        if (!container) return;
+        var campoBusca = document.getElementById("campo-busca-vitrine");
+        if (campoBusca && campoBusca.value.trim() !== "") return;
+        if (categoriaFiltroPrincipalAtual !== "todas") return;
+
+        var agora = Date.now();
+        if (agora - ultimaTrocaFeedMs < 1400) return;
+        ultimaTrocaFeedMs = agora;
+
+        var secoes = Array.prototype.slice.call(container.querySelectorAll(".secao-categoria"));
+        if (secoes.length < 2) return;
+
+        if (direcao === "subir") {
+          var ultima = secoes[secoes.length - 1];
+          container.insertBefore(ultima, secoes[0]);
+        } else {
+          var primeira = secoes[0];
+          container.appendChild(primeira);
+        }
+      }
 
       function liberarFocoBotoes() {
         var el = document.activeElement;
@@ -3168,22 +3250,28 @@
 
           (secao.itens || []).forEach(function(item) {
             var fotos = obterFotosDoItem(item, secao.id);
-            var acao = function() {
+            var detalheItem = {
+              id: item.id,
+              nome: item.nome,
+              descricao: item.descricao,
+              preco: item.preco,
+              imagem: fotos[0] || "",
+              imagens: fotos,
+              exigeArte: Boolean(item.exigeArte)
+            };
+            var abrirDetalhe = function() {
               liberarFocoBotoes();
-              adicionarAoCarrinho(item.nome, item.preco, Boolean(item.exigeArte), {
-                id: item.id,
-                nome: item.nome,
-                descricao: item.descricao,
-                preco: item.preco,
-                imagem: fotos[0] || "",
-                imagens: fotos
-              });
+              abrirDetalheProduto(detalheItem);
+            };
+            var adicionarDireto = function() {
+              liberarFocoBotoes();
+              adicionarAoCarrinho(item.nome, item.preco, Boolean(item.exigeArte), detalheItem);
             };
 
             var card = document.createElement("div");
             card.className = "produto";
             card.setAttribute("data-busca", normalizarTextoBusca(item.nome + " " + (item.descricao || "") + " " + secao.titulo));
-            card.addEventListener("click", acao);
+            card.addEventListener("click", abrirDetalhe);
 
             var topo = document.createElement("div");
             var imgBox = document.createElement("div");
@@ -3214,10 +3302,10 @@
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "btn-comprar";
-            btn.textContent = "Comprar";
+            btn.textContent = "Adicionar ao carrinho";
             btn.addEventListener("click", function(ev) {
               ev.stopPropagation();
-              acao();
+              adicionarDireto();
             });
 
             rodape.appendChild(precoEl);
@@ -3312,21 +3400,27 @@
 
         gridEl.innerHTML = "";
         lista.forEach(function(item) {
-          var acao = function() {
+          var detalheItem = {
+            id: item.id,
+            nome: item.nome,
+            descricao: item.descricao,
+            preco: item.preco,
+            imagem: item.foto,
+            imagens: item.imagens,
+            exigeArte: false
+          };
+          var abrirDetalhe = function() {
             liberarFocoBotoes();
-            adicionarAoCarrinho(item.nome, item.preco, false, {
-              id: item.id,
-              nome: item.nome,
-              descricao: item.descricao,
-              preco: item.preco,
-              imagem: item.foto,
-              imagens: item.imagens
-            });
+            abrirDetalheProduto(detalheItem);
+          };
+          var adicionarDireto = function() {
+            liberarFocoBotoes();
+            adicionarAoCarrinho(item.nome, item.preco, false, detalheItem);
           };
 
           var card = document.createElement("div");
           card.className = "produto";
-          card.addEventListener("click", acao);
+          card.addEventListener("click", abrirDetalhe);
 
           var topo = document.createElement("div");
           var imgBox = document.createElement("div");
@@ -3362,10 +3456,10 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn-comprar";
-          btn.textContent = "Comprar";
+          btn.textContent = "Adicionar ao carrinho";
           btn.addEventListener("click", function(ev) {
             ev.stopPropagation();
-            acao();
+            adicionarDireto();
           });
 
           rodape.appendChild(precoEl);
@@ -3377,6 +3471,19 @@
       }
 
       /* Carrinho e Checkout */
+      function abrirDetalheProduto(detalheObj) {
+        if (CONFIG_LOJA.comprasBloqueadas) return;
+        if (detalheObj) {
+          produtoSelecionadoDetalhe = detalheObj;
+          produtoSelecionadoDetalhe.preco = Number(detalheObj.preco) || 0;
+        }
+        ultimoItemPermiteArte = produtoSelecionadoDetalhe
+          ? Boolean(produtoSelecionadoDetalhe.exigeArte)
+          : false;
+        atualizarCarrinho();
+        abrirCarrinho();
+      }
+
       function adicionarAoCarrinho(nome, preco, exigeArte, detalheObj) {
         if (CONFIG_LOJA.comprasBloqueadas) return;
 
@@ -4180,6 +4287,13 @@
         window.addEventListener("scroll", function() {
           atualizarVisibilidadeBotaoTopo();
 
+          var rolagemAtual = window.scrollY || document.documentElement.scrollTop || 0;
+          if (Math.abs(rolagemAtual - ultimaRolagemFeed) > 120) {
+            var direcao = rolagemAtual > ultimaRolagemFeed ? "descer" : "subir";
+            ultimaRolagemFeed = rolagemAtual;
+            rotacionarFeedVitrineAoRolar(direcao);
+          }
+
           var painel = document.getElementById("painel-mais-produtos");
           var blocoMais = document.getElementById("bloco-mais-produto");
           if (painel && blocoMais && painel.classList.contains("aberto")) {
@@ -4262,6 +4376,16 @@
 
         document.getElementById("btn-fechar-carrinho").addEventListener("click", fecharCarrinho);
         document.getElementById("btn-continuar-comprando-checkout").addEventListener("click", fecharCarrinho);
+        document.getElementById("btn-adicionar-carrinho-detalhe").addEventListener("click", function() {
+          if (!produtoSelecionadoDetalhe) return;
+          adicionarAoCarrinho(
+            produtoSelecionadoDetalhe.nome,
+            produtoSelecionadoDetalhe.preco,
+            Boolean(produtoSelecionadoDetalhe.exigeArte),
+            produtoSelecionadoDetalhe
+          );
+          liberarFocoBotoes();
+        });
         document.getElementById("detalhe-produto-foto").addEventListener("click", alternarZoomFotoDetalhe);
         document.getElementById("btn-compartilhar-produto").addEventListener("click", compartilharProdutoAtual);
 
@@ -4344,6 +4468,7 @@
       function iniciarLoja() {
         aplicarConfiguracaoInicial();
         carregarCarrinhoDoNavegador();
+        embaralharVitrinesPrincipais();
         renderizarVitrine();
         renderizarMaisProdutos();
         registrarEventos();
