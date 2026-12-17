@@ -1771,8 +1771,8 @@
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-contatos">Contatos &amp; Área do Cliente</button>
           <!-- Botão preto de Rastreamento posicionado ao lado de Excursões e Viagens -->
           <button type="button" class="btn-info-app-item btn-rastrear-mais-info" id="btn-rastrear-mais-info">&#128230; Rastreamento — Rastrear Pedido</button>
-          <!-- Botão Excursões e Viagens (substitui o antigo botão de Entretenimento nesta posição) -->
-          <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-excursoes">&#128652; Excursões e Viagens</button>
+          <!-- Botão Excursões e Viagens: abre direto em NOVA ABA separada -->
+          <button type="button" class="btn-info-app-item" id="btn-abrir-excursoes-nova-aba">&#128652; Excursões e Viagens</button>
         </div>
       </div>
       <div class="info-toggle-area">
@@ -1885,7 +1885,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL: EXCURSÕES E VIAGENS (ABERTO PELO BOTÃO EM "MAIS INFORMAÇÕES")
+       MODAL FALLBACK: EXCURSÕES E VIAGENS (SE O NAVEGADOR BLOQUEAR NOVA ABA)
        ========================================================================= -->
   <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-excursoes" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-excursoes">
     <div class="modal-info-app-card">
@@ -1895,13 +1895,12 @@
       </div>
       <div class="modal-info-app-body">
         <div class="modal-info-bloco-destaque">
-          <strong>Espaço em Preparação</strong>
-          Em breve você poderá conferir aqui os roteiros, datas disponíveis e reservas para excursões e viagens organizadas com a equipe NORTCH5.
+          <strong>Abrir em Nova Aba</strong>
+          O navegador bloqueou a abertura automática da nova aba. Clique no botão abaixo para abrir o mapa digital de assentos em uma aba separada.
         </div>
-        <p>
-          Quer tirar dúvidas antecipadas ou sugerir um destino? Chame nossa equipe diretamente pelo WhatsApp oficial.
-        </p>
-        <a href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Excurs%C3%B5es%20e%20Viagens." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#16a34a;color:#fff;padding:11px;border-radius:8px;font-weight:bold;text-decoration:none;margin-top:8px;">Falar sobre Viagens no WhatsApp</a>
+        <button type="button" class="btn-info-app-item" onclick="abrirPaginaExcursoesNovaAba()" style="margin-top:8px;">
+          &#128652; Abrir Excursões e Viagens
+        </button>
       </div>
       <div class="modal-info-app-footer">
         <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-excursoes">Voltar para Mais Informações</button>
@@ -2663,6 +2662,27 @@
       }
 
       function limparCarrinhoAposPedido() {
+        // Confirma como azul (ocupado) somente os assentos de excursão que foram realmente finalizados
+        try {
+          var chaveAssentos = "nortch5_excursao_assentos_ocupados_v1";
+          var salvo = localStorage.getItem(chaveAssentos);
+          var ocupados = salvo ? JSON.parse(salvo) : [1, 2, 7, 12, 15];
+          var alterou = false;
+          carrinho.forEach(function(item) {
+            var m = String(item.nome || "").match(/\[PASSAGEM EXCURSÃO\]\s*Assento\s*(\d+)/i);
+            if (m) {
+              var num = parseInt(m[1], 10);
+              if (!isNaN(num) && ocupados.indexOf(num) === -1) {
+                ocupados.push(num);
+                alterou = true;
+              }
+            }
+          });
+          if (alterou) {
+            localStorage.setItem(chaveAssentos, JSON.stringify(ocupados));
+          }
+        } catch (e) {}
+
         carrinho = [];
         salvarCarrinhoNoNavegador();
         atualizarCarrinho();
@@ -3896,6 +3916,123 @@
           "<strong>Etapas:</strong> Pedido Recebido &rarr; Em Preparação &rarr; Pronto / Enviado.";
       }
 
+      /* =======================================================================
+         EXCURSÕES E VIAGENS: NOVA ABA COM MAPA DIGITAL DE ASSENTOS
+         (VERMELHO = VAGO / AMARELO = SELECIONADO / AZUL = COMPRADO)
+         -> BOTÃO BRANCO "COMPRAR PASSAGEM" ENVIA VÁRIOS ASSENTOS PRO CHECKOUT
+         ======================================================================= */
+      function abrirPaginaExcursoesNovaAba() {
+        var chaveAssentos = "nortch5_excursao_assentos_ocupados_v1";
+        var htmlNovaAba = [
+          "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'>",
+          "<meta name='viewport' content='width=device-width,initial-scale=1.0'>",
+          "<title>NORTCH5 — Excursões e Viagens</title>",
+          "<style>",
+          "*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}",
+          "body{margin:0;background:#f4f4f4;color:#111}",
+          ".topo{background:#111;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}",
+          ".topo h1{margin:0;font-size:20px}",
+          ".btn-voltar{background:#facc15;color:#111;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer}",
+          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:24px 20px;text-align:center}",
+          ".hero-titulo-linha{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}",
+          ".hero h2{margin:0;font-size:clamp(22px,4vw,32px);text-transform:uppercase}",
+          ".btn-reservar-topo-hero{background:#fff;color:#111;border:2px solid #fff;border-radius:8px;padding:10px 18px;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:background .15s,color .15s,border-color .15s}",
+          ".btn-reservar-topo-hero:hover{background:#facc15;border-color:#eab308;color:#111}",
+          ".hero p{margin:0 auto;max-width:620px;color:#e5e7eb;font-size:14.5px;line-height:1.5}",
+          ".wrap{max-width:920px;margin:22px auto 40px;padding:0 16px}",
+          ".card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.06)}",
+          ".legenda{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-bottom:16px;font-size:13px;font-weight:bold}",
+          ".bolinha{width:16px;height:16px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:6px}",
+          ".vago{background:#dc2626}.selecionado{background:#facc15;border:1px solid #ca8a04}.ocupado{background:#2563eb}",
+          ".onibus-area{display:flex;align-items:flex-start;justify-content:center;gap:16px;flex-wrap:wrap}",
+          ".onibus{width:100%;max-width:440px;background:#f8fafc;border:2px solid #111;border-radius:18px;padding:16px}",
+          ".frente{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;background:#111;color:#fff;padding:6px;border-radius:8px;margin-bottom:14px}",
+          ".fileira{position:relative;display:grid;grid-template-columns:1fr 1fr 28px 1fr 1fr;gap:8px;margin-bottom:8px;align-items:center}",
+          ".btn-comprar-lateral{position:absolute;left:calc(100% + 28px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:11px 20px;font-weight:900;font-size:14px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:background .15s,color .15s}",
+          ".btn-comprar-lateral:hover:not(:disabled){background:#facc15;border-color:#eab308;color:#111}",
+          ".btn-comprar-lateral:disabled{opacity:.5;cursor:not-allowed}",
+          ".btn-comprar-lateral small{display:block;font-size:11px;font-weight:700;margin-top:2px;text-transform:none}",
+          "@media(max-width:760px){.btn-comprar-lateral{position:static;transform:none;grid-column:1 / -1;width:100%;margin-top:8px}}",
+          ".assento{border:none;border-radius:8px;padding:12px 4px;font-weight:900;font-size:13px;color:#fff;cursor:pointer;transition:transform .12s}",
+          ".assento.vago{background:#dc2626}.assento.vago:hover{transform:scale(1.05)}",
+          ".assento.selecionado{background:#facc15;color:#111;border:2px solid #111;transform:scale(1.04)}",
+          ".assento.ocupado{background:#2563eb;cursor:not-allowed;opacity:.92}",
+          ".dica{text-align:center;font-size:13px;color:#475569;margin-top:14px}",
+          "</style></head><body>",
+          "<div class='topo'><h1>&#128652; NORTCH5 — Excursões e Viagens</h1>",
+          "<button class='btn-voltar' onclick='window.close()'>&#10005; Fechar Aba</button></div>",
+          "<div class='hero'><div class='hero-titulo-linha'><h2>Reserve sua Passagem Digital</h2>",
+          "<button type='button' class='btn-reservar-topo-hero' onclick='document.getElementById(\"mapa-assentos\").scrollIntoView({behavior:\"smooth\",block:\"center\"})'>Reservar Passagem</button></div>",
+          "<p>Clique nos assentos <strong>vermelhos</strong> para escolher (eles ficam <strong>amarelos</strong>). Depois clique em <strong>Comprar</strong> ali do lado do <strong>20</strong>!</p></div>",
+          "<div class='wrap'><div class='card'>",
+          "<div class='legenda'>",
+          "<span><span class='bolinha vago'></span>Vago</span>",
+          "<span><span class='bolinha selecionado'></span>Selecionado</span>",
+          "<span><span class='bolinha ocupado'></span>Comprado / Ocupado</span>",
+          "</div>",
+          "<div class='onibus-area'><div class='onibus'><div class='frente'>&#128652; Frente do Ônibus / Motorista</div><div id='mapa-assentos'></div></div></div>",
+          "<p class='dica' id='dica-status'>Valor exemplo: <strong>R$ 120,00</strong> por assento • Sem papel e direto no Pix ou Cartão.</p>",
+          "</div></div>",
+          "<" + "script>",
+          "var chave='" + chaveAssentos + "';var precoAssento=120.00;var ocupados=[];var selecionados=[];",
+          "try{var s=localStorage.getItem(chave);ocupados=s?JSON.parse(s):[1,2,7,12,15];}catch(e){ocupados=[1,2,7,12,15];}",
+          "function salvar(){try{localStorage.setItem(chave,JSON.stringify(ocupados));}catch(e){}}",
+          "function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
+          "function finalizarCompra(){",
+          "if(selecionados.length===0)return;",
+          "var ordenados=selecionados.slice().sort(function(a,b){return a-b;});",
+          "var passagens=ordenados.map(function(n){",
+          "var numStr=(n<10?'0':'')+n;",
+          "return {nome:'[PASSAGEM EXCURSÃO] Assento '+numStr,preco:precoAssento,descricao:'Passagem digital de excursão — Assento '+numStr+'. Sem necessidade de imprimir papel.',imagem:'https://placehold.co/400x300/2563eb/ffffff?text=Assento+'+numStr,imagens:['https://placehold.co/400x300/2563eb/ffffff?text=Assento+'+numStr],exigeArte:false};",
+          "});",
+          "selecionados=[];render();",
+          "if(window.opener&&typeof window.opener.irParaPagamentoExcursao==='function'){window.opener.irParaPagamentoExcursao(passagens);window.opener.focus();window.close();}",
+          "else{var d=document.getElementById('dica-status');if(d){d.innerHTML='<strong style=\"color:#2563eb\">'+passagens.length+' passagem(ns) enviada(s) para o carrinho! Volte à aba da loja para finalizar o pagamento.</strong>';}}",
+          "}",
+          "function render(){var m=document.getElementById('mapa-assentos');m.innerHTML='';",
+          "for(var i=1;i<=40;i+=4){var r=document.createElement('div');r.className='fileira';",
+          "[i,i+1,'|',i+2,i+3].forEach(function(n){if(n==='|'){r.appendChild(document.createElement('div'));return;}",
+          "var b=document.createElement('button');var isOc=ocupados.indexOf(n)!==-1;var isSel=selecionados.indexOf(n)!==-1;",
+          "b.className='assento '+(isOc?'ocupado':(isSel?'selecionado':'vago'));b.textContent=(n<10?'0':'')+n;",
+          "if(isOc){b.disabled=true;}else{b.onclick=function(){",
+          "var idx=selecionados.indexOf(n);if(idx===-1){selecionados.push(n);}else{selecionados.splice(idx,1);}",
+          "render();};}r.appendChild(b);});",
+          "if(i===17){var btn=document.createElement('button');btn.type='button';btn.className='btn-comprar-lateral';var q=selecionados.length;btn.disabled=q===0;btn.innerHTML='Comprar'+(q>0?' ('+q+')':'')+'<small>'+fmt(q*precoAssento)+'</small>';btn.onclick=finalizarCompra;r.appendChild(btn);}",
+          "m.appendChild(r);}}",
+          "render();",
+          "</" + "script></body></html>"
+        ].join("");
+
+        var novaAba = window.open("", "_blank");
+        if (novaAba) {
+          novaAba.document.open();
+          novaAba.document.write(htmlNovaAba);
+          novaAba.document.close();
+        } else {
+          abrirModalCliente("modal-info-excursoes");
+        }
+      }
+      window.abrirPaginaExcursoesNovaAba = abrirPaginaExcursoesNovaAba;
+
+      window.irParaPagamentoExcursao = function(passagemOuLista) {
+        var lista = Array.isArray(passagemOuLista) ? passagemOuLista : (passagemOuLista ? [passagemOuLista] : []);
+        if (lista.length === 0) return;
+        lista.forEach(function(passagemObj) {
+          adicionarAoCarrinho(passagemObj.nome, passagemObj.preco, false, passagemObj);
+        });
+        var aviso = document.getElementById("aviso-validacao-checkout");
+        if (aviso) {
+          aviso.style.background = "#eff6ff";
+          aviso.style.borderColor = "#2563eb";
+          aviso.style.color = "#1e3a8a";
+          aviso.textContent =
+            "Reserva de Passagem Digital: " + lista.length +
+            (lista.length === 1 ? " assento adicionado!" : " assentos adicionados!") +
+            " Finalize no Pix ou Cartão para confirmar.";
+          aviso.classList.add("visivel");
+        }
+      };
+
       function atualizarVisibilidadeBotaoTopo() {
         var btnTopo = document.getElementById("btn-voltar-topo");
         if (!btnTopo) return;
@@ -3917,7 +4054,11 @@
         document.getElementById("btn-ok-cep-topo").addEventListener("click", consultarCepTopo);
         document.getElementById("btn-rastrear-mais-info").addEventListener("click", abrirModalRastreio);
 
-        // Botões da sanfona MAIS INFORMAÇÕES e seus modais (Quem Somos, Entrega, Privacidade, Garantia, Contatos, Excursões)
+        // Botão Excursões e Viagens dentro de MAIS INFORMAÇÕES -> abre em nova aba
+        var btnExcursoesNovaAba = document.getElementById("btn-abrir-excursoes-nova-aba");
+        if (btnExcursoesNovaAba) btnExcursoesNovaAba.addEventListener("click", abrirPaginaExcursoesNovaAba);
+
+        // Botões da sanfona MAIS INFORMAÇÕES e seus modais (Quem Somos, Entrega, Privacidade, Garantia, Contatos)
         var btnMaisInfo = document.getElementById("btn-mais-info");
         if (btnMaisInfo) btnMaisInfo.addEventListener("click", alternarMaisInformacoes);
         document.querySelectorAll("[data-abrir-info-modal]").forEach(function(btn) {
