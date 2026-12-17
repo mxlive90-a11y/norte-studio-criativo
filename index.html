@@ -1445,10 +1445,9 @@
     .campo:disabled { background: #e5e7eb; color: #64748b; }
     .campo-erro { border: 2px solid #dc2626 !important; background: #fef2f2; }
     .aviso-validacao-checkout { display: none; background: #fef2f2; border: 1px solid #dc2626; color: #991b1b; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; font-weight: bold; }
-    .aviso-validacao-checkout.visivel { display: block; }
-    .anexo-checkout-box { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    .anexo-checkout-box { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .anexo-checkout-box.visivel { display: block; }
-    .anexo-checkout-box label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .anexo-checkout-box label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 4px; color: #111; }
     .anexo-checkout-box p { font-size: 12.5px; color: #555; margin: 0 0 8px; }
     .anexo-checkout-box input[type="file"] { width: 100%; font-size: 13px; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 7px; }
     .status-anexo-checkout { font-size: 12.5px; color: #15803d; font-weight: bold; margin-top: 6px; }
@@ -1891,7 +1890,7 @@
           Clientes com código de cupom parceiro habilitado liberam automaticamente a opção <strong>Entrega em Mãos (Grátis)</strong> diretamente no fechamento do pedido.
         </div>
         <p style="font-size:13px; color:#475569;">
-          * Para itens personalizados sob encomenda, considere o prazo de produção de 3 a 5 dias úteis somado ao prazo de entrega.
+          • Para itens personalizados sob encomenda, considere o prazo de produção de 3 a 5 dias úteis somado ao prazo de entrega.
         </p>
       </div>
       <div class="modal-info-app-footer">
@@ -2085,6 +2084,13 @@
                 </div>
               </div>
             </div>
+
+            <div class="anexo-checkout-box" id="box-anexo-arte">
+              <label for="anexo-arte-checkout">Anexar foto ou arte:</label>
+              <p>Envie aqui a imagem ou logo do seu pedido personalizado.</p>
+              <input type="file" id="anexo-arte-checkout" accept="image/*,.pdf">
+              <div class="status-anexo-checkout" id="status-anexo-checkout"></div>
+            </div>
           </div>
 
           <div class="checkout-coluna-meio">
@@ -2129,13 +2135,6 @@
               <h3>2. Seus Dados e Cupom *</h3>
               <input class="campo" type="text" id="nome-cliente" required placeholder="Seu nome completo *">
               <input class="campo" type="tel" id="whats-cliente" required placeholder="Seu WhatsApp com DDD *">
-
-              <div class="anexo-checkout-box" id="box-anexo-arte">
-                <label for="anexo-arte-checkout">Anexar foto ou arte:</label>
-                <p>Envie aqui a imagem ou logo do seu pedido personalizado.</p>
-                <input type="file" id="anexo-arte-checkout" accept="image/*,.pdf">
-                <div class="status-anexo-checkout" id="status-anexo-checkout"></div>
-              </div>
 
               <!-- Área de Cupom -->
               <div class="box-cupom-checkout">
@@ -2263,11 +2262,11 @@
          - descontos: coloque o número do desconto em % (ex: 10 para 10% OFF, ou 0 para sem desconto).
          - entregaEmMaos: texto exibido quando o cupom libera Entrega em Mãos grátis.
          - parceiros:
-             * nome: nome exibido no aviso quando o cliente digita o cupom.
-             * foto: 🔴 COLE O LINK DA FOTO DO PARCEIRO ENTRE AS ASPAS "" (ex: "https://i.imgur.com/foto.jpg").
+           - nome: nome exibido no aviso quando o cliente digita o cupom.
+           - foto: 🔴 COLE O LINK DA FOTO DO PARCEIRO ENTRE AS ASPAS "" (ex: "https://i.imgur.com/foto.jpg").
                      Se ficar "", o aviso aparece sem foto sem dar erro.
-             * tempoVisivelMs: tempo em milissegundos que o card fica visível (5200 = 5,2 segundos).
-             * irParaEntrega: true rola sozinho para o campo de entrega após mostrar o parceiro.
+           - tempoVisivelMs: tempo em milissegundos que o card fica visível (5200 = 5,2 segundos).
+           - irParaEntrega: true rola sozinho para o campo de entrega após mostrar o parceiro.
          ======================================================================= */
       var ModuloCupom = {
         descontos: {
@@ -2690,7 +2689,7 @@
               foto3: "https://placehold.co/600x450/1e293b/facc15?text=Arte+do+Estudio",
               foto4: "https://placehold.co/600x450/111111/ffffff?text=Compra+Direta",
               foto5: "https://placehold.co/600x450/0f172a/facc15?text=Alta+Definicao",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "03",
@@ -2702,7 +2701,7 @@
               foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Acabamento+Fosco",
               foto4: "https://placehold.co/600x450/09090b/facc15?text=Efeito+Surpresa",
               foto5: "https://placehold.co/600x450/111111/ffffff?text=Pronta+Entrega",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "04",
@@ -2714,7 +2713,7 @@
               foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Leve+e+Resistente",
               foto4: "https://placehold.co/600x450/111111/facc15?text=Tampa+Segura",
               foto5: "https://placehold.co/600x450/0f172a/ffffff?text=Alta+Durabilidade",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "05",
@@ -2726,7 +2725,7 @@
               foto3: "https://placehold.co/600x450/09090b/facc15?text=Estampa+Nobre",
               foto4: "https://placehold.co/600x450/1e293b/ffffff?text=475ml+Capacidade",
               foto5: "https://placehold.co/600x450/111111/facc15?text=Acabamento+Fosco",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "06",
@@ -2738,7 +2737,7 @@
               foto3: "https://placehold.co/600x450/0f172a/facc15?text=Brilho+Intenso",
               foto4: "https://placehold.co/600x450/111111/ffffff?text=Parede+ou+Bancada",
               foto5: "https://placehold.co/600x450/1e293b/facc15?text=MDF+3mm",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "07",
@@ -2750,7 +2749,7 @@
               foto3: "https://placehold.co/600x450/1e293b/facc15?text=20x28cm+Alta+Resistencia",
               foto4: "https://placehold.co/600x450/09090b/ffffff?text=Acabamento+Brilhante",
               foto5: "https://placehold.co/600x450/111111/facc15?text=Decoracao+Duravel",
-              exigeArte: false
+              exigeArte: true
             },
             {
               id: "08",
@@ -2762,7 +2761,7 @@
               foto3: "https://placehold.co/600x450/0f172a/facc15?text=Sublimacao+Profissional",
               foto4: "https://placehold.co/600x450/111111/ffffff?text=Combo+Especial",
               foto5: "https://placehold.co/600x450/1e293b/facc15?text=NORTCH5+SHOP",
-              exigeArte: false
+              exigeArte: true
             }
           ]
         },
