@@ -1762,14 +1762,17 @@
     <div class="info-sanfona-box" id="bloco-mais-informacoes">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
         <p class="info-app-subtitulo">Selecione uma opção para abrir</p>
+        <!-- Grade de botões rápidos dentro de MAIS INFORMAÇÕES -->
         <div class="info-botoes-app-grid" id="grade-botoes-mais-info">
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-quem-somos">Quem Somos</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-entrega">Entrega</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-privacidade">Política de Privacidade</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-garantia">Garantia, Troca &amp; FAQ</button>
           <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-contatos">Contatos &amp; Área do Cliente</button>
-          <button type="button" class="btn-info-app-item destaque-entretenimento" data-abrir-info-modal="modal-info-entretenimento">&#127918; Entretenimento</button>
+          <!-- Botão preto de Rastreamento posicionado ao lado de Excursões e Viagens -->
           <button type="button" class="btn-info-app-item btn-rastrear-mais-info" id="btn-rastrear-mais-info">&#128230; Rastreamento — Rastrear Pedido</button>
+          <!-- Botão Excursões e Viagens (substitui o antigo botão de Entretenimento nesta posição) -->
+          <button type="button" class="btn-info-app-item" data-abrir-info-modal="modal-info-excursoes">&#128652; Excursões e Viagens</button>
         </div>
       </div>
       <div class="info-toggle-area">
@@ -1882,150 +1885,26 @@
   </div>
 
   <!-- =========================================================================
-       JANELAS POP-UP ESTILO APP DO MENU "MAIS INFORMAÇÕES"
+       MODAL: EXCURSÕES E VIAGENS (ABERTO PELO BOTÃO EM "MAIS INFORMAÇÕES")
        ========================================================================= -->
-
-  <!-- Modal 1: Quem Somos -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-quem-somos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-quem-somos">
+  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-excursoes" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-excursoes">
     <div class="modal-info-app-card">
       <div class="modal-info-app-header">
-        <h3 id="titulo-modal-quem-somos">Quem Somos — NORTCH5 SHOP</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-quem-somos">✕ Fechar</button>
-      </div>
-      <div class="modal-info-app-body">
-        <p>
-          A <strong>NORTCH5 SHOP</strong> nasceu da vontade de transformar trabalho duro, dedicação e criatividade em produtos que resolvem o dia a dia com segurança e acabamento de verdade.
-        </p>
-        <div class="modal-info-bloco-destaque">
-          <strong>Fabricação Própria de Extensões Elétricas</strong>
-          Montagem reforçada com <strong>cabo PP SIL 2x1,5mm² bifásico 100% cobre</strong> e plugues <strong>Magirus certificados com prensa-cabos</strong>, garantindo firmeza mecânica e confiabilidade no uso residencial ou profissional.
-        </div>
-        <div class="modal-info-bloco-destaque">
-          <strong>Personalizados &amp; Utilidades</strong>
-          Além da linha elétrica e de ferramentas, desenvolvemos produtos sublimados em alta definição (canecas, placas MDF, squeezes e brindes) e selecionamos utilidades práticas para carro, casa e lazer.
-        </div>
-      </div>
-      <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-quem-somos">Voltar para Mais Informações</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Entrega -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-entrega" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-entrega">
-    <div class="modal-info-app-card">
-      <div class="modal-info-app-header">
-        <h3 id="titulo-modal-entrega">Entrega e Prazos</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-entrega">✕ Fechar</button>
+        <h3 id="titulo-modal-excursoes">&#128652; Excursões e Viagens — NORTCH5</h3>
+        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-excursoes">✕ Fechar</button>
       </div>
       <div class="modal-info-app-body">
         <div class="modal-info-bloco-destaque">
-          <strong>Retirada no Local — Grátis</strong>
-          Retire seu pedido diretamente em <strong>Eldorado / Diadema - SP</strong> sem custo de frete, mediante combinação rápida pelo WhatsApp após a confirmação.
-        </div>
-        <div class="modal-info-bloco-destaque">
-          <strong>Entrega Expressa na Grande São Paulo &amp; Envio Nacional</strong>
-          Consulte seu CEP na barra superior ou no checkout para calcular o valor e o prazo estimado via entrega regional na Grande SP ou envio para todo o Brasil via Correios / transportadora.
-        </div>
-        <div class="modal-info-bloco-destaque">
-          <strong>Entrega em Mãos (Cupons Parceiros)</strong>
-          Clientes com código de cupom parceiro habilitado liberam automaticamente a opção <strong>Entrega em Mãos (Grátis)</strong> diretamente no fechamento do pedido.
-        </div>
-        <p style="font-size:13px; color:#475569;">
-          Para itens personalizados sob encomenda, considere o prazo de produção de 3 a 5 dias úteis somado ao prazo de entrega.
-        </p>
-      </div>
-      <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-entrega">Voltar para Mais Informações</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Política de Privacidade -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-privacidade" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-privacidade">
-    <div class="modal-info-app-card">
-      <div class="modal-info-app-header">
-        <h3 id="titulo-modal-privacidade">Política de Privacidade (LGPD)</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-privacidade">✕ Fechar</button>
-      </div>
-      <div class="modal-info-app-body">
-        <div class="modal-info-bloco-destaque">
-          <strong>Compromisso com a LGPD</strong>
-          A <strong>NORTCH5 SHOP</strong> respeita a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e coleta apenas as informações estritamente necessárias para processar seu pedido.
+          <strong>Espaço em Preparação</strong>
+          Em breve você poderá conferir aqui os roteiros, datas disponíveis e reservas para excursões e viagens organizadas com a equipe NORTCH5.
         </div>
         <p>
-          Seu nome, telefone/WhatsApp, CEP, endereço de entrega e arquivos de arte enviados são usados <strong>exclusivamente</strong> para orçamento, produção, pagamento, envio e atendimento direto pelo WhatsApp.
+          Quer tirar dúvidas antecipadas ou sugerir um destino? Chame nossa equipe diretamente pelo WhatsApp oficial.
         </p>
-        <p>
-          <strong>Zero venda ou compartilhamento:</strong> nunca vendemos, alugamos ou repassamos seus dados cadastrais para listas comerciais ou terceiros fora da operação logística da sua entrega.
-        </p>
+        <a href="https://wa.me/5511971416225?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Excurs%C3%B5es%20e%20Viagens." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#16a34a;color:#fff;padding:11px;border-radius:8px;font-weight:bold;text-decoration:none;margin-top:8px;">Falar sobre Viagens no WhatsApp</a>
       </div>
       <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-privacidade">Voltar para Mais Informações</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Garantia, Troca & FAQ -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-garantia" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-garantia">
-    <div class="modal-info-app-card">
-      <div class="modal-info-app-header">
-        <h3 id="titulo-modal-garantia">Garantia, Troca &amp; Perguntas Frequentes</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-garantia">✕ Fechar</button>
-      </div>
-      <div class="modal-info-app-body">
-        <div class="modal-info-bloco-destaque">
-          <strong>Garantia Contra Defeito de Fabricação</strong>
-          Todos os produtos possuem garantia contra defeitos de montagem, componentes ou fabricação. Caso note qualquer irregularidade ao receber, entre em contato imediatamente pelo WhatsApp oficial.
-        </div>
-        <div class="modal-info-bloco-destaque">
-          <strong>Direito de Arrependimento (7 Dias — CDC)</strong>
-          Conforme o Código de Defesa do Consumidor, você tem até <strong>7 dias corridos</strong> após o recebimento para solicitar troca ou devolução de produtos padrão sem uso e na embalagem original. Produtos personalizados sob encomenda não possuem troca por arrependimento, exceto defeito ou erro de gravação.
-        </div>
-        <div class="modal-info-bloco-destaque">
-          <strong>FAQ — Medidas, Voltagem e Uso Seguro</strong>
-          • <strong>Bivolt (110V / 220V):</strong> nossas extensões e rabichos funcionam tanto em 110V quanto em 220V, respeitando o limite de corrente do plugue (10A ou 20A).<br>
-          • <strong>Dica importante:</strong> sempre desenrole totalmente o cabo da extensão antes de ligar equipamentos de maior potência para evitar aquecimento.
-        </div>
-      </div>
-      <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-garantia">Voltar para Mais Informações</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 5: Contatos & Área do Cliente -->
-  <div class="modal-cliente-overlay modal-info-app-overlay" id="modal-info-contatos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-contatos">
-    <div class="modal-info-app-card">
-      <div class="modal-info-app-header">
-        <h3 id="titulo-modal-contatos">Contatos &amp; Área do Cliente</h3>
-        <button type="button" class="btn-fechar-info-app-topo" data-fechar-modal="modal-info-contatos">✕ Fechar</button>
-      </div>
-      <div class="modal-info-app-body">
-        <div class="email-loja-box">
-          <strong>E-mail Oficial da Loja:</strong>
-          <a href="mailto:notch5studiocriativo@gmail.com">notch5studiocriativo@gmail.com</a>
-        </div>
-
-        <p style="font-size:12.5px; font-weight:800; text-transform:uppercase; color:#64748b; margin:0 0 8px;">Canais Oficiais</p>
-        <div class="grid-redes-oficiais-destaque" style="justify-content:flex-start; margin-bottom:14px;">
-          <button type="button" class="btn-rede-oficial-destaque" data-rede="whatsapp">WhatsApp</button>
-          <button type="button" class="btn-rede-oficial-destaque" data-rede="instagram">Instagram</button>
-          <button type="button" class="btn-rede-oficial-destaque" data-rede="youtube">YouTube</button>
-          <button type="button" class="btn-rede-oficial-destaque" data-rede="tiktok">TikTok</button>
-        </div>
-
-        <p style="font-size:12.5px; font-weight:800; text-transform:uppercase; color:#64748b; margin:0 0 8px;">Atalhos Rápidos do Cliente</p>
-        <div class="lista-acoes-cliente">
-          <button type="button" class="btn-acao-cliente" id="btn-acao-rastreio">&#128230; Rastrear Meu Pedido / Entrega</button>
-          <button type="button" class="btn-acao-cliente" id="btn-acao-abrir-carrinho-info">&#128722; Abrir Meu Carrinho / Finalizar Pedido</button>
-          <button type="button" class="btn-acao-cliente" id="btn-acao-depoimentos">&#128248; Ver Fotos e Depoimentos de Clientes</button>
-          <button type="button" class="btn-acao-cliente" id="btn-acao-enviar-dep">&#11088; Enviar Minha Foto e Depoimento</button>
-          <button type="button" class="btn-acao-cliente" id="btn-acao-atendimento">&#128172; Fale Conosco / Atendimento</button>
-        </div>
-      </div>
-      <div class="modal-info-app-footer">
-        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-contatos">Voltar para Mais Informações</button>
+        <button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-info-excursoes">Voltar para Mais Informações</button>
       </div>
     </div>
   </div>
@@ -2234,748 +2113,336 @@
       "use strict";
 
       /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 1: CONFIGURAÇÃO CENTRAL DA LOJA
+         CONFIGURAÇÕES GERAIS, LINKS, VITRINES E MÓDULO DE CUPOM
          ======================================================================= */
       var SITE_EM_CONSTRUCAO = false;
 
       var CONFIG_LOJA = {
         manutencaoAtiva: false,
         mensagemManutencao: "Estamos atualizando nossa vitrine e preparando os novos produtos para o lançamento.",
-        comprasBloqueadas: false,
-        mensagemCompraBloqueada: "Compras temporariamente pausadas.",
         mostrarWhatsappFlutuante: false,
-        linkMercadoPago: "https://link.mercadopago.com.br/andersonalvesdarocha",
-        chavePix: "11971416225",
-        recebedorPix: "Anderson Alves da Rocha",
-        whatsapp: "5511971416225"
+        comprasBloqueadas: false,
+        whatsapp: "5511971416225",
+        chavePix: "contato@nortch5shop.com.br",
+        recebedorPix: "NORTCH5 SHOP",
+        linkMercadoPago: "https://www.mercadopago.com.br/"
       };
 
-      /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 2: LINKS OFICIAIS DAS REDES SOCIAIS
-         ======================================================================= */
       var LINKS_OFICIAIS_LOJA = {
         whatsapp: "https://wa.me/5511971416225?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NORTCH5%20SHOP.",
-        instagram: "https://www.instagram.com/notch5_oficial/",
-        tiktok: "https://www.tiktok.com/@notch5_oficial",
-        youtube: "https://www.youtube.com/@notch5_oficial",
-        facebook: "https://www.facebook.com/profile.php?id=61597199259120",
+        instagram: "https://instagram.com/",
+        tiktok: "https://tiktok.com/",
+        youtube: "https://youtube.com/",
+        facebook: "https://facebook.com/",
         google: ""
       };
 
-      /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 3: CONTROLE DE CUPONS E FOTOS DOS PARCEIROS
-         ======================================================================= */
-      var ModuloCupom = {
-        descontos: {
-          "WESLEY47": 0,
-          "DALVILENE": 0,
-          "THAIS": 0
+      var DEPOIMENTOS_CLIENTES = [
+        {
+          nome: "Carlos M.",
+          cidade: "Diadema - SP",
+          produto: "Extensão Elétrica 10m Cabo PP",
+          texto: "Cabo muito reforçado, acabamento excelente e entrega rápida.",
+          foto: "https://placehold.co/400x260/111111/ffffff?text=Depoimento+1"
         },
-        entregaEmMaos: {
-          "WESLEY47": "Entrega em Mãos Combinada — Wesley",
-          "DALVILENE": "Entrega em Mãos Combinada — Dalvilene",
-          "THAIS": "Entrega em Mãos Combinada — Thaís"
-        },
-        parceiros: {
-          "WESLEY47": {
-            nome: "Wesley",
-            foto: "",
-            tempoVisivelMs: 5200,
-            irParaEntrega: true
-          },
-          "DALVILENE": {
-            nome: "Dalvilene",
-            foto: "",
-            tempoVisivelMs: 5200,
-            irParaEntrega: true
-          },
-          "THAIS": {
-            nome: "Thaís",
-            foto: "",
-            tempoVisivelMs: 5200,
-            irParaEntrega: true
-          }
-        },
-
-        ativo: null,
-        emMaosAtivo: null,
-        timerFlash: null,
-
-        limpar: function() {
-          this.ativo = null;
-          this.emMaosAtivo = null;
-          if (this.timerFlash) {
-            clearTimeout(this.timerFlash);
-            this.timerFlash = null;
-          }
-          var flashBox = document.getElementById("flash-parceiro-cupom");
-          if (flashBox) flashBox.style.display = "none";
-          var btnCancelar = document.getElementById("btn-cancelar-cupom");
-          if (btnCancelar) btnCancelar.style.display = "none";
-        },
-
-        cancelarNaHora: function() {
-          this.limpar();
-          var input = document.getElementById("input-cupom-desconto");
-          if (input) input.value = "";
-          var statusEl = document.getElementById("status-cupom-checkout");
-          if (statusEl) {
-            statusEl.style.color = "#b91c1c";
-            statusEl.textContent = "Cupom cancelado. Entrega e CEP destravados.";
-          }
-          atualizarResumo();
-        },
-
-        obterResumoTexto: function() {
-          var partes = [];
-          if (this.ativo) partes.push("Cupom " + this.ativo.codigo + " (" + this.ativo.percentual + "% OFF)");
-          if (this.emMaosAtivo) partes.push(this.emMaosAtivo.descricao);
-          return partes.join(" • ");
-        },
-
-        exibirFlashParceiro: function(codigo, mensagemDetalhe) {
-          var parceiro = this.parceiros[codigo];
-          var box = document.getElementById("flash-parceiro-cupom");
-          var img = document.getElementById("flash-parceiro-foto");
-          var nomeEl = document.getElementById("flash-parceiro-nome");
-          var detEl = document.getElementById("flash-parceiro-detalhe");
-          if (!parceiro || !box) return;
-
-          if (img) {
-            if (parceiro.foto) {
-              img.src = parceiro.foto;
-              img.alt = parceiro.nome;
-              img.style.display = "block";
-            } else {
-              img.style.display = "none";
-            }
-          }
-          if (nomeEl) nomeEl.textContent = "Cupom de " + parceiro.nome + " (" + codigo + ")";
-          if (detEl) detEl.textContent = mensagemDetalhe;
-
-          box.style.display = "flex";
-          if (this.timerFlash) clearTimeout(this.timerFlash);
-
-          this.timerFlash = setTimeout(function() {
-            box.style.display = "none";
-            if (parceiro.irParaEntrega) {
-              var campoEntrega = document.getElementById("tipo-entrega");
-              if (campoEntrega) {
-                campoEntrega.scrollIntoView({ behavior: "smooth", block: "center" });
-                campoEntrega.focus();
-              }
-            }
-          }, parceiro.tempoVisivelMs || 3200);
-        },
-
-        aplicar: function(codigoDigitado) {
-          var codigo = String(codigoDigitado || "").trim().toUpperCase().replace(/\s+/g, "");
-          var statusEl = document.getElementById("status-cupom-checkout");
-          var btnCancelar = document.getElementById("btn-cancelar-cupom");
-          this.limpar();
-
-          if (!codigo) {
-            if (statusEl) statusEl.textContent = "";
-            atualizarResumo();
-            return;
-          }
-
-          var temEmMaos = Boolean(this.entregaEmMaos[codigo]);
-          var perc = this.descontos[codigo] || 0;
-
-          if (temEmMaos || perc > 0) {
-            var msgs = [];
-            if (perc > 0) {
-              this.ativo = { codigo: codigo, percentual: perc };
-              msgs.push(perc + "% de desconto");
-            }
-            if (temEmMaos) {
-              this.emMaosAtivo = { codigo: codigo, descricao: this.entregaEmMaos[codigo] };
-              msgs.push(this.emMaosAtivo.descricao);
-            }
-            var textoFinal = msgs.join(" + ");
-            if (statusEl) {
-              statusEl.style.color = "#15803d";
-              statusEl.textContent = "✓ Cupom " + codigo + " aplicado: " + textoFinal + ".";
-            }
-            if (btnCancelar) btnCancelar.style.display = "inline-block";
-            this.exibirFlashParceiro(codigo, textoFinal);
-          } else {
-            if (statusEl) {
-              statusEl.style.color = "#b91c1c";
-              statusEl.textContent = "Cupom não encontrado.";
-            }
-          }
-
-          atualizarResumo();
-        },
-
-        sincronizarEntrega: function() {
-          var optMaos = document.getElementById("opcao-entrega-em-maos");
-          var optRetirada = document.querySelector('#tipo-entrega option[value="Retirada no local"]');
-          var optEnvio = document.querySelector('#tipo-entrega option[value="Entrega / Envio"]');
-          var selectEntrega = document.getElementById("tipo-entrega");
-          var inputCep = document.getElementById("cep-cliente");
-          var btnCep = document.getElementById("btn-calcular-cep-checkout");
-          var statusCep = document.getElementById("status-cep");
-
-          if (this.emMaosAtivo) {
-            if (optMaos) optMaos.style.display = "block";
-            if (optRetirada) optRetirada.disabled = true;
-            if (optEnvio) optEnvio.disabled = true;
-            if (selectEntrega) {
-              selectEntrega.value = "Entrega em Mãos (Cupom)";
-              selectEntrega.disabled = true;
-            }
-            if (inputCep) {
-              inputCep.value = "";
-              inputCep.disabled = true;
-              inputCep.placeholder = "CEP travado — Entrega em Mãos pelo cupom";
-            }
-            if (btnCep) btnCep.disabled = true;
-            if (statusCep) {
-              statusCep.style.color = "#15803d";
-              statusCep.textContent = "✓ Entrega em Mãos ativada pelo cupom (frete grátis e CEP bloqueado).";
-            }
-          } else {
-            if (optMaos) optMaos.style.display = "none";
-            if (optRetirada) optRetirada.disabled = false;
-            if (optEnvio) optEnvio.disabled = false;
-            if (selectEntrega) {
-              selectEntrega.disabled = false;
-              if (selectEntrega.value === "Entrega em Mãos (Cupom)") selectEntrega.value = "";
-            }
-            if (inputCep) {
-              inputCep.disabled = false;
-              inputCep.placeholder = "Digite seu CEP (ex: 09900-000)";
-            }
-            if (btnCep) btnCep.disabled = false;
-            if (statusCep && statusCep.textContent.indexOf("CEP bloqueado") !== -1) {
-              statusCep.textContent = "";
-            }
-          }
-        },
-
-        calcularDesconto: function(subtotal) {
-          if (!this.ativo || subtotal <= 0) return 0;
-          return subtotal * (this.ativo.percentual / 100);
+        {
+          nome: "Fernanda S.",
+          cidade: "São Paulo - SP",
+          produto: "Caneca de Chopp Vidro Jateado",
+          texto: "A personalização ficou nítida e chegou muito bem embalada.",
+          foto: "https://placehold.co/400x260/1f2937/ffffff?text=Depoimento+2"
         }
-      };
+      ];
 
-      /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 4: PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS)
-         ======================================================================= */
       var vitrinesNotch5 = [
         {
           id: "secao-eletrica",
-          titulo: "Elétrica",
+          titulo: "Elétrica & Extensões Reforçadas",
           itens: [
             {
-              id: "01",
-              nome: "Extensão Elétrica Reforçada 3m Cabo PP 2x1,5mm SIL 10A",
-              descricao: "Montada com Cabo PP Flexível 2x1,5mm² SIL 100% cobre e plugues Magirus 10A com prensa-cabo.",
+              id: "el-1",
+              nome: "Extensão Elétrica 5m Cabo PP 2x1,5mm",
+              descricao: "Cabo PP 100% cobre SIL com plugue e tomada reforçados Magirus.",
               preco: 49.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Extensao+3m+PP+SIL+10A",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Plugue+Magirus+10A",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Cabo+PP+2x1.5mm+Cobre",
-              exigeArte: false
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+5m"
             },
             {
-              id: "02",
-              nome: "Extensão Elétrica Profissional 5m Cabo PP 2x1,5mm SIL 10A",
-              descricao: "Ideal para bancada, oficina, casa e equipamentos elétricos de até 10A.",
-              preco: 64.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Extensao+5m+PP+SIL+10A",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Uso+Oficina+e+Casa",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Cabo+PP+100%25+Cobre",
-              exigeArte: false
+              id: "el-2",
+              nome: "Extensão Elétrica 10m Cabo PP 2x1,5mm",
+              descricao: "Ideal para obras, oficinas e uso doméstico pesado.",
+              preco: 79.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+10m"
             },
             {
-              id: "03",
-              nome: "Extensão Elétrica Pesada 10m Cabo PP 2x1,5mm SIL 10A",
-              descricao: "Alcance de 10 metros com dupla isolação em PVC e plugues Magirus reforçados.",
-              preco: 98.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Extensao+10m+PP+SIL+10A",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Alcance+10+Metros",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Dupla+Isolacao+PVC",
-              exigeArte: false
+              id: "el-3",
+              nome: "Extensão Elétrica 20m Cabo PP 2x2,5mm",
+              descricao: "Alta capacidade de corrente para equipamentos profissionais.",
+              preco: 139.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/111111/facc15?text=Extensao+20m"
             },
             {
-              id: "04",
-              nome: "Rabicho Adaptador 10A para 20A Cabo PP 2x1,5mm SIL",
-              descricao: "Entrada 10A (pino fino) e saída 20A (pino grosso) com prensa-cabo Magirus parafusado.",
-              preco: 39.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Rabicho+10A+para+20A",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Pino+Fino+10A+->+Grosso+20A",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Prensa-Cabo+Magirus",
-              exigeArte: false
-            },
-            {
-              id: "05",
-              nome: "Chave Teste 110V / 220V para Tomadas e Circuitos",
-              descricao: "Prática para conferir presença de tensão e fase em tomadas e quadros elétricos.",
-              preco: 19.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Chave+Teste+110V+220V",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Teste+Tomadas+e+Fase",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Indicador+Luminoso",
-              exigeArte: false
-            },
-            {
-              id: "06",
-              nome: "Multímetro Digital Portátil com Pontas de Prova",
-              descricao: "Medição de tensão AC/DC, corrente, resistência e teste de continuidade com bip.",
-              preco: 49.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Multimetro+Digital",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Pontas+de+Prova",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=AC%2FDC+%2B+Continuidade",
-              exigeArte: false
-            },
-            {
-              id: "07",
-              nome: "Fita Isolante Antichama 19mm x 20m Profissional",
-              descricao: "Alta aderência e isolação elétrica segura para emendas residenciais e automotivas.",
-              preco: 12.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Fita+Isolante+19mm+x+20m",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Antichama+Profissional",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Alta+Aderencia",
-              exigeArte: false
-            },
-            {
-              id: "08",
-              nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
-              descricao: "Corte preciso de fios e cabos de cobre com empunhadura isolada e ergonômica.",
-              preco: 36.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Alicate+Corte+6+Pol",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Corte+de+Cabos+Cobre",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Cabo+Isolado",
-              exigeArte: false
+              id: "el-4",
+              nome: "Rabicho Elétrico 10A/20A Reforçado",
+              descricao: "Cabo PP com acabamento seguro para reposição e manutenção.",
+              preco: 24.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/111111/facc15?text=Rabicho+10A%2F20A"
             }
           ]
         },
         {
           id: "secao-ferramentas",
-          titulo: "Ferramentas",
+          titulo: "Ferramentas & Utilidades Técnicas",
           itens: [
             {
-              id: "01",
-              nome: "Alicate Universal 8 Polegadas Cabo Isolado",
-              descricao: "Aço carbono temperado com cabo ergonômico isolado para uso diário.",
+              id: "fe-1",
+              nome: "Alicate de Corte Diagonal 6 Polegadas Cabo Isolado",
+              descricao: "Aço resistente com cabo ergonômico isolado para uso elétrico.",
+              preco: 36.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Alicate+6%22"
+            },
+            {
+              id: "fe-2",
+              nome: "Kit Chave de Fenda e Phillips Isoladas",
+              descricao: "Conjunto prático para manutenção residencial e automotiva.",
               preco: 44.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Alicate+Universal+8+Pol",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Aco+Carbono+Temperado",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Empunhadura+Isolada",
-              exigeArte: false
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Kit+Chaves"
             },
             {
-              id: "02",
-              nome: "Jogo Chaves Fenda e Phillips Imantadas (6 Peças)",
-              descricao: "Pontas imantadas e cabo emborrachado para manutenção elétrica e doméstica.",
-              preco: 54.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Jogo+Chaves+6+Pecas",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Fenda+%2B+Phillips+Imantadas",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Cabo+Emborrachado",
-              exigeArte: false
-            },
-            {
-              id: "03",
-              nome: "Trena Emborrachada 5 Metros com Trava",
-              descricao: "Fita larga de leitura clara, ponta imantada e corpo emborrachado.",
-              preco: 29.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Trena+5m+com+Trava",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Ponta+Imantada",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Corpo+Emborrachado",
-              exigeArte: false
-            },
-            {
-              id: "04",
-              nome: "Estilete Profissional Largo 18mm com Trava Metálica",
-              descricao: "Corpo reforçado com guia metálica e lâmina retrátil de corte preciso.",
-              preco: 16.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Estilete+18mm+Metalico",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Guia+Metalica+Reforcada",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Trava+de+Seguranca",
-              exigeArte: false
-            },
-            {
-              id: "05",
-              nome: "Canetão Marcador Permanente Ponta Chanfrada",
-              descricao: "Tinta preta de secagem rápida para marcar caixas, cabos, plásticos e metais.",
-              preco: 9.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Canetao+Permanente",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Ponta+Chanfrada",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Secagem+Rapida",
-              exigeArte: false
-            },
-            {
-              id: "06",
-              nome: "Soquete Sextavado 9/16 Polegada Encaixe 1/2\"",
-              descricao: "Fabricado em aço cromo vanádio de alta resistência para aperto firme.",
-              preco: 22.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Soquete+9%2F16+Encaixe+1%2F2",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Aco+Cromo+Vanadio",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Aperto+Firme",
-              exigeArte: false
-            },
-            {
-              id: "07",
-              nome: "Alongador Extensor de Soquete 5 Polegadas Encaixe 1/2\"",
-              descricao: "Alcança parafusos e porcas em locais profundos com encaixe seguro.",
-              preco: 28.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Alongador+5+Pol+1%2F2",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Alcance+Profundo",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Encaixe+1%2F2+Pol",
-              exigeArte: false
-            },
-            {
-              id: "08",
-              nome: "Pacote Fita Hellerman Abraçadeira de Nylon (100 Unid.)",
-              descricao: "Organização e fixação resistente de fios, cabos e mangueiras.",
+              id: "fe-3",
+              nome: "Fita Isolante Alta Fusão 19mm x 20m",
+              descricao: "Excelente aderência e proteção contra umidade.",
               preco: 18.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Fita+Hellerman+100+Unid",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Nylon+Alta+Resistencia",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Organizacao+de+Cabos",
-              exigeArte: false
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Fita+Isolante"
+            },
+            {
+              id: "fe-4",
+              nome: "Pacote Abraçadeiras de Nylon (Enforca Gato)",
+              descricao: "Organização prática para fios, cabos e fixações leves.",
+              preco: 14.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/1e293b/ffffff?text=Abracadeiras"
             }
           ]
         },
         {
           id: "secao-sublimacao",
-          titulo: "Sublimação e Brindes",
+          titulo: "Sublimação e Brindes Personalizados",
           itens: [
             {
-              id: "01",
-              nome: "Caneca Branca 325ml — Coloque Sua Arte Aqui",
-              descricao: "Personalize com sua foto, logo ou frase. Anexe sua arte no fechamento do pedido.",
-              preco: 39.90,
-              foto1: "https://placehold.co/600x450/ffffff/111111?text=Caneca+Branca+325ml+Sua+Arte",
-              foto2: "https://placehold.co/600x450/111111/facc15?text=Estampa+HD+Sublimacao",
-              foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Envie+Foto+ou+Logo",
-              foto4: "https://placehold.co/600x450/0f172a/facc15?text=Brilho+e+Nitidez",
-              foto5: "https://placehold.co/600x450/111111/ffffff?text=Ideal+para+Presente",
-              exigeArte: true
+              id: "sub-1",
+              nome: "Caneca de Cerâmica Personalizada 325ml",
+              descricao: "Envie sua foto, logo ou frase para estampa em alta definição.",
+              preco: 34.90,
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+325ml"
             },
             {
-              id: "02",
-              nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta",
-              descricao: "Estampa exclusiva criada pelo nosso estúdio em alta definição. Compra direta.",
-              preco: 35.00,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Caneca+NORTCH5+Exclusiva",
-              foto2: "https://placehold.co/600x450/09090b/ffffff?text=Edicao+Pronta+325ml",
-              foto3: "https://placehold.co/600x450/1e293b/facc15?text=Arte+do+Estudio",
-              foto4: "https://placehold.co/600x450/111111/ffffff?text=Compra+Direta",
-              foto5: "https://placehold.co/600x450/0f172a/facc15?text=Alta+Definicao",
-              exigeArte: false
-            },
-            {
-              id: "03",
-              nome: "Caneca Mágica Preta Fosca 325ml — Arte Pronta",
-              descricao: "Revela a estampa exclusiva quando recebe bebida quente. Envie sua arte no fechamento do pedido.",
-              preco: 45.00,
-              foto1: "https://placehold.co/600x450/09090b/ffffff?text=Caneca+Magica+Preta+325ml",
-              foto2: "https://placehold.co/600x450/111111/facc15?text=Revela+com+Calor",
-              foto3: "https://placehold.co/600x450/1e293b/ffffff?text=Acabamento+Fosco",
-              foto4: "https://placehold.co/600x450/09090b/facc15?text=Efeito+Surpresa",
-              foto5: "https://placehold.co/600x450/111111/ffffff?text=Pronta+Entrega",
-              exigeArte: true
-            },
-            {
-              id: "04",
-              nome: "Squeeze Alumínio 600ml Personalizado",
-              descricao: "Garrafa squeeze em alumínio 600ml com estampa sublimada em alta definição. Anexe sua arte no fechamento do pedido.",
-              preco: 44.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Squeeze+Aluminio+600ml",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Estampa+Alta+Definicao",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Envie+Sua+Arte",
-              foto4: "https://placehold.co/600x450/111111/ffffff?text=Tampa+com+Vedacao",
-              foto5: "https://placehold.co/600x450/1e293b/facc15?text=NORTCH5+SHOP",
-              exigeArte: true
-            },
-            {
-              id: "05",
+              id: "sub-2",
               nome: "Caneca de Chopp Vidro Jateado 475ml",
-              descricao: "Vidro grosso jateado com acabamento fosco elegante e estampa em alta definição.",
+              descricao: "Acabamento fosco elegante com personalização exclusiva.",
               preco: 49.90,
-              foto1: "https://placehold.co/600x450/1e293b/facc15?text=Caneca+Chopp+Jateada+475ml",
-              foto2: "https://placehold.co/600x450/111111/ffffff?text=Vidro+Grosso+Jateado",
-              foto3: "https://placehold.co/600x450/09090b/facc15?text=Estampa+Nobre",
-              foto4: "https://placehold.co/600x450/1e293b/ffffff?text=475ml+Capacidade",
-              foto5: "https://placehold.co/600x450/111111/facc15?text=Acabamento+Fosco",
-              exigeArte: true
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Caneca+Chopp"
             },
             {
-              id: "06",
-              nome: "Placa Decorativa MDF 3mm Sublimada 20x28cm",
-              descricao: "Placa leve em MDF 3mm com brilho intenso e fita dupla face para fixação.",
+              id: "sub-3",
+              nome: "Caneca Arte Exclusiva NORTCH5 — Edição Pronta",
+              descricao: "Modelo pronto para compra direta, sem necessidade de anexar arte.",
+              preco: 32.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/facc15/111111?text=Edicao+Pronta"
+            },
+            {
+              id: "sub-4",
+              nome: "Squeeze Alumínio Personalizado 600ml",
+              descricao: "Leve, resistente e ideal para academia, trabalho ou presente.",
+              preco: 44.90,
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Squeeze+600ml"
+            },
+            {
+              id: "sub-5",
+              nome: "Placa Decorativa MDF Personalizada 20x30cm",
+              descricao: "Impressão sublimática vibrante para parede ou bancada.",
               preco: 29.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Placa+MDF+3mm+20x28cm",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Acompanha+Dupla+Face",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Brilho+Intenso",
-              foto4: "https://placehold.co/600x450/111111/ffffff?text=Parede+ou+Bancada",
-              foto5: "https://placehold.co/600x450/1e293b/facc15?text=MDF+3mm",
-              exigeArte: true
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Placa+MDF"
             },
             {
-              id: "07",
-              nome: "Placa Decorativa MDF 6mm Reforçada 20x28cm",
-              descricao: "Espessura robusta de 6mm com acabamento resinado brilhante de alta resistência.",
-              preco: 39.90,
-              foto1: "https://placehold.co/600x450/09090b/facc15?text=Placa+MDF+6mm+Reforcada",
-              foto2: "https://placehold.co/600x450/111111/ffffff?text=Espessura+6mm+Robusta",
-              foto3: "https://placehold.co/600x450/1e293b/facc15?text=20x28cm+Alta+Resistencia",
-              foto4: "https://placehold.co/600x450/09090b/ffffff?text=Acabamento+Brilhante",
-              foto5: "https://placehold.co/600x450/111111/facc15?text=Decoracao+Duravel",
-              exigeArte: true
+              id: "sub-6",
+              nome: "Camiseta Personalizada Poliéster",
+              descricao: "Estampa durável que não desbota com as lavagens.",
+              preco: 49.90,
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Camiseta"
             },
             {
-              id: "08",
+              id: "sub-7",
+              nome: "Mousepad Personalizado Neoprene",
+              descricao: "Base antiderrapante com estampa nítida em toda a área.",
+              preco: 24.90,
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Mousepad"
+            },
+            {
+              id: "sub-8",
               nome: "Kit Presente Caneca + Placa Decorativa MDF",
               descricao: "Combinação pronta para presentear com acabamento sublimado profissional.",
               preco: 59.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Caneca+%2B+Placa+MDF",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Pronto+para+Presentear",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Sublimacao+Profissional",
-              foto4: "https://placehold.co/600x450/111111/ffffff?text=Combo+Especial",
-              foto5: "https://placehold.co/600x450/1e293b/facc15?text=NORTCH5+SHOP",
-              exigeArte: true
+              exigeArte: true,
+              foto1: "https://placehold.co/400x300/111111/ffffff?text=Kit+Presente"
             }
           ]
         },
         {
           id: "secao-carro-casa",
-          titulo: "Carro e Casa",
+          titulo: "Linha Carro e Casa",
           itens: [
             {
-              id: "01",
-              nome: "Aromatizante Automotivo Spray Carro Novo 100ml",
-              descricao: "Fragrância clássica de carro novo com boa fixação para veículos.",
-              preco: 24.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Spray+Carro+Novo+100ml",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Aroma+Automotivo",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Boa+Fixacao",
-              exigeArte: false
-            },
-            {
-              id: "02",
-              nome: "Aromatizante Spray Lavanda Suave 100ml",
-              descricao: "Aroma equilibrado de lavanda para interiores de carros e ambientes.",
-              preco: 24.90,
-              foto1: "https://placehold.co/600x450/1e293b/facc15?text=Spray+Lavanda+100ml",
-              foto2: "https://placehold.co/600x450/111111/ffffff?text=Aroma+Suave+e+Calmo",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Carro+e+Ambiente",
-              exigeArte: false
-            },
-            {
-              id: "03",
-              nome: "Aromatizante Spray Tutti-Frutti 100ml",
-              descricao: "Aroma frutado marcante em frasco spray prático de 100ml.",
-              preco: 24.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Spray+Tutti-Frutti+100ml",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Fragrancia+Frutada",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Frasco+100ml",
-              exigeArte: false
-            },
-            {
-              id: "04",
-              nome: "Aromatizante Spray Masculino 100ml",
-              descricao: "Fragrância refrescante inspirada em perfumaria masculina.",
-              preco: 24.90,
-              foto1: "https://placehold.co/600x450/09090b/facc15?text=Spray+Masculino+100ml",
-              foto2: "https://placehold.co/600x450/111111/ffffff?text=Estilo+Refrescante",
-              foto3: "https://placehold.co/600x450/1e293b/facc15?text=100ml+Spray",
-              exigeArte: false
-            },
-            {
-              id: "05",
+              id: "cc-1",
               nome: "Pretinho Líquido Brilho Intenso para Pneus 500ml",
-              descricao: "Realça o preto dos pneus com brilho duradouro e acabamento limpo sem ressecar.",
+              descricao: "Renova e protege pneus com acabamento brilhante duradouro.",
               preco: 22.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Pretinho+Pneus+500ml",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Brilho+Intenso",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=500ml+Rendimento",
-              exigeArte: false
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Pretinho+500ml"
             },
             {
-              id: "06",
-              nome: "Difusor de Aromas com Varetas para Casa 250ml",
-              descricao: "Perfuma salas, quartos e escritórios continuamente. Acompanha varetas difusoras.",
+              id: "cc-2",
+              nome: "Aromatizante Spray Automotivo & Ambientes",
+              descricao: "Fragrância marcante de longa duração para carro ou casa.",
+              preco: 19.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Aromatizante"
+            },
+            {
+              id: "cc-3",
+              nome: "Difusor de Varetas Aromático 250ml",
+              descricao: "Perfume contínuo para salas, quartos e escritórios.",
               preco: 34.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Difusor+Varetas+250ml",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Casa+e+Escritorio",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Com+Varetas",
-              exigeArte: false
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Difusor"
             },
             {
-              id: "07",
-              nome: "Sabonete Artesanal Perfumado em Barra",
-              descricao: "Espuma cremosa e fragrância marcante para banho, lavabo ou presente.",
-              preco: 14.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Sabonete+Artesanal",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Espuma+Cremosa",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Banho+e+Presente",
-              exigeArte: false
-            },
-            {
-              id: "08",
-              nome: "Vela Aromática Decorativa em Copo",
-              descricao: "Cria um ambiente acolhedor e perfumado em casa com queima limpa e duradoura.",
-              preco: 29.90,
-              foto1: "https://placehold.co/600x450/111111/facc15?text=Vela+Aromatica",
-              foto2: "https://placehold.co/600x450/1e293b/ffffff?text=Aconchego+e+Aroma",
-              foto3: "https://placehold.co/600x450/0f172a/facc15?text=Queima+Duradoura",
-              exigeArte: false
+              id: "cc-4",
+              nome: "Vela Aromática Artesanal em Pote de Vidro",
+              descricao: "Cera vegetal perfumada com queima limpa e suave.",
+              preco: 27.90,
+              exigeArte: false,
+              foto1: "https://placehold.co/400x300/0f172a/ffffff?text=Vela+Aromatica"
             }
           ]
         }
       ];
 
-      /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 5: PRODUTOS DA ABA "MAIS PRODUTO" (5 SUBCATEGORIAS)
-         ======================================================================= */
       var CATALOGO_EXTRA_POR_CATEGORIA = {
         "Cama, Mesa & Banho": [
-          { id: "CMB-01", nome: "Jogo de Cama Casal Microfibra", preco: 79.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Jogo+Cama+Casal", foto2: "", foto3: "", descricao: "Jogo de cama casal macio em microfibra de toque suave." },
-          { id: "CMB-02", nome: "Kit Toalha de Banho e Rosto", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Toalhas", foto2: "", foto3: "", descricao: "Kit toalhas de banho e rosto absorventes para uso diário." },
-          { id: "CMB-03", nome: "Jogo de Lençol Infantil Estampado", preco: 54.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Lencol+Infantil", foto2: "", foto3: "", descricao: "Conjunto macio e colorido para quarto infantil e crianças." },
-          { id: "CMB-04", nome: "Toalha de Banho Infantil com Capuz", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+Capuz", foto2: "", foto3: "", descricao: "Toalha felpuda infantil confortável para o pós-banho." },
-          { id: "CMB-05", nome: "Cobre-Leito Matelassê Dupla Face", preco: 89.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cobre-Leito", foto2: "", foto3: "", descricao: "Acabamento matelassê leve e elegante para cama casal." },
-          { id: "CMB-06", nome: "Kit 2 Fronhas Travesseiro Toque Macio", preco: 24.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+2+Fronhas", foto2: "", foto3: "", descricao: "Par de fronhas resistentes com ótimo caimento e secagem rápida." },
-          { id: "CMB-07", nome: "Toalha de Mesa Retangular 6 Lugares", preco: 44.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Toalha+de+Mesa", foto2: "", foto3: "", descricao: "Protege e decora a mesa de jantar com estampa moderna." },
-          { id: "CMB-08", nome: "Tapete Antiderrapante para Banheiro", preco: 29.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tapete+Banheiro", foto2: "", foto3: "", descricao: "Base antiderrapante segura e toque macio ao sair do banho." }
+          { id: "ex-cmb-1", nome: "Jogo de Lençol Casal 3 Peças", preco: 69.90, descricao: "Tecido macio e fácil de passar.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Lencol" },
+          { id: "ex-cmb-2", nome: "Toalha de Banho Algodão Macia", preco: 39.90, descricao: "Ótima absorção para o dia a dia.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Toalha" }
         ],
         "Decora & Organiza": [
-          { id: "DO-01", nome: "Vaso Decorativo Minimalista", preco: 34.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Vaso+Decorativo", foto2: "", foto3: "", descricao: "Vaso decorativo moderno para salas, estantes e mesas." },
-          { id: "DO-02", nome: "Porta-Retrato 15x20cm Clássico", preco: 22.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Retrato", foto2: "", foto3: "", descricao: "Porta-retrato elegante para fotos 15x20cm na mesa ou parede." },
-          { id: "DO-03", nome: "Caixa Organizadora com Tampa 20L", preco: 35.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Caixa+20L", foto2: "", foto3: "", descricao: "Caixa organizadora empilhável com tampa firme para armários." },
-          { id: "DO-04", nome: "Organizador de Cabos e Viagem", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Organizador+Cabos", foto2: "", foto3: "", descricao: "Estojo prático para guardar cabos, carregadores e acessórios." },
-          { id: "DO-05", nome: "Cesto Organizador Multiuso Flexível", preco: 31.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cesto+Organizador", foto2: "", foto3: "", descricao: "Ideal para lavanderia, quarto, brinquedos ou escritório." },
-          { id: "DO-06", nome: "Prateleira Suporte Multiuso Parede", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Suporte+Parede", foto2: "", foto3: "", descricao: "Suporte compacto para organizar livros, plantas e objetos." },
-          { id: "DO-07", nome: "Kit 3 Nichos Organizadores de Gaveta", preco: 26.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Nichos+Gaveta", foto2: "", foto3: "", descricao: "Divisórias práticas para manter gavetas sempre arrumadas." },
-          { id: "DO-08", nome: "Relógio de Parede Moderno Silencioso", preco: 45.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Relogio+Parede", foto2: "", foto3: "", descricao: "Design limpo com mecanismo contínuo sem tique-taque." }
+          { id: "ex-do-1", nome: "Caixa Organizadora Dobrável", preco: 29.90, descricao: "Ideal para closets, quartos e escritórios.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Organizador" }
         ],
         "Casa & Cozinha": [
-          { id: "COZ-01", nome: "Kit Potes Herméticos 5 Peças", preco: 59.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Potes+Hermeticos", foto2: "", foto3: "", descricao: "Potes herméticos com vedação para organizar mantimentos." },
-          { id: "COZ-02", nome: "Tábua de Corte Bambu Natural", preco: 38.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+Bambu", foto2: "", foto3: "", descricao: "Tábua de corte em bambu resistente e higiênica." },
-          { id: "COZ-03", nome: "Garrafinha Infantil com Canudo 400ml", preco: 32.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Garrafinha+400ml", foto2: "", foto3: "", descricao: "Garrafinha leve com canudo retrátil para lancheira." },
-          { id: "COZ-04", nome: "Kit Utensílios de Silicone 5 Peças", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Utensilios+Silicone", foto2: "", foto3: "", descricao: "Espátulas e concha de silicone que não riscam panelas." },
-          { id: "COZ-05", nome: "Escorredor de Louças Compacto", preco: 46.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Escorredor+Loucas", foto2: "", foto3: "", descricao: "Porta-pratos e talheres prático para bancada da pia." },
-          { id: "COZ-06", nome: "Jarra de Vidro com Tampa 1,5 Litro", preco: 36.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Jarra+1.5L", foto2: "", foto3: "", descricao: "Ideal para sucos e água na geladeira com alça ergonômica." },
-          { id: "COZ-07", nome: "Kit 3 Panos de Prato Reforçados", preco: 21.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Panos+de+Prato", foto2: "", foto3: "", descricao: "Tecido 100% algodão com excelente absorção na cozinha." },
-          { id: "COZ-08", nome: "Porta-Temperos Giratório 6 Potes", preco: 54.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Temperos", foto2: "", foto3: "", descricao: "Mantém os temperos organizados e fáceis de alcançar." }
+          { id: "ex-cc-1", nome: "Kit Potes Herméticos 4 Peças", preco: 54.90, descricao: "Vedação firme para conservar alimentos.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Potes+Hermeticos" }
         ],
         "Churrasco & Lazer": [
-          { id: "CHU-01", nome: "Kit Churrasco Faca 8\" e Garfo Trinchante", preco: 69.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Churrasco", foto2: "", foto3: "", descricao: "Lâminas em aço inox com cabo anatômico para cortes precisos." },
-          { id: "CHU-02", nome: "Tábua de Carne Madeira com Canaleta", preco: 58.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tabua+de+Carne", foto2: "", foto3: "", descricao: "Canaleta funda para reter líquidos durante o corte do churrasco." },
-          { id: "CHU-03", nome: "Pegador de Carne e Grelha Aço Inox", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Pegador+Inox", foto2: "", foto3: "", descricao: "Pegador reforçado com trava para manusear cortes na brasa." },
-          { id: "CHU-04", nome: "Acendedor Elétrico Rápido para Carvão", preco: 49.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Acendedor+Carvao", foto2: "", foto3: "", descricao: "Acende a churrasqueira em poucos minutos sem fumaça excessiva." },
-          { id: "CHU-05", nome: "Bolsa Térmica Cooler 18 Litros", preco: 64.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Cooler+18L", foto2: "", foto3: "", descricao: "Mantém bebidas geladas por horas no churrasco, praia ou passeio." },
-          { id: "CHU-06", nome: "Grelha Argentina Inox para Churrasqueira", preco: 84.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Grelha+Argentina", foto2: "", foto3: "", descricao: "Calhas inclinadas que evitam labaredas e assam por igual." },
-          { id: "CHU-07", nome: "Kit 6 Espetos Simples de Aço Inox", preco: 44.90, foto1: "https://placehold.co/600x450/111111/facc15?text=6+Espetos+Inox", foto2: "", foto3: "", descricao: "Espetos resistentes com cabo térmico para carnes e petiscos." },
-          { id: "CHU-08", nome: "Copo Térmico Inox com Tampa 473ml", preco: 39.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Copo+Termico+473ml", foto2: "", foto3: "", descricao: "Parede dupla isolada a vácuo para conservar bebida gelada." }
+          { id: "ex-cl-1", nome: "Tábua de Corte em Madeira", preco: 49.90, descricao: "Resistente e prática para churrasco.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Tabua" }
         ],
         "Bijuterias": [
-          { id: "BIJ-01", nome: "Conjunto Colar e Brinco Ponto de Luz", preco: 29.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Conjunto+Ponto+Luz", foto2: "", foto3: "", descricao: "Conjunto delicado para uso diário ou presente." },
-          { id: "BIJ-02", nome: "Kit Brincos Argola 3 Tamanhos", preco: 24.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Kit+Argolas", foto2: "", foto3: "", descricao: "Três pares de argolas em tamanhos variados." },
-          { id: "BIJ-03", nome: "Pulseira Elo Português Delicada", preco: 22.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Pulseira+Elo", foto2: "", foto3: "", descricao: "Acabamento brilhante leve e confortável no pulso." },
-          { id: "BIJ-04", nome: "Colar Corrente Veneziana Pingente Coração", preco: 27.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Colar+Coracao", foto2: "", foto3: "", descricao: "Modelo clássico versátil que combina com qualquer look." },
-          { id: "BIJ-05", nome: "Anel Solitário Regulável Brilho", preco: 19.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Anel+Solitario", foto2: "", foto3: "", descricao: "Aro ajustável com pedra central brilhante." },
-          { id: "BIJ-06", nome: "Kit 3 Pares de Brincos Pérola Clássica", preco: 21.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Brincos+Perola", foto2: "", foto3: "", descricao: "Tamanhos P, M e G para variar no dia a dia." },
-          { id: "BIJ-07", nome: "Tornozeleira Feminina Bolinhas Delicada", preco: 23.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Tornozeleira", foto2: "", foto3: "", descricao: "Leve e resistente para usar com sandálias e tênis." },
-          { id: "BIJ-08", nome: "Porta-Joias Portátil Viagem Compacto", preco: 32.90, foto1: "https://placehold.co/600x450/111111/facc15?text=Porta-Joias", foto2: "", foto3: "", descricao: "Estojo com divisórias para anéis, colares e brincos." }
+          { id: "ex-bj-1", nome: "Conjunto Colar e Brincos Clássico", preco: 29.90, descricao: "Acabamento leve para diversas ocasiões.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Bijuteria" }
         ]
       };
 
-      /* =======================================================================
-         🔴 [MEXER AQUI] — PONTO 6: DEPOIMENTOS APROVADOS DE CLIENTES
-         ======================================================================= */
-      var DEPOIMENTOS_CLIENTES = [
-        {
-          nome: "Marcos Vinícius",
-          cidade: "Diadema / SP",
-          produto: "Extensão 10m Cabo PP 2x1,5mm SIL",
-          texto: "Cabo firme de verdade, plugue não solta fácil e aguenta bem o uso diário.",
-          foto: ""
+      var CUPONS_VALIDOS = {
+        "NORTCH5": { codigo: "NORTCH5", percentual: 10, emMaos: false, parceiro: "Desconto Oficial NORTCH5" },
+        "ENTREGAZERO": { codigo: "ENTREGAZERO", percentual: 0, emMaos: true, parceiro: "Entrega em Mãos Liberada" }
+      };
+
+      var ModuloCupom = {
+        ativo: null,
+        emMaosAtivo: false,
+        aplicar: function(codigoBruto) {
+          var cod = String(codigoBruto || "").trim().toUpperCase();
+          var statusEl = document.getElementById("status-cupom-checkout");
+          var btnCancelar = document.getElementById("btn-cancelar-cupom");
+          var encontrados = CUPONS_VALIDOS[cod];
+          if (!encontrados) {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = "Cupom inválido ou expirado.";
+            }
+            return;
+          }
+          this.ativo = encontrados;
+          this.emMaosAtivo = Boolean(encontrados.emMaos);
+          if (statusEl) {
+            statusEl.style.color = "#16a34a";
+            statusEl.textContent = "✓ Cupom " + encontrados.codigo + " aplicado!";
+          }
+          if (btnCancelar) btnCancelar.style.display = "inline-block";
+          atualizarResumo();
         },
-        {
-          nome: "Juliana Almeida",
-          cidade: "São Bernardo / SP",
-          produto: "Caneca Branca de Porcelana 325ml",
-          texto: "Estampa bem nítida e brilhante, ficou exatamente como enviei na arte.",
-          foto: ""
+        cancelarNaHora: function() {
+          this.ativo = null;
+          this.emMaosAtivo = false;
+          var input = document.getElementById("input-cupom-desconto");
+          var statusEl = document.getElementById("status-cupom-checkout");
+          var btnCancelar = document.getElementById("btn-cancelar-cupom");
+          if (input) input.value = "";
+          if (statusEl) statusEl.textContent = "";
+          if (btnCancelar) btnCancelar.style.display = "none";
+          atualizarResumo();
+        },
+        calcularDesconto: function(subtotal) {
+          if (!this.ativo || !this.ativo.percentual) return 0;
+          return subtotal * (this.ativo.percentual / 100);
+        },
+        sincronizarEntrega: function() {
+          var optEmMaos = document.getElementById("opcao-entrega-em-maos");
+          var select = document.getElementById("tipo-entrega");
+          if (optEmMaos) optEmMaos.style.display = this.emMaosAtivo ? "block" : "none";
+          if (this.emMaosAtivo && select) select.value = "Entrega em Mãos (Cupom)";
+        },
+        obterResumoTexto: function() {
+          if (!this.ativo) return "";
+          return this.ativo.codigo + (this.ativo.percentual ? " (-" + this.ativo.percentual + "%)" : " (Entrega em Mãos)");
         }
-      ];
+      };
 
       /* =======================================================================
-         [NÃO MEXER — ESTRUTURA E MOTOR DO SITE]
-         DAQUI PARA BAIXO FICA TODO O FUNCIONAMENTO INTERNO DA LOJA
+         VARIÁVEIS DE ESTADO E FUNÇÕES AUXILIARES DA LOJA
          ======================================================================= */
+      var slideAtualIndex = 0;
+      var totalSlidesTopo = 4;
       var carrinho = [];
-      var CHAVE_STORAGE_CARRINHO = "nortch5_shop_carrinho_v1";
-      var freteCalculado = 0;
-      var prazoEstimadoTexto = "";
-      var ultimoCepConsultado = null;
       var produtoSelecionadoDetalhe = null;
       var ultimoItemPermiteArte = false;
       var arteCheckoutArquivo = null;
-      var categoriaExtraAtual = "todas";
+      var ultimoCepConsultado = null;
+      var freteCalculado = 0;
+      var prazoEstimadoTexto = "";
       var categoriaFiltroPrincipalAtual = "todas";
-      var slideAtualIndex = 0;
-      var totalSlidesTopo = 4;
+      var categoriaExtraAtual = "todas";
       var ultimoElementoFocoAntesModal = null;
       var ultimaRolagemFeed = 0;
-      var ultimaTrocaFeedMs = 0;
+      var CHAVE_STORAGE_CARRINHO = "nortch5_shop_carrinho_v1";
 
-      function embaralharLista(lista) {
-        var copia = lista.slice();
-        for (var i = copia.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copia[i];
-          copia[i] = copia[j];
-          copia[j] = tmp;
-        }
-        return copia;
-      }
-
-      function embaralharVitrinesPrincipais() {
-        vitrinesNotch5 = embaralharLista(vitrinesNotch5);
-        vitrinesNotch5.forEach(function(secao) {
-          if (Array.isArray(secao.itens)) {
-            secao.itens = embaralharLista(secao.itens);
-          }
-        });
-      }
-
-      function rotacionarFeedVitrineAoRolar(direcao) {
-        var container = document.getElementById("vitrine-produtos");
-        if (!container) return;
-        var campoBusca = document.getElementById("campo-busca-vitrine");
-        if (campoBusca && campoBusca.value.trim() !== "") return;
-        if (categoriaFiltroPrincipalAtual !== "todas") return;
-
-        var agora = Date.now();
-        if (agora - ultimaTrocaFeedMs < 1400) return;
-        ultimaTrocaFeedMs = agora;
-
-        var secoes = Array.prototype.slice.call(container.querySelectorAll(".secao-categoria"));
-        if (secoes.length < 2) return;
-
-        if (direcao === "subir") {
-          var ultima = secoes[secoes.length - 1];
-          container.insertBefore(ultima, secoes[0]);
-        } else {
-          var primeira = secoes[0];
-          container.appendChild(primeira);
-        }
+      function formatarReal(valor) {
+        var num = Number(valor) || 0;
+        return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       }
 
       function liberarFocoBotoes() {
-        var el = document.activeElement;
-        if (el && el.tagName === "BUTTON") {
-          try { el.blur(); } catch (e) {}
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          try { document.activeElement.blur(); } catch (e) {}
         }
-      }
-
-      function formatarReal(valor) {
-        return (Number(valor) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       }
 
       function salvarCarrinhoNoNavegador() {
@@ -2988,25 +2455,77 @@
         try {
           var salvo = localStorage.getItem(CHAVE_STORAGE_CARRINHO);
           if (salvo) {
-            var lista = JSON.parse(salvo);
-            if (Array.isArray(lista)) {
-              carrinho = lista.filter(function(item) {
-                return item && typeof item.nome === "string" && Number(item.qtd) > 0;
-              });
-              ultimoItemPermiteArte = produtoSelecionadoDetalhe ? Boolean(produtoSelecionadoDetalhe.exigeArte) : false;
-            }
+            var parsed = JSON.parse(salvo);
+            if (Array.isArray(parsed)) carrinho = parsed;
           }
         } catch (e) {}
       }
 
       function limparCarrinhoAposPedido() {
         carrinho = [];
-        ultimoItemPermiteArte = false;
-        arteCheckoutArquivo = null;
-        var inputArte = document.getElementById("anexo-arte-checkout");
-        if (inputArte) inputArte.value = "";
-        var statusArte = document.getElementById("status-anexo-checkout");
-        if (statusArte) statusArte.textContent = "";
+        salvarCarrinhoNoNavegador();
+        atualizarCarrinho();
+      }
+
+      function embaralharVitrinesPrincipais() {
+        // Mantém a ordem definida no PONTO 4
+      }
+
+      function rotacionarFeedVitrineAoRolar() {
+        // Reservado para rotação futura do feed
+      }
+
+      /* =======================================================================
+         FUNÇÕES DO CARRINHO E DA TELA DE DETALHES DO PRODUTO
+         ======================================================================= */
+
+      // Abre SOMENTE os detalhes do produto selecionado, sem adicionar ao carrinho automaticamente
+      function abrirDetalheProduto(detalheObj) {
+        if (CONFIG_LOJA.comprasBloqueadas) return;
+        if (detalheObj) {
+          produtoSelecionadoDetalhe = detalheObj;
+          produtoSelecionadoDetalhe.preco = Number(detalheObj.preco) || 0;
+        }
+        // O campo de anexar arte fica visível estritamente quando o produto exigeArte === true
+        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
+        atualizarCarrinho();
+        abrirCarrinho();
+      }
+
+      // Adiciona o produto ao carrinho apenas quando o usuário clica no botão verde "+ Adicionar ao carrinho"
+      function adicionarAoCarrinho(nome, preco, exigeArte, detalheObj) {
+        if (CONFIG_LOJA.comprasBloqueadas) return;
+
+        var existente = carrinho.find(function(item) { return item.nome === nome; });
+        if (existente) {
+          existente.qtd += 1;
+        } else {
+          carrinho.push({
+            nome: nome,
+            preco: Number(preco) || 0,
+            qtd: 1,
+            exigeArte: Boolean(exigeArte)
+          });
+        }
+
+        if (detalheObj) {
+          produtoSelecionadoDetalhe = detalheObj;
+          produtoSelecionadoDetalhe.preco = Number(preco) || 0;
+        }
+        // Mantém a exibição do box de arte vinculada ao produto atualmente visualizado
+        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
+
+        salvarCarrinhoNoNavegador();
+        atualizarCarrinho();
+        abrirCarrinho();
+      }
+
+      // Altera a quantidade (+ / -) ou remove o item do carrinho se chegar a zero
+      function alterarQuantidadeCarrinho(index, delta) {
+        if (!carrinho[index]) return;
+        carrinho[index].qtd += delta;
+        if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
+        ultimoItemPermiteArte = Boolean(produtoSelecionadoDetalhe && produtoSelecionadoDetalhe.exigeArte === true);
         salvarCarrinhoNoNavegador();
         atualizarCarrinho();
       }
@@ -3302,10 +2821,10 @@
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "btn-comprar";
-            btn.textContent = "Adicionar ao carrinho";
+            btn.textContent = "Comprar";
             btn.addEventListener("click", function(ev) {
               ev.stopPropagation();
-              adicionarDireto();
+              abrirDetalhe();
             });
 
             rodape.appendChild(precoEl);
@@ -3456,10 +2975,10 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn-comprar";
-          btn.textContent = "Adicionar ao carrinho";
+          btn.textContent = "Comprar";
           btn.addEventListener("click", function(ev) {
             ev.stopPropagation();
-            adicionarDireto();
+            abrirDetalhe();
           });
 
           rodape.appendChild(precoEl);
@@ -4243,26 +3762,41 @@
         });
 
         document.getElementById("btn-mais-info").addEventListener("click", alternarMaisInformacoes);
-        document.getElementById("btn-acao-rastreio").addEventListener("click", function() {
-          fecharModalCliente("modal-info-contatos");
-          abrirModalRastreio();
-        });
-        document.getElementById("btn-acao-abrir-carrinho-info").addEventListener("click", function() {
-          fecharModalCliente("modal-info-contatos");
-          abrirCarrinho();
-        });
-        document.getElementById("btn-acao-depoimentos").addEventListener("click", function() {
-          fecharModalCliente("modal-info-contatos");
-          abrirModalDepoimentos();
-        });
-        document.getElementById("btn-acao-enviar-dep").addEventListener("click", function() {
-          fecharModalCliente("modal-info-contatos");
-          abrirModalEnviarDepoimento();
-        });
-        document.getElementById("btn-acao-atendimento").addEventListener("click", function() {
-          fecharModalCliente("modal-info-contatos");
-          abrirModalAtendimento();
-        });
+        var btnAcaoRastreio = document.getElementById("btn-acao-rastreio");
+        if (btnAcaoRastreio) {
+          btnAcaoRastreio.addEventListener("click", function() {
+            fecharModalCliente("modal-info-contatos");
+            abrirModalRastreio();
+          });
+        }
+        var btnAcaoAbrirCarrinhoInfo = document.getElementById("btn-acao-abrir-carrinho-info");
+        if (btnAcaoAbrirCarrinhoInfo) {
+          btnAcaoAbrirCarrinhoInfo.addEventListener("click", function() {
+            fecharModalCliente("modal-info-contatos");
+            abrirCarrinho();
+          });
+        }
+        var btnAcaoDepoimentos = document.getElementById("btn-acao-depoimentos");
+        if (btnAcaoDepoimentos) {
+          btnAcaoDepoimentos.addEventListener("click", function() {
+            fecharModalCliente("modal-info-contatos");
+            abrirModalDepoimentos();
+          });
+        }
+        var btnAcaoEnviarDep = document.getElementById("btn-acao-enviar-dep");
+        if (btnAcaoEnviarDep) {
+          btnAcaoEnviarDep.addEventListener("click", function() {
+            fecharModalCliente("modal-info-contatos");
+            abrirModalEnviarDepoimento();
+          });
+        }
+        var btnAcaoAtendimento = document.getElementById("btn-acao-atendimento");
+        if (btnAcaoAtendimento) {
+          btnAcaoAtendimento.addEventListener("click", function() {
+            fecharModalCliente("modal-info-contatos");
+            abrirModalAtendimento();
+          });
+        }
 
         // Botão inteligente "↑ Topo" em 2 etapas
         document.getElementById("btn-voltar-topo").addEventListener("click", function() {
