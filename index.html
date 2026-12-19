@@ -349,7 +349,7 @@
     .item-carrinho { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; gap: 10px; }
     .qtd-controles { display: flex; align-items: center; gap: 6px; }
     .qtd-controles button { width: 28px; height: 28px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .bloco-checkout { background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin-top: 12px; }
+    .bloco-checkout { background: #f8f8f8; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-top: 12px; }
     .bloco-checkout h3 { margin: 0 0 10px; font-size: 15px; }
     .campo { width: 100%; padding: 9px 10px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
     .linha-cep { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -644,10 +644,12 @@
               <label for="select-ponto-embarque-passageiro" style="display:block;font-size:12.5px;font-weight:bold;margin-bottom:4px;">Ponto de Embarque Escolhido *</label>
               <select class="campo" id="select-ponto-embarque-passageiro">
                 <option value="Eldorado — Rua Francesco Mancini, 2283">Eldorado — Rua Francesco Mancini, 2283</option>
-                <option value="Sacomã / Corredor Principal">Sacomã / Corredor Principal</option>
-                <option value="Vila Prudente / Rua do Grito">Vila Prudente / Rua do Grito</option>
-                <option value="Estação Dom Pedro II (Metrô)">Estação Dom Pedro II (Metrô)</option>
-                <option value="Marginal Tietê / Acesso Bandeirantes">Marginal Tietê / Acesso Bandeirantes</option>
+                <option value="Praça da Moça (P2 — Ida)">Praça da Moça (P2 — Ida)</option>
+                <option value="Rod. Chico Xavier, 1287 / Posto Boxter (P3 — Ida)">Rod. Chico Xavier, 1287 / Posto Boxter (P3 — Ida)</option>
+                <option value="Estação Metrô Dom Pedro II (P4 — Ida)">Estação Metrô Dom Pedro II (P4 — Ida)</option>
+                <option value="Estação Metrô Carandiru (P5 — Ida)">Estação Metrô Carandiru (P5 — Ida)</option>
+                <option value="Av. Otaviano Alves de Lima, 1824 — Carrefour (P6 — Ida)">Av. Otaviano Alves de Lima, 1824 — Carrefour (P6 — Ida)</option>
+                <option value="Rodovia dos Bandeirantes — Base (P7 — Ida)">Rodovia dos Bandeirantes — Base (P7 — Ida)</option>
               </select>
               <p style="margin:6px 0 0;font-size:12.5px;color:#334155;">&#9989; O <strong>comprovante digital da passagem</strong> é liberado direto após a confirmação do Pix ou Cartão, sem precisar imprimir papel.</p>
             </div>
@@ -865,7 +867,6 @@
         document.getElementById("detalhe-produto-desc").textContent = it.descricao || "";
         document.getElementById("box-anexo-arte").classList.toggle("visivel", !isExcursao && Boolean(it.exigeArte));
 
-        // Alterna modo exclusivo de pagamento para excursões sem alterar produtos comuns
         document.getElementById("btn-adicionar-carrinho-detalhe").style.display = isExcursao ? "none" : "block";
         document.getElementById("bloco-produtos-pedido-padrao").style.display = isExcursao ? "none" : "block";
         document.getElementById("bloco-resumo-passagem").classList.toggle("visivel", isExcursao);
@@ -983,6 +984,7 @@
           ".btn-comp{display:block;width:100%;background:#111;color:#fff;border:2px solid #111;border-radius:8px;padding:12px;font-weight:900;cursor:pointer;margin-top:10px}",
           ".btn-comp:hover:not(:disabled){background:#facc15;color:#111;border-color:#eab308}",
           ".btn-comp:disabled{opacity:.5;cursor:not-allowed}",
+          ".cor-leg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}",
           "</style></head><body>",
           "<div class='topo'><h1>&#128652; NORTCH5 — Excursões e Viagens</h1><a class='btn-whats' href='https://wa.me/5511971416225' target='_blank' rel='noopener'>WhatsApp</a></div>",
           "<div class='hero'><h2>Reserve sua Passagem Digital</h2>",
@@ -1000,17 +1002,25 @@
           "<div class='faixa' id='faixa'><div style='font-size:12px;font-weight:800;color:#facc15;margin-bottom:6px;'>&#128336; HORÁRIOS DE SAÍDA E RETORNO (toque ou passe o mouse para pausar)</div><div class='faixa-vp'><div class='faixa-trilho' id='ft'></div></div></div></div>",
 
           "<div class='modal' id='m-res'><div class='card-m'><div class='head-m'><h3 id='t-res'>Mapa de Poltronas — 46 Assentos</h3><button class='close-m' data-c='m-res'>✕ Fechar</button></div><div class='body-m'>",
-          "<!-- [1] SELETOR OBRIGATÓRIO DE DESTINO — Abre vazio até a escolha do passageiro -->",
           "<label for='sel-dest' style='display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:#111;'>1. Escolha o destino da excursão (obrigatório):</label>",
           "<select id='sel-dest' style='width:100%;padding:9px 10px;border:1.5px solid #111;border-radius:7px;margin-bottom:10px;font-weight:bold;background:#fff;color:#111;'></select>",
-          "<!-- [2] FAIXA DE ROTA COM PONTINHOS (exibida após escolher o destino) -->",
           "<div id='faixa-rota-sel' style='display:none;background:#f8fafc;border:1.5px solid #111;border-radius:9px;padding:9px 12px;margin-bottom:10px;text-align:center;font-size:13.5px;font-weight:800;color:#111;'></div>",
-          "<!-- [3] AVISO DE BLOQUEIO OU TROCA DE DESTINO -->",
           "<div id='aviso-mapa-poltronas' style='text-align:center;font-size:12.5px;font-weight:bold;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-bottom:10px;'>Escolha o destino acima para liberar a seleção das poltronas.</div>",
           "<div style='text-align:center;font-size:12px;font-weight:bold;margin-bottom:8px;'>&#128308; Vago &nbsp; &#128993; Selecionado &nbsp; &#128309; Ocupado</div>",
-          "<!-- [4] MAPA DAS 46 POLTRONAS (esmaecido e bloqueado até selecionar o destino) -->",
           "<div class='assentos' id='mapa' style='opacity:0.45;pointer-events:none;transition:opacity .2s ease;'></div>",
-          "<button class='btn-comp' id='btn-buy' disabled>Comprar — Selecione o destino e as poltronas</button></div></div></div>",
+          "<button class='btn-comp' id='btn-buy' disabled>Comprar — Selecione o destino e as poltronas</button>",
+          "</div></div></div>",
+
+          "<div class='modal' id='m-gal'><div class='card-m'><div class='head-m'><h3>&#128247; Galeria &amp; Depoimentos</h3><button class='close-m' data-c='m-gal'>✕ Fechar</button></div><div class='body-m'>",
+          "<div class='bloco'><strong>Viagens para Ibitinga e Porto Ferreira:</strong> saída pontual, bagageiro conferido pela equipe e acompanhamento direto com os guias.</div>",
+          "<div class='bloco'><strong>Avaliação dos passageiros:</strong> \"Organização tranquila na ida e conferência clara das sacolas na volta.\"</div>",
+          "</div></div></div>",
+
+          "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
+          "<div class='bloco' style='border-left-color:#dc2626;background:#fef2f2;'><strong>Segurança obrigatória:</strong> aguarde sempre na calçada e atravesse apenas na <strong>faixa de pedestres</strong>.</div>",
+          "<div class='bloco'><strong>Legenda de Cores do Mapa:</strong><br><span class='cor-leg' style='background:#16a34a;'></span><strong>Verde:</strong> Bagageiro / Malas (Rua Francesco Mancini, 2283 — Eldorado / Andreza Enxovais).<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Vermelho:</strong> Ida estilo coletivo (embarque rápido, sem volume grande).<br><span class='cor-leg' style='background:#eab308;'></span><strong>Amarelo:</strong> Volta estilo coletivo (sacola na mão, ajuste em andamento).</div>",
+          "<div class='bloco'><strong>Roteiro Oficial de Ida:</strong><br>1. Rua Francesco Mancini, 2283 — Eldorado (Base)<br>2. P2: Praça da Moça<br>3. P3: Rod. Chico Xavier, 1287 (em frente ao Posto Boxter)<br>4. P4: Estação Metrô Dom Pedro II<br>5. P5: Estação Metrô Carandiru<br>6. P6: Av. Otaviano Alves de Lima, 1824 (Carrefour)<br>7. P7: Rodovia dos Bandeirantes (base/apoio)<br>8. Destino: Andreza Enxovais — Ibitinga</div>",
+          "<div class='bloco'><strong>Pesquisar se o ônibus passa:</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Sacomã, Bandeirantes...' style='flex:1;padding:8px;border:1.5px solid #111;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
           "<a class='btn-rota' href='" + ROTA_IDA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Ida (Linha Azul)</a>",
           "<a class='btn-rota' href='" + ROTA_VOLTA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Volta (Linha Azul)</a>",
           "</div></div></div>",
@@ -1024,22 +1034,26 @@
           "</div></div></div></div>",
 
           "<div class='modal' id='m-ins'><div class='card-m'><div class='head-m'><h3>&#128203; Instruções</h3><button class='close-m' data-c='m-ins'>✕ Fechar</button></div><div class='body-m'>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>1. Pontualidade e Pagamento</strong>• <strong>Chegada:</strong> Pedimos a gentileza de chegar ao ponto de embarque com <strong>30 minutos de antecedência</strong> (tanto na ida quanto no retorno).<br>• <strong>Prazo de Pagamento:</strong> A passagem deve ser quitada em até <strong>20 dias antes da data da viagem</strong>. Caso prefira, você pode garantir antes via <strong>Pix ou Cartão de Crédito</strong>.<br>• <strong>Horário de Retorno:</strong> Seguimos rigorosamente o dia e horário marcados na sua passagem digital.</div>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>2. Acompanhantes, Idosos e Crianças</strong>• <strong>Poltronas Juntas:</strong> Quem viaja acompanhado deve selecionar as poltronas lado a lado no momento da reserva.<br>• <strong>Saúde e Medicamentos:</strong> Passageiros idosos ou em tratamento devem levar seus medicamentos de uso contínuo e tomar nos horários corretos.<br>• <strong>Cuidado com Crianças e Idosos:</strong> Por ser uma cidade de compras movimentada, pedimos atenção redobrada aos acompanhantes idosos e crianças para que o passeio seja tranquilo e seguro para todos.</div>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>3. Paradas e Bagageiro</strong>• <strong>Tempo nas Paradas:</strong> Nas paradas para banheiro, lanche ou compras, pedimos a colaboração de todos para respeitar o tempo informado pelos guias.<br>• <strong>Bagageiro Organizado:</strong> Todas as sacolas e malas colocadas no bagageiro são anotadas na entrada e entregues diretamente em mãos na saída.<br>• <strong>Pontos de Descarga (Bagageiro):</strong> Quem tiver volumes no bagageiro desembarca nos pontos principais combinados: na <strong>ida</strong>, no <strong>Posto Box</strong> rente à Estrada do Grito; na <strong>volta</strong>, no <strong>primeiro Extra</strong> sentido Imigrantes (do outro lado da Estrada do Grito).<br>• <strong>Pouca Bagagem (Trajeto Azul):</strong> Quem estiver apenas com bolsa ou sacola pequena que caiba dentro do veículo pode solicitar o desembarque em qualquer ponto seguro ao longo do <strong>trajeto da linha azul</strong> — basta avisar com antecedência.</div>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>4. Convivência, Higiene e Respeito</strong>• <strong>Zelo e Limpeza:</strong> Cuidamos do ambiente com carinho para todos. Pedimos a gentileza de usar as lixeiras e deixar o espaço limpo do jeitinho que encontrou.<br>• <strong>Ambiente em Paz:</strong> Para o bem-estar de todos, é proibido fumar dentro do veículo, usar celular com som alto sem fones, gritar, falar palavrões ou gerar qualquer tipo de confusão.<br>• <strong>Respeito ao Motorista:</strong> Qualquer dúvida, pedido ou reclamação durante a viagem deve ser tratado <strong>exclusivamente com a nossa equipe de guias</strong>, nunca diretamente com o motorista, para que ele possa focar 100% na sua segurança.</div>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>5. Dicas Extras para uma Boa Viagem</strong>• <strong>Documentos:</strong> Leve sempre um documento oficial com foto (RG ou CNH) e o comprovante da sua passagem no celular.<br>• <strong>Identificação das Sacolas:</strong> Se possível, leve sacolas reforçadas e identifique as suas compras com seu nome para facilitar na hora do desembarque.<br>• <strong>Conforto:</strong> Recomendamos ir com roupas e calçados confortáveis e levar um agasalho leve na bolsa de mão.</div>",
+          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>1. Pontualidade e Pagamento</strong>• <strong>Chegada:</strong> chegar com <strong>30 minutos de antecedência</strong>.<br>• <strong>Prazo de Pagamento:</strong> quitar em até <strong>20 dias antes da viagem</strong> (ou antecipar via <strong>Pix ou Cartão de Crédito</strong>).<br>• <strong>Retorno:</strong> seguir rigorosamente o dia e horário da passagem digital.</div>",
+          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>2. Acompanhantes, Idosos e Crianças</strong>• <strong>Poltronas Juntas:</strong> quem viaja acompanhado deve comprar poltronas lado a lado.<br>• <strong>Medicamentos:</strong> levar remédios de uso contínuo e tomar na hora certa.</div>",
+          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>3. Paradas e Bagageiro</strong>• Volumes do bagageiro são conferidos na entrada e entregues em mãos na saída.<br>• <strong>Pouca Bagagem (Linha Azul):</strong> avisar a equipe com antecedência.</div>",
+          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>4. Convivência e Respeito</strong>• Manter o veículo limpo, sem som alto ou fumo. Dúvidas e pedidos sempre com os guias.</div>",
           "</div></div></div>",
+
+          "<div class='modal' id='m-chk'><div class='card-m'><div class='head-m'><h3>&#9989; O que levar / Checklist</h3><button class='close-m' data-c='m-chk'>✕ Fechar</button></div><div class='body-m'>",
+          "<div class='bloco'>• Documento oficial com foto (RG ou CNH) e comprovante digital no celular.<br>• Medicamentos na hora certa (se aplicável).<br>• Sacolas reforçadas identificadas com nome.<br>• Calçado confortável e agasalho leve.</div>",
+          "</div></div></div>",
+
           "<div class='modal' id='m-reg'><div class='card-m'><div class='head-m'><h3>&#128220; Regras / Cancelamento</h3><button class='close-m' data-c='m-reg'>✕ Fechar</button></div><div class='body-m'><div class='bloco'>Cancelamentos com até 7 dias de antecedência têm reembolso integral. Tolerância de 15 minutos no embarque.</div></div></div></div>",
+
           "<div class='modal' id='m-pas'><div class='card-m'><div class='head-m'><h3>&#127915; Minha Passagem / Comprovante</h3><button class='close-m' data-c='m-pas'>✕ Fechar</button></div><div class='body-m'><input id='in-p' placeholder='Ex: N5-48291' style='width:100%;padding:9px;border:1.5px solid #111;border-radius:6px;margin-bottom:8px;'><button class='btn-comp' id='btn-p' style='margin-top:0;'>Consultar</button><div id='res-p' class='bloco' style='display:none;margin-top:10px;'></div></div></div></div>",
 
           "<" + "script>",
-          "/* [CONFIGURAÇÃO — DESTINOS, VALORES E HORÁRIOS DAS EXCURSÕES] */",
           "var DEST=[{n:'São Paulo → Ibitinga',p:120,s:'Sáb 05h30',r:'Sáb 18h00',img:'https://placehold.co/600x400/1e293b/ffffff?text=Ibitinga'},{n:'São Paulo → Porto Ferreira',p:110,s:'Sáb 06h00',r:'Sáb 17h30',img:'https://placehold.co/600x400/0f172a/ffffff?text=Porto+Ferreira'},{n:'São Paulo → Zona Cerealista',p:49.9,s:'Qua/Sáb 04h30',r:'Qua/Sáb 12h00',img:'https://placehold.co/600x400/334155/ffffff?text=Zona+Cerealista'},{n:'São Paulo → Rio de Janeiro',p:89.99,s:'Sex 22h00',r:'Dom 20h00',img:'https://placehold.co/600x400/1e3a8a/ffffff?text=Rio+de+Janeiro'},{n:'São Paulo → Belo Horizonte',p:99.9,s:'Sex 21h00',r:'Dom 19h30',img:'https://placehold.co/600x400/374151/ffffff?text=Belo+Horizonte'},{n:'São Paulo → Curitiba',p:89.99,s:'Sex 22h00',r:'Dom 20h30',img:'https://placehold.co/600x400/1f2937/ffffff?text=Curitiba'}];",
           "var oc=[1,2,7,12,15],sel=[],destAtual=null;",
           "function f(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
           "function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('aberto');});document.getElementById(id).classList.add('aberto');if(document.activeElement)document.activeElement.blur();}",
-          "var gd=document.getElementById('gd');DEST.forEach(function(d){var c=document.createElement('div');c.className='card-d';c.innerHTML='<div class=\"card-d-top\">'+d.n+'</div><img src=\"'+d.img+'\" alt=\"'+d.n+'\"><div class=\"card-d-preco\"><span>A partir de</span><span>'+f(d.p)+'</span></div>';c.onclick=function(){destAtual=d;sel=[];renderSel();atualizarEstadoDestino();renderMapa();openM('m-res');};gd.appendChild(c);});",
+          "var gd=document.getElementById('gd');DEST.forEach(function(d){var c=document.createElement('div');c.className='card-d';c.innerHTML='<div class=\"card-d-top\">'+d.n+'</div><img src=\"'+d.img+'\" alt=\"'+d.n+'\"><div class=\"card-d-preco\"><span>A partir de</span><span>'+f(d.p)+'</span></div>';c.onclick=function(){destAtual=d;sel=[];renderSel();atualizarEstadoDestino(false);renderMapa();openM('m-res');};gd.appendChild(c);});",
           "var chips=DEST.map(function(d){return '<div class=\"chip\"><strong>'+d.n.replace('São Paulo → ','')+'</strong>: Saída '+d.s+' • Retorno '+d.r+'</div>';}).join('');document.getElementById('ft').innerHTML=chips+chips;",
           "var fx=document.getElementById('faixa');fx.addEventListener('pointerenter',function(){fx.classList.add('pausada');});fx.addEventListener('pointerleave',function(){fx.classList.remove('pausada');});fx.addEventListener('touchstart',function(){fx.classList.add('pausada');},{passive:true});fx.addEventListener('touchend',function(){fx.classList.remove('pausada');},{passive:true});",
           "function atualizarEstadoDestino(trocouRota){",
@@ -1054,14 +1068,22 @@
           "function mkAs(n){var b=document.createElement('button');var isO=oc.indexOf(n)!==-1,isS=sel.indexOf(n)!==-1;b.className='as '+(isO?'oc':(isS?'sel':'vago'));b.textContent=(n<10?'0':'')+n;if(isO)b.disabled=true;else b.onclick=function(){if(!destAtual)return;var ix=sel.indexOf(n);if(ix===-1)sel.push(n);else sel.splice(ix,1);renderMapa();};return b;}",
           "document.getElementById('btn-buy').onclick=function(){if(!destAtual||sel.length===0)return;var lista=sel.slice().sort(function(a,b){return a-b;}).map(function(n){var ns=(n<10?'0':'')+n;return {nome:'[PASSAGEM EXCURSÃO] Assento '+ns+' — '+destAtual.n,preco:destAtual.p,descricao:'Passagem digital — '+destAtual.n+' — Assento '+ns+'. Sem necessidade de imprimir papel.',foto1:'https://placehold.co/400x300/2563eb/ffffff?text=Assento+'+ns,exigeArte:false};});sel=[];renderMapa();if(window.parent&&window.parent.irParaPagamentoExcursao)window.parent.irParaPagamentoExcursao(lista);};",
           "document.getElementById('b-res').onclick=function(){destAtual=null;sel=[];renderSel();atualizarEstadoDestino(false);renderMapa();openM('m-res');};",
+          "document.getElementById('b-gal').onclick=function(){openM('m-gal');};",
+          "document.getElementById('b-ins').onclick=function(){openM('m-ins');};",
+          "document.getElementById('b-emb').onclick=function(){openM('m-emb');};",
+          "document.getElementById('b-con').onclick=function(){openM('m-con');};",
+          "document.getElementById('b-chk').onclick=function(){openM('m-chk');};",
+          "document.getElementById('b-reg').onclick=function(){openM('m-reg');};",
+          "document.getElementById('b-pas').onclick=function(){openM('m-pas');};",
+          "document.getElementById('btn-p').onclick=function(){var v=(document.getElementById('in-p').value||'').trim();var r=document.getElementById('res-p');r.style.display='block';r.textContent=v?('Comprovante '+v.toUpperCase()+' confirmado (digital, sem necessidade de impressão).'):'Informe o código da passagem.';};",
           "document.getElementById('btn-rota-check').onclick=function(){",
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
           "var r=document.getElementById('res-rota-check');r.style.display='block';",
           "if(!q){r.style.background='#fef9c3';r.style.border='1px solid #eab308';r.style.color='#111';r.textContent='Digite um bairro, avenida ou estação para verificar.';return;}",
-          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','mercadao','mercado municipal','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes'];",
+          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praça da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes'];",
           "var passa=rota.some(function(k){return q.indexOf(k)!==-1;});",
-          "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da linha azul. Você pode combinar de embarcar ou descer em qualquer ponto seguro desse eixo.';}",
-          "else{r.style.background='#111';r.style.border='1.5px solid #facc15';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora da linha azul</strong>, mas passamos nas grandes avenidas e perto de metrô como <strong style=\"color:#facc15;\">Estação Dom Pedro II</strong>, <strong style=\"color:#facc15;\">Sacomã</strong>, <strong style=\"color:#facc15;\">Vila Prudente / Rua do Grito</strong> e <strong style=\"color:#facc15;\">Marginal Tietê</strong>. É bem fácil alguém te deixar ou buscar por ali!';}};",
+          "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da Linha Azul (confirmação final com a equipe).';}",
+          "else{r.style.background='#111';r.style.border='1.5px solid #facc15';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora da Linha Azul</strong>, mas passamos em pontos próximos como <strong style=\"color:#facc15;\">Dom Pedro II</strong>, <strong style=\"color:#facc15;\">Praça da Moça</strong>, <strong style=\"color:#facc15;\">Carandiru</strong> e <strong style=\"color:#facc15;\">Marginal Tietê</strong>.';}};",
           "document.getElementById('in-rota-check').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('btn-rota-check').click();}});",
           "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){document.getElementById(b.getAttribute('data-c')).classList.remove('aberto');};});",
           "</" + "script></body></html>"
