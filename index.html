@@ -290,11 +290,14 @@
     .modal-cliente-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 1100; justify-content: center; align-items: center; padding: 16px; overflow-y: auto; }
     .modal-cliente-overlay.ativo { display: flex; }
     .modal-info-app-card { background: #fff; width: 94%; max-width: 620px; max-height: 88vh; border: 2px solid #111; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; }
-    .modal-info-app-card.modal-entretenimento-amplo { max-width: 1120px; width: 98%; height: 92vh; max-height: 92vh; }
+    .modal-info-app-card.modal-entretenimento-amplo { max-width: 1120px; width: 98%; height: 92vh; max-height: 92vh; border-color: #d4a017; }
     .modal-info-app-header { background: #111; color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-entretenimento-amplo .modal-info-app-header { background: #0b2239; border-bottom: 3px solid #d4a017; }
     .modal-info-app-header h3 { margin: 0; font-size: 16.5px; }
     .btn-fechar-info-app-topo { background: #fff; color: #111; border: 2px solid #fff; border-radius: 7px; padding: 6px 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .btn-fechar-info-app-topo:hover { background: #facc15; border-color: #eab308; }
+    .modal-entretenimento-amplo .btn-fechar-info-app-topo { background: #d4a017; border-color: #d4a017; color: #0b2239; }
+    .modal-entretenimento-amplo .btn-fechar-info-app-topo:hover { background: #f59e0b; border-color: #f59e0b; color: #0b2239; }
     .modal-info-app-body { padding: 18px 16px; overflow-y: auto; font-size: 14px; line-height: 1.6; color: #1e293b; }
     .modal-info-app-body.body-iframe-excursoes { padding: 0; flex: 1; overflow: hidden; }
     .modal-info-bloco-destaque { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #111; border-radius: 8px; padding: 11px 13px; margin-bottom: 12px; }
@@ -325,8 +328,8 @@
     .resumo-passagem-exclusivo, .dados-passageiro-exclusivo {
       display: none;
       background: #f8fafc;
-      border: 1.5px solid #111;
-      border-left: 5px solid #111;
+      border: 1.5px solid #0b2239;
+      border-left: 5px solid #d4a017;
       border-radius: 10px;
       padding: 14px;
       margin-top: 12px;
@@ -339,7 +342,7 @@
       font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
-      color: #111;
+      color: #0b2239;
     }
     .resumo-passagem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 480px) { .resumo-passagem-grid { grid-template-columns: 1fr; } }
@@ -349,7 +352,7 @@
     .item-carrinho { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; gap: 10px; }
     .qtd-controles { display: flex; align-items: center; gap: 6px; }
     .qtd-controles button { width: 28px; height: 28px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .bloco-checkout { background: #f8f8f8; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-top: 12px; }
+    .bloco-checkout { background: #f8f8f8; border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px; margin-top: 12px; }
     .bloco-checkout h3 { margin: 0 0 10px; font-size: 15px; }
     .campo { width: 100%; padding: 9px 10px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
     .linha-cep { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -619,7 +622,7 @@
               <p id="detalhe-produto-desc" style="font-size:14px;color:#334155;"></p>
               <button type="button" class="btn-adicionar-carrinho-detalhe" id="btn-adicionar-carrinho-detalhe">+ Adicionar ao carrinho</button>
 
-              <!-- Exclusivo para Excursões: substitui o botão verde -->
+              <!-- Exclusivo para Excursões -->
               <div class="resumo-passagem-exclusivo" id="bloco-resumo-passagem">
                 <h4>&#127915; Resumo da sua Passagem</h4>
                 <div class="resumo-passagem-grid">
@@ -636,7 +639,7 @@
               <div id="lista-itens-carrinho"></div>
             </div>
 
-            <!-- Exclusivo para Excursões: substitui "Produtos no Pedido e Quantidade" -->
+            <!-- Exclusivo para Excursões -->
             <div class="dados-passageiro-exclusivo" id="bloco-dados-passageiro-excursao">
               <h4>&#128203; Dados do Passageiro &amp; Comprovante</h4>
               <label for="input-rg-cpf-passageiro" style="display:block;font-size:12.5px;font-weight:bold;margin-bottom:4px;">RG ou CPF do Passageiro *</label>
@@ -718,8 +721,8 @@
     (function () {
       "use strict";
 
-      var ROTA_IDA_URL = "https://www.google.com/maps/dir/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+do+Grito,+Ipiranga,+S%C3%A3o+Paulo+-+SP,+Brasil/Marginal+Tiet%C3%AA,+S%C3%A3o+Paulo+-+SP,+Brasil/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Ibitinga,+SP,+Brasil/data=!4m32!4m31!1m5!1m1!19sChIJ5zAMgElEzpQR-NYrk40s694!2m2!1d-46.6270703!2d-23.7148501!1m5!1m1!19sChIJua_BYo5bzpQRk5mEHXnNnIQ!2m2!1d-46.6008205!2d-23.5990607!1m5!1m1!19sChIJDdl8MgtYzpQR47tBXE6ExME!2m2!1d-46.649463999999995!2d-23.5179509!1m5!1m1!19sChIJo7Q5JGG4yJQR97wusO709Ww!2m2!1d-47.1020537!2d-22.9986058!1m5!1m1!19sChIJmyhTVtApv5QR95hKN7V4VWI!2m2!1d-48.8325883!2d-21.7556838!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
-      var ROTA_VOLTA_URL = "https://www.google.com/maps/dir/Ibitinga,+SP,+Brasil/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Marginal+Tiet%C3%AA,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+do+Grito,+Ipiranga,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil/data=!4m32!4m31!1m5!1m1!19sChIJmyhTVtApv5QR95hKN7V4VWI!2m2!1d-48.8325883!2d-21.7556838!1m5!1m1!19sChIJo7Q5JGG4yJQR97wusO709Ww!2m2!1d-47.1020537!2d-22.9986058!1m5!1m1!19sChIJDdl8MgtYzpQR47tBXE6ExME!2m2!1d-46.649463999999995!2d-23.5179509!1m5!1m1!19sChIJua_BYo5bzpQRk5mEHXnNnIQ!2m2!1d-46.6008205!2d-23.5990607!1m5!1m1!19sChIJ5zAMgElEzpQR-NYrk40s694!2m2!1d-46.6270703!2d-23.7148501!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default";
+      var ROTA_IDA_URL = "https://www.google.com/maps/dir/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil/Pra%C3%A7a+da+Mo%C3%A7a,+Diadema+-+SP/Rodovia+Chico+Xavier,+1287/Estacao+Dom+Pedro+II/Estacao+Carandiru/Avenida+Otaviano+Alves+de+Lima,+1824/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Ibitinga,+SP,+Brasil";
+      var ROTA_VOLTA_URL = "https://www.google.com/maps/dir/Ibitinga,+SP,+Brasil/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Marginal+Tiet%C3%AA,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+do+Grito,+Ipiranga,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil";
 
       var vitrines = [
         {
@@ -941,48 +944,64 @@
           "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>",
           "<style>",
           "*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}",
-          "body{margin:0;background:#fff;color:#111}",
-          ".topo{background:#111;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}",
-          ".topo h1{margin:0;font-size:18px}",
+          "body{margin:0;background:#f4f4f4;color:#0b2239}",
+          ".topo{background:#0b2239;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:3px solid #d4a017}",
+          ".topo h1{margin:0;font-size:18px;color:#fff}",
           ".btn-whats{background:#16a34a;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:800;font-size:13px}",
-          ".hero{background:linear-gradient(180deg,#373c44,#1e242b);color:#fff;padding:20px 16px;text-align:center}",
-          ".hero h2{margin:0 0 14px;font-size:24px;text-transform:uppercase}",
+          ".hero{background:linear-gradient(180deg,#0b2239,#143659);color:#fff;padding:22px 16px;text-align:center;border-bottom:3px solid #d4a017}",
+          ".hero h2{margin:0 0 14px;font-size:24px;text-transform:uppercase;color:#f59e0b}",
           ".grid-botoes{max-width:960px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}",
           "@media(max-width:720px){.grid-botoes{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-          ".btn-hero{background:#111;color:#fff;border:2px solid #fff;border-radius:8px;padding:10px 8px;font-weight:900;font-size:12px;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}",
-          ".btn-hero:hover,.btn-hero:active{background:#facc15;border-color:#eab308;color:#111}",
+          ".btn-hero{background:#0b2239;color:#fff;border:2px solid #d4a017;border-radius:8px;padding:10px 8px;font-weight:900;font-size:12px;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}",
+          ".btn-hero:hover,.btn-hero:active{background:#f59e0b;border-color:#d4a017;color:#0b2239}",
           ".wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}",
           ".grid-dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
           "@media(max-width:800px){.grid-dest{grid-template-columns:repeat(2,minmax(0,1fr))}}",
           "@media(max-width:500px){.grid-dest{grid-template-columns:1fr}}",
-          ".card-d{border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}",
-          ".card-d:hover{border-color:#111}",
-          ".card-d-top{padding:10px 12px;font-weight:900;font-size:15px}",
+          ".card-d{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(11,34,57,.08)}",
+          ".card-d:hover{border-color:#d4a017}",
+          ".card-d-top{padding:10px 12px;font-weight:900;font-size:15px;color:#0b2239}",
           ".card-d img{width:100%;height:150px;object-fit:cover;display:block}",
-          ".card-d-preco{background:#111;color:#fff;padding:8px 12px;font-size:14px;font-weight:800;display:flex;justify-content:space-between}",
-          ".faixa{margin-top:20px;background:#111;color:#fff;border-radius:10px;padding:10px 12px}",
+          ".card-d-preco{background:#0b2239;color:#f59e0b;padding:8px 12px;font-size:14px;font-weight:800;display:flex;justify-content:space-between}",
+          ".faixa{margin-top:26px;background:#fff;color:#0b2239;border:2px solid #d4a017;border-top:5px solid #0b2239;border-radius:14px;padding:18px 18px 20px;box-shadow:0 4px 16px rgba(11,34,57,.08)}",
+          ".faixa-titulo{font-size:15px;font-weight:900;color:#0b2239;text-transform:uppercase;letter-spacing:.4px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}",
+          ".faixa-titulo span{font-size:12px;font-weight:700;color:#475569;text-transform:none}",
           ".faixa-vp{overflow:hidden;width:100%}",
-          ".faixa-trilho{display:flex;gap:10px;width:max-content;animation:rolar 24s linear infinite}",
+          ".faixa-trilho{display:flex;gap:14px;width:max-content;animation:rolar 28s linear infinite}",
           ".faixa.pausada .faixa-trilho{animation-play-state:paused}",
           "@keyframes rolar{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}",
-          ".chip{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:7px 12px;font-size:12px;white-space:nowrap}",
-          ".chip strong{color:#facc15}",
-          ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:center;justify-content:center;padding:14px}",
+          ".chip{background:#f8fafc;border:2px solid #d4a017;border-left:5px solid #0b2239;border-radius:12px;padding:14px 18px;min-width:250px;color:#0b2239;box-shadow:0 2px 8px rgba(11,34,57,.06)}",
+          ".chip strong{display:block;font-size:15px;font-weight:900;color:#0b2239;margin-bottom:5px}",
+          ".chip small{display:block;font-size:13px;font-weight:700;color:#334155;line-height:1.45}",
+          ".galeria-clientes{margin-top:26px;background:#fff;border:2px solid #d4a017;border-top:5px solid #0b2239;border-radius:14px;padding:18px 18px 20px;box-shadow:0 4px 16px rgba(11,34,57,.08)}",
+          ".galeria-clientes-head{margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}",
+          ".galeria-clientes-head h3{margin:0;font-size:17px;font-weight:900;color:#0b2239;text-transform:uppercase}",
+          ".galeria-clientes-head span{font-size:12.5px;font-weight:700;color:#475569}",
+          ".grid-fotos-clientes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}",
+          "@media(max-width:640px){.grid-fotos-clientes{grid-template-columns:1fr}}",
+          ".foto-cliente-card{border:2px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#f8fafc;transition:border-color .15s,box-shadow .15s}",
+          ".foto-cliente-card:hover{border-color:#d4a017;box-shadow:0 6px 16px rgba(11,34,57,.12)}",
+          ".foto-cliente-card img{width:100%;height:260px;object-fit:cover;display:block;background:#e2e8f0}",
+          ".foto-cliente-legenda{padding:12px 14px;background:#fff;border-top:2px solid #d4a017}",
+          ".foto-cliente-legenda strong{display:block;font-size:14.5px;color:#0b2239;margin-bottom:3px}",
+          ".foto-cliente-legenda span{font-size:12.5px;color:#475569;font-weight:600}",
+          ".modal{display:none;position:fixed;inset:0;background:rgba(11,34,57,.82);z-index:99;align-items:center;justify-content:center;padding:14px}",
           ".modal.aberto{display:flex}",
-          ".card-m{background:#fff;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;border:2px solid #111;border-radius:12px}",
-          ".head-m{background:#111;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}",
-          ".head-m h3{margin:0;font-size:15px}",
-          ".close-m{background:#facc15;color:#111;border:none;border-radius:6px;padding:6px 12px;font-weight:900;cursor:pointer}",
-          ".body-m{padding:16px;font-size:14px;line-height:1.5}",
-          ".bloco{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #111;border-radius:8px;padding:10px 12px;margin-bottom:10px}",
-          ".btn-rota{display:block;text-align:center;background:#111;color:#fff;border:2px solid #111;text-decoration:none;padding:12px;border-radius:8px;font-weight:800;margin-bottom:8px}",
-          ".btn-rota:hover{background:#facc15;color:#111;border-color:#eab308}",
-          ".assentos{max-width:360px;margin:10px auto;background:#f8fafc;border:2px solid #111;border-radius:12px;padding:12px}",
+          ".card-m{background:#fff;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;border:2px solid #d4a017;border-radius:12px}",
+          ".head-m{background:#0b2239;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4a017}",
+          ".head-m h3{margin:0;font-size:15px;color:#f59e0b}",
+          ".close-m{background:#d4a017;color:#0b2239;border:none;border-radius:6px;padding:6px 12px;font-weight:900;cursor:pointer}",
+          ".close-m:hover{background:#f59e0b}",
+          ".body-m{padding:16px;font-size:14px;line-height:1.5;color:#0b2239}",
+          ".bloco{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0b2239;border-radius:8px;padding:10px 12px;margin-bottom:10px}",
+          ".btn-rota{display:block;text-align:center;background:#0b2239;color:#fff;border:2px solid #d4a017;text-decoration:none;padding:12px;border-radius:8px;font-weight:800;margin-bottom:8px}",
+          ".btn-rota:hover{background:#f59e0b;color:#0b2239}",
+          ".assentos{max-width:360px;margin:10px auto;background:#f8fafc;border:2px solid #0b2239;border-radius:12px;padding:12px}",
           ".fila{display:grid;grid-template-columns:1fr 1fr 22px 1fr 1fr;gap:6px;margin-bottom:6px}",
           ".as{border:none;border-radius:6px;padding:9px 2px;font-weight:900;font-size:12px;color:#fff;cursor:pointer}",
-          ".as.vago{background:#dc2626}.as.sel{background:#facc15;color:#111;border:2px solid #111}.as.oc{background:#2563eb;cursor:not-allowed}",
-          ".btn-comp{display:block;width:100%;background:#111;color:#fff;border:2px solid #111;border-radius:8px;padding:12px;font-weight:900;cursor:pointer;margin-top:10px}",
-          ".btn-comp:hover:not(:disabled){background:#facc15;color:#111;border-color:#eab308}",
+          ".as.vago{background:#dc2626}.as.sel{background:#f59e0b;color:#0b2239;border:2px solid #0b2239}.as.oc{background:#2563eb;cursor:not-allowed}",
+          ".btn-comp{display:block;width:100%;background:#0b2239;color:#fff;border:2px solid #d4a017;border-radius:8px;padding:12px;font-weight:900;cursor:pointer;margin-top:10px}",
+          ".btn-comp:hover:not(:disabled){background:#f59e0b;color:#0b2239}",
           ".btn-comp:disabled{opacity:.5;cursor:not-allowed}",
           ".cor-leg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}",
           "</style></head><body>",
@@ -999,12 +1018,19 @@
           "<button class='btn-hero' id='b-pas'>Minha Passagem / Comprovante</button>",
           "</div></div>",
           "<div class='wrap'><div class='grid-dest' id='gd'></div>",
-          "<div class='faixa' id='faixa'><div style='font-size:12px;font-weight:800;color:#facc15;margin-bottom:6px;'>&#128336; HORÁRIOS DE SAÍDA E RETORNO (toque ou passe o mouse para pausar)</div><div class='faixa-vp'><div class='faixa-trilho' id='ft'></div></div></div></div>",
+          "<div class='faixa' id='faixa'><div class='faixa-titulo'>&#128336; Horários de Saída e Retorno <span>(toque ou passe o mouse para pausar)</span></div><div class='faixa-vp'><div class='faixa-trilho' id='ft'></div></div></div>",
+          "<div class='galeria-clientes'><div class='galeria-clientes-head'><h3>&#128247; Fotos dos Passeios — Galeria dos Clientes</h3><span>Envie sua foto no WhatsApp para aparecer aqui!</span></div>",
+          "<div class='grid-fotos-clientes'>",
+          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+1' alt='Foto do passeio 1'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
+          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+2' alt='Foto do passeio 2'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
+          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+3' alt='Foto do passeio 3'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
+          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+4' alt='Foto do passeio 4'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
+          "</div></div></div>",
 
           "<div class='modal' id='m-res'><div class='card-m'><div class='head-m'><h3 id='t-res'>Mapa de Poltronas — 46 Assentos</h3><button class='close-m' data-c='m-res'>✕ Fechar</button></div><div class='body-m'>",
-          "<label for='sel-dest' style='display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:#111;'>1. Escolha o destino da excursão (obrigatório):</label>",
-          "<select id='sel-dest' style='width:100%;padding:9px 10px;border:1.5px solid #111;border-radius:7px;margin-bottom:10px;font-weight:bold;background:#fff;color:#111;'></select>",
-          "<div id='faixa-rota-sel' style='display:none;background:#f8fafc;border:1.5px solid #111;border-radius:9px;padding:9px 12px;margin-bottom:10px;text-align:center;font-size:13.5px;font-weight:800;color:#111;'></div>",
+          "<label for='sel-dest' style='display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:#0b2239;'>1. Escolha o destino da excursão (obrigatório):</label>",
+          "<select id='sel-dest' style='width:100%;padding:9px 10px;border:1.5px solid #0b2239;border-radius:7px;margin-bottom:10px;font-weight:bold;background:#fff;color:#0b2239;'></select>",
+          "<div id='faixa-rota-sel' style='display:none;background:#f8fafc;border:1.5px solid #d4a017;border-radius:9px;padding:9px 12px;margin-bottom:10px;text-align:center;font-size:13.5px;font-weight:800;color:#0b2239;'></div>",
           "<div id='aviso-mapa-poltronas' style='text-align:center;font-size:12.5px;font-weight:bold;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-bottom:10px;'>Escolha o destino acima para liberar a seleção das poltronas.</div>",
           "<div style='text-align:center;font-size:12px;font-weight:bold;margin-bottom:8px;'>&#128308; Vago &nbsp; &#128993; Selecionado &nbsp; &#128309; Ocupado</div>",
           "<div class='assentos' id='mapa' style='opacity:0.45;pointer-events:none;transition:opacity .2s ease;'></div>",
@@ -1013,14 +1039,14 @@
 
           "<div class='modal' id='m-gal'><div class='card-m'><div class='head-m'><h3>&#128247; Galeria &amp; Depoimentos</h3><button class='close-m' data-c='m-gal'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco'><strong>Viagens para Ibitinga e Porto Ferreira:</strong> saída pontual, bagageiro conferido pela equipe e acompanhamento direto com os guias.</div>",
-          "<div class='bloco'><strong>Avaliação dos passageiros:</strong> \"Organização tranquila na ida e conferência clara das sacolas na volta.\"</div>",
+          "<div class='bloco'><strong>Avaliação dos passageiros:</strong> Organizado na ida e conferência clara das sacolas na volta.</div>",
           "</div></div></div>",
 
           "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco' style='border-left-color:#dc2626;background:#fef2f2;'><strong>Segurança obrigatória:</strong> aguarde sempre na calçada e atravesse apenas na <strong>faixa de pedestres</strong>.</div>",
           "<div class='bloco'><strong>Legenda de Cores do Mapa:</strong><br><span class='cor-leg' style='background:#16a34a;'></span><strong>Verde:</strong> Bagageiro / Malas (Rua Francesco Mancini, 2283 — Eldorado / Andreza Enxovais).<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Vermelho:</strong> Ida estilo coletivo (embarque rápido, sem volume grande).<br><span class='cor-leg' style='background:#eab308;'></span><strong>Amarelo:</strong> Volta estilo coletivo (sacola na mão, ajuste em andamento).</div>",
           "<div class='bloco'><strong>Roteiro Oficial de Ida:</strong><br>1. Rua Francesco Mancini, 2283 — Eldorado (Base)<br>2. P2: Praça da Moça<br>3. P3: Rod. Chico Xavier, 1287 (em frente ao Posto Boxter)<br>4. P4: Estação Metrô Dom Pedro II<br>5. P5: Estação Metrô Carandiru<br>6. P6: Av. Otaviano Alves de Lima, 1824 (Carrefour)<br>7. P7: Rodovia dos Bandeirantes (base/apoio)<br>8. Destino: Andreza Enxovais — Ibitinga</div>",
-          "<div class='bloco'><strong>Pesquisar se o ônibus passa:</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Sacomã, Bandeirantes...' style='flex:1;padding:8px;border:1.5px solid #111;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
+          "<div class='bloco'><strong>Pesquisar se o ônibus passa:</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Sacomã, Bandeirantes...' style='flex:1;padding:8px;border:1.5px solid #0b2239;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
           "<a class='btn-rota' href='" + ROTA_IDA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Ida (Linha Azul)</a>",
           "<a class='btn-rota' href='" + ROTA_VOLTA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Volta (Linha Azul)</a>",
           "</div></div></div>",
@@ -1046,15 +1072,15 @@
 
           "<div class='modal' id='m-reg'><div class='card-m'><div class='head-m'><h3>&#128220; Regras / Cancelamento</h3><button class='close-m' data-c='m-reg'>✕ Fechar</button></div><div class='body-m'><div class='bloco'>Cancelamentos com até 7 dias de antecedência têm reembolso integral. Tolerância de 15 minutos no embarque.</div></div></div></div>",
 
-          "<div class='modal' id='m-pas'><div class='card-m'><div class='head-m'><h3>&#127915; Minha Passagem / Comprovante</h3><button class='close-m' data-c='m-pas'>✕ Fechar</button></div><div class='body-m'><input id='in-p' placeholder='Ex: N5-48291' style='width:100%;padding:9px;border:1.5px solid #111;border-radius:6px;margin-bottom:8px;'><button class='btn-comp' id='btn-p' style='margin-top:0;'>Consultar</button><div id='res-p' class='bloco' style='display:none;margin-top:10px;'></div></div></div></div>",
+          "<div class='modal' id='m-pas'><div class='card-m'><div class='head-m'><h3>&#127915; Minha Passagem / Comprovante</h3><button class='close-m' data-c='m-pas'>✕ Fechar</button></div><div class='body-m'><input id='in-p' placeholder='Ex: N5-48291' style='width:100%;padding:9px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:8px;'><button class='btn-comp' id='btn-p' style='margin-top:0;'>Consultar</button><div id='res-p' class='bloco' style='display:none;margin-top:10px;'></div></div></div></div>",
 
           "<" + "script>",
-          "var DEST=[{n:'São Paulo → Ibitinga',p:120,s:'Sáb 05h30',r:'Sáb 18h00',img:'https://placehold.co/600x400/1e293b/ffffff?text=Ibitinga'},{n:'São Paulo → Porto Ferreira',p:110,s:'Sáb 06h00',r:'Sáb 17h30',img:'https://placehold.co/600x400/0f172a/ffffff?text=Porto+Ferreira'},{n:'São Paulo → Zona Cerealista',p:49.9,s:'Qua/Sáb 04h30',r:'Qua/Sáb 12h00',img:'https://placehold.co/600x400/334155/ffffff?text=Zona+Cerealista'},{n:'São Paulo → Rio de Janeiro',p:89.99,s:'Sex 22h00',r:'Dom 20h00',img:'https://placehold.co/600x400/1e3a8a/ffffff?text=Rio+de+Janeiro'},{n:'São Paulo → Belo Horizonte',p:99.9,s:'Sex 21h00',r:'Dom 19h30',img:'https://placehold.co/600x400/374151/ffffff?text=Belo+Horizonte'},{n:'São Paulo → Curitiba',p:89.99,s:'Sex 22h00',r:'Dom 20h30',img:'https://placehold.co/600x400/1f2937/ffffff?text=Curitiba'}];",
+          "var DEST=[{n:'São Paulo → Ibitinga',p:120,s:'Sáb 05h30',r:'Sáb 18h00',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Ibitinga'},{n:'São Paulo → Porto Ferreira',p:110,s:'Sáb 06h00',r:'Sáb 17h30',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Porto+Ferreira'},{n:'São Paulo → Zona Cerealista',p:49.9,s:'Qua/Sáb 04h30',r:'Qua/Sáb 12h00',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Zona+Cerealista'},{n:'São Paulo → Rio de Janeiro',p:89.99,s:'Sex 22h00',r:'Dom 20h00',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Rio+de+Janeiro'},{n:'São Paulo → Belo Horizonte',p:99.9,s:'Sex 21h00',r:'Dom 19h30',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Belo+Horizonte'},{n:'São Paulo → Curitiba',p:89.99,s:'Sex 22h00',r:'Dom 20h30',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Curitiba'}];",
           "var oc=[1,2,7,12,15],sel=[],destAtual=null;",
           "function f(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
           "function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('aberto');});document.getElementById(id).classList.add('aberto');if(document.activeElement)document.activeElement.blur();}",
           "var gd=document.getElementById('gd');DEST.forEach(function(d){var c=document.createElement('div');c.className='card-d';c.innerHTML='<div class=\"card-d-top\">'+d.n+'</div><img src=\"'+d.img+'\" alt=\"'+d.n+'\"><div class=\"card-d-preco\"><span>A partir de</span><span>'+f(d.p)+'</span></div>';c.onclick=function(){destAtual=d;sel=[];renderSel();atualizarEstadoDestino(false);renderMapa();openM('m-res');};gd.appendChild(c);});",
-          "var chips=DEST.map(function(d){return '<div class=\"chip\"><strong>'+d.n.replace('São Paulo → ','')+'</strong>: Saída '+d.s+' • Retorno '+d.r+'</div>';}).join('');document.getElementById('ft').innerHTML=chips+chips;",
+          "var chips=DEST.map(function(d){return '<div class=\"chip\"><strong>'+d.n.replace('São Paulo → ','')+'</strong><small>Saída: '+d.s+'<br>Retorno: '+d.r+'</small></div>';}).join('');document.getElementById('ft').innerHTML=chips+chips;",
           "var fx=document.getElementById('faixa');fx.addEventListener('pointerenter',function(){fx.classList.add('pausada');});fx.addEventListener('pointerleave',function(){fx.classList.remove('pausada');});fx.addEventListener('touchstart',function(){fx.classList.add('pausada');},{passive:true});fx.addEventListener('touchend',function(){fx.classList.remove('pausada');},{passive:true});",
           "function atualizarEstadoDestino(trocouRota){",
           "var faixa=document.getElementById('faixa-rota-sel');var aviso=document.getElementById('aviso-mapa-poltronas');var mapa=document.getElementById('mapa');",
@@ -1066,7 +1092,7 @@
           "function renderSel(){var s=document.getElementById('sel-dest');s.innerHTML='';var vazio=document.createElement('option');vazio.value='';vazio.textContent='Selecione obrigatoriamente o destino da excursão...';if(!destAtual)vazio.selected=true;s.appendChild(vazio);DEST.forEach(function(d){var o=document.createElement('option');o.value=d.n;o.textContent=d.n+' ('+f(d.p)+')';if(destAtual&&d.n===destAtual.n)o.selected=true;s.appendChild(o);});s.onchange=function(){var tinhaSel=sel.length>0;destAtual=DEST.find(function(x){return x.n===s.value;})||null;sel=[];atualizarEstadoDestino(tinhaSel&&Boolean(destAtual));renderMapa();};}",
           "function renderMapa(){var m=document.getElementById('mapa');m.innerHTML='';for(var i=1;i<=44;i+=4){var r=document.createElement('div');r.className='fila';[i,i+1,'|',i+2,i+3].forEach(function(n){if(n==='|'){r.appendChild(document.createElement('div'));return;}r.appendChild(mkAs(n));});m.appendChild(r);}var u=document.createElement('div');u.className='fila';u.appendChild(mkAs(45));u.appendChild(mkAs(46));m.appendChild(u);var bb=document.getElementById('btn-buy');if(!destAtual){bb.disabled=true;bb.textContent='Comprar — Selecione o destino e as poltronas';return;}if(sel.length===0){bb.disabled=true;bb.textContent='Comprar — Selecione ao menos 1 poltrona';return;}var ord=sel.slice().sort(function(a,b){return a-b;}).map(function(n){return (n<10?'0':'')+n;}).join(', ');var nomeCurto=destAtual.n.replace('São Paulo → ','');bb.disabled=false;bb.textContent='Comprar ('+sel.length+') • '+nomeCurto+' • Assentos '+ord+' — '+f(sel.length*destAtual.p);}",
           "function mkAs(n){var b=document.createElement('button');var isO=oc.indexOf(n)!==-1,isS=sel.indexOf(n)!==-1;b.className='as '+(isO?'oc':(isS?'sel':'vago'));b.textContent=(n<10?'0':'')+n;if(isO)b.disabled=true;else b.onclick=function(){if(!destAtual)return;var ix=sel.indexOf(n);if(ix===-1)sel.push(n);else sel.splice(ix,1);renderMapa();};return b;}",
-          "document.getElementById('btn-buy').onclick=function(){if(!destAtual||sel.length===0)return;var lista=sel.slice().sort(function(a,b){return a-b;}).map(function(n){var ns=(n<10?'0':'')+n;return {nome:'[PASSAGEM EXCURSÃO] Assento '+ns+' — '+destAtual.n,preco:destAtual.p,descricao:'Passagem digital — '+destAtual.n+' — Assento '+ns+'. Sem necessidade de imprimir papel.',foto1:'https://placehold.co/400x300/2563eb/ffffff?text=Assento+'+ns,exigeArte:false};});sel=[];renderMapa();if(window.parent&&window.parent.irParaPagamentoExcursao)window.parent.irParaPagamentoExcursao(lista);};",
+          "document.getElementById('btn-buy').onclick=function(){if(!destAtual||sel.length===0)return;var lista=sel.slice().sort(function(a,b){return a-b;}).map(function(n){var ns=(n<10?'0':'')+n;return {nome:'[PASSAGEM EXCURSÃO] Assento '+ns+' — '+destAtual.n,preco:destAtual.p,descricao:'Passagem digital — '+destAtual.n+' — Assento '+ns+'. Sem necessidade de imprimir papel.',foto1:'https://placehold.co/400x300/0b2239/f59e0b?text=Assento+'+ns,exigeArte:false};});sel=[];renderMapa();if(window.parent&&window.parent.irParaPagamentoExcursao)window.parent.irParaPagamentoExcursao(lista);};",
           "document.getElementById('b-res').onclick=function(){destAtual=null;sel=[];renderSel();atualizarEstadoDestino(false);renderMapa();openM('m-res');};",
           "document.getElementById('b-gal').onclick=function(){openM('m-gal');};",
           "document.getElementById('b-ins').onclick=function(){openM('m-ins');};",
@@ -1080,10 +1106,10 @@
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
           "var r=document.getElementById('res-rota-check');r.style.display='block';",
           "if(!q){r.style.background='#fef9c3';r.style.border='1px solid #eab308';r.style.color='#111';r.textContent='Digite um bairro, avenida ou estação para verificar.';return;}",
-          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praça da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes'];",
+          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praca da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes'];",
           "var passa=rota.some(function(k){return q.indexOf(k)!==-1;});",
           "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da Linha Azul (confirmação final com a equipe).';}",
-          "else{r.style.background='#111';r.style.border='1.5px solid #facc15';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora da Linha Azul</strong>, mas passamos em pontos próximos como <strong style=\"color:#facc15;\">Dom Pedro II</strong>, <strong style=\"color:#facc15;\">Praça da Moça</strong>, <strong style=\"color:#facc15;\">Carandiru</strong> e <strong style=\"color:#facc15;\">Marginal Tietê</strong>.';}};",
+          "else{r.style.background='#0b2239';r.style.border='1.5px solid #d4a017';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora da Linha Azul</strong>, mas passamos em pontos próximos como <strong style=\"color:#f59e0b;\">Dom Pedro II</strong>, <strong style=\"color:#f59e0b;\">Praça da Moça</strong>, <strong style=\"color:#f59e0b;\">Carandiru</strong> e <strong style=\"color:#f59e0b;\">Marginal Tietê</strong>.';}};",
           "document.getElementById('in-rota-check').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('btn-rota-check').click();}});",
           "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){document.getElementById(b.getAttribute('data-c')).classList.remove('aberto');};});",
           "</" + "script></body></html>"
