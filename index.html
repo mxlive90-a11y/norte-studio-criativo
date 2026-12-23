@@ -642,7 +642,8 @@
                 <div class="resumo-passagem-grid">
                   <div class="resumo-passagem-item"><small>Destino</small><strong id="rp-destino">São Paulo → Ibitinga</strong></div>
                   <div class="resumo-passagem-item"><small>Poltrona(s)</small><strong id="rp-poltrona">Assento 01</strong></div>
-                  <div class="resumo-passagem-item"><small>Ponto de Embarque</small><strong id="rp-embarque">Rua Francesco Mancini, 2283 — Eldorado</strong></div>
+                  <div class="resumo-passagem-item"><small>Ponto de Embarque (Ida)</small><strong id="rp-embarque">Rua Francesco Mancini, 2283 — Eldorado</strong></div>
+                  <div class="resumo-passagem-item"><small>Desembarque (Volta)</small><strong id="rp-desembarque">Eldorado — Rua Francesco Mancini, 2283 (Parada Final)</strong></div>
                   <div class="resumo-passagem-item"><small>Data &amp; Horários</small><strong id="rp-horarios">Data: A definir • Saída 05h30 • Retorno 18h00</strong></div>
                 </div>
               </div>
@@ -667,6 +668,13 @@
                 <option value="Estação Metrô Carandiru (P5 — Ida)">Estação Metrô Carandiru (P5 — Ida)</option>
                 <option value="Av. Otaviano Alves de Lima, 1824 — Carrefour (P6 — Ida)">Av. Otaviano Alves de Lima, 1824 — Carrefour (P6 — Ida)</option>
                 <option value="Rodovia dos Bandeirantes — Base (P7 — Ida)">Rodovia dos Bandeirantes — Base (P7 — Ida)</option>
+              </select>
+              <label for="select-ponto-desembarque-passageiro" style="display:block;font-size:12.5px;font-weight:bold;margin-bottom:4px;">Ponto de Desembarque na Volta (Linha Vermelha) *</label>
+              <select class="campo" id="select-ponto-desembarque-passageiro">
+                <option value="Eldorado — Rua Francesco Mancini, 2283 (Parada Final)">Eldorado — Rua Francesco Mancini, 2283 (Parada Final)</option>
+                <option value="Av. do Estado, 1128 — Estação Armênia (1ª Parada / Bagageiro)">Av. do Estado, 1128 — Estação Armênia (1ª Parada / Bagageiro)</option>
+                <option value="Rua Malvina Ferrara Samarone, 196 (2ª Parada / Bagageiro)">Rua Malvina Ferrara Samarone, 196 (2ª Parada / Bagageiro)</option>
+                <option value="No trajeto da Linha Vermelha (somente sacola / bagagem de mão)">No trajeto da Linha Vermelha (somente sacola / bagagem de mão)</option>
               </select>
               <p style="margin:6px 0 0;font-size:12.5px;color:#334155;">&#9989; O <strong>comprovante digital da passagem</strong> é liberado direto após a confirmação do Pix ou Cartão, sem precisar imprimir papel.</p>
             </div>
@@ -903,6 +911,7 @@
           document.getElementById("rp-destino").textContent = partes.length > 1 ? partes[1].trim() : "São Paulo → Ibitinga";
           document.getElementById("rp-poltrona").textContent = nums.length ? nums.join(", ") : "Assento selecionado";
           document.getElementById("rp-embarque").textContent = document.getElementById("select-ponto-embarque-passageiro").value || "Eldorado — Rua Francesco Mancini, 2283";
+          document.getElementById("rp-desembarque").textContent = document.getElementById("select-ponto-desembarque-passageiro").value || "Eldorado — Rua Francesco Mancini, 2283 (Parada Final)";
           document.getElementById("rp-horarios").textContent = "Data: A definir • Saída 05h30 • Retorno 18h00";
         }
 
@@ -1038,7 +1047,7 @@
           ".assentos{max-width:360px;margin:10px auto;background:#f8fafc;border:2px solid #0b2239;border-radius:12px;padding:12px}",
           ".fila{display:grid;grid-template-columns:1fr 1fr 22px 1fr 1fr;gap:6px;margin-bottom:6px}",
           ".as{border:none;border-radius:6px;padding:9px 2px;font-weight:900;font-size:12px;color:#fff;cursor:pointer}",
-          ".as.vago{background:#dc2626}.as.sel{background:#f59e0b;color:#0b2239;border:2px solid #0b2239}.as.oc{background:#2563eb;cursor:not-allowed}",
+          ".as.vago{background:#94a3b8}.as.sel{background:#f59e0b;color:#0b2239;border:2px solid #0b2239}.as.oc{background:#2563eb;cursor:not-allowed}",
           ".btn-comp{display:block;width:100%;background:#0b2239;color:#fff;border:2px solid #d4a017;border-radius:8px;padding:12px;font-weight:900;cursor:pointer;margin-top:10px}",
           ".btn-comp:hover:not(:disabled){background:#f59e0b;color:#0b2239}",
           ".btn-comp:disabled{opacity:.5;cursor:not-allowed}",
@@ -1071,7 +1080,7 @@
           "<select id='sel-dest' style='width:100%;padding:9px 10px;border:1.5px solid #0b2239;border-radius:7px;margin-bottom:10px;font-weight:bold;background:#fff;color:#0b2239;'></select>",
           "<div id='faixa-rota-sel' style='display:none;background:#f8fafc;border:1.5px solid #d4a017;border-radius:9px;padding:9px 12px;margin-bottom:10px;text-align:center;font-size:13.5px;font-weight:800;color:#0b2239;'></div>",
           "<div id='aviso-mapa-poltronas' style='text-align:center;font-size:12.5px;font-weight:bold;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-bottom:10px;'>Escolha o destino acima para liberar a seleção das poltronas.</div>",
-          "<div style='text-align:center;font-size:12px;font-weight:bold;margin-bottom:8px;'>&#128308; Vago &nbsp; &#128993; Selecionado &nbsp; &#128309; Ocupado</div>",
+          "<div style='text-align:center;font-size:12px;font-weight:bold;margin-bottom:8px;'>&#9898; Vago &nbsp; &#128993; Selecionado &nbsp; &#128309; Ocupado / Comprado</div>",
           "<div class='assentos' id='mapa' style='opacity:0.45;pointer-events:none;transition:opacity .2s ease;'></div>",
           "<button class='btn-comp' id='btn-buy' disabled>Comprar — Selecione o destino e as poltronas</button>",
           "</div></div></div>",
@@ -1161,7 +1170,12 @@
           "return '<div class=\"foto-cliente-card\"><img src=\"'+item.img+'\" alt=\"'+item.titulo+'\"><div class=\"foto-cliente-legenda\"><strong>'+item.titulo+'</strong><span>'+item.sub+'</span><a class=\"btn-anexar-foto-card\" href=\"https://wa.me/5511971416225?text='+textoWa+'\" target=\"_blank\" rel=\"noopener\">&#128247; Anexar foto aqui</a></div></div>';",
           "}).join('');}",
 
-          "var oc=[1,2,7,12,15],sel=[],destAtual=null;",
+          /* =====================================================================
+             POLTRONAS OCUPADAS / COMPRADAS (AZUL)
+             - Começa vazio ([]): todas as 46 poltronas ficam CINZA (vagas).
+             - Quando alguém comprar, adicione o número aqui. Ex.: var oc=[1,2,10];
+             ===================================================================== */
+          "var oc=[],sel=[],destAtual=null;",
           "function f(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
           "function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('aberto');});document.getElementById(id).classList.add('aberto');if(document.activeElement)document.activeElement.blur();}",
 
@@ -1221,12 +1235,6 @@
           "document.getElementById('b-reg').onclick=function(){openM('m-reg');};",
           "document.getElementById('b-pas').onclick=function(){openM('m-pas');};",
 
-          /* =====================================================================
-             VALIDAÇÃO DO COMPROVANTE — SOMENTE PARA PASSAGEM DE EXCURSÃO
-             - Consulta apenas a chave "nortch5_passagens_v1" no navegador.
-             - Não mistura com pedidos ou rastreamento da loja (modal-rastreio).
-             - Recusa qualquer código inventado (ex.: N5-48291 sem compra salva).
-             ===================================================================== */
           "document.getElementById('btn-p').onclick=function(){",
           "var v=(document.getElementById('in-p').value||'').trim().toUpperCase();",
           "var r=document.getElementById('res-p');r.style.display='block';",
@@ -1235,7 +1243,7 @@
           "var achada=salvas.find(function(p){return String(p.codigo||'').toUpperCase()===v;});",
           "if(!achada){r.style.borderLeftColor='#dc2626';r.innerHTML='&#10060; <strong>Código não encontrado.</strong> Apenas passagens compradas para a viagem liberam o comprovante neste dispositivo.';return;}",
           "r.style.borderLeftColor='#16a34a';",
-          "r.innerHTML='<strong>&#9989; Passagem Confirmada</strong><br><strong>Código:</strong> '+achada.codigo+'<br><strong>Destino:</strong> '+achada.destino+'<br><strong>Poltrona(s):</strong> '+achada.poltronas+'<br><strong>Embarque:</strong> '+achada.embarque+(achada.rgCpf?('<br><strong>RG/CPF:</strong> '+achada.rgCpf):'')+'<br><strong>Status:</strong> '+achada.status;};",
+          "r.innerHTML='<strong>&#9989; Passagem Confirmada</strong><br><strong>Código:</strong> '+achada.codigo+'<br><strong>Destino:</strong> '+achada.destino+'<br><strong>Poltrona(s):</strong> '+achada.poltronas+'<br><strong>Embarque (Ida):</strong> '+achada.embarque+(achada.desembarque?('<br><strong>Desembarque (Volta):</strong> '+achada.desembarque):'')+(achada.rgCpf?('<br><strong>RG/CPF:</strong> '+achada.rgCpf):'')+'<br><strong>Status:</strong> '+achada.status;};",
 
           "document.getElementById('btn-rota-check').onclick=function(){",
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
@@ -1293,6 +1301,7 @@
         var destino = document.getElementById("rp-destino").textContent || "São Paulo → Ibitinga";
         var poltronas = document.getElementById("rp-poltrona").textContent || "Assento selecionado";
         var embarque = document.getElementById("select-ponto-embarque-passageiro").value || "Eldorado — Rua Francesco Mancini, 2283";
+        var desembarque = document.getElementById("select-ponto-desembarque-passageiro").value || "Eldorado — Rua Francesco Mancini, 2283 (Parada Final)";
         var rgCpf = (document.getElementById("input-rg-cpf-passageiro").value || "").trim();
         var codigo = gerarCodigoPassagemViagem(destino, poltronas);
 
@@ -1301,6 +1310,7 @@
           destino: destino,
           poltronas: poltronas,
           embarque: embarque,
+          desembarque: desembarque,
           rgCpf: rgCpf,
           pagamento: metodoPagamento,
           status: "CONFIRMADA"
@@ -1326,7 +1336,8 @@
             "• Código: " + registro.codigo + "\n" +
             "• Destino: " + registro.destino + "\n" +
             "• Poltrona(s): " + registro.poltronas + "\n" +
-            "• Embarque: " + registro.embarque + "\n" +
+            "• Embarque (Ida): " + registro.embarque + "\n" +
+            "• Desembarque (Volta): " + registro.desembarque + "\n" +
             "• Passageiro: " + nomeCli + " (" + whatsCli + ")\n" +
             "• RG/CPF: " + registro.rgCpf + "\n" +
             "• Pagamento: " + registro.pagamento + " — Total: " + totalTxt;
@@ -1542,6 +1553,9 @@
       };
       document.getElementById("select-ponto-embarque-passageiro").onchange = function () {
         document.getElementById("rp-embarque").textContent = this.value;
+      };
+      document.getElementById("select-ponto-desembarque-passageiro").onchange = function () {
+        document.getElementById("rp-desembarque").textContent = this.value;
       };
       document.getElementById("tipo-entrega").onchange = atualizarResumo;
 
