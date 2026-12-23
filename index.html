@@ -7,7 +7,7 @@
   <meta name="description" content="Extensões elétricas reforçadas cabo PP 100% cobre SIL e componentes Magirus, ferramentas, sublimação personalizada, linha carro e casa e Excursões VIP.">
   <style>
     /* =====================================================================
-       ESTILOS GERAIS DA VITRINE NORTCH5 SHOP (NÃO PRECISA MEXER PARA TROCAR FOTOS)
+       ESTILOS GERAIS DA VITRINE NORTCH5 SHOP
        ===================================================================== */
     *,
     *::before,
@@ -296,7 +296,6 @@
     .modal-info-app-card { background: #fff; width: 94%; max-width: 620px; max-height: 88vh; border: 2px solid #111; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; }
     .modal-info-app-card.modal-entretenimento-amplo { max-width: 1120px; width: 98%; height: 92vh; max-height: 92vh; border-color: #d4a017; }
     .modal-info-app-header { background: #111; color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    /* Apenas as cores do logo Excursões VIP no cabeçalho do modal de Excursões */
     .modal-entretenimento-amplo .modal-info-app-header { background: #0b2239; border-bottom: 3px solid #d4a017; }
     .modal-info-app-header h3 { margin: 0; font-size: 16.5px; }
     .btn-fechar-info-app-topo { background: #fff; color: #111; border: 2px solid #fff; border-radius: 7px; padding: 6px 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
@@ -419,10 +418,7 @@
   <main>
     <h2>Produtos em Destaque</h2>
 
-    <!-- ===============================================================
-         SLIDER DE 4 BANNERS
-         Para editar os textos dos banners, altere os <h3> e <p> abaixo.
-         =============================================================== -->
+    <!-- Slider de 4 Banners -->
     <div class="slider-wrapper">
       <div class="slider-viewport">
         <div class="slider-trilho" id="slider-trilho">
@@ -485,7 +481,7 @@
       Tente buscar por outra palavra ou clique em "Todos" para ver o catálogo completo.
     </div>
 
-    <!-- As vitrines de 4 colunas são geradas automaticamente pelo JavaScript (variável "vitrines") -->
+    <!-- Vitrines de 4 colunas geradas via JS -->
     <div id="vitrine-produtos"></div>
 
     <!-- Painel Expansível: MAIS PRODUTO -->
@@ -515,7 +511,6 @@
     <div class="redes-oficiais-destaque-box">
       <p class="redes-oficiais-destaque-titulo">Redes Sociais &amp; Links Oficiais</p>
       <div class="grid-redes-oficiais-destaque">
-        <!-- Para trocar o número do WhatsApp, altere 5511971416225 abaixo -->
         <button type="button" class="btn-rede-oficial-destaque" onclick="window.open('https://wa.me/5511971416225','_blank','noopener')">WhatsApp Oficial</button>
         <button type="button" class="btn-rede-oficial-destaque" onclick="window.open('https://instagram.com','_blank','noopener')">Instagram</button>
         <button type="button" class="btn-rede-oficial-destaque" onclick="window.open('https://tiktok.com','_blank','noopener')">TikTok</button>
@@ -524,7 +519,7 @@
       </div>
     </div>
 
-    <!-- Sanfona: MAIS INFORMAÇÕES (inclui o botão Excursões e Viagens) -->
+    <!-- Sanfona: MAIS INFORMAÇÕES -->
     <div class="info-sanfona-box">
       <div class="info-conteudo-expansivel" id="conteudo-mais-info">
         <p class="info-app-subtitulo">Selecione uma opção para abrir</p>
@@ -560,7 +555,7 @@
     </div>
   </main>
 
-  <!-- Modal Amplo: Excursões e Viagens (carrega iframe srcdoc construído no JS) -->
+  <!-- Modal Amplo: Excursões e Viagens -->
   <div class="modal-cliente-overlay" id="modal-info-excursoes" role="dialog" aria-modal="true">
     <div class="modal-info-app-card modal-entretenimento-amplo">
       <div class="modal-info-app-header">
@@ -611,7 +606,7 @@
     <div class="modal-info-app-footer"><button type="button" class="btn-voltar-mais-info-modal" data-fechar-modal="modal-rastreio">Voltar</button></div>
   </div></div>
 
-  <!-- Checkout 3 Colunas (com modo exclusivo para Passagem de Excursão) -->
+  <!-- Checkout 3 Colunas -->
   <div class="overlay" id="overlay-carrinho" role="dialog" aria-modal="true">
     <div class="painel-carrinho">
       <div class="checkout-corpo-grande">
@@ -740,18 +735,11 @@
     (function () {
       "use strict";
 
-      /* =====================================================================
-         1) LINKS DAS ROTAS DO GOOGLE MAPS (IDA E VOLTA — LINHA AZUL)
-         Para alterar o trajeto, basta substituir o link entre aspas abaixo.
-         ===================================================================== */
+      /* 1) LINKS DAS ROTAS DO GOOGLE MAPS (IDA E VOLTA — LINHA AZUL) */
       var ROTA_IDA_URL = "https://www.google.com/maps/dir/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil/Pra%C3%A7a+da+Mo%C3%A7a,+Diadema+-+SP/Rodovia+Chico+Xavier,+1287/Estacao+Dom+Pedro+II/Estacao+Carandiru/Avenida+Otaviano+Alves+de+Lima,+1824/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Ibitinga,+SP,+Brasil";
       var ROTA_VOLTA_URL = "https://www.google.com/maps/dir/Ibitinga,+SP,+Brasil/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Marginal+Tiet%C3%AA,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+do+Grito,+Ipiranga,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil";
 
-      /* =====================================================================
-         2) PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS)
-         COMO TROCAR FOTOS DOS PRODUTOS:
-         Substitua o endereço em "foto1" pela URL da foto real (ou caminho ./imagens/arquivo.jpg).
-         ===================================================================== */
+      /* 2) PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS) */
       var vitrines = [
         {
           id: "secao-eletrica",
@@ -799,10 +787,7 @@
         }
       ];
 
-      /* =====================================================================
-         3) CATÁLOGO EXTRA ("MAIS PRODUTO")
-         Para trocar fotos, edite o campo "foto1" de cada item.
-         ===================================================================== */
+      /* 3) CATÁLOGO EXTRA ("MAIS PRODUTO") */
       var CATALOGO_EXTRA = {
         "Cama, Mesa & Banho": [
           { nome: "Jogo de Lençol Casal 3 Peças", preco: 69.90, descricao: "Tecido macio e fácil de passar.", foto1: "https://placehold.co/400x300/334155/ffffff?text=Lencol+Casal" },
@@ -971,14 +956,7 @@
         document.getElementById("valor-total").textContent = fmt(Math.max(0, sub - desc) + fr);
       }
 
-      /* =====================================================================
-         4) MÓDULO EXCURSÕES E VIAGENS (IFRAME SRCDOC)
-         COMO EDITAR SEM PRECISAR LIGAR PARA O ANDERSON:
-         - CORES: apenas as cores do logo Excursões VIP (#0b2239 e #d4a017 / #f59e0b).
-         - DESTINOS, DATAS EM ABERTO, HORÁRIOS E FOTOS DOS DESTINOS: edite a lista "DEST" abaixo.
-         - FOTOS DOS PASSEIOS DOS CLIENTES (MURAL 2x2): troque os links em "grid-fotos-clientes".
-         - LINKS DE ROTA GOOGLE MAPS: edite ROTA_IDA_URL e ROTA_VOLTA_URL no topo do <script>.
-         ===================================================================== */
+      /* 4) MÓDULO EXCURSÕES E VIAGENS (IFRAME SRCDOC) */
       function construirExcursoes() {
         return [
           "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>",
@@ -996,7 +974,7 @@
           ".btn-hero:hover,.btn-hero:active{background:#f59e0b;border-color:#d4a017;color:#0b2239}",
           ".wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}",
 
-          /* Ajuste 2: Cards de viagem mais limpos (saída, duração, chegada) + botão Detalhes */
+          /* Cards de viagem */
           ".grid-dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
           "@media(max-width:860px){.grid-dest{grid-template-columns:repeat(2,minmax(0,1fr))}}",
           "@media(max-width:540px){.grid-dest{grid-template-columns:1fr}}",
@@ -1016,7 +994,7 @@
           ".card-d-detalhes{display:none;padding:10px 12px;background:#f8fafc;border-top:1px dashed #cbd5e1;font-size:12.5px;line-height:1.45;color:#334155}",
           ".card-d-detalhes.aberto{display:block}",
 
-          /* Ajuste 1: Faixa branca de horários maior e com Data em aberto */
+          /* Faixa branca de horários */
           ".faixa{margin-top:26px;background:#fff;color:#0b2239;border:2px solid #d4a017;border-top:5px solid #0b2239;border-radius:14px;padding:20px 18px 22px;box-shadow:0 4px 16px rgba(11,34,57,.08)}",
           ".faixa-titulo{font-size:16px;font-weight:900;color:#0b2239;text-transform:uppercase;letter-spacing:.4px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}",
           ".faixa-titulo span{font-size:12.5px;font-weight:700;color:#475569;text-transform:none}",
@@ -1028,7 +1006,7 @@
           ".chip strong{display:block;font-size:16px;font-weight:900;color:#0b2239;margin-bottom:8px}",
           ".chip small{display:block;font-size:13.5px;font-weight:700;color:#334155;line-height:1.65}",
 
-          /* Mural 2x2: Fotos dos Passeios (Galeria dos Clientes) */
+          /* Mural 2x2: Fotos dos Passeios na TELA PRINCIPAL */
           ".galeria-clientes{margin-top:26px;background:#fff;border:2px solid #d4a017;border-top:5px solid #0b2239;border-radius:14px;padding:18px 18px 20px;box-shadow:0 4px 16px rgba(11,34,57,.08)}",
           ".galeria-clientes-head{margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}",
           ".galeria-clientes-head h3{margin:0;font-size:17px;font-weight:900;color:#0b2239;text-transform:uppercase}",
@@ -1040,7 +1018,9 @@
           ".foto-cliente-card img{width:100%;height:260px;object-fit:cover;display:block;background:#e2e8f0}",
           ".foto-cliente-legenda{padding:12px 14px;background:#fff;border-top:2px solid #d4a017}",
           ".foto-cliente-legenda strong{display:block;font-size:14.5px;color:#0b2239;margin-bottom:3px}",
-          ".foto-cliente-legenda span{font-size:12.5px;color:#475569;font-weight:600}",
+          ".foto-cliente-legenda span{display:block;font-size:12.5px;color:#475569;font-weight:600;margin-bottom:10px}",
+          ".btn-anexar-foto-card{display:inline-block;text-decoration:none;background:#0b2239;color:#f59e0b;border:1.5px solid #d4a017;border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:900;cursor:pointer}",
+          ".btn-anexar-foto-card:hover{background:#f59e0b;color:#0b2239}",
 
           /* Modais internos */
           ".modal{display:none;position:fixed;inset:0;background:rgba(11,34,57,.82);z-index:99;align-items:center;justify-content:center;padding:14px}",
@@ -1064,7 +1044,7 @@
           ".cor-leg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}",
           "</style></head><body>",
 
-          /* Topo e Hero com os 8 botões originais */
+          /* Topo e Hero com os 8 botões */
           "<div class='topo'><h1>&#128652; NORTCH5 — Excursões e Viagens</h1><a class='btn-whats' href='https://wa.me/5511971416225' target='_blank' rel='noopener'>WhatsApp</a></div>",
           "<div class='hero'><h2>Reserve sua Passagem Digital</h2>",
           "<div class='grid-botoes'>",
@@ -1078,20 +1058,13 @@
           "<button class='btn-hero' id='b-pas'>Minha Passagem / Comprovante</button>",
           "</div></div>",
 
-          /* Grade de Destinos + Faixa Branca de Horários + Mural 2x2 de Fotos dos Clientes */
+          /* Grade de Destinos + Faixa Branca de Horários + Mural 2x2 na TELA PRINCIPAL */
           "<div class='wrap'><div class='grid-dest' id='gd'></div>",
           "<div class='faixa' id='faixa'><div class='faixa-titulo'>&#128336; Horários de Saída e Retorno <span>(toque ou passe o mouse para pausar)</span></div><div class='faixa-vp'><div class='faixa-trilho' id='ft'></div></div></div>",
-
-          /* MURAL 2x2: Para trocar as fotos dos clientes, substitua os links em src='...' abaixo */
           "<div class='galeria-clientes'><div class='galeria-clientes-head'><h3>&#128247; Fotos dos Passeios — Galeria dos Clientes</h3><span>Envie sua foto no WhatsApp para aparecer aqui!</span></div>",
-          "<div class='grid-fotos-clientes'>",
-          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+1' alt='Foto do passeio 1'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
-          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+2' alt='Foto do passeio 2'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
-          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+3' alt='Foto do passeio 3'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
-          "<div class='foto-cliente-card'><img src='https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+4' alt='Foto do passeio 4'><div class='foto-cliente-legenda'><strong>Foto do passeio — envie a sua!</strong><span>Espaço reservado para clientes • Excursões NORTCH5</span></div></div>",
-          "</div></div></div>",
+          "<div class='grid-fotos-clientes' id='galeria-15d-grid'></div></div></div>",
 
-          /* Modal: Mapa de 46 Poltronas (travado até escolher destino obrigatório) */
+          /* Modal: Mapa de 46 Poltronas */
           "<div class='modal' id='m-res'><div class='card-m'><div class='head-m'><h3 id='t-res'>Mapa de Poltronas — 46 Assentos</h3><button class='close-m' data-c='m-res'>✕ Fechar</button></div><div class='body-m'>",
           "<label for='sel-dest' style='display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:#0b2239;'>1. Escolha o destino da excursão (obrigatório):</label>",
           "<select id='sel-dest' style='width:100%;padding:9px 10px;border:1.5px solid #0b2239;border-radius:7px;margin-bottom:10px;font-weight:bold;background:#fff;color:#0b2239;'></select>",
@@ -1102,13 +1075,13 @@
           "<button class='btn-comp' id='btn-buy' disabled>Comprar — Selecione o destino e as poltronas</button>",
           "</div></div></div>",
 
-          /* Modal: Galeria & Depoimentos */
+          /* Modal: Galeria & Depoimentos (limpo) */
           "<div class='modal' id='m-gal'><div class='card-m'><div class='head-m'><h3>&#128247; Galeria &amp; Depoimentos</h3><button class='close-m' data-c='m-gal'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco'><strong>Viagens para Ibitinga e Porto Ferreira:</strong> saída pontual, bagageiro conferido pela equipe e acompanhamento direto com os guias.</div>",
           "<div class='bloco'><strong>Avaliação dos passageiros:</strong> Organizado na ida e conferência clara das sacolas na volta.</div>",
           "</div></div></div>",
 
-          /* Modal: Embarque e Desembarque — Linha Azul (3 cores + buscador + links Google Maps) */
+          /* Modal: Embarque e Desembarque — Linha Azul */
           "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco' style='border-left-color:#dc2626;background:#fef2f2;'><strong>Segurança obrigatória:</strong> aguarde sempre na calçada e atravesse apenas na <strong>faixa de pedestres</strong>.</div>",
           "<div class='bloco'><strong>Legenda de Cores do Mapa:</strong><br><span class='cor-leg' style='background:#16a34a;'></span><strong>Verde:</strong> Bagageiro / Malas (Rua Francesco Mancini, 2283 — Eldorado / Andreza Enxovais).<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Vermelho:</strong> Ida estilo coletivo (embarque rápido, P2 a P7).<br><span class='cor-leg' style='background:#eab308;'></span><strong>Amarelo:</strong> Volta estilo coletivo (sacola na mão, ajuste em andamento).</div>",
@@ -1140,19 +1113,19 @@
           "<div class='bloco'>• Documento oficial com foto (RG ou CNH) e comprovante digital no celular.<br>• Medicamentos na hora certa (se aplicável).<br>• Sacolas reforçadas identificadas com nome.<br>• Calçado confortável e agasalho leve.</div>",
           "</div></div></div>",
 
-          /* Modal: Regras */
-          "<div class='modal' id='m-reg'><div class='card-m'><div class='head-m'><h3>&#128220; Regras / Cancelamento</h3><button class='close-m' data-c='m-reg'>✕ Fechar</button></div><div class='body-m'><div class='bloco'>Cancelamentos com até 7 dias de antecedência têm reembolso integral. Tolerância de 15 minutos no embarque.</div></div></div></div>",
+          /* Modal: Regras / Cancelamento (EDITE OS 5 BLOCOS ABAIXO SE PRECISAR ALTERAR TEXTOS) */
+          "<div class='modal' id='m-reg'><div class='card-m'><div class='head-m'><h3>&#128220; Regras / Cancelamento</h3><button class='close-m' data-c='m-reg'>✕ Fechar</button></div><div class='body-m'>",
+          "<div class='bloco'><strong>1. Cancelamento e Reembolso</strong><br>• Em caso de desistência, o reembolso é de <strong>50% (metade) do valor pago</strong>.<br>• A devolução é feita em <strong>até 2 dias após a realização da excursão</strong>.<br>• Compras no <strong>cartão de crédito</strong> seguem os prazos e regras da própria operadora do cartão.</div>",
+          "<div class='bloco'><strong>2. Embarque e Tolerância</strong><br>• Tolerância máxima de <strong>15 minutos</strong> no ponto de embarque.<br>• Chegar com <strong>30 minutos de antecedência</strong> com documento oficial com foto.</div>",
+          "<div class='bloco'><strong>3. Convivência no Ônibus</strong><br>• É <strong>proibido</strong> fumar, palavrões, gritaria, celular alto e brigas.<br>• Mantenha o ônibus sempre limpo.</div>",
+          "<div class='bloco'><strong>4. Compromisso da Viagem e Custos Fixos</strong><br>• O ônibus, o combustível e as taxas são fechados com antecedência com base nos lugares reservados.<br>• Cancelamentos de última hora afetam o planejamento de todo o grupo.</div>",
+          "<div class='bloco'><strong>5. Transferência de Passagem</strong><br>• Se imprevistos acontecerem, você pode repassar a vaga para outra pessoa com aviso prévio e conferência de documento.<br>• Assim o assento não fica vazio e ninguém sai perdendo.</div>",
+          "</div></div></div>",
 
-          /* Modal: Minha Passagem */
-          "<div class='modal' id='m-pas'><div class='card-m'><div class='head-m'><h3>&#127915; Minha Passagem / Comprovante</h3><button class='close-m' data-c='m-pas'>✕ Fechar</button></div><div class='body-m'><input id='in-p' placeholder='Ex: N5-48291' style='width:100%;padding:9px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:8px;'><button class='btn-comp' id='btn-p' style='margin-top:0;'>Consultar</button><div id='res-p' class='bloco' style='display:none;margin-top:10px;'></div></div></div></div>",
+          /* Modal: Minha Passagem / Comprovante — EXCLUSIVO DA VIAGEM (NÃO MISTURA COM A LOJA) */
+          "<div class='modal' id='m-pas'><div class='card-m'><div class='head-m'><h3>&#127915; Minha Passagem / Comprovante</h3><button class='close-m' data-c='m-pas'>✕ Fechar</button></div><div class='body-m'><input id='in-p' placeholder='Ex: N5-IBI-01-9F4K' style='width:100%;padding:9px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:8px;'><button class='btn-comp' id='btn-p' style='margin-top:0;'>Consultar</button><div id='res-p' class='bloco' style='display:none;margin-top:10px;'></div></div></div></div>",
 
           "<" + "script>",
-          /* =====================================================================
-             LISTA DE DESTINOS, DATAS EM ABERTO, HORÁRIOS E FOTOS DOS DESTINOS
-             Para editar qualquer excursão: altere n (nome), p (preço), data,
-             s (saída), dur (duração), r (retorno/chegada), emb (embarque),
-             bag (bagageiro) ou img (link da foto do destino).
-             ===================================================================== */
           "var DEST=[",
           "{n:'São Paulo → Ibitinga',p:120,data:'A definir',s:'05h30',dur:'~5h00',r:'18h00',emb:'Rua Francesco Mancini, 2283 — Eldorado (Base)',bag:'Bagageiro conferido • Sacolas na volta',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Ibitinga'},",
           "{n:'São Paulo → Porto Ferreira',p:110,data:'A definir',s:'06h00',dur:'~3h30',r:'17h30',emb:'Rua Francesco Mancini, 2283 — Eldorado / Linha Azul',bag:'Bagageiro conferido pela equipe',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Porto+Ferreira'},",
@@ -1162,11 +1135,34 @@
           "{n:'São Paulo → Curitiba',p:89.99,data:'A definir',s:'22h00',dur:'~6h00',r:'20h30',emb:'Pontos oficiais da Linha Azul',bag:'Bagageiro principal com etiqueta',reg:'Levar documento oficial e agasalho leve.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Curitiba'}",
           "];",
 
+          /* Rodízio automático silencioso a cada 15 dias */
+          "var SEQUENCIA_GALERIA_15D=[",
+          "[",
+          "{img:'https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+1',titulo:'Foto do passeio 1',sub:'Excursões NORTCH5 • Clientes'},",
+          "{img:'https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+2',titulo:'Foto do passeio 2',sub:'Excursões NORTCH5 • Clientes'},",
+          "{img:'https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+3',titulo:'Foto do passeio 3',sub:'Excursões NORTCH5 • Clientes'},",
+          "{img:'https://placehold.co/800x520/f8fafc/0b2239?text=Foto+do+Passeio+4',titulo:'Foto do passeio 4',sub:'Excursões NORTCH5 • Clientes'}",
+          "],",
+          "[",
+          "{img:'https://placehold.co/800x520/0b2239/f59e0b?text=Ibitinga+VIP+1',titulo:'Turma de Ibitinga',sub:'Compras de enxovais • NORTCH5'},",
+          "{img:'https://placehold.co/800x520/0b2239/f59e0b?text=Porto+Ferreira+VIP+2',titulo:'Turma de Porto Ferreira',sub:'Decoração e cerâmica • NORTCH5'},",
+          "{img:'https://placehold.co/800x520/0b2239/f59e0b?text=Zona+Cerealista+3',titulo:'Manhã na Zona Cerealista',sub:'Embarque pontual • NORTCH5'},",
+          "{img:'https://placehold.co/800x520/0b2239/f59e0b?text=Linha+Azul+4',titulo:'Corredor Linha Azul',sub:'Bagageiro conferido • NORTCH5'}",
+          "]",
+          "];",
+
+          "var ciclo15d=Math.floor(Date.now()/(15*24*60*60*1000))%SEQUENCIA_GALERIA_15D.length;",
+          "var fotosAtuais=SEQUENCIA_GALERIA_15D[ciclo15d];",
+          "var gGrid=document.getElementById('galeria-15d-grid');",
+          "if(gGrid){gGrid.innerHTML=fotosAtuais.map(function(item,idx){",
+          "var textoWa=encodeURIComponent('Olá Anderson! Quero anexar a foto '+(idx+1)+' do meu passeio na galeria da Excursão NORTCH5.');",
+          "return '<div class=\"foto-cliente-card\"><img src=\"'+item.img+'\" alt=\"'+item.titulo+'\"><div class=\"foto-cliente-legenda\"><strong>'+item.titulo+'</strong><span>'+item.sub+'</span><a class=\"btn-anexar-foto-card\" href=\"https://wa.me/5511971416225?text='+textoWa+'\" target=\"_blank\" rel=\"noopener\">&#128247; Anexar foto aqui</a></div></div>';",
+          "}).join('');}",
+
           "var oc=[1,2,7,12,15],sel=[],destAtual=null;",
           "function f(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
           "function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('aberto');});document.getElementById(id).classList.add('aberto');if(document.activeElement)document.activeElement.blur();}",
 
-          /* Renderiza os cards de viagem mais limpos (saída, duração, chegada) + botão Detalhes */
           "var gd=document.getElementById('gd');",
           "DEST.forEach(function(d,idx){",
           "var c=document.createElement('div');c.className='card-d';",
@@ -1197,7 +1193,6 @@
           "if(btRes){var ix=Number(btRes.getAttribute('data-res'));destAtual=DEST[ix];sel=[];renderSel();atualizarEstadoDestino(false);renderMapa();openM('m-res');}",
           "});",
 
-          /* Renderiza a faixa branca de horários maior e com Data em aberto */
           "var chips=DEST.map(function(d){return '<div class=\"chip\"><strong>'+d.n.replace('São Paulo → ','')+'</strong><small>Data: '+d.data+'<br>Saída: '+d.s+' • Duração: '+d.dur+'<br>Retorno: '+d.r+'<br>'+d.bag+'</small></div>';}).join('');",
           "document.getElementById('ft').innerHTML=chips+chips;",
           "var fx=document.getElementById('faixa');fx.addEventListener('pointerenter',function(){fx.classList.add('pausada');});fx.addEventListener('pointerleave',function(){fx.classList.remove('pausada');});fx.addEventListener('touchstart',function(){fx.classList.add('pausada');},{passive:true});fx.addEventListener('touchend',function(){fx.classList.remove('pausada');},{passive:true});",
@@ -1223,7 +1218,21 @@
           "document.getElementById('b-chk').onclick=function(){openM('m-chk');};",
           "document.getElementById('b-reg').onclick=function(){openM('m-reg');};",
           "document.getElementById('b-pas').onclick=function(){openM('m-pas');};",
-          "document.getElementById('btn-p').onclick=function(){var v=(document.getElementById('in-p').value||'').trim();var r=document.getElementById('res-p');r.style.display='block';r.textContent=v?('Comprovante '+v.toUpperCase()+' confirmado (digital, sem necessidade de impressão).'):'Informe o código da passagem.';};",
+          /* =====================================================================
+             VALIDAÇÃO DO COMPROVANTE — SOMENTE PARA PASSAGEM DE EXCURSÃO
+             - Consulta apenas a chave "nortch5_passagens_v1" no navegador.
+             - Não mistura com pedidos ou rastreamento da loja (modal-rastreio).
+             - Recusa qualquer código inventado (ex.: N5-48291 sem compra salva).
+             ===================================================================== */
+          "document.getElementById('btn-p').onclick=function(){",
+          "var v=(document.getElementById('in-p').value||'').trim().toUpperCase();",
+          "var r=document.getElementById('res-p');r.style.display='block';",
+          "if(!v){r.style.borderLeftColor='#dc2626';r.textContent='Informe o código da sua passagem de viagem.';return;}",
+          "var salvas=[];try{salvas=JSON.parse(localStorage.getItem('nortch5_passagens_v1')||'[]');}catch(e){salvas=[];}",
+          "var achada=salvas.find(function(p){return String(p.codigo||'').toUpperCase()===v;});",
+          "if(!achada){r.style.borderLeftColor='#dc2626';r.innerHTML='&#10060; <strong>Código não encontrado.</strong> Apenas passagens compradas para a viagem liberam o comprovante neste dispositivo.';return;}",
+          "r.style.borderLeftColor='#16a34a';",
+          "r.innerHTML='<strong>&#9989; Passagem Confirmada</strong><br><strong>Código:</strong> '+achada.codigo+'<br><strong>Destino:</strong> '+achada.destino+'<br><strong>Poltrona(s):</strong> '+achada.poltronas+'<br><strong>Embarque:</strong> '+achada.embarque+(achada.rgCpf?('<br><strong>RG/CPF:</strong> '+achada.rgCpf):'')+'<br><strong>Status:</strong> '+achada.status;};",
 
           "document.getElementById('btn-rota-check').onclick=function(){",
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
@@ -1243,6 +1252,114 @@
         document.getElementById("modal-info-excursoes").classList.remove("ativo");
         (lista || []).forEach(function (it) { addCarrinho(it); prodAtual = it; });
         if (prodAtual) abrirDetalhe(prodAtual);
+      };
+
+      /* =====================================================================
+         5) RECIBO E CÓDIGO EXCLUSIVO DA VIAGEM (EXCURSÕES NORTCH5)
+         - Guarda APENAS compras de [PASSAGEM EXCURSÃO] em localStorage.
+         - Produtos comuns da loja (Elétrica, Ferramentas, Sublimação, etc.)
+           NÃO entram aqui e continuam usando o rastreio normal (modal-rastreio).
+         ===================================================================== */
+      var CHAVE_PASSAGENS_VIAGEM = "nortch5_passagens_v1";
+
+      function lerPassagensViagem() {
+        try {
+          return JSON.parse(localStorage.getItem(CHAVE_PASSAGENS_VIAGEM) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function gerarCodigoPassagemViagem(destino, poltronasTexto) {
+        var sigla = String(destino || "EXC")
+          .replace(/São Paulo\s*→\s*/i, "")
+          .replace(/[^A-Za-z]/g, "")
+          .slice(0, 3)
+          .toUpperCase() || "EXC";
+        var assentoNum = String(poltronasTexto || "00").replace(/\D/g, "").slice(0, 2) || "00";
+        var aleat = Math.random().toString(36).slice(2, 6).toUpperCase();
+        return "N5-" + sigla + "-" + assentoNum + "-" + aleat;
+      }
+
+      function registrarPassagemSeForExcursao(metodoPagamento) {
+        var itensEx = carrinho.filter(function (c) {
+          return String(c.nome || "").indexOf("[PASSAGEM EXCURSÃO]") !== -1;
+        });
+        if (!itensEx.length) return null;
+
+        var destino = document.getElementById("rp-destino").textContent || "São Paulo → Ibitinga";
+        var poltronas = document.getElementById("rp-poltrona").textContent || "Assento selecionado";
+        var embarque = document.getElementById("select-ponto-embarque-passageiro").value || "Eldorado — Rua Francesco Mancini, 2283";
+        var rgCpf = (document.getElementById("input-rg-cpf-passageiro").value || "").trim();
+        var codigo = gerarCodigoPassagemViagem(destino, poltronas);
+
+        var registro = {
+          codigo: codigo,
+          destino: destino,
+          poltronas: poltronas,
+          embarque: embarque,
+          rgCpf: rgCpf,
+          pagamento: metodoPagamento,
+          status: "CONFIRMADA"
+        };
+
+        var lista = lerPassagensViagem();
+        lista.push(registro);
+        try {
+          localStorage.setItem(CHAVE_PASSAGENS_VIAGEM, JSON.stringify(lista));
+        } catch (e) {}
+        return registro;
+      }
+
+      function exibirRetornoComCodigoViagem(retEl, registro, textoBase) {
+        retEl.style.display = "block";
+        if (!registro) {
+          retEl.textContent = textoBase;
+          return;
+        }
+        retEl.innerHTML =
+          textoBase + "\n\n" +
+          "<strong>&#127915; Código Exclusivo da Viagem:</strong> " + registro.codigo + "\n" +
+          "Use este código em <strong>Minha Passagem / Comprovante</strong> para consultar seu embarque.\n" +
+          '<button type="button" id="btn-copiar-cod-viagem" style="margin-top:8px;background:#0b2239;color:#f59e0b;border:1.5px solid #d4a017;border-radius:6px;padding:7px 12px;font-weight:800;cursor:pointer;">Copiar Código da Passagem</button>';
+        var btnCop = document.getElementById("btn-copiar-cod-viagem");
+        if (btnCop) {
+          btnCop.onclick = function () {
+            var t = document.createElement("textarea");
+            t.value = registro.codigo;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand("copy");
+            document.body.removeChild(t);
+            btnCop.textContent = "✓ Código Copiado!";
+          };
+        }
+      }
+
+      document.getElementById("btn-pag-pix").onclick = function () {
+        document.getElementById("box-pix-pagamento").classList.add("ativo");
+        document.getElementById("info-pix-valor").textContent = "Total: " + document.getElementById("valor-total").textContent;
+        var reg = registrarPassagemSeForExcursao("Pix");
+        if (reg) {
+          exibirRetornoComCodigoViagem(
+            document.getElementById("box-retorno-pagamento"),
+            reg,
+            "Pix iniciado! Total: " + document.getElementById("valor-total").textContent
+          );
+        }
+      };
+      document.getElementById("btn-copiar-pix").onclick = function () {
+        var t = document.createElement("textarea"); t.value = "contato@nortch5shop.com.br";
+        document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
+        var ret = document.getElementById("box-retorno-pagamento"); ret.style.display = "block"; ret.textContent = "Chave Pix copiada!";
+      };
+      document.getElementById("btn-pag-mercadopago").onclick = function () {
+        var reg = registrarPassagemSeForExcursao("Cartão");
+        exibirRetornoComCodigoViagem(
+          document.getElementById("box-retorno-pagamento"),
+          reg,
+          "Pedido encaminhado! Total: " + document.getElementById("valor-total").textContent
+        );
       };
 
       /* Eventos da Vitrine Principal */
@@ -1387,19 +1504,6 @@
         atualizarResumo();
       };
 
-      document.getElementById("btn-pag-pix").onclick = function () {
-        document.getElementById("box-pix-pagamento").classList.add("ativo");
-        document.getElementById("info-pix-valor").textContent = "Total: " + document.getElementById("valor-total").textContent;
-      };
-      document.getElementById("btn-copiar-pix").onclick = function () {
-        var t = document.createElement("textarea"); t.value = "contato@nortch5shop.com.br";
-        document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
-        var ret = document.getElementById("box-retorno-pagamento"); ret.style.display = "block"; ret.textContent = "Chave Pix copiada!";
-      };
-      document.getElementById("btn-pag-mercadopago").onclick = function () {
-        var ret = document.getElementById("box-retorno-pagamento"); ret.style.display = "block";
-        ret.textContent = "Pedido encaminhado! Total: " + document.getElementById("valor-total").textContent;
-      };
       document.getElementById("btn-buscar-rastreio").onclick = function () {
         var c = document.getElementById("input-codigo-rastreio").value.trim();
         var r = document.getElementById("resultado-rastreio-pedido");
