@@ -735,9 +735,9 @@
     (function () {
       "use strict";
 
-      /* 1) LINKS DAS ROTAS DO GOOGLE MAPS (IDA E VOLTA — LINHA AZUL) */
+      /* 1) LINKS DAS ROTAS DO GOOGLE MAPS (IDA: LINHA AZUL | VOLTA: LINHA VERMELHA) */
       var ROTA_IDA_URL = "https://www.google.com/maps/dir/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil/Pra%C3%A7a+da+Mo%C3%A7a,+Diadema+-+SP/Rodovia+Chico+Xavier,+1287/Estacao+Dom+Pedro+II/Estacao+Carandiru/Avenida+Otaviano+Alves+de+Lima,+1824/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Ibitinga,+SP,+Brasil";
-      var ROTA_VOLTA_URL = "https://www.google.com/maps/dir/Ibitinga,+SP,+Brasil/Rodovia+dos+Bandeirantes,+S%C3%A3o+Paulo,+Brasil/Marginal+Tiet%C3%AA,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+do+Grito,+Ipiranga,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil";
+      var ROTA_VOLTA_URL = "https://www.google.com/maps/dir/Ibitinga,+SP,+Brasil/Av.+do+Estado,+1128+-+Arm%C3%AAnia,+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Malvina+Ferrara+Samarone,+196+-+S%C3%A3o+Paulo+-+SP,+Brasil/Rua+Francesco+Mancini,+2283+-+Eldorado,+S%C3%A3o+Paulo+-+SP,+Brasil";
 
       /* 2) PRODUTOS DA VITRINE PRINCIPAL (4 CATEGORIAS) */
       var vitrines = [
@@ -1081,14 +1081,15 @@
           "<div class='bloco'><strong>Avaliação dos passageiros:</strong> Organizado na ida e conferência clara das sacolas na volta.</div>",
           "</div></div></div>",
 
-          /* Modal: Embarque e Desembarque — Linha Azul */
-          "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
+          /* Modal: Embarque e Desembarque — Linha Azul (Ida) e Linha Vermelha (Volta) */
+          "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul / Vermelha</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco' style='border-left-color:#dc2626;background:#fef2f2;'><strong>Segurança obrigatória:</strong> aguarde sempre na calçada e atravesse apenas na <strong>faixa de pedestres</strong>.</div>",
-          "<div class='bloco'><strong>Legenda de Cores do Mapa:</strong><br><span class='cor-leg' style='background:#16a34a;'></span><strong>Verde:</strong> Bagageiro / Malas (Rua Francesco Mancini, 2283 — Eldorado / Andreza Enxovais).<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Vermelho:</strong> Ida estilo coletivo (embarque rápido, P2 a P7).<br><span class='cor-leg' style='background:#eab308;'></span><strong>Amarelo:</strong> Volta estilo coletivo (sacola na mão, ajuste em andamento).</div>",
-          "<div class='bloco'><strong>Roteiro Oficial de Ida:</strong><br>1. Rua Francesco Mancini, 2283 — Eldorado (Base)<br>2. P2: Praça da Moça<br>3. P3: Rod. Chico Xavier, 1287 (em frente ao Posto Boxter)<br>4. P4: Estação Metrô Dom Pedro II<br>5. P5: Estação Metrô Carandiru<br>6. P6: Av. Otaviano Alves de Lima, 1824 (Carrefour)<br>7. P7: Rodovia dos Bandeirantes (base/apoio)<br>8. Destino: Andreza Enxovais — Ibitinga</div>",
-          "<div class='bloco'><strong>O ônibus passa aqui?</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Sacomã, Bandeirantes...' style='flex:1;padding:8px;border:1.5px solid #0b2239;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
-          "<a class='btn-rota' href='" + ROTA_IDA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Ida (Linha Azul)</a>",
-          "<a class='btn-rota' href='" + ROTA_VOLTA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Volta (Linha Azul)</a>",
+          "<div class='bloco'><strong>Legenda de Cores:</strong><br><span class='cor-leg' style='background:#2563eb;'></span><strong>Linha Azul (Ida):</strong> embarque nos pontos oficiais até Ibitinga.<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Linha Vermelha (Volta):</strong> 2 paradas oficiais com abertura de bagageiro + parada final no Eldorado.<br><span class='cor-leg' style='background:#16a34a;'></span><strong>Bagageiro / Malas:</strong> conferência pela equipe nas paradas oficiais.</div>",
+          "<div class='bloco' style='border-left-color:#2563eb;'><strong>Roteiro Oficial de Ida (Linha Azul):</strong><br>1. Rua Francesco Mancini, 2283 — Eldorado (Base)<br>2. P2: Praça da Moça<br>3. P3: Rod. Chico Xavier, 1287 (em frente ao Posto Boxter)<br>4. P4: Estação Metrô Dom Pedro II<br>5. P5: Estação Metrô Carandiru<br>6. P6: Av. Otaviano Alves de Lima, 1824 (Carrefour)<br>7. P7: Rodovia dos Bandeirantes (base/apoio)<br>8. Destino: Andreza Enxovais — Ibitinga</div>",
+          "<div class='bloco' style='border-left-color:#dc2626;'><strong>Roteiro Oficial de Volta (Linha Vermelha):</strong><br>1. <strong>1ª Parada (Bagageiro):</strong> Av. do Estado, 1128 — Praça / Estação Armênia<br>2. <strong>2ª Parada (Bagageiro):</strong> Rua Malvina Ferrara Samarone, 196 (em frente ao posto / stand Elev Park II)<br>3. <strong>Parada Final (Base):</strong> Rua Francesco Mancini, 2283 — Eldorado<br>• Quem estiver no trajeto da <strong>Linha Vermelha</strong> voltando com sacola ou bagagem de mão pode solicitar desembarque rápido à equipe.</div>",
+          "<div class='bloco'><strong>O ônibus passa aqui?</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Armênia, Malvina...' style='flex:1;padding:8px;border:1.5px solid #0b2239;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
+          "<a class='btn-rota' style='background:#1d4ed8;border-color:#93c5fd;' href='" + ROTA_IDA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Ida (Linha Azul)</a>",
+          "<a class='btn-rota' style='background:#b91c1c;border-color:#fca5a5;' href='" + ROTA_VOLTA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Volta (Linha Vermelha)</a>",
           "</div></div></div>",
 
           /* Modal: Contatos */
@@ -1104,7 +1105,7 @@
           "<div class='modal' id='m-ins'><div class='card-m'><div class='head-m'><h3>&#128203; Instruções</h3><button class='close-m' data-c='m-ins'>✕ Fechar</button></div><div class='body-m'>",
           "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>1. Pontualidade e Pagamento</strong>• <strong>Chegada:</strong> chegar com <strong>30 minutos de antecedência</strong>.<br>• <strong>Prazo de Pagamento:</strong> quitar em até <strong>20 dias antes da viagem</strong> (ou antecipar via <strong>Pix ou Cartão de Crédito</strong>).<br>• <strong>Retorno:</strong> seguir rigorosamente o dia e horário da passagem digital.</div>",
           "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>2. Acompanhantes, Idosos e Crianças</strong>• <strong>Poltronas Juntas:</strong> quem viaja acompanhado deve comprar poltronas lado a lado.<br>• <strong>Medicamentos:</strong> levar remédios de uso contínuo e tomar na hora certa.</div>",
-          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>3. Paradas e Bagageiro</strong>• Volumes do bagageiro são conferidos na entrada e entregues em mãos na saída.<br>• <strong>Pouca Bagagem (Linha Azul):</strong> avisar a equipe com antecedência.</div>",
+          "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>3. Paradas e Bagageiro</strong>• Volumes do bagageiro são conferidos na entrada e entregues em mãos na saída.<br>• <strong>Pouca Bagagem (Linha Vermelha):</strong> avisar a equipe com antecedência.</div>",
           "<div class='bloco'><strong style='display:block;margin-bottom:4px;'>4. Convivência e Respeito</strong>• Manter o veículo limpo, sem som alto ou fumo. Dúvidas e pedidos sempre com os guias.</div>",
           "</div></div></div>",
 
@@ -1129,7 +1130,7 @@
           "var DEST=[",
           "{n:'São Paulo → Ibitinga',p:120,data:'A definir',s:'05h30',dur:'~5h00',r:'18h00',emb:'Rua Francesco Mancini, 2283 — Eldorado (Base)',bag:'Bagageiro conferido • Sacolas na volta',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Ibitinga'},",
           "{n:'São Paulo → Porto Ferreira',p:110,data:'A definir',s:'06h00',dur:'~3h30',r:'17h30',emb:'Rua Francesco Mancini, 2283 — Eldorado / Linha Azul',bag:'Bagageiro conferido pela equipe',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Porto+Ferreira'},",
-          "{n:'São Paulo → Zona Cerealista',p:49.9,data:'A definir',s:'04h30',dur:'~1h00',r:'12h00',emb:'Rua Francesco Mancini, 2283 — Eldorado',bag:'Sacolas e compras leves conferidas',reg:'Embarque rápido estilo coletivo na ida.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Zona+Cerealista'},",
+          "{n:'São Paulo → Zona Cerealista',p:49.9,data:'A definir',s:'04h30',dur:'~1h00',r:'12h00',emb:'Rua Francesco Mancini, 2283 — Eldorado',bag:'Sacolas e compras leves conferidas',reg:'Embarque rápido nos pontos da Linha Azul.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Zona+Cerealista'},",
           "{n:'São Paulo → Rio de Janeiro',p:89.99,data:'A definir',s:'22h00',dur:'~6h30',r:'20h00',emb:'Pontos oficiais da Linha Azul',bag:'Bagageiro principal com etiqueta',reg:'Levar documento oficial e agasalho leve.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Rio+de+Janeiro'},",
           "{n:'São Paulo → Belo Horizonte',p:99.9,data:'A definir',s:'21h00',dur:'~8h00',r:'19h30',emb:'Pontos oficiais da Linha Azul',bag:'Bagageiro principal com etiqueta',reg:'Levar documento oficial e agasalho leve.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Belo+Horizonte'},",
           "{n:'São Paulo → Curitiba',p:89.99,data:'A definir',s:'22h00',dur:'~6h00',r:'20h30',emb:'Pontos oficiais da Linha Azul',bag:'Bagageiro principal com etiqueta',reg:'Levar documento oficial e agasalho leve.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Curitiba'}",
@@ -1218,6 +1219,7 @@
           "document.getElementById('b-chk').onclick=function(){openM('m-chk');};",
           "document.getElementById('b-reg').onclick=function(){openM('m-reg');};",
           "document.getElementById('b-pas').onclick=function(){openM('m-pas');};",
+
           /* =====================================================================
              VALIDAÇÃO DO COMPROVANTE — SOMENTE PARA PASSAGEM DE EXCURSÃO
              - Consulta apenas a chave "nortch5_passagens_v1" no navegador.
@@ -1238,10 +1240,10 @@
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
           "var r=document.getElementById('res-rota-check');r.style.display='block';",
           "if(!q){r.style.background='#fef9c3';r.style.border='1px solid #eab308';r.style.color='#111';r.textContent='Digite um bairro, avenida ou estação para verificar.';return;}",
-          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praca da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes'];",
+          "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praca da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes','armenia','estado','malvina','samarone','elev park'];",
           "var passa=rota.some(function(k){return q.indexOf(k)!==-1;});",
-          "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da Linha Azul (confirmação final com a equipe).';}",
-          "else{r.style.background='#0b2239';r.style.border='1.5px solid #d4a017';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora da Linha Azul</strong>, mas passamos em pontos próximos como <strong style=\"color:#f59e0b;\">Dom Pedro II</strong>, <strong style=\"color:#f59e0b;\">Praça da Moça</strong>, <strong style=\"color:#f59e0b;\">Carandiru</strong> e <strong style=\"color:#f59e0b;\">Marginal Tietê</strong>.';}};",
+          "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da Linha Azul / Vermelha (confirmação final com a equipe).';}",
+          "else{r.style.background='#0b2239';r.style.border='1.5px solid #d4a017';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora do corredor</strong>, mas passamos em pontos próximos como <strong style=\"color:#f59e0b;\">Dom Pedro II</strong>, <strong style=\"color:#f59e0b;\">Armênia</strong>, <strong style=\"color:#f59e0b;\">Malvina Samarone</strong> e <strong style=\"color:#f59e0b;\">Praça da Moça</strong>.';}};",
           "document.getElementById('in-rota-check').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('btn-rota-check').click();}});",
           "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){document.getElementById(b.getAttribute('data-c')).classList.remove('aberto');};});",
           "</" + "script></body></html>"
