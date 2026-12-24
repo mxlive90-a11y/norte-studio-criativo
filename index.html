@@ -323,6 +323,10 @@
     @media (max-width: 680px) { .painel-carrinho { padding: 10px 10px 28px; } .checkout-colunas-grande { grid-template-columns: 1fr; gap: 12px; } }
     .detalhe-produto-box, .ml-info-centro, .ml-caixa-compra, .anexo-checkout-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .detalhe-produto-foto { width: 100%; max-height: 290px; border-radius: 6px; object-fit: contain; background: #f8fafc; }
+    .detalhe-miniaturas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .detalhe-miniatura-btn { padding: 0; border: 2px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc; cursor: pointer; aspect-ratio: 4 / 3; }
+    .detalhe-miniatura-btn.ativa, .detalhe-miniatura-btn:hover { border-color: #111; }
+    .detalhe-miniatura-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ml-titulo-produto { margin: 8px 0; font-size: 20px; font-weight: 800; }
     .ml-preco-destaque { font-size: 26px; font-weight: 800; margin: 6px 0; }
     .ml-parcelamento-destaque { font-size: 14px; font-weight: bold; color: #16a34a; margin-bottom: 10px; }
@@ -377,6 +381,29 @@
     .box-retorno { background: #f8fafc; border: 1px solid #111; border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 13.5px; white-space: pre-line; display: none; }
     .btn-cancelar-cupom { display: none; background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
+    /* Botão Voltar ao Topo */
+    .btn-voltar-topo {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 950;
+      background: #111;
+      color: #facc15;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s, background 0.16s, color 0.16s;
+    }
+    .btn-voltar-topo.visivel { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .btn-voltar-topo:hover, .btn-voltar-topo:active { background: #facc15; color: #111; border-color: #eab308; }
+
     @media (max-width: 600px) {
       header { padding: 12px; display: flex; align-items: center; justify-content: space-between; }
       header h1 { font-size: 18px; }
@@ -393,6 +420,9 @@
   <button class="btn-carrinho-topo" id="btn-carrinho-topo" type="button">
     Carrinho (<span id="contador-carrinho">0</span>)
   </button>
+
+  <!-- Botão fixo Voltar ao Topo -->
+  <button class="btn-voltar-topo" id="btn-voltar-topo" type="button" aria-label="Voltar ao topo">&#8593; Topo</button>
 
   <!-- Cabeçalho Principal -->
   <header>
@@ -619,6 +649,7 @@
           <div>
             <div class="detalhe-produto-box">
               <img class="detalhe-produto-foto" id="detalhe-produto-foto" src="" alt="">
+              <div class="detalhe-miniaturas-grid" id="detalhe-miniaturas-grid"></div>
             </div>
             <div class="anexo-checkout-box" id="box-anexo-arte">
               <label for="anexo-arte-checkout"><strong>Anexar foto ou arte:</strong></label>
@@ -889,6 +920,29 @@
         var isExcursao = String(it.nome || "").indexOf("[PASSAGEM EXCURSÃO]") !== -1;
 
         document.getElementById("detalhe-produto-foto").src = it.foto1 || it.imagem || "";
+        var miniGrid = document.getElementById("detalhe-miniaturas-grid");
+        if (miniGrid) {
+          var fotoBase = it.foto1 || it.imagem || "";
+          var fotosThumbs = it.fotos && it.fotos.length ? it.fotos.slice(0, 4) : [
+            fotoBase,
+            it.foto2 || fotoBase,
+            it.foto3 || fotoBase,
+            it.foto4 || fotoBase
+          ];
+          miniGrid.innerHTML = "";
+          fotosThumbs.forEach(function (url, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "detalhe-miniatura-btn" + (idx === 0 ? " ativa" : "");
+            btn.innerHTML = '<img src="' + url + '" alt="Foto ' + (idx + 1) + '">';
+            btn.onclick = function () {
+              document.getElementById("detalhe-produto-foto").src = url;
+              miniGrid.querySelectorAll(".detalhe-miniatura-btn").forEach(function (b) { b.classList.remove("ativa"); });
+              btn.classList.add("ativa");
+            };
+            miniGrid.appendChild(btn);
+          });
+        }
         document.getElementById("detalhe-produto-nome").textContent = it.nome;
         document.getElementById("detalhe-produto-preco").textContent = fmt(it.preco);
         var qtdParcelas = isExcursao ? 2 : 4;
@@ -1091,15 +1145,17 @@
           "<div class='bloco'><strong>Avaliação dos passageiros:</strong> Organizado na ida e conferência clara das sacolas na volta.</div>",
           "</div></div></div>",
 
-          /* Modal: Embarque e Desembarque — Linha Azul (Ida) e Linha Vermelha (Volta) */
-          "<div class='modal' id='m-emb'><div class='card-m'><div class='head-m'><h3>&#128205; Embarque e Desembarque — Linha Azul / Vermelha</h3><button class='close-m' data-c='m-emb'>✕ Fechar</button></div><div class='body-m'>",
-          "<div class='bloco' style='border-left-color:#dc2626;background:#fef2f2;'><strong>Segurança obrigatória:</strong> aguarde sempre na calçada e atravesse apenas na <strong>faixa de pedestres</strong>.</div>",
-          "<div class='bloco'><strong>Legenda de Cores:</strong><br><span class='cor-leg' style='background:#2563eb;'></span><strong>Linha Azul (Ida):</strong> embarque nos pontos oficiais até Ibitinga.<br><span class='cor-leg' style='background:#dc2626;'></span><strong>Linha Vermelha (Volta):</strong> 2 paradas oficiais com abertura de bagageiro + parada final no Eldorado.<br><span class='cor-leg' style='background:#16a34a;'></span><strong>Bagageiro / Malas:</strong> conferência pela equipe nas paradas oficiais.</div>",
-          "<div class='bloco' style='border-left-color:#2563eb;'><strong>Roteiro Oficial de Ida (Linha Azul):</strong><br>1. Rua Francesco Mancini, 2283 — Eldorado (Base)<br>2. P2: Praça da Moça<br>3. P3: Rod. Chico Xavier, 1287 (em frente ao Posto Boxter)<br>4. P4: Estação Metrô Dom Pedro II<br>5. P5: Estação Metrô Carandiru<br>6. P6: Av. Otaviano Alves de Lima, 1824 (Carrefour)<br>7. P7: Rodovia dos Bandeirantes (base/apoio)<br>8. Destino: Andreza Enxovais — Ibitinga</div>",
-          "<div class='bloco' style='border-left-color:#dc2626;'><strong>Roteiro Oficial de Volta (Linha Vermelha):</strong><br>1. <strong>1ª Parada (Bagageiro):</strong> Av. do Estado, 1128 — Praça / Estação Armênia<br>2. <strong>2ª Parada (Bagageiro):</strong> Rua Malvina Ferrara Samarone, 196 (em frente ao posto / stand Elev Park II)<br>3. <strong>Parada Final (Base):</strong> Rua Francesco Mancini, 2283 — Eldorado<br>• Quem estiver no trajeto da <strong>Linha Vermelha</strong> voltando com sacola ou bagagem de mão pode solicitar desembarque rápido à equipe.</div>",
-          "<div class='bloco'><strong>O ônibus passa aqui?</strong><div style='display:flex;gap:6px;margin-top:6px;'><input id='in-rota-check' placeholder='Ex: Dom Pedro, Armênia, Malvina...' style='flex:1;padding:8px;border:1.5px solid #0b2239;border-radius:6px;'><button class='close-m' id='btn-rota-check' type='button'>Pesquisar</button></div><div id='res-rota-check' style='display:none;margin-top:8px;padding:9px;border-radius:7px;font-size:13px;'></div></div>",
-          "<a class='btn-rota' style='background:#1d4ed8;border-color:#93c5fd;' href='" + ROTA_IDA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Ida (Linha Azul)</a>",
-          "<a class='btn-rota' style='background:#b91c1c;border-color:#fca5a5;' href='" + ROTA_VOLTA_URL + "' target='_blank' rel='noopener noreferrer'>&#128506; Ver Rota de Volta (Linha Vermelha)</a>",
+          /* Modal: Formulário para o cliente anexar foto e comentário na galeria */
+          "<div class='modal' id='m-foto-cliente'><div class='card-m'><div class='head-m'><h3>&#128247; Anexar Foto &amp; Comentário</h3><button class='close-m' data-c='m-foto-cliente'>✕ Fechar</button></div><div class='body-m'>",
+          "<div class='bloco' style='margin-bottom:10px;'>Escolha a foto do seu passeio, escreva seu nome e seu comentário. Ela aparece direto no mural da galeria!</div>",
+          "<label style='display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;'>Sua foto *</label>",
+          "<input type='file' id='in-foto-arquivo' accept='image/*' style='width:100%;padding:8px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:10px;background:#fff;'>",
+          "<label style='display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;'>Seu nome / Título *</label>",
+          "<input type='text' id='in-foto-nome' placeholder='Ex: Maria — Passeio Ibitinga' style='width:100%;padding:9px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:10px;'>",
+          "<label style='display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;'>Seu comentário *</label>",
+          "<textarea id='in-foto-comentario' rows='3' placeholder='Conte como foi a viagem...' style='width:100%;padding:9px;border:1.5px solid #0b2239;border-radius:6px;margin-bottom:8px;resize:vertical;'></textarea>",
+          "<div id='aviso-foto-cliente' style='display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:8px;border-radius:6px;font-size:12.5px;font-weight:bold;margin-bottom:8px;'></div>",
+          "<button class='btn-comp' id='btn-publicar-foto' type='button' style='margin-top:0;'>Publicar Foto e Comentário</button>",
           "</div></div></div>",
 
           /* Modal: Contatos */
@@ -1138,6 +1194,8 @@
 
           "<" + "script>",
           "var DEST=[",
+          "{n:'São Paulo → Ubatuba (Março)',p:120,data:'Março (Férias/Pós-Carnaval)',s:'05h30',dur:'~4h30',r:'18h30',emb:'Rua Francesco Mancini, 2283 — Eldorado (Base)',bag:'Bagageiro conferido • Leve protetor solar, roupa de banho e chinelo',reg:'Chegar 30 min antes com documento oficial com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Ubatuba+Marco'},",
+          "{n:'São Paulo → São Pedro (Parque Aquático)',p:135,data:'Férias da Criançada',s:'06h00',dur:'~3h00',r:'18h00',emb:'Rua Francesco Mancini, 2283 — Eldorado / Linha Azul',bag:'Bagageiro conferido • Ideal para família e crianças (roupa de banho e toalha)',reg:'Chegar 30 min antes com documento oficial com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Sao+Pedro+Parque'},",
           "{n:'São Paulo → Ibitinga',p:120,data:'A definir',s:'05h30',dur:'~5h00',r:'18h00',emb:'Rua Francesco Mancini, 2283 — Eldorado (Base)',bag:'Bagageiro conferido • Sacolas na volta',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Ibitinga'},",
           "{n:'São Paulo → Porto Ferreira',p:110,data:'A definir',s:'06h00',dur:'~3h30',r:'17h30',emb:'Rua Francesco Mancini, 2283 — Eldorado / Linha Azul',bag:'Bagageiro conferido pela equipe',reg:'Chegar 30 min antes com documento com foto.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Porto+Ferreira'},",
           "{n:'São Paulo → Zona Cerealista',p:49.9,data:'A definir',s:'04h30',dur:'~1h00',r:'12h00',emb:'Rua Francesco Mancini, 2283 — Eldorado',bag:'Sacolas e compras leves conferidas',reg:'Embarque rápido nos pontos da Linha Azul.',img:'https://placehold.co/600x400/0b2239/f59e0b?text=Zona+Cerealista'},",
@@ -1163,25 +1221,40 @@
           "];",
 
           "var ciclo15d=Math.floor(Date.now()/(15*24*60*60*1000))%SEQUENCIA_GALERIA_15D.length;",
-          "var fotosAtuais=SEQUENCIA_GALERIA_15D[ciclo15d];",
-          "var gGrid=document.getElementById('galeria-15d-grid');",
-          "if(gGrid){gGrid.innerHTML=fotosAtuais.map(function(item,idx){",
-          "var textoWa=encodeURIComponent('Olá Anderson! Quero anexar a foto '+(idx+1)+' do meu passeio na galeria da Excursão NORTCH5.');",
-          "return '<div class=\"foto-cliente-card\"><img src=\"'+item.img+'\" alt=\"'+item.titulo+'\"><div class=\"foto-cliente-legenda\"><strong>'+item.titulo+'</strong><span>'+item.sub+'</span><a class=\"btn-anexar-foto-card\" href=\"https://wa.me/5511971416225?text='+textoWa+'\" target=\"_blank\" rel=\"noopener\">&#128247; Anexar foto aqui</a></div></div>';",
+          "var fotosAtuais=SEQUENCIA_GALERIA_15D[ciclo15d].slice();",
+          "var idxFotoEdit=-1;",
+          "try{var fotosSalvas=JSON.parse(localStorage.getItem('nortch5_fotos_galeria_v1')||'{}');Object.keys(fotosSalvas).forEach(function(k){var ix=Number(k);if(fotosAtuais[ix])fotosAtuais[ix]=fotosSalvas[k];});}catch(e){}",
+          "function renderGaleriaFotos(){var gGrid=document.getElementById('galeria-15d-grid');if(!gGrid)return;gGrid.innerHTML=fotosAtuais.map(function(item,idx){",
+          "return '<div class=\"foto-cliente-card\"><img src=\"'+item.img+'\" alt=\"'+item.titulo+'\"><div class=\"foto-cliente-legenda\"><strong>'+item.titulo+'</strong><span>'+item.sub+'</span><button type=\"button\" class=\"btn-anexar-foto-card\" data-anexar-foto=\"'+idx+'\">&#128247; Anexar foto aqui</button></div></div>';",
           "}).join('');}",
+          "renderGaleriaFotos();",
+          "var gGridEv=document.getElementById('galeria-15d-grid');",
+          "if(gGridEv){gGridEv.addEventListener('click',function(ev){var bt=ev.target.closest('[data-anexar-foto]');if(!bt)return;idxFotoEdit=Number(bt.getAttribute('data-anexar-foto'));document.getElementById('in-foto-arquivo').value='';document.getElementById('in-foto-nome').value='';document.getElementById('in-foto-comentario').value='';document.getElementById('aviso-foto-cliente').style.display='none';openM('m-foto-cliente');});}",
+          "document.getElementById('btn-publicar-foto').onclick=function(){",
+          "var arq=document.getElementById('in-foto-arquivo').files[0];",
+          "var nome=(document.getElementById('in-foto-nome').value||'').trim();",
+          "var com=(document.getElementById('in-foto-comentario').value||'').trim();",
+          "var av=document.getElementById('aviso-foto-cliente');",
+          "if(!arq||!nome||!com){av.style.display='block';av.textContent='Escolha uma foto, preencha seu nome e escreva um comentário.';return;}",
+          "var reader=new FileReader();",
+          "reader.onload=function(e){",
+          "var novo={img:e.target.result,titulo:nome,sub:com};",
+          "if(idxFotoEdit>=0){fotosAtuais[idxFotoEdit]=novo;try{var s=JSON.parse(localStorage.getItem('nortch5_fotos_galeria_v1')||'{}');s[idxFotoEdit]=novo;localStorage.setItem('nortch5_fotos_galeria_v1',JSON.stringify(s));}catch(err){}}",
+          "renderGaleriaFotos();",
+          "document.getElementById('m-foto-cliente').classList.remove('aberto');",
+          "};",
+          "reader.readAsDataURL(arq);",
+          "};",
 
-          /* =====================================================================
-             POLTRONAS OCUPADAS / COMPRADAS (AZUL)
-             - Começa vazio ([]): todas as 46 poltronas ficam CINZA (vagas).
-             - Quando alguém comprar, adicione o número aqui. Ex.: var oc=[1,2,10];
-             ===================================================================== */
+          /* RESTAURAÇÃO: Variáveis, Cards de Destino e abertura de modais */
           "var oc=[],sel=[],destAtual=null;",
-          "function f(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
-          "function openM(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('aberto');});document.getElementById(id).classList.add('aberto');if(document.activeElement)document.activeElement.blur();}",
-
+          "function f(v){return (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}",
+          "function openM(id){var el=document.getElementById(id);if(el)el.classList.add('aberto');}",
           "var gd=document.getElementById('gd');",
+          "gd.innerHTML='';",
           "DEST.forEach(function(d,idx){",
-          "var c=document.createElement('div');c.className='card-d';",
+          "var c=document.createElement('div');",
+          "c.className='card-d';",
           "c.innerHTML=",
           "'<div class=\"card-d-top\"><span>'+d.n+'</span><span>'+f(d.p)+'</span></div>'+",
           "'<img src=\"'+d.img+'\" alt=\"'+d.n+'\" data-res=\"'+idx+'\">'+",
@@ -1190,15 +1263,15 @@
           "'<div class=\"rt-meio\">'+d.dur+'</div>'+",
           "'<div class=\"rt-col\" style=\"text-align:right;\"><strong>'+d.r+'</strong><span>Retorno</span></div>'+",
           "'</div>'+",
-          "'<div class=\"card-d-acoes\">'+",
-          "'<button type=\"button\" class=\"btn-detalhes-card\" data-det=\"det-'+idx+'\">Detalhes</button>'+",
-          "'<button type=\"button\" class=\"btn-reservar-card\" data-res=\"'+idx+'\">Reservar</button>'+",
-          "'</div>'+",
-          "'<div class=\"card-d-detalhes\" id=\"det-'+idx+'\">'+",
+          "'<div class=\"card-d-detalhes aberto\" id=\"det-'+idx+'\">'+",
           "'<strong>Data:</strong> '+d.data+'<br>'+",
           "'<strong>Embarque:</strong> '+d.emb+'<br>'+",
           "'<strong>Bagageiro:</strong> '+d.bag+'<br>'+",
-          "'<strong>Regra:</strong> '+d.reg+'</div>';",
+          "'<strong>Regra:</strong> '+d.reg+'</div>'+",
+          "'<div class=\"card-d-acoes\">'+",
+          "'<button type=\"button\" class=\"btn-detalhes-card\" data-det=\"det-'+idx+'\">Esconder/Ver</button>'+",
+          "'<button type=\"button\" class=\"btn-reservar-card\" data-res=\"'+idx+'\">Reservar</button>'+",
+          "'</div>';",
           "gd.appendChild(c);",
           "});",
 
@@ -1245,16 +1318,18 @@
           "r.style.borderLeftColor='#16a34a';",
           "r.innerHTML='<strong>&#9989; Passagem Confirmada</strong><br><strong>Código:</strong> '+achada.codigo+'<br><strong>Destino:</strong> '+achada.destino+'<br><strong>Poltrona(s):</strong> '+achada.poltronas+'<br><strong>Embarque (Ida):</strong> '+achada.embarque+(achada.desembarque?('<br><strong>Desembarque (Volta):</strong> '+achada.desembarque):'')+(achada.rgCpf?('<br><strong>RG/CPF:</strong> '+achada.rgCpf):'')+'<br><strong>Status:</strong> '+achada.status;};",
 
-          "document.getElementById('btn-rota-check').onclick=function(){",
+          "var btnRotaCheck=document.getElementById('btn-rota-check');",
+          "if(btnRotaCheck){btnRotaCheck.onclick=function(){",
           "var q=(document.getElementById('in-rota-check').value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();",
           "var r=document.getElementById('res-rota-check');r.style.display='block';",
           "if(!q){r.style.background='#fef9c3';r.style.border='1px solid #eab308';r.style.color='#111';r.textContent='Digite um bairro, avenida ou estação para verificar.';return;}",
           "var rota=['dom pedro','sacoma','vila prudente','rua do grito','grito','carandiru','moca','praca da moca','otaviano','carrefour','marginal','tiete','bandeirantes','eldorado','alvarenga','francesco','mancini','ibitinga','andreza','boxter','posto box','extra','imigrantes','armenia','estado','malvina','samarone','elev park'];",
           "var passa=rota.some(function(k){return q.indexOf(k)!==-1;});",
           "if(passa){r.style.background='#f0fdf4';r.style.border='1px solid #16a34a';r.style.color='#166534';r.innerHTML='&#9989; <strong>Passa sim!</strong> Esse local faz parte do corredor da Linha Azul / Vermelha (confirmação final com a equipe).';}",
-          "else{r.style.background='#0b2239';r.style.border='1.5px solid #d4a017';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora do corredor</strong>, mas passamos em pontos próximos como <strong style=\"color:#f59e0b;\">Dom Pedro II</strong>, <strong style=\"color:#f59e0b;\">Armênia</strong>, <strong style=\"color:#f59e0b;\">Malvina Samarone</strong> e <strong style=\"color:#f59e0b;\">Praça da Moça</strong>.';}};",
-          "document.getElementById('in-rota-check').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('btn-rota-check').click();}});",
-          "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){document.getElementById(b.getAttribute('data-c')).classList.remove('aberto');};});",
+          "else{r.style.background='#0b2239';r.style.border='1.5px solid #d4a017';r.style.color='#f8fafc';r.innerHTML='&#128161; <strong>Não entramos fora do corredor</strong>, mas passamos em pontos próximos como <strong style=\"color:#f59e0b;\">Dom Pedro II</strong>, <strong style=\"color:#f59e0b;\">Armênia</strong>, <strong style=\"color:#f59e0b;\">Malvina Samarone</strong> e <strong style=\"color:#f59e0b;\">Praça da Moça</strong>.';}}; }",
+          "var inRotaCheck=document.getElementById('in-rota-check');",
+          "if(inRotaCheck){inRotaCheck.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();if(btnRotaCheck)btnRotaCheck.click();}});}",
+          "document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var md=document.getElementById(b.getAttribute('data-c'));if(md)md.classList.remove('aberto');};});",
           "</" + "script></body></html>"
         ].join("");
       }
@@ -1467,29 +1542,52 @@
         var vis = 0;
         document.querySelectorAll("#vitrine-produtos .secao-categoria").forEach(function (sec) {
           var sv = 0;
-          sec.querySelectorAll(".produto").forEach(function (c) {
-            var ok = !t || c.getAttribute("data-busca").indexOf(t) !== -1;
-            c.style.display = ok ? "flex" : "none";
+          sec.querySelectorAll(".produto").forEach(function (card) {
+            var ok = !t || (card.getAttribute("data-busca") || "").indexOf(t) !== -1;
+            card.style.display = ok ? "flex" : "none";
             if (ok) { sv++; vis++; }
           });
           sec.style.display = sv > 0 ? "block" : "none";
         });
-        document.getElementById("aviso-sem-resultados").style.display = (t && vis === 0) ? "block" : "none";
+        document.getElementById("aviso-sem-resultados").style.display = vis === 0 ? "block" : "none";
       };
+
       document.getElementById("btn-limpar-busca").onclick = function () {
-        var i = document.getElementById("campo-busca-vitrine"); i.value = ""; i.oninput();
+        var inp = document.getElementById("campo-busca-vitrine");
+        inp.value = "";
+        inp.dispatchEvent(new Event("input"));
+        inp.focus();
       };
+
+      document.getElementById("btn-procurar-vitrine").onclick = function () {
+        var inp = document.getElementById("campo-busca-vitrine");
+        inp.dispatchEvent(new Event("input"));
+        blurFoco();
+      };
+
+      function fecharMaisProduto() {
+        var p = document.getElementById("painel-mais-produtos");
+        var seta = document.getElementById("seta-mais-produto");
+        if (p && p.classList.contains("aberto")) {
+          p.classList.remove("aberto");
+          if (seta) seta.innerHTML = "&#9662;";
+        }
+      }
 
       document.querySelectorAll("#filtros-categoria-grupo .btn-filtro-cat").forEach(function (b) {
         b.onclick = function () {
           var cat = b.getAttribute("data-cat");
           if (cat === "mais-produto") {
             var p = document.getElementById("painel-mais-produtos");
-            p.classList.add("aberto"); renderExtra();
+            p.classList.add("aberto");
+            document.getElementById("seta-mais-produto").innerHTML = "&#9652;";
+            renderExtra();
             document.getElementById("bloco-mais-produto").scrollIntoView({ behavior: "smooth" });
           } else if (cat !== "todas") {
+            fecharMaisProduto();
             document.getElementById(cat).scrollIntoView({ behavior: "smooth" });
           } else {
+            fecharMaisProduto();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
           blurFoco();
@@ -1500,7 +1598,12 @@
         var p = document.getElementById("painel-mais-produtos");
         var ab = p.classList.toggle("aberto");
         document.getElementById("seta-mais-produto").innerHTML = ab ? "&#9652;" : "&#9662;";
-        if (ab) renderExtra();
+        if (ab) {
+          renderExtra();
+          setTimeout(function () {
+            document.getElementById("bloco-mais-produto").scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 50);
+        }
         blurFoco();
       };
       document.querySelectorAll(".btn-cat-extra-horiz").forEach(function (b) {
@@ -1579,15 +1682,40 @@
         atualizarResumo();
       };
 
-      document.getElementById("btn-buscar-rastreio").onclick = function () {
-        var c = document.getElementById("input-codigo-rastreio").value.trim();
-        var r = document.getElementById("resultado-rastreio-pedido");
-        r.style.display = "block";
-        r.textContent = c ? ("Código " + c.toUpperCase() + ": Pedido em acompanhamento.") : "Digite um código válido.";
-      };
+      /* Controle do botão Voltar ao Topo e fechamento automático do MAIS PRODUTO ao subir */
+      var btnVoltarTopo = document.getElementById("btn-voltar-topo");
+      var ultimoScrollY = window.scrollY;
+      if (btnVoltarTopo) {
+        window.addEventListener("scroll", function () {
+          var scrollAtual = window.scrollY;
+          btnVoltarTopo.classList.toggle("visivel", scrollAtual > 250);
 
+          // Se o painel MAIS PRODUTO estiver aberto e o usuário subir a tela para fora dele, fecha sozinho
+          var painel = document.getElementById("painel-mais-produtos");
+          var bloco = document.getElementById("bloco-mais-produto");
+          if (painel && painel.classList.contains("aberto") && bloco && scrollAtual < ultimoScrollY) {
+            var rect = bloco.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.65 || scrollAtual < 200) {
+              fecharMaisProduto();
+            }
+          }
+          ultimoScrollY = scrollAtual;
+        }, { passive: true });
+        btnVoltarTopo.onclick = function () {
+          var painel = document.getElementById("painel-mais-produtos");
+          var bloco = document.getElementById("bloco-mais-produto");
+          if (painel && painel.classList.contains("aberto") && bloco) {
+            fecharMaisProduto();
+            bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          blurFoco();
+        };
+      }
+
+      /* Inicialização obrigatória da vitrine principal */
       renderVitrine();
-      atualizarCarrinho();
     })();
   </script>
 </body>
